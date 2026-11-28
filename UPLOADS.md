@@ -948,6 +948,31 @@ Effects scaled from Glasstone & Dolan, "The Effects of Nuclear Weapons".
 
 ---
 
+## 35. What if an Everest-sized rock were dropped into the ocean? (`videos/everest-rock-drop.mp4`)
+
+**Title:** We dropped an EVEREST-sized rock into the ocean 🪨🌊 #shorts
+
+**Description:**
+
+```
+A rock as tall as Everest: ~8.8 km across, ~1 trillion tonnes.
+Dropped from 50 km up, it falls for ~100 s. Air barely slows a mountain: it hits at ~3,600 km/h.
+IMPACT: a crown of water kilometers high. ~115,000 megatons: ~7 million Hiroshimas.
+It's taller than the ocean is deep: it hits the seafloor with ~4 km still sticking out.
+Seismometers worldwide: like a magnitude ~8 earthquake.
+A mega-tsunami races across the Atlantic. The Azores go under in 1.5 hours.
+Lisbon, 3.5 hours: waves tens of meters tall. New York, ~4-5 hours: the surge pours into the harbor.
+Underwater, the pressure wave kills sea life for hundreds of km.
+Atlantic coasts: hundreds of thousands+.
+A new island in the Atlantic, as tall as the Alps.
+
+#whatif #everest #tsunami #science #shorts
+```
+
+**Pinned comment:** Fun fact: the dinosaur-killer hit with ~1,000x more energy. 🦖👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
