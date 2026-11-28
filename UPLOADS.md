@@ -973,6 +973,32 @@ A new island in the Atlantic, as tall as the Alps.
 
 ---
 
+## 36. What if Earth suddenly grew to twice its size? (`videos/earth-2x-size.mp4`)
+
+**Title:** What if Earth suddenly grew TWICE as big? 🌍➕ #shorts
+
+**Description:**
+
+```
+Same rock, twice as wide: 8x as heavy. Gravity doubles, and you weigh twice as much.
+The same air over 4x the area: pressure halves. Like living at 5,500 m.
+The ocean basins grow 8x bigger, but the water doesn't. Seas drain away, and most of the old seafloor becomes dry land.
+Less ocean, less rain: a planet of deserts.
+The Moon is suddenly far too slow. It falls in, swooping to ~25,000 km in ~2 days.
+Earth's tides rip it apart: the Moon becomes a ring.
+Reaching orbit now takes ~16 km/s. No rocket we've ever built can do it.
+But rock can't hold up that much weight: the planet crushes itself ~1,400 km smaller.
+The crust shatters, and magma floods out everywhere.
+Everyone. A bigger Earth is a dead Earth.
+A molten giant, wearing the Moon as a ring.
+
+#whatif #earth #space #physics #shorts
+```
+
+**Pinned comment:** Earth with rings would look amazing... if anyone were left to see it. 🪐👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
