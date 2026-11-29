@@ -999,6 +999,31 @@ A molten giant, wearing the Moon as a ring.
 
 ---
 
+## 37. What if all the dinosaurs suddenly came back? (`videos/dinosaurs-back.mp4`)
+
+**Title:** What if ALL the dinosaurs suddenly came back? 🦖🦕 #shorts
+
+**Description:**
+
+```
+~1,500 known species return, right where their fossils were found.
+Montana: ~20,000 T. rex appear on the plains, and they're hungry.
+Egypt: Spinosaurus, longer than T. rex, swims up the Nile.
+Argentina: 70-tonne titanosaurs walk straight through towns.
+Mongolia: real Velociraptors are turkey-sized and feathered. Chickens beware.
+Herds of plant-eaters strip the farmland bare. Highways jam with people fleeing and herds crossing.
+Every army on Earth mobilizes. Modern humans fight back.
+It's late November: cold, and germs they've never met. Most die within months.
+People killed: thousands. Returned dinosaurs: most gone within the year.
+Extinct again, except the kind that never left. Birds ARE dinosaurs: ~11,000 species of them.
+
+#whatif #dinosaurs #trex #science #shorts
+```
+
+**Pinned comment:** Next time a pigeon looks at you funny, remember: that's a dinosaur. 🐦🦖👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
