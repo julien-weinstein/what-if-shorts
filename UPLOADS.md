@@ -1052,6 +1052,33 @@ Don't worry: physicists checked before the first atomic test, and nitrogen fusio
 
 ---
 
+## 39. What if all the water on Earth became liquid LSD? (`videos/lsd-water.mp4`)
+
+**Title:** What if all the WATER on Earth became LSD? 🌊🌀 #shorts
+
+**Description:**
+
+```
+Every ocean, river, lake, raindrop and tap turns into street-strength liquid LSD, all at once.
+One drop ≈ one dose. One glass ≈ 5,000 doses, ~10× the biggest overdose anyone is known to have survived.
+Earth now holds ~2.8 quadrillion tonnes of LSD: ~3 quadrillion doses for every person alive.
+8 billion people have their morning drink. Within an hour, nearly everyone is tripping.
+Millions of drivers lose control at once. ~10,000 planes are in the air, and pilots drink water too.
+Nobody can run the grid: cities go dark and refineries burn (nuclear reactors shut themselves down automatically).
+Every animal that drinks gets dosed. Sea fish drink seawater nonstop, so all marine life is soaking in it.
+Deaths come from crashes, falls and fires, not the drug itself: likely millions.
+LSD doesn't evaporate, so rain falls clean. It's the only safe water left.
+Rivers flush clean in weeks. The oceans could stay laced for thousands of years.
+
+Hypothetical: water inside living bodies stays water. This is not drug advice.
+
+#whatif #science #earth #ocean #shorts
+```
+
+**Pinned comment:** Would you trust the rain or a distiller first? 🌧️👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
