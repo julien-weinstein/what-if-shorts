@@ -1024,6 +1024,34 @@ Extinct again, except the kind that never left. Birds ARE dinosaurs: ~11,000 spe
 
 ---
 
+## 38. What if the atmosphere exploded? (`videos/atmosphere-explodes.mp4`)
+
+**Title:** What if the ATMOSPHERE exploded? 🌍💥 #shorts
+
+**Description:**
+
+```
+Air has nothing to burn. The only way it could explode: its nitrogen fusing, like in a star.
+4 quintillion kg of nitrogen fuses: ~a week of the Sun's entire output, ~600 million dinosaur-killer impacts.
+That's about the energy holding Earth together.
+One lightning bolt over Kansas, and the air itself ignites.
+A wall of white fire sweeps across the sky. From space, it wraps around the whole planet in minutes.
+The oceans flash to steam, and that takes just 0.0015% of the energy.
+Mountains glow, then melt. The crust turns to lava.
+From the Moon, Earth shines like ~1,000 Suns.
+Enough energy to blow Earth apart.
+Every living thing, gone in under an hour.
+Where Earth was: a ring of glowing rubble around the Sun.
+
+Don't worry: physicists checked before the first atomic test, and nitrogen fusion in air can't sustain itself.
+
+#whatif #space #physics #earth #shorts
+```
+
+**Pinned comment:** This was a real fear before the first atomic bomb test. The math said no. 😮‍💨👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
