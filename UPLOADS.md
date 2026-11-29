@@ -1129,6 +1129,33 @@ Everest is gone. K2 is now the tallest mountain on Earth.
 
 ---
 
+## 42. What if all the water on Earth turned into cat pee? (`videos/cat-pee-water.mp4`)
+
+**Title:** What if all the WATER on Earth turned into CAT PEE? 🐱💛 #shorts
+
+**Description:**
+
+```
+Oceans, rivers, lakes, groundwater, even the water in the soil turn into cat pee (hypothetical: water inside living bodies stays water).
+Cat pee is ~7% urea and about twice as concentrated as seawater.
+Earth now holds ~100 quadrillion tonnes of urea: ~12x all the nitrogen in the air.
+Taps, bottles, wells: all of it. Drinking it dries you out faster than seawater.
+Bacteria turn the urea into ammonia, and the seas become nearly household-cleaner strength.
+A trace of ammonia kills fish. The oceans die.
+Ammonia fumes could make coastal air toxic to breathe.
+Soil water turns too. Undiluted pee burns plants, so crops wither.
+From space: yellow seas, and green continents turning brown.
+Urea doesn't evaporate, so rain falls nearly clean. It's the only water left.
+People last ~3 days without water. Billions could die of thirst within a week.
+A yellow, reeking planet, possibly for thousands of years.
+
+#whatif #cats #science #earth #shorts
+```
+
+**Pinned comment:** Blame the cat. 🐈👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
