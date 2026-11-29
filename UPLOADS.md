@@ -1156,6 +1156,31 @@ A yellow, reeking planet, possibly for thousands of years.
 
 ---
 
+## 43. What if a Moon-sized ball of urine hit Earth? (`videos/urine-moon.mp4`)
+
+**Title:** What if a MOON-SIZED ball of PEE hit Earth? 🌕💛 #shorts
+
+**Description:**
+
+```
+Same size as the Moon, and ~16x all of Earth's ocean water.
+In space its surface freezes solid: a yellow ice moon.
+An hour out, its pull raises tides ~100x the Moon's. Coasts drown.
+Inside ~27,000 km, Earth's gravity stretches it like an egg.
+It hits at ~15 km per second: ~6 million dinosaur-killer impacts, enough to boil every ocean ~700 times over.
+A wall of rock vapor and steam sweeps around the planet.
+The crust melts into a global magma ocean under a sky of steam.
+For thousands of years, Earth glows under a thick steam atmosphere. Every living thing on Earth: gone.
+When it finally cools: ~10,000 years of rain.
+Earth becomes a water world, its ocean ~45 km deep. Everest sits ~35 km underwater.
+
+#whatif #space #asteroid #physics #shorts
+```
+
+**Pinned comment:** Worst asteroid ever? Or best? 🌊👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
