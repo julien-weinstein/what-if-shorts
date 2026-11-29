@@ -1103,6 +1103,32 @@ A hole where Midtown stood, and a trail across the sky.
 
 ---
 
+## 41. What if Mount Everest became a supersonic rocket? (`videos/everest-rocket.mp4`)
+
+**Title:** What if MOUNT EVEREST became a rocket? 🏔️🚀 #shorts
+
+**Description:**
+
+```
+Cut the mountain free from the Earth and put engines under it (hypothetical: it holds together).
+~270 billion tonnes of rock. Thrust of ~200 million Saturn V rockets. Fuel: ~13 years of all the oil on Earth.
+Ignition: a river of fire pours down every valley.
+From space, its exhaust is ~60x brighter than all the sunlight hitting Earth.
+8.8 km of rock rises, shedding glaciers, and leaves a vast pit.
+160 km away in Kathmandu, the shock wave arrives in under 10 minutes.
+Nearby glaciers flash-melt, and a flood races toward India's plains.
+At Mach 3 it arcs ~25 km up: just 3x its own height.
+~100 km south it slams down: ~32 billion tons of TNT in one hit. Towns flattened for ~100 km, a magnitude ~7.5 quake.
+~180 billion tonnes of CO2: ~5 years of humanity's emissions. Likely millions dead across Nepal, Tibet and India.
+Everest is gone. K2 is now the tallest mountain on Earth.
+
+#whatif #everest #physics #rocket #shorts
+```
+
+**Pinned comment:** Next mountain to launch? Fuji, Kilimanjaro or the Matterhorn? 🗻👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
