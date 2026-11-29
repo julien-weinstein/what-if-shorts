@@ -1079,6 +1079,30 @@ Hypothetical: water inside living bodies stays water. This is not drug advice.
 
 ---
 
+## 40. What if the Empire State Building became a supersonic missile? (`videos/esb-missile.mp4`)
+
+**Title:** What if the EMPIRE STATE BUILDING became a missile? 🏙️🚀 #shorts
+
+**Description:**
+
+```
+Bolt rocket engines under it and fill it with fuel (hypothetical: reinforced so it holds together).
+~330,000 tonnes of steel and stone. Thrust of ~260 Saturn V rockets. ~250,000 tonnes of fuel, gone in ~80 seconds.
+Ignition: the exhaust alone flattens Midtown. From above, a ring of fire and rubble tears across Manhattan.
+Louder than any rocket ever. Windows burst for miles.
+Mach 3: ~1 km every second. Its stone skin peels away.
+It can't steer. It arcs ~25 km high and comes down ~100 km away, its sonic boom ripping through every town beneath it.
+It hits nose-first: ~40 kilotons of pure momentum. A ~350 m crater, homes flattened for ~1 km, an M~3.6 quake.
+~500,000 people work within 1.5 km of the launch. With no evacuation: likely hundreds of thousands dead.
+A hole where Midtown stood, and a trail across the sky.
+
+#whatif #newyork #physics #rocket #shorts
+```
+
+**Pinned comment:** Which NYC landmark should we launch next? 🗽👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
