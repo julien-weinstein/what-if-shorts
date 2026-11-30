@@ -1327,6 +1327,31 @@ Hypothetical: the real belt sits between Mars and Jupiter.
 
 ---
 
+## 50. What if the Sun's gravity dropped by half? (`videos/sun-gravity-half.mp4`)
+
+**Title:** What if the SUN's gravity dropped by HALF? ☀️🌍💨 #shorts
+
+**Description:**
+
+```
+Every planet is suddenly moving at escape speed, and the orbits unwind.
+Earth: 29.8 km/s. The new escape speed: 29.8 km/s. Exactly the same.
+Earth's gravity is unchanged, so the Moon comes with us.
+Every day the Sun looks a little smaller.
+Three months in, we pass Mars's orbit: half the sunlight, and crops freeze worldwide.
+Five months: a winter with no end. The oceans start freezing over.
+A year and a half in, a frozen Earth sails past Jupiter's orbit.
+A few could survive deep underground on nuclear or volcanic heat.
+Under kilometres of ice, life could hang on at deep-sea vents.
+Earth becomes a rogue planet. The Sun: just another star.
+
+#whatif #sun #space #physics #shorts
+```
+
+**Pinned comment:** Watch the sunlight bar drain in the corner. ☀️👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
