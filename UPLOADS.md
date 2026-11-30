@@ -1181,6 +1181,31 @@ Earth becomes a water world, its ocean ~45 km deep. Everest sits ~35 km underwat
 
 ---
 
+## 44. What if the Sun suddenly doubled in size? (`videos/sun-2x.mp4`)
+
+**Title:** What if the SUN suddenly doubled in size? ☀️🔥 #shorts
+
+**Description:**
+
+```
+Twice as wide, and 4x the sunlight. Earth now gets ~2x the sunlight Venus gets.
+Sunlit pavement: ~150 °C+. Going outside by day becomes deadly.
+Crops scorch. Dry forests and grasslands could ignite. From space: fires and smoke across every continent.
+The ice caps melt and their shelves crash into the sea. All that meltwater: seas rise ~70 m.
+Survivors flee into basements, mines and subways.
+The oceans heat up and start to steam away. Over centuries they boil off into a thick steam sky.
+Most of humanity could die within weeks. Within centuries: every living thing.
+Earth ends up hotter than Venus: a cloud-wrapped oven.
+
+Hypothetical: same mass and surface temperature, just twice the radius.
+
+#whatif #sun #space #science #shorts
+```
+
+**Pinned comment:** Would you rather the Sun doubled, or halved? 🌞👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
