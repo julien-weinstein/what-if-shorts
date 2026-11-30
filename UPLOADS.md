@@ -1352,6 +1352,30 @@ Earth becomes a rogue planet. The Sun: just another star.
 
 ---
 
+## 51. What if the Sun had double the gravity? (`videos/sun-gravity-double.mp4`)
+
+**Title:** What if the SUN had DOUBLE the gravity? ☀️🔥 #shorts
+
+**Description:**
+
+```
+Earth is suddenly too slow for its orbit, so it falls toward the Sun.
+1/3 the distance, closer than Mercury ever gets: 9x the sunlight.
+Week by week, the Sun swells in the sky. Near the Sun, its pull could rip the Moon away from Earth.
+Day 70: the Sun is 3x wider. Forests and fields burst into flame.
+~170 °C: hot enough to boil water. The oceans steam, feeding monster storms.
+1 year = 140 days, and Earth dives back in every time.
+Venus falls inward too. Our paths now cross, and a collision is possible.
+Nearly everyone could die on the first close pass.
+Earth: a scorched steam world on a 140-day year.
+
+#whatif #sun #space #physics #shorts
+```
+
+**Pinned comment:** Half the gravity or double the gravity: which is worse? 🥶🔥👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
