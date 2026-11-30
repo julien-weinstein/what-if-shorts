@@ -14,7 +14,7 @@
 //  - Toll: every living thing on Earth.
 
 const SCENES = [
-  ['cold', 3.0, [[0.1, 'roar:2.6'], [0.6, 'boom']]],
+  ['cold', 5.0, [[0.1, 'roar:4.6'], [2.6, 'boom']]],
   ['iss', 3.5, [[0.1, 'swell:3.2']]],
   ['screens', 3.0, [[0.1, 'heart:2.8']]],
   ['harbour', 4.0, [[0.1, 'drawback:1.2'], [1.3, 'roar:2.6'], [2.6, 'boom']]],
@@ -63,7 +63,7 @@ const pad = n => String(Math.floor(n)).padStart(2, '0');
 function mhud(ctx, t) {
   let n = null; for (const [k] of SCENES) if (t >= START[k]) n = k; if (!n || n === 'end' || n === 'pullback' || n === 'final') return;
   const u = t - START[n]; let txt, col = '#ffd25a';
-  if (n === 'cold') { txt = 'IMPACT +00:00:20'; col = '#ffb07a'; }
+  if (n === 'cold') { if (u < 2.2) return; txt = 'IMPACT +00:00:20'; col = '#ffb07a'; }
   else if (CLOCK[n] !== undefined) { const s = Math.max(0, CLOCK[n] - u); txt = `IMPACT IN ${pad(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}`; }
   else if (n === 'impact') { const s = t - T_IMPACT; txt = s < 0 ? `IMPACT IN 00:00:0${Math.ceil(-s)}` : `IMPACT +00:00:0${Math.floor(s)}`; col = s < 0 ? '#ffd25a' : '#ffb07a'; }
   else { const s = AFTER[n] + u; txt = s < 86400 ? `IMPACT +${pad(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}` : `IMPACT +${Math.floor(s / 86400)} DAYS`; col = '#ffb07a'; }
@@ -106,14 +106,17 @@ const zoom = (ctx, k, cx = W / 2, cy = H / 2) => { ctx.translate(cx, cy); ctx.sc
 // ================================================================ 1. COLD OPEN: a curtain of fire marches over a skyline (flash-forward)
 function vColdM(ctx, u) {
   const [sx, sy] = shakeOffset(u, 0.4, 2.6, 30); bgSky(ctx, ['#ff9a5a', '#ffc87a', '#fff0c8']); ctx.translate(sx, sy); zoom(ctx, 1 + u * 0.05);
-  const fx = lerp(-200, 520, easeIn2(prog(u, 0, 2.8)));
+  const fx = lerp(-200, 520, easeIn2(prog(u, 0, 4.8)));
   const g = ctx.createLinearGradient(0, 0, 0, 1500); g.addColorStop(0, 'rgba(255,250,230,0.95)'); g.addColorStop(1, 'rgba(255,150,70,0.95)'); ctx.fillStyle = g; ctx.fillRect(-200, -200, fx + 200, 1700);
   for (let i = 0; i < 14; i++) puff(ctx, fx + Math.sin(i * 1.7 + u) * 40, 1500 - i * 110, 120 + i * 6, mixHex('#fff0c8', '#ff9a4a', i / 14), 0.9);
   cityLayer(ctx, u, { base: 1500, seed: 3, hMin: 250, hMax: 800, wMin: 70, wMax: 150, gap: 8, col: '#5a4a7a', win: 'rgba(255,220,160,0.6)', winP: 0.4, ws: 7, hit: x => (x < fx + 120 ? 0 : 1e9), dir: 1 });
   ctx.fillStyle = '#4a3a5a'; ctx.fillRect(-100, 1500, W + 200, H);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['This is Earth,', '20 seconds after', 'Mercury hits'], 230, 0.1, { size: 90, out: 1.9 });
-  stamp(ctx, u, 2.0, OUT('cold'), ['2 HOURS EARLIER'], 900, '#ffffff', 90);
+  if (u < 2.3) { ctx.save(); ctx.globalAlpha = 1 - easeInOut(prog(u, 1.9, 2.3)); shadowed(ctx, () => blip(ctx, u, 880, 1720, 'shock', 0.8, 0.2), 30, 14, 'rgba(0,0,0,0.35)'); ctx.restore(); }
+  scrim(ctx, 600, 0.55);
+  say(ctx, u, ['What if MERCURY', 'crashed into Earth?'], 230, 0.1, { size: 96, out: 2.1, mark: { line: 0, from: 8, to: 15, color: '#ff8a5a' } });
+  say(ctx, u, ['This is Earth,', '20 seconds after', 'Mercury hits'], 230, 2.3, { size: 90, out: 3.8 });
+  stamp(ctx, u, 3.9, OUT('cold'), ['2 HOURS EARLIER'], 900, '#ffffff', 90);
 }
 
 // ================================================================ 2. ISS cupola POV: it blows past the Moon

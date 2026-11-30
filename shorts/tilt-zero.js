@@ -20,7 +20,7 @@
 //    Last glacial maximum: ice over Chicago and Stockholm, seas ~120 m lower -> used as "could" bounds.
 
 const SCENES = [
-  ['cold', 3.5, [[0.1, 'swell:3.2']]],
+  ['cold', 5.5, [[0.1, 'swell:5.2']]],
   ['tilt', 3.5, [[0.2, 'rumble:3.0'], [2.4, 'boom']]],
   ['calendar', 3.5, [[0.3, 'impact'], [1.4, 'impact'], [2.5, 'impact']]],
   ['north', 3.0, [[0.1, 'air']]],
@@ -95,7 +95,7 @@ function overlayGlobe(ctx, cx, cy, R, lon0, lat0, dry = 0, ice = 0) {
 // ================================================================ 1. COLD OPEN: North Pole time-lapse, the Sun skates around the horizon
 function vColdT(ctx, u) {
   bgSky(ctx, ['#2a3a7a', '#c88aa0', '#ffc890']); zoomT(ctx, 1.05 + u * 0.03, 540, 1200);
-  const sx = lerp(-100, 1180, u / 3.5); sunT(ctx, sx, 1240, 70);
+  const sx = lerp(-100, 1180, u / 5.5); sunT(ctx, sx, 1240, 70);
   ctx.fillStyle = '#e8eef8'; ctx.fillRect(-50, 1250, W + 100, H); ctx.fillStyle = 'rgba(255,200,160,0.35)'; ctx.fillRect(-50, 1250, W + 100, 40);
   const r = rng(1); for (let i = 0; i < 8; i++) { const x = r() * W, y = 1300 + r() * 500; ctx.fillStyle = '#d0dcf0'; ctx.beginPath(); ctx.ellipse(x, y, 120, 22, 0, 0, 6.283); ctx.fill(); }
   ctx.fillStyle = '#ff9a5a'; ctx.fillRect(470, 1420, 140, 90); ctx.fillStyle = '#c8d0e0'; ctx.fillRect(460, 1400, 160, 24); ctx.strokeStyle = '#5a5a7a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(640, 1510); ctx.lineTo(640, 1330); ctx.stroke();
@@ -103,7 +103,8 @@ function vColdT(ctx, u) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (u < 3.4) { ctx.save(); ctx.globalAlpha = 1 - easeInOut(prog(u, 3.0, 3.4)); shadowed(ctx, () => blip(ctx, u, 880, 1720, u > 1.6 ? 'shock' : 'happy', 0.8, 0.3), 30, 14, 'rgba(0,0,0,0.35)'); ctx.restore(); }
   scrim(ctx, 600, 0.55);
-  say(ctx, u, ['At the North Pole, the', 'Sun now never rises', 'or sets. It just circles'], 200, 0.1, { size: 80, out: OUT('cold') });
+  say(ctx, u, ['What if Earth’s axis', 'tilted to 0°?'], 220, 0.1, { size: 96, out: 2.4, mark: { line: 1, from: 10, to: 12, color: '#ffd25a' } });
+  say(ctx, u, ['At the North Pole, the', 'Sun now never rises', 'or sets. It just circles'], 200, 2.6, { size: 80, out: OUT('cold') });
 }
 
 // ================================================================ 2. orbit: the axis swings upright

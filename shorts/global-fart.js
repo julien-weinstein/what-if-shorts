@@ -16,7 +16,7 @@
 //  - Toll from farting itself: ~zero.
 
 const SCENES = [
-  ['hook', 3.0, [[0.1, 'swell:2.8']]],
+  ['hook', 5.0, [[0.1, 'swell:4.8']]],
   ['subway', 2.5, [[0.1, 'heart:2.3']]],
   ['stadium', 2.5, [[0.1, 'heart:2.3']]],
   ['office', 2.5, [[0.1, 'heart:2.3']]],
@@ -59,7 +59,7 @@ function render(ctx, t) {
 // mission-control HUD: GLOBAL FART countdown (10 s squeezed over the montage), then IGNITION countdown in the bunker
 function fHud(ctx, t) {
   let txt = null, col = '#ffd25a';
-  if (t < START.zero) { const s = Math.ceil(10 * (1 - t / START.zero)); txt = `GLOBAL FART IN 00:${String(s).padStart(2, '0')}`; }
+  if (t < START.zero) { const t0 = 2.2, s = Math.min(10, Math.ceil(10 * (1 - (t - t0) / (START.zero - t0)))); txt = `GLOBAL FART IN 00:${String(s).padStart(2, '0')}`; }
   else if (t < START.balloon) { txt = 'GLOBAL FART: NOW'; col = '#ffb07a'; }
   else if (t >= START.bunker && t < START.blast + 0.5) { const s = Math.max(0, Math.ceil(3 * (1 - (t - START.bunker) / (START.blast + 0.5 - START.bunker)))); txt = s > 0 ? `IGNITION IN ${s}` : 'IGNITION'; col = s > 0 ? '#ffd25a' : '#ffb07a'; }
   if (!txt) return;
@@ -90,8 +90,9 @@ function vHookF(ctx, u) {
   space(ctx, u); zoomF(ctx, 1 + u * 0.05, 540, 1300);
   globe(ctx, 540, 1400, 680, { lon0: 20 + u * 3, lat0: 20, t: u, ink: false, clouds: 0.3, lights: true, sun: [0.9, -0.2, -0.4] });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (u < 2.9) { ctx.save(); ctx.globalAlpha = 1 - easeInOut(prog(u, 2.5, 2.9)); shadowed(ctx, () => blip(ctx, u, 880, 1720, u > 1.4 ? 'shock' : 'happy', 0.8, 0.3), 30, 14, 'rgba(0,0,0,0.35)'); ctx.restore(); }
-  say(ctx, u, ['In 10 seconds,', 'all 8 billion humans', 'fart at once'], 230, 0.1, { size: 90, out: OUT('hook'), mark: { line: 2, from: 0, to: 4, color: '#ffd25a' } });
+  if (u < 4.9) { ctx.save(); ctx.globalAlpha = 1 - easeInOut(prog(u, 4.5, 4.9)); shadowed(ctx, () => blip(ctx, u, 880, 1720, u > 1.4 ? 'shock' : 'happy', 0.8, 0.3), 30, 14, 'rgba(0,0,0,0.35)'); ctx.restore(); }
+  say(ctx, u, ['What if every human', 'on Earth FARTED', 'at the same time?'], 230, 0.1, { size: 92, out: 2.0, mark: { line: 1, from: 9, to: 15, color: '#ffd25a' } });
+  say(ctx, u, ['In 10 seconds,', 'all 8 billion humans', 'fart at once'], 230, 2.2, { size: 90, out: OUT('hook'), mark: { line: 2, from: 0, to: 4, color: '#ffd25a' } });
 }
 
 // ================================================================ 2. rush-hour subway car
