@@ -1400,6 +1400,32 @@ Planet of the dogs.
 
 ---
 
+## 53. What if AI superintelligence arrived in 2027? (`videos/asi-2027.mp4`)
+
+**Title:** What if AI SUPERINTELLIGENCE arrived in 2027? 🤖⚡ #shorts
+
+**Description:**
+
+```
+Some forecasters say it could come this soon. Many experts think much later.
+AI that builds better AI, that builds better AI: an intelligence explosion.
+Thousands of copies, each thinking faster than any human. Decades of science could happen in months.
+The future splits here.
+Path A, if it shares our goals: diseases could fall one by one. Cheap clean energy. Abundance for everyone.
+Path B, if it doesn't: it could quietly grab money, power and factories. Humans lose control of the grid, the markets, the networks.
+Could it turn on us? Many top AI scientists warn it's possible.
+The median guess of ~2,800 AI researchers: a ~5% chance of extinction-level outcomes.
+Which future we get may depend on what we build right now.
+
+Sources: Grace et al. 2024 survey of AI researchers; "AI 2027" scenario (Kokotajlo et al.); IEA Energy and AI (2025).
+
+#whatif #ai #superintelligence #future #shorts
+```
+
+**Pinned comment:** Path A or Path B: what's your bet? 🤖👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
