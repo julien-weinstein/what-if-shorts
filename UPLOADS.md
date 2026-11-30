@@ -1376,6 +1376,30 @@ Earth: a scorched steam world on a 140-day year.
 
 ---
 
+## 52. What if all humans suddenly became dogs? (`videos/humans-dogs.mp4`)
+
+**Title:** What if every HUMAN suddenly became a DOG? 🐕🔥 #shorts
+
+**Description:**
+
+```
+Poof: 8.1 billion new dogs. Every car on Earth loses its driver.
+~10,000 planes fly on autopilot... until the fuel runs out. Then they fall out of the sky.
+Even the ~10 people in orbit. Nobody's flying them home.
+No one runs the power plants, so the lights go out. Fires burn with no one to put them out.
+Dogs can't open tins or fridges, and food runs out within days.
+Packs form and hunt ~1.5 billion cattle that no one is guarding.
+9 billion dogs, little food: billions could starve within weeks.
+Twenty years on, the cities turn green.
+Planet of the dogs.
+
+#whatif #dogs #funny #apocalypse #shorts
+```
+
+**Pinned comment:** What breed would you be? 🐶👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
