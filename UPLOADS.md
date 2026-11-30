@@ -1301,6 +1301,32 @@ A planet stuck at the equinox, sliding into an ice age.
 
 ---
 
+## 49. What if the asteroid belt came through Earth's orbit? (`videos/belt-crossing.mp4`)
+
+**Title:** What if the ASTEROID BELT crossed Earth's orbit? ☄️🌍 #shorts
+
+**Description:**
+
+```
+~1.5 million rocks over 1 km wide swing onto Earth's path.
+Up close it's mostly empty space, but Earth sweeps through it.
+Every night: a storm of shooting stars.
+~17 a year: house-sized rocks exploding overhead.
+~50 megatons: a city-killer every ~1.5 years. Most hit the ocean and send tsunamis at the coast.
+A decade of hits, and nowhere is safe. Deflection missions can nudge a few rocks, not thousands.
+1 km wide, every ~150 years: ~47,000 megatons. Its dust could cool the whole planet.
+And Ceres, 940 km wide, now crosses our orbit. If it ever hits: game over.
+Likely millions dead every century. Earth: living in a cosmic shooting gallery.
+
+Hypothetical: the real belt sits between Mars and Jupiter.
+
+#whatif #asteroid #space #science #shorts
+```
+
+**Pinned comment:** Check the impact log in the corner. 📟👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
