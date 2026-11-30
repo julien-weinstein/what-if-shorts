@@ -1257,6 +1257,28 @@ Earth gets a ring, and the debris could build a second moon.
 
 ---
 
+## 47. What if every human farted at the same time? (`videos/global-fart.mp4`)
+
+**Title:** What if EVERY human farted at once? 💨🔥 #shorts
+
+**Description:**
+
+```
+In 10 seconds, all 8 billion humans fart at once: packed subway cars, 80,000 fans in a stadium, a silent office meeting... even the ~10 people in orbit.
+~730,000 m³ of gas, all at once. Gathered up: a gas ball ~110 m wide.
+From space? Nothing. It's ~0.00000000002% of the air.
+What's in it? ~20% hydrogen, the same stuff as rocket fuel. Its methane equals ~5 seconds of the world's cow burps.
+Now collect every fart... and light it.
+~0.5 kilotons, about 1/30 of Hiroshima. Everything within ~400 m is flattened.
+Death toll from the farting itself: ~zero.
+
+#whatif #science #funny #explosion #shorts
+```
+
+**Pinned comment:** Would you watch from the bunker? 💥👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
