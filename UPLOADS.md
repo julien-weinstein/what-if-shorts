@@ -1279,6 +1279,31 @@ Death toll from the farting itself: ~zero.
 
 ---
 
+## 48. What if Earth's axis tilted to 0 degrees? (`videos/tilt-zero.mp4`)
+
+**Title:** What if Earth STOPPED being tilted? 🌍❄️ #shorts
+
+**Description:**
+
+```
+At the North Pole, the Sun now never rises or sets. It just circles the horizon.
+23.4° -> 0°: Earth stands straight up. No more seasons. Every day is the equinox, everywhere, forever.
+No polar nights, no midnight sun.
+The Corn Belt is stuck in early spring: ~10 °C every single day. Corn could never ripen.
+Crops that need long summer days to flower could just stall.
+The tropical rain belt stops swinging north, and the monsoons could fail. Billions rely on monsoon rain: hundreds of millions could face famine.
+Birds that migrate by day length lose their clock.
+Summers never come, and snow never melts. Ice sheets start to march.
+Ice a kilometre thick could bury Chicago and Stockholm. The seas could drop ~120 m.
+A planet stuck at the equinox, sliding into an ice age.
+
+#whatif #earth #climate #science #shorts
+```
+
+**Pinned comment:** Would you trade summer for no winter? 🌞❄️👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
