@@ -1206,6 +1206,31 @@ Hypothetical: same mass and surface temperature, just twice the radius.
 
 ---
 
+## 45. What if Uranus crashed into Earth? (`videos/uranus-hits-earth.mp4`)
+
+**Title:** What if URANUS crashed into Earth? 🪐💥 #shorts
+
+**Description:**
+
+```
+Uranus is 4x as wide as Earth and 14.5x as heavy.
+A day out, it's 15x wider than the Moon, and its gravity could steal the Moon.
+Tides ~1,000x the Moon's: oceans pile up and quakes crack every continent.
+Its rings hit first: a storm of fireballs.
+Minutes out, it fills the sky. Its clouds reek of rotten eggs (hydrogen sulfide).
+Earth plunges in at ~20 km per second: ~5x the energy holding Earth together, ≈ a month of the Sun's entire output.
+Earth shatters, and its iron sinks toward Uranus's core.
+Every living thing, and Earth itself: gone.
+Uranus swells and glows hot, possibly for millions of years.
+Earth is gone. Uranus is ~7% heavier, and may keep our Moon.
+
+#whatif #uranus #space #planets #shorts
+```
+
+**Pinned comment:** Yes, it really smells like rotten eggs. 🥚👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
