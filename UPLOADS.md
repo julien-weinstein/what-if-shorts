@@ -1231,6 +1231,30 @@ Earth is gone. Uranus is ~7% heavier, and may keep our Moon.
 
 ---
 
+## 46. What if Mercury crashed into Earth? (`videos/mercury-hits-earth.mp4`)
+
+**Title:** What if MERCURY crashed into Earth? ☄️🌍 #shorts
+
+**Description:**
+
+```
+Mercury is wider than the Moon and 4.5x as heavy. It's mostly iron: its core fills ~85% of its width.
+Two hours out, it's ~5x the Moon's width.
+Tides ~2,000x the Moon's: oceans heave over whole coastlines.
+Inside ~15,000 km, Earth's gravity starts tearing its crust off.
+It hits at ~13 km per second: ~70 million dinosaur-killer impacts. Boiling every ocean takes just 0.01% of it.
+Molten rock rains down on every continent.
+The crust melts, and Mercury's iron sinks into Earth's core.
+Every living thing on Earth: gone.
+A glowing ring of debris wraps the molten planet. Ages later, it could clump into a second moon.
+
+#whatif #mercury #space #planets #shorts
+```
+
+**Pinned comment:** Which planet should crash into Earth next? 🪐👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
