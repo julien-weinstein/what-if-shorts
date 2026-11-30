@@ -1,38 +1,40 @@
-// What if Mercury crashed into Earth?
+// What if Mercury crashed into Earth?   (v2: disaster-movie cut; v1 archived in archive/mercury-hits-earth-v1.js)
 //
-// PREMISE (hypothetical): Mercury is nudged onto an orbit that meets Earth's.
+// Owner feedback on v1: "same exact formula... where's the action? I want my Michael Bay." -> cold open, live countdown HUD,
+// 16 fast cuts (2.5-4 s), POV shots (ISS, fighter jet, street), numbers stamped over the action instead of stat cards.
 //
 // NUMBERS (worked in python; hedged):
-//  - Mercury: 3.30e23 kg (~4.5 Moons, ~5.5% of Earth), radius 2,440 km (~1.4x the Moon's). Iron core reaches ~85% of its radius.
-//  - Approach: an orbit from Mercury's perihelion (0.31 AU) out to 1 AU meets Earth at ~9.4 km/s relative; adding mutual
-//    escape speed (~9.8 km/s) -> impact ~13.5 km/s.
-//  - Two hours out (~100,000 km) it spans ~2.8° ≈ ~5x the Moon's width. At 50,000 km its tidal pull ≈ ~2,000x the Moon's.
-//  - Fluid Roche limit ≈ 15,600 km > contact distance 8,800 km: Earth's gravity begins tearing its crust before contact (hedged).
-//  - Energy ½·μ·v² ≈ 2.9e31 J ≈ ~13% of Earth's gravitational binding energy ≈ ~70 million Chicxulubs.
-//    Boiling all the oceans needs ~0.01% of that. Global magma ocean, rock-vapor atmosphere, sterilized planet (hedged).
-//  - Mercury is ~half the mass of the Mars-sized body thought to have formed our Moon; giant impacts throw debris into orbit
-//    -> a ring that could clump into a new moon (hedged "could"). Mercury's iron sinks into Earth's core; Earth gains ~5.5% mass.
+//  - Mercury: 3.30e23 kg ≈ 330 quintillion tonnes (~4.5 Moons), radius 2,440 km (~1.4x the Moon). Iron core ~85% of its radius.
+//  - Approach orbit (0.31-1 AU) meets Earth at ~9.4 km/s; + mutual escape speed ~9.8 km/s -> impact ~13.5 km/s.
+//  - ~2 h out (~100,000 km): ~5x the Moon's width. At 50,000 km: tidal pull ~2,000x the Moon's.
+//  - Fluid Roche limit ≈ 15,600 km > contact at 8,800 km -> crust torn off just before contact (hedged); fragments arrive first.
+//  - Energy ½·μ·v² ≈ 2.9e31 J ≈ ~70 million Chicxulubs ≈ ~13% of Earth's binding energy. Oceans need ~0.01% to boil
+//    (timescale: a rock-vapor atmosphere boils them off within weeks; hedged "within weeks").
+//  - Giant impacts throw debris into orbit -> a ring that could clump into a new moon (hedged "could").
 //  - Toll: every living thing on Earth.
 
 const SCENES = [
-  ['hook', 3.5, [[0, 'swell:2.6']]],
-  ['size', 4.5, [[0.3, 'impact'], [2.0, 'impact']]],
-  ['core', 4.5, [[0.3, 'swell:4.0']]],
-  ['sky', 4.5, [[0.2, 'rumble:4.2']]],
-  ['tides', 4.5, [[0.2, 'drawback:1.0'], [1.0, 'roar:3.4'], [2.4, 'boom']]],
-  ['tear', 4.5, [[0.2, 'rumble:4.2'], [1.8, 'boom']]],
-  ['contact', 5.0, [[0.6, 'boom'], [0.65, 'impact'], [0.8, 'roar:4.0'], [2.4, 'boom']]],
-  ['energy', 4.5, [[0.3, 'impact'], [1.6, 'boom']]],
-  ['rockrain', 4.5, [[0.2, 'roar:4.2'], [1.0, 'boom'], [2.4, 'boom']]],
-  ['magma', 4.5, [[0.2, 'rumble:4.2']]],
-  ['toll', 4.0, [[0.2, 'heart:3.8']]],
-  ['ring', 4.5, [[0.2, 'swell:4.2']]],
+  ['cold', 3.0, [[0.1, 'roar:2.6'], [0.6, 'boom']]],
+  ['iss', 3.5, [[0.1, 'swell:3.2']]],
+  ['screens', 3.0, [[0.1, 'heart:2.8']]],
+  ['harbour', 4.0, [[0.1, 'drawback:1.2'], [1.3, 'roar:2.6'], [2.6, 'boom']]],
+  ['jet', 3.5, [[0.1, 'roar:3.3'], [2.2, 'boom']]],
+  ['crust', 3.5, [[0.1, 'rumble:3.3'], [1.6, 'boom']]],
+  ['meteors', 3.5, [[0.3, 'boom'], [0.35, 'impact'], [1.2, 'boom'], [2.0, 'boom'], [2.05, 'impact'], [2.8, 'boom']]],
+  ['fill', 3.0, [[0.1, 'drawback:2.8']]],
+  ['impact', 4.5, [[0.8, 'boom'], [0.82, 'impact'], [0.9, 'roar:3.5'], [2.4, 'boom']]],
+  ['wall', 4.0, [[0.2, 'roar:3.8'], [1.6, 'boom'], [1.62, 'impact']]],
+  ['shock', 3.5, [[0.1, 'roar:3.3'], [0.6, 'boom'], [1.8, 'impact']]],
+  ['boil', 3.5, [[0.1, 'roar:3.3']]],
+  ['lava', 3.5, [[0.2, 'boom'], [1.4, 'boom'], [2.4, 'impact']]],
+  ['pullback', 4.5, [[0.2, 'swell:4.2']]],
   ['final', 5.0, [[0.2, 'swell:4.6']]],
-  ['end', 3.0, [[0.2, 'swell:2.5']]],
+  ['end', 2.5, [[0.1, 'swell:2.2']]],
 ];
 const START = {}; let _acc = 0; const _sfx = [];
 for (const [n, d, cues] of SCENES) { START[n] = _acc; if (_acc > 0) _sfx.push([_acc, 'air']); for (const [lt, s] of cues) _sfx.push([+(_acc + lt).toFixed(2), s]); _acc += d; }
 const TOTAL = _acc;
+const T_IMPACT = START.impact + 0.8;
 
 const SHORT = {
   title: 'What if Mercury crashed into Earth?',
@@ -40,21 +42,44 @@ const SHORT = {
   fps: 60,
   motionSamples: 1,
   sfx: _sfx,
-  music: { bpm: 86, mode: 'cinematic', until: TOTAL - 0.3, duckAt: [] },
+  music: { bpm: 112, mode: 'cinematic', until: TOTAL - 0.3, duckAt: [] },
 };
 
-const FNS = { hook: vHookM, size: vSizeM, core: vCoreM, sky: vSkyM, tides: vTidesM, tear: vTearM, contact: vContactM, energy: vEnergyM,
-              rockrain: vRockRainM, magma: vMagmaM, toll: vTollM, ring: vRingM, final: vFinalM, end: vEndM };
-const OUT = n => SCENES.find(s => s[0] === n)[1] - 0.3;
+const FNS = { cold: vColdM, iss: vIssM, screens: vScreensM, harbour: vHarbourM, jet: vJetM, crust: vCrustM, meteors: vMeteorsM, fill: vFillM,
+              impact: vImpactM, wall: vWallM, shock: vShockM, boil: vBoilM, lava: vLavaM, pullback: vPullbackM, final: vFinalM, end: vEndM };
+const OUT = n => SCENES.find(s => s[0] === n)[1] - 0.25;
+// countdown shown in each pre-impact scene: seconds-to-impact at that scene's start (time compresses between cuts)
+const CLOCK = { iss: 7200, screens: 4200, harbour: 2400, jet: 720, crust: 300, meteors: 120, fill: 30 };
+const AFTER = { wall: 20, shock: 90, boil: 3 * 86400, lava: 9 * 86400 };
 function render(ctx, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.24);
+  sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.2);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  mhud(ctx, t);
   if (t < START.end) { ctx.font = `800 26px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.textAlign = 'left'; ctx.fillText('WHAT IF, THOUGH?', 70, 1850); }
-  post(ctx, { bloom: 0.3, contrast: 1.06, saturate: 1.15, vignette: 0.34 });
+  post(ctx, { bloom: 0.36, contrast: 1.08, saturate: 1.18, vignette: 0.38 });
+}
+const pad = n => String(Math.floor(n)).padStart(2, '0');
+function mhud(ctx, t) {
+  let n = null; for (const [k] of SCENES) if (t >= START[k]) n = k; if (!n || n === 'end' || n === 'pullback' || n === 'final') return;
+  const u = t - START[n]; let txt, col = '#ffd25a';
+  if (n === 'cold') { txt = 'IMPACT +00:00:20'; col = '#ffb07a'; }
+  else if (CLOCK[n] !== undefined) { const s = Math.max(0, CLOCK[n] - u); txt = `IMPACT IN ${pad(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}`; }
+  else if (n === 'impact') { const s = t - T_IMPACT; txt = s < 0 ? `IMPACT IN 00:00:0${Math.ceil(-s)}` : `IMPACT +00:00:0${Math.floor(s)}`; col = s < 0 ? '#ffd25a' : '#ffb07a'; }
+  else { const s = AFTER[n] + u; txt = s < 86400 ? `IMPACT +${pad(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}` : `IMPACT +${Math.floor(s / 86400)} DAYS`; col = '#ffb07a'; }
+  ctx.save(); ctx.font = `900 34px ${FONT}`; ctx.textAlign = 'right'; const w = ctx.measureText(txt).width + 40;
+  ctx.fillStyle = 'rgba(20,16,50,0.55)'; roundRect(ctx, W - 40 - w, 70, w, 58, 14); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 3; roundRect(ctx, W - 40 - w, 70, w, 58, 14); ctx.stroke();
+  ctx.fillStyle = col; ctx.fillText(txt, W - 60, 111); ctx.restore();
+}
+// stamp: a number that slams onto the action (scale-in, slight tilt)
+function stamp(ctx, u, at, out, lines, y, col = '#ffd25a', size = 96) {
+  if (u < at || u > out + 0.25) return; const p = prog(u, at, at + 0.22), s = lerp(1.8, 1, easeOut(p)), e = 1 - prog(u, out, out + 0.25);
+  ctx.save(); ctx.globalAlpha = R2(p * 3) * e; ctx.translate(W / 2, y); ctx.rotate(-0.04); ctx.scale(s, s); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  lines.forEach((l, i) => { const sz = i ? size * 0.55 : size; ctx.font = `900 ${sz}px ${FONT}`; ctx.lineWidth = sz * 0.16; ctx.strokeStyle = 'rgba(30,20,60,0.85)'; ctx.strokeText(l, 0, i * size * 0.85); ctx.fillStyle = i ? '#ffffff' : col; ctx.fillText(l, 0, i * size * 0.85); });
+  ctx.restore();
 }
 
-// ---------------------------------------------------------------- Mercury: grey, heavily cratered, with long cliff scarps
+// ---------------------------------------------------------------- art kit for this short
 function mercury(ctx, x, y, r, o = {}) {
   if (r <= 0) return; const { sun = [-0.55, -0.35], hot = 0, cracks = 0 } = o;
   glow(ctx, x, y, r * 1.15, hot ? '255,190,120' : '220,220,230', 0.2 + 0.4 * hot);
@@ -62,182 +87,230 @@ function mercury(ctx, x, y, r, o = {}) {
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
   ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.clip(); const q = rng(11);
   for (let i = 0; i < 40; i++) { const cx = x + (q() - 0.5) * 2 * r, cy = y + (q() - 0.5) * 2 * r, cr = r * (0.03 + q() * q() * 0.16); ctx.fillStyle = 'rgba(60,56,70,0.28)'; ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 6.283); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.arc(cx - cr * 0.2, cy - cr * 0.2, cr * 0.7, 0, 6.283); ctx.fill(); }
-  ctx.strokeStyle = 'rgba(60,56,70,0.35)'; ctx.lineWidth = Math.max(1, r * 0.012); for (let i = 0; i < 5; i++) { ctx.beginPath(); let a = q() * 6.283, d = q() * r; ctx.moveTo(x + Math.cos(a) * d, y + Math.sin(a) * d); for (let k = 0; k < 5; k++) { a += 0.18; d += (q() - 0.5) * r * 0.1; ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } ctx.stroke(); }
   if (cracks > 0) { ctx.strokeStyle = `rgba(255,190,100,${cracks})`; ctx.lineWidth = Math.max(2, r * 0.02); for (let i = 0; i < 9; i++) { ctx.beginPath(); let px = x + (q() - 0.5) * r, py = y + (q() - 0.5) * r; ctx.moveTo(px, py); for (let k = 0; k < 6; k++) { px += (q() - 0.5) * r * 0.35; py += (q() - 0.5) * r * 0.35; ctx.lineTo(px, py); } ctx.stroke(); } }
   ctx.restore();
 }
 function moonD(ctx, x, y, r) { const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, '#f0f0f4'); g.addColorStop(1, '#9a9aa8'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
+// a big Hollywood fireball: white core -> orange -> rolling grey smoke column, rising over time d
+function fbl(ctx, x, y, d, s = 1, seed = 1) {
+  if (d <= 0) return; const r = rng(seed), grow = 1 - Math.exp(-d * 2.5), rise = d * 160 * s;
+  glow(ctx, x, y - rise * 0.5, 420 * s * grow, '255,200,120', 0.8 * R2(1.6 - d * 0.5));
+  for (let i = 0; i < 22; i++) { const a = r() * 6.283, rr = (40 + r() * 140) * s * grow, px = x + Math.cos(a) * rr, py = y - rise * (0.3 + r() * 0.9) + Math.sin(a) * rr * 0.6, k = R2(d * 0.7 + r() * 0.3);
+    puff(ctx, px, py, (50 + r() * 70) * s * (0.6 + grow), mixHex(mixHex('#fff4c8', '#ff9a3a', R2(d * 1.4)), '#7a6a7a', k), 0.9); }
+  if (d < 0.5) { ctx.fillStyle = `rgba(255,252,235,${0.9 * (1 - d * 2)})`; ctx.beginPath(); ctx.arc(x, y, 120 * s * grow, 0, 6.283); ctx.fill(); }
+}
+function streak(ctx, x, y, ang, len, w, a = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); const g = ctx.createLinearGradient(0, 0, -len, 0); g.addColorStop(0, `rgba(255,250,220,${a})`); g.addColorStop(0.2, `rgba(255,190,100,${0.8 * a})`); g.addColorStop(1, 'rgba(255,120,60,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, -w / 2); ctx.lineTo(-len, 0); ctx.lineTo(0, w / 2); ctx.fill(); glow(ctx, 0, 0, w * 2.5, '255,230,170', 0.9 * a); ctx.restore(); }
+const zoom = (ctx, k, cx = W / 2, cy = H / 2) => { ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy); };
 
-// ================================================================ 1. hook
-function vHookM(ctx, u) {
-  bgSky(ctx, ['#0e1440', '#1e2a68', '#3a3a7a']); stars(ctx, u, 0.7);
-  mercury(ctx, 600, 700, 18 + u * u * 12); moonD(ctx, 250, 520, 30);
-  mountainsS(ctx, 1600, 3, '#2a2a58', 200); ctx.fillStyle = '#222250'; ctx.fillRect(0, 1590, W, H);
-  cityLayer(ctx, u, { base: 1700, seed: 4, hMin: 80, hMax: 260, wMin: 50, wMax: 110, gap: 6, col: '#2e2e60', win: 'rgba(255,230,150,0.7)', winP: 0.4, ws: 5 });
+// ================================================================ 1. COLD OPEN: a curtain of fire marches over a skyline (flash-forward)
+function vColdM(ctx, u) {
+  const [sx, sy] = shakeOffset(u, 0.4, 2.6, 30); bgSky(ctx, ['#ff9a5a', '#ffc87a', '#fff0c8']); ctx.translate(sx, sy); zoom(ctx, 1 + u * 0.05);
+  const fx = lerp(-200, 520, easeIn2(prog(u, 0, 2.8)));
+  const g = ctx.createLinearGradient(0, 0, 0, 1500); g.addColorStop(0, 'rgba(255,250,230,0.95)'); g.addColorStop(1, 'rgba(255,150,70,0.95)'); ctx.fillStyle = g; ctx.fillRect(-200, -200, fx + 200, 1700);
+  for (let i = 0; i < 14; i++) puff(ctx, fx + Math.sin(i * 1.7 + u) * 40, 1500 - i * 110, 120 + i * 6, mixHex('#fff0c8', '#ff9a4a', i / 14), 0.9);
+  cityLayer(ctx, u, { base: 1500, seed: 3, hMin: 250, hMax: 800, wMin: 70, wMax: 150, gap: 8, col: '#5a4a7a', win: 'rgba(255,220,160,0.6)', winP: 0.4, ws: 7, hit: x => (x < fx + 120 ? 0 : 1e9), dir: 1 });
+  ctx.fillStyle = '#4a3a5a'; ctx.fillRect(-100, 1500, W + 200, H);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (u < 3.4) { ctx.save(); ctx.globalAlpha = 1 - easeInOut(prog(u, 3.0, 3.4)); shadowed(ctx, () => blip(ctx, u, 880, 1720, u > 1.6 ? 'shock' : 'happy', 0.8, 0.3), 30, 14, 'rgba(0,0,0,0.35)'); ctx.restore(); }
-  scrim(ctx, 520, 0.5);
-  say(ctx, u, ['What if MERCURY', 'crashed into Earth?'], 230, 0.15, { size: 96, out: OUT('hook'), mark: { line: 0, from: 8, to: 15, color: '#ffb07a' } });
+  say(ctx, u, ['This is Earth,', '20 seconds after', 'Mercury hits'], 230, 0.1, { size: 90, out: 1.9 });
+  stamp(ctx, u, 2.0, OUT('cold'), ['2 HOURS EARLIER'], 900, '#ffffff', 90);
 }
 
-// ================================================================ 2. size: Earth, Moon, Mercury
-function vSizeM(ctx, u) {
-  space(ctx, u);
-  const k = easeOut(prog(u, 0.2, 1.2));
-  globe(ctx, 540, 1480, 380, { lon0: -40 + u * 3, lat0: 15, t: u, ink: false, clouds: 0.4, lights: false });
-  moonD(ctx, 230, 860, 104 * k); mercury(ctx, 790, 860, 146 * k);
-  ctx.font = `900 40px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; if (k > 0.6) { ctx.fillText('Moon', 230, 1010); ctx.fillStyle = '#ffb07a'; ctx.fillText('Mercury', 790, 1050); }
+// ================================================================ 2. ISS cupola POV: it blows past the Moon
+function vIssM(ctx, u) {
+  space(ctx, u); zoom(ctx, 1 + u * 0.06, 540, 900);
+  globe(ctx, 540, 2300, 1200, { lon0: -60 + u * 2, lat0: 20, t: u, ink: false, clouds: 0.5, lights: false });
+  const mx = lerp(820, 620, u / 3.5), my = lerp(560, 640, u / 3.5), mr = 70 + u * 10;
+  moonD(ctx, 300, 650, 40); mercury(ctx, mx, my, mr);
+  ctx.strokeStyle = '#ffd25a'; ctx.lineWidth = 3; const b = mr + 30; ctx.strokeRect(mx - b, my - b, 2 * b, 2 * b);
+  ctx.font = `800 26px ${FONT}`; ctx.fillStyle = '#ffd25a'; ctx.textAlign = 'left'; ctx.fillText('MERCURY · 13.5 km/s', mx - b, my - b - 12);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bigNum(ctx, u, 'Wider than the Moon', 380, 0.4, { size: 80, color: '#ffffff', out: OUT('size') });
-  bigNum(ctx, u, '4.5× as heavy', 490, 1.8, { size: 90, color: '#ffd25a', out: OUT('size') });
+  ctx.strokeStyle = '#c8ccd8'; ctx.lineWidth = 1500; ctx.beginPath(); ctx.arc(540, 950, 470 + 750, 0, 6.283); ctx.stroke();
+  ctx.strokeStyle = '#8a90a8'; ctx.lineWidth = 30; ctx.beginPath(); ctx.arc(540, 950, 485, 0, 6.283); ctx.stroke();
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; ctx.fillStyle = '#9aa0b8'; ctx.beginPath(); ctx.arc(540 + Math.cos(a) * 485, 950 + Math.sin(a) * 485, 18, 0, 6.283); ctx.fill(); }
+  ctx.fillStyle = '#6a7088'; ctx.font = `900 30px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText('ISS · CUPOLA WINDOW', 70, 1520);
+  say(ctx, u, ['Mercury just blew', 'past the Moon'], 230, 0.1, { size: 84, out: OUT('iss'), color: '#3a3a5a', shadow: false });
 }
 
-// ================================================================ 3. cut-away: a giant iron core
-function vCoreM(ctx, u) {
-  space(ctx, u);
-  const cx = 540, cy = 1200, R = 560, k = easeOut(prog(u, 0.2, 1.4));
-  mercury(ctx, cx, cy, R);
-  ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R + 2, -Math.PI / 2, -Math.PI / 2 + Math.PI / 2 * k); ctx.closePath(); ctx.clip();
-  ctx.fillStyle = '#8a7a8a'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
-  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.85); g.addColorStop(0, '#fff0c8'); g.addColorStop(0.6, '#ffb05a'); g.addColorStop(1, '#d8743a'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 0.85, 0, 6.283); ctx.fill(); ctx.restore();
-  ctx.font = `800 36px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff'; if (k > 0.8) { ctx.fillText('iron core', cx + 120, cy - 180); ctx.fillText('thin rocky shell', cx + 60, cy - R + 40); }
+// ================================================================ 3. city square: every screen, every phone
+function vScreensM(ctx, u) {
+  bgSky(ctx, ['#0e1440', '#1e2a68', '#3a3a7a']); stars(ctx, u, 0.5); zoom(ctx, 1.08 - u * 0.03);
+  mercury(ctx, 540, 380, 150 + u * 12);
+  cityLayer(ctx, u, { base: 1450, seed: 31, hMin: 400, hMax: 900, wMin: 120, wMax: 200, gap: 10, col: '#2a2a5a', win: 'rgba(255,230,150,0.55)', winP: 0.4, ws: 8 });
+  for (const [x, y, w, h] of [[60, 900, 300, 220], [720, 820, 300, 260]]) { ctx.fillStyle = '#1a1a3a'; ctx.fillRect(x - 8, y - 8, w + 16, h + 16); ctx.fillStyle = '#3a3a7a'; ctx.fillRect(x, y, w, h); mercury(ctx, x + w / 2, y + h / 2, h * 0.38); ctx.fillStyle = '#ff5d8f'; ctx.fillRect(x, y + h - 40, w, 40); ctx.font = `900 24px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText('LIVE · IMPACT ALERT', x + w / 2, y + h - 12); }
+  ctx.fillStyle = '#2a2a50'; ctx.fillRect(0, 1450, W, H);
+  massCrowd(ctx, u, { n: 1600, yFar: 1460, yNear: 1950, sFar: 10, sNear: 110, seed: 6, col: '#141838', phones: 0.7, arms: 0.2, panic: 0.4 });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['Mercury is mostly iron:', 'its core fills ~85%', 'of its width'], 230, 0.15, { size: 80, out: OUT('core') });
+  stamp(ctx, u, 0.3, OUT('screens'), ['5× the Moon', 'and growing'], 620, '#ffd25a', 100);
 }
 
-// ================================================================ 4. ground: two hours out
-function vSkyM(ctx, u) {
-  bgSky(ctx, ['#0a1038', '#1a2458', '#2a3a70']); stars(ctx, u, 0.6);
-  mercury(ctx, 600, 720, 260 + u * 18); moonD(ctx, 130, 420, 26);
-  ctx.font = `800 30px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.textAlign = 'left'; ctx.fillText('the Moon', 70, 490);
-  ctx.fillStyle = '#2a3a5a'; ctx.beginPath(); ctx.moveTo(-50, 1500); ctx.quadraticCurveTo(540, 1380, W + 50, 1500); ctx.lineTo(W + 50, H); ctx.lineTo(-50, H); ctx.fill();
-  massCrowd(ctx, u, { n: 400, yFar: 1480, yNear: 1900, sFar: 12, sNear: 90, seed: 4, col: '#1a2244', phones: 0.5 });
+// ================================================================ 4. drone over the harbour: the sea climbs into the sky
+function vHarbourM(ctx, u) {
+  const k = easeInOut(prog(u, 0.3, 3.4)), [sx, sy] = shakeOffset(u, 1.3, 2.7, 26);
+  bgSky(ctx, ['#1a2a5a', '#3a5a8a', '#8ab0c8']); mercury(ctx, 820, 330, 300); ctx.translate(sx, sy); zoom(ctx, 1 + u * 0.05, 540, 1300);
+  const hump = x => 1350 - k * 820 * Math.exp(-(((x - 330) / 420) ** 2));
+  ctx.fillStyle = '#2a7ab0'; ctx.beginPath(); ctx.moveTo(-100, 1350); for (let x = -100; x <= W + 100; x += 30) ctx.lineTo(x, hump(x)); ctx.lineTo(W + 100, H); ctx.lineTo(-100, H); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; for (let i = 0; i < 40; i++) { const x = (i * 37 + u * 90) % (W + 200) - 100; ctx.fillRect(x, hump(x) + 8 + (i % 4) * 30, 70, 6); }
+  for (let i = 0; i < 5; i++) { const bx = 80 + i * 170, by = hump(bx) - 10; ctx.save(); ctx.translate(bx, by); ctx.rotate(Math.sin(u * 1.4 + i) * 0.3 - 0.2); ctx.fillStyle = '#e8e0f0'; ctx.fillRect(-60, -26, 120, 32); ctx.fillStyle = COLS[i]; for (let c = 0; c < 4; c++) ctx.fillRect(-52 + c * 26, -52, 22, 26); ctx.restore(); }
+  cityLayer(ctx, u, { base: 1520, seed: 41, hMin: 150, hMax: 460, wMin: 60, wMax: 120, gap: 8, col: '#7a8ab8', win: 'rgba(255,240,200,0.45)', winP: 0.4, ws: 6, hit: x => 2.6 + (x - 500) / 1600, dir: 1, x0: 520, x1: W + 80 });
+  ctx.fillStyle = '#6a6a8a'; ctx.fillRect(500, 1520, W, H);
+  if (u > 2.6) dustBlast(ctx, 640, 1520, u - 2.6, 42, { n: 26, spread: 600, col: '#b8c8e0', up: 400 });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 400, 0.5);
-  say(ctx, u, ['Two hours out: ~5×', 'the Moon’s width'], 1200, 0.15, { size: 84, out: OUT('sky') });
+  say(ctx, u, ['Its gravity hauls', 'the ocean into the sky'], 1600, 0.1, { size: 82, out: OUT('harbour') });
 }
 
-// ================================================================ 5. harbour: tides ~2,000x the Moon's
-function vTidesM(ctx, u) {
-  const k = easeInOut(prog(u, 0.6, 3.6)), [sx, sy] = shakeOffset(u, 1.0, 3.5, 24);
-  bgSky(ctx, ['#1a2a5a', '#3a5a8a', '#8ab0c8']); mercury(ctx, 760, 420, 380); ctx.translate(sx, sy);
-  ctx.fillStyle = '#2a7ab0'; ctx.beginPath(); ctx.moveTo(-60, 1350); for (let x = -60; x <= W + 60; x += 30) ctx.lineTo(x, 1350 - k * 650 * Math.exp(-(((x - 320) / 400) ** 2))); ctx.lineTo(W + 60, H); ctx.lineTo(-60, H); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.35)'; for (let i = 0; i < 30; i++) { const x = (i * 47 + u * 60) % (W + 120) - 60; ctx.fillRect(x, 1350 - k * 650 * Math.exp(-(((x - 320) / 400) ** 2)) + 10, 60, 6); }
-  for (let i = 0; i < 4; i++) { const sx2 = 120 + i * 180, sy2 = 1350 - k * 650 * Math.exp(-(((sx2 - 320) / 400) ** 2)) - 10; ctx.save(); ctx.translate(sx2, sy2); ctx.rotate(Math.sin(u + i) * 0.2); ctx.fillStyle = '#e8e0f0'; ctx.fillRect(-50, -24, 100, 30); ctx.fillStyle = COLS[i]; ctx.fillRect(-20, -50, 40, 26); ctx.restore(); }
-  cityLayer(ctx, u, { base: 1500, seed: 51, hMin: 150, hMax: 420, wMin: 60, wMax: 120, gap: 8, col: '#7a8ab8', win: 'rgba(255,240,200,0.45)', winP: 0.4, ws: 6, hit: x => 2.4 + x / 2500, dir: 1, x0: 480, x1: W + 80 });
-  ctx.fillStyle = '#6a6a8a'; ctx.fillRect(460, 1500, W, H);
+// ================================================================ 5. fighter cockpit: scrambled, useless, beneath a wall of grey
+function vJetM(ctx, u) {
+  const bank = 0.25 * Math.sin(u * 0.9) + 0.1;
+  ctx.save(); ctx.translate(540, 900); ctx.rotate(bank); ctx.translate(-540, -900);
+  ctx.fillStyle = grad(ctx, ['#2a4aa0', '#9ab8e8']); ctx.fillRect(-600, -800, W + 1200, 1800);
+  mercury(ctx, 560, 120, 620 + u * 40);
+  ctx.fillStyle = '#5a7a6a'; ctx.fillRect(-600, 1000, W + 1200, 1400); const r = rng(51); for (let i = 0; i < 160; i++) { const z = r(), x = -500 + r() * (W + 1000), y = 1005 + z * z * 800; ctx.fillStyle = mixHex('#c8c8d8', '#8a9ab8', r()); ctx.fillRect(x, y, 6 + z * 50, 3 + z * 24); }
+  const e = Math.max(0, u - 2.2); if (e > 0) { glow(ctx, 300, 1000, 160 + e * 200, '255,200,110', 0.9 * R2(1.6 - e)); for (let i = 0; i < 6; i++) puff(ctx, 300 + i * 6, 985 - i * 40 * Math.min(1, e), 24 + i * 14 * Math.min(1, e), '#9a8aa8', 0.8); }
+  ctx.restore();
+  ctx.fillStyle = '#3a4468'; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 1250); ctx.quadraticCurveTo(540, 1080, W, 1250); ctx.lineTo(W, H); ctx.fill();
+  ctx.strokeStyle = '#3a4468'; ctx.lineWidth = 40; ctx.beginPath(); ctx.moveTo(-40, 1200); ctx.quadraticCurveTo(540, -300, W + 40, 1200); ctx.stroke();
+  ctx.strokeStyle = 'rgba(140,255,170,0.85)'; ctx.lineWidth = 4; ctx.strokeRect(390, 760, 300, 220); ctx.beginPath(); ctx.moveTo(540, 830); ctx.lineTo(540, 910); ctx.moveTo(500, 870); ctx.lineTo(580, 870); ctx.stroke();
+  ctx.font = `900 26px ${FONT}`; ctx.fillStyle = 'rgba(140,255,170,0.95)'; ctx.textAlign = 'center'; ctx.fillText('TARGET TOO LARGE', 540, 1010);
+  for (let i = 0; i < 4; i++) { ctx.fillStyle = '#1e2648'; ctx.beginPath(); ctx.arc(200 + i * 230, 1500, 70, 0, 6.283); ctx.fill(); ctx.fillStyle = COLS[i + 1]; ctx.beginPath(); ctx.arc(200 + i * 230, 1500, 52, 0, 6.283); ctx.fill(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 600, 0.5);
-  say(ctx, u, ['Tides ~2,000× the', 'Moon’s. Oceans heave', 'over whole coastlines'], 1600, 0.15, { size: 80, out: OUT('tides') });
+  stamp(ctx, u, 0.2, OUT('jet'), ['330 QUINTILLION', 'tonnes. Nothing stops it'], 330, '#ffd25a', 84);
 }
 
-// ================================================================ 6. orbit: Earth's gravity starts tearing it apart
-function vTearM(ctx, u) {
-  space(ctx, u);
-  const k = easeIn2(prog(u, 0, 4.5));
-  globe(ctx, 330, 1380, 560, { lon0: -100, lat0: 20, t: u, ink: false, clouds: 0.4, lights: false });
-  const mx = lerp(960, 780, k), my = lerp(520, 720, k); mercury(ctx, mx, my, 210, { cracks: R2(k * 1.5) });
-  const r = rng(41); for (let i = 0; i < 50 * k; i++) { const a = Math.atan2(1380 - my, 330 - mx) + (r() - 0.5) * 0.6, d = 210 + r() * 260 * k; ctx.fillStyle = r() < 0.5 ? 'rgba(200,190,200,0.9)' : 'rgba(255,190,110,0.9)'; ctx.beginPath(); ctx.arc(mx + Math.cos(a) * d, my + Math.sin(a) * d, 4 + r() * 10, 0, 6.283); ctx.fill(); }
+// ================================================================ 6. orbit: Earth's gravity strips its crust; chunks race ahead
+function vCrustM(ctx, u) {
+  space(ctx, u); zoom(ctx, 1 + u * 0.08, 700, 700);
+  const k = easeIn2(prog(u, 0, 3.5));
+  globe(ctx, 300, 1450, 620, { lon0: -100, lat0: 20, t: u, ink: false, clouds: 0.4, lights: false });
+  mercury(ctx, 850, 520, 300, { cracks: R2(0.3 + k) });
+  const r = rng(61); for (let i = 0; i < 46; i++) { const p = R2(k * 1.3 - r() * 0.5), sx = 850 + (r() - 0.5) * 300, sy = 520 + (r() - 0.2) * 260, x = lerp(sx, 380 + r() * 300, p), y = lerp(sy, 900 + r() * 200, p), w = r() * 20;
+    if (p <= 0) continue; ctx.fillStyle = mixHex('#a09aa0', '#ffb07a', p); ctx.save(); ctx.translate(x, y); ctx.rotate(p * 4 + i); ctx.fillRect(-14, -10, 28 + w, 20); ctx.restore(); if (p > 0.6) streak(ctx, x, y, Math.atan2(y - sy, x - sx), 120, 16, (p - 0.6) * 2); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['Inside ~15,000 km,', 'Earth’s gravity starts', 'tearing its crust off'], 230, 0.15, { size: 80, out: OUT('tear') });
+  say(ctx, u, ['Earth’s gravity rips', 'its crust off'], 230, 0.1, { size: 88, out: OUT('crust') });
 }
 
-// ================================================================ 7. orbit: contact at ~13 km/s
-function vContactM(ctx, u) {
-  space(ctx, u);
-  const d = Math.max(0, u - 0.6), R = 560, cx = 420, cy = 1300, [sx, sy] = shakeOffset(u, 0.6, 4.4, 20); ctx.translate(sx, sy);
-  globe(ctx, cx, cy, R, { lon0: -100, lat0: 20, t: u, ink: false, clouds: 0.4, lights: false });
+// ================================================================ 7. street: the crust arrives first, city blocks explode
+function vMeteorsM(ctx, u) {
+  const [sx, sy] = shakeOffset(u, 0.3, 3.2, 36);
+  bgSky(ctx, ['#4a3a7a', '#a05a7a', '#ffb07a']); ctx.translate(sx, sy);
+  mercury(ctx, 540, 120, 560);
+  const hits = [[0.3, 260, 1320, 1.0], [1.2, 820, 1280, 0.8], [2.0, 470, 1360, 1.3], [2.8, 960, 1340, 0.9]];
+  cityLayer(ctx, u, { base: 1500, seed: 71, hMin: 300, hMax: 850, wMin: 80, wMax: 160, gap: 8, col: '#6a5a8a', win: 'rgba(255,220,160,0.55)', winP: 0.4, ws: 7, hit: x => { let best = 1e9; for (const [t0, hx] of hits) if (Math.abs(x - hx) < 220) best = Math.min(best, t0 + Math.abs(x - hx) / 900); return best; }, dir: 1 });
+  ctx.fillStyle = '#4a3a5a'; ctx.fillRect(-100, 1500, W + 200, H);
+  for (const [t0, x, y, s] of hits) { const pre = t0 - u; if (pre > 0 && pre < 0.35) streak(ctx, x + pre * 900, y - pre * 2600, Math.atan2(2600, -900), 380, 40, 1); fbl(ctx, x, y, u - t0, s, 70 + x); if (u > t0) debrisAtCam(ctx, x, y, (u - t0) * 0.6, 72 + x, 30, '#4a3a5a'); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  say(ctx, u, ['The crust hits first'], 230, 0.1, { size: 92, out: OUT('meteors') });
+}
+
+// ================================================================ 8. looking straight up: it fills the sky (the calm before)
+function vFillM(ctx, u) {
+  const k = easeIn2(prog(u, 0, 3)); ctx.fillStyle = '#ffb07a'; ctx.fillRect(0, 0, W, H);
+  mercury(ctx, 540, 700, 1100 + k * 900, { hot: 0.35 + 0.3 * k });
+  ctx.fillStyle = 'rgba(255,200,140,0.3)'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#3a2a4a'; for (const [x, w, h] of [[0, 220, 900], [860, 220, 1000], [180, 120, 600], [780, 110, 640]]) { ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + w * 0.5 + (x < 540 ? 120 : -120), H - h); ctx.lineTo(x + w + (x < 540 ? 120 : -120) * 0.3, H - h + 40); ctx.lineTo(x + w, H); ctx.fill(); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  say(ctx, u, ['Thirty seconds.', 'The sky is Mercury'], 1300, 0.1, { size: 88, out: OUT('fill') });
+}
+
+// ================================================================ 9. orbit, slow motion: contact
+function vImpactM(ctx, u) {
+  space(ctx, u); const ut = tm(u, 0.7, 2.2, 0.35), d = Math.max(0, ut - 0.8), [sx, sy] = shakeOffset(u, 0.8, 3.5, 26); ctx.translate(sx, sy); zoom(ctx, 1.1 + u * 0.03, 640, 800);
+  const R = 620, cx = 400, cy = 1350; globe(ctx, cx, cy, R, { lon0: -100, lat0: 20, t: u, ink: false, clouds: 0.4, lights: false });
   const hx = cx + R * 0.7, hy = cy - R * 0.68;
-  if (u < 0.7) mercury(ctx, lerp(940, hx + 120, easeIn2(prog(u, 0, 0.6))), lerp(500, hy - 80, easeIn2(prog(u, 0, 0.6))), 210, { cracks: 1 });
-  if (d > 0) { const e = 1 - Math.exp(-d * 1.1);
-    glow(ctx, hx, hy, 300 + 700 * e, '255,220,160', 0.9 * R2(1.6 - d * 0.2));
-    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 6.283); ctx.clip(); const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 200 + 900 * e); g.addColorStop(0, 'rgba(255,250,220,0.98)'); g.addColorStop(0.5, 'rgba(255,160,80,0.85)'); g.addColorStop(1, 'rgba(255,120,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
-    const r = rng(51); for (let i = 0; i < 150; i++) { const a = -0.8 + (r() - 0.5) * 2.4, sp = 120 + r() * 520, dd = sp * d; ctx.fillStyle = r() < 0.6 ? `rgba(255,${170 + r() * 70},${80 + r() * 80},0.9)` : 'rgba(200,190,200,0.8)'; ctx.beginPath(); ctx.arc(hx + Math.cos(a) * dd, hy + Math.sin(a) * dd, 4 + r() * 12, 0, 6.283); ctx.fill(); } }
+  if (ut < 1.1) { const p = easeIn2(prog(ut, 0, 0.8)); mercury(ctx, lerp(1000, hx + 150 - d * 300, p), lerp(380, hy - 110 + d * 200, p), 250, { cracks: 1, hot: 0.3 }); }
+  if (d > 0) { const e = 1 - Math.exp(-d * 1.2);
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 6.283); ctx.clip(); const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 200 + 1100 * e); g.addColorStop(0, 'rgba(255,252,230,1)'); g.addColorStop(0.45, 'rgba(255,170,80,0.9)'); g.addColorStop(1, 'rgba(255,120,60,0)'); ctx.fillStyle = g; ctx.fillRect(-200, -200, W + 400, H + 400); ctx.restore();
+    glow(ctx, hx, hy, 400 + 900 * e, '255,220,160', 0.95 * R2(1.6 - d * 0.3));
+    const r = rng(81); for (let i = 0; i < 220; i++) { const a = -0.8 + (r() - 0.5) * 2.6, sp = 100 + r() * 700, dd = sp * d, px = hx + Math.cos(a) * dd, py = hy + Math.sin(a) * dd, kind = r(), sz = r(), cg = r(), cb = r();
+      if (kind < 0.3) streak(ctx, px, py, a, 40 + sp * 0.12, 10, 0.9); else { ctx.fillStyle = `rgba(255,${160 + cg * 80},${70 + cb * 90},0.95)`; ctx.beginPath(); ctx.arc(px, py, 4 + sz * 14, 0, 6.283); ctx.fill(); } }
+    ctx.fillStyle = `rgba(255,250,235,${0.8 * R2(1 - d * 4)})`; ctx.fillRect(-200, -200, W + 400, H + 400); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['It hits at ~13 km', 'per second'], 230, 0.15, { size: 92, out: OUT('contact') });
+  stamp(ctx, u, 1.4, OUT('impact'), ['~70 MILLION', 'dinosaur-killers at once'], 400, '#ffd25a', 100);
 }
 
-// ================================================================ 8. the energy
-function vEnergyM(ctx, u) {
-  bgSky(ctx, ['#3a1a3a', '#6a2a4a', '#a04a4a']); glow(ctx, 540, 1500, 900, '255,170,90', 0.5);
+// ================================================================ 10. ground, far away: a curtain of molten rock taller than the sky rolls in
+function vWallM(ctx, u) {
+  const [sx, sy] = shakeOffset(u, 0, 4, 34); const k = easeIn2(prog(u, 0, 4)), top = lerp(900, -400, k), fx = lerp(W + 400, 200, k);
+  bgSky(ctx, ['#a04a5a', '#ff9a5a', '#ffd89a']); ctx.translate(sx, sy);
+  const g = ctx.createLinearGradient(0, top, 0, 1400); g.addColorStop(0, 'rgba(255,250,220,0.95)'); g.addColorStop(0.5, 'rgba(255,170,80,0.95)'); g.addColorStop(1, 'rgba(200,90,60,0.95)'); ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(-100, 1400); for (let x = -100; x <= W + 100; x += 40) ctx.lineTo(x, top + Math.sin(x * 0.01 + u * 2) * 60 + Math.abs(x - 540) * 0.3); ctx.lineTo(W + 100, 1400); ctx.fill();
+  mountainsS(ctx, 1350, 91, '#6a3a5a', 420);
+  cityLayer(ctx, u, { base: 1550, seed: 92, hMin: 200, hMax: 600, wMin: 70, wMax: 140, gap: 8, col: '#5a3a6a', win: 'rgba(255,210,150,0.6)', winP: 0.4, ws: 6, hit: x => (x > fx ? 0 : 1e9), dir: -1 });
+  ctx.fillStyle = '#4a2a4a'; ctx.fillRect(-100, 1550, W + 200, H);
+  const gg = ctx.createLinearGradient(fx - 250, 0, fx + 200, 0); gg.addColorStop(0, 'rgba(255,230,180,0)'); gg.addColorStop(0.6, 'rgba(255,200,140,0.9)'); gg.addColorStop(1, 'rgba(255,240,210,1)'); ctx.fillStyle = gg; ctx.fillRect(fx - 250, -200, W + 900, H + 400);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bigNum(ctx, u, '~70 million', 520, 0.3, { size: 120, color: '#ffd25a', out: OUT('energy') });
-  bigNum(ctx, u, 'dinosaur-killer impacts', 640, 0.5, { size: 64, color: '#ffffff', out: OUT('energy') });
-  bigNum(ctx, u, 'Boiling every ocean takes', 860, 1.6, { size: 62, color: '#ffffff', out: OUT('energy') });
-  bigNum(ctx, u, 'just 0.01% of it', 950, 1.8, { size: 80, color: '#ffb07a', out: OUT('energy') });
+  say(ctx, u, ['A wall of molten rock', 'taller than the sky'], 230, 0.1, { size: 84, out: OUT('wall') });
 }
 
-// ================================================================ 9. ground: molten rock rains on every continent
-function vRockRainM(ctx, u) {
-  const [sx, sy] = shakeOffset(u, 0.2, 4.2, 20);
-  bgSky(ctx, ['#6a2a3a', '#c8603a', '#ffb070']); ctx.translate(sx, sy);
-  const r = rng(61); for (let i = 0; i < 80; i++) { const t0 = r() * 4.2, d = u - t0; if (d < 0 || d > 1) continue; const x0 = r() * 1300 - 100, x = x0 - d * 300, y = -80 + d * 1600;
-    ctx.strokeStyle = `rgba(255,230,170,${0.85 * (1 - d)})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 90, y - 300); ctx.stroke(); glow(ctx, x, y, 50, '255,200,120', 0.8 * (1 - d)); }
-  mountainsS(ctx, 1300, 71, '#7a4a5a', 380);
-  cityLayer(ctx, u, { base: 1500, seed: 72, hMin: 150, hMax: 520, wMin: 60, wMax: 130, gap: 8, col: '#6a5a7a', win: 'rgba(255,200,140,0.6)', winP: 0.4, ws: 6, fires: 0.5, hit: x => 1.4 + ((x * 7) % 300) / 120, dir: 1 });
-  ctx.fillStyle = '#5a4a5a'; ctx.fillRect(-60, 1500, W + 120, H);
-  for (const t0 of [1.0, 2.4]) { const d = u - t0; if (d > 0) { const x = t0 * 380; glow(ctx, x, 1500, 200 + d * 200, '255,190,110', 0.85 * R2(1.5 - d * 0.5)); dustBlast(ctx, x, 1500, d, 73 + t0, { n: 20, spread: 500, col: '#d8a888', up: 400 }); } }
+// ================================================================ 11. low over the mountains: the shockwave hits the camera
+function vShockM(ctx, u) {
+  const d = Math.max(0, u - 0.6), [sx, sy] = shakeOffset(u, 0.6, 2.9, 50);
+  bgSky(ctx, ['#7a4a7a', '#d87a6a', '#ffc890']); ctx.translate(sx, sy); zoom(ctx, 1 + d * 0.15, 540, 1200);
+  mountainsS(ctx, 1250, 101, '#8a6a9a', 520); mountainsS(ctx, 1450, 102, '#6a4a7a', 380);
+  ctx.fillStyle = '#5a3a5a'; ctx.fillRect(-200, 1440, W + 400, H);
+  const R = 200 + d * 1400; ctx.strokeStyle = `rgba(255,240,210,${0.85 * R2(1.5 - d * 0.4)})`; ctx.lineWidth = 60; ctx.beginPath(); ctx.ellipse(540, 1300, R, R * 0.35, 0, Math.PI, 0); ctx.stroke();
+  dustBlast(ctx, 540, 1440, d, 103, { n: 60, spread: 1600, col: '#e0b090', up: 900, life: 4 }); debrisAtCam(ctx, 540, 1200, d * 0.8, 104, 80, '#5a3a5a');
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 560, 0.45);
-  say(ctx, u, ['Molten rock rains', 'down on every', 'continent'], 230, 0.15, { size: 90, out: OUT('rockrain') });
+  say(ctx, u, ['The shock wave', 'circles the planet'], 230, 0.1, { size: 90, out: OUT('shock') });
 }
 
-// ================================================================ 10. cross-section: magma ocean; Mercury's iron sinks to Earth's core
-function vMagmaM(ctx, u) {
-  space(ctx, u);
-  const cx = 540, cy = 1250, R = 640, k = easeInOut(prog(u, 0.2, 4.2));
-  glow(ctx, cx, cy, R * 1.3, '255,170,100', 0.5);
-  ctx.fillStyle = '#ff9a4a'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
-  ctx.fillStyle = '#c8603a'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.82, 0, 6.283); ctx.fill();
-  ctx.fillStyle = '#ffd86a'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.55 * (1 + 0.04 * k), 0, 6.283); ctx.fill();
-  const r = rng(81); for (let i = 0; i < 22; i++) { const a = -1.0 + (r() - 0.5) * 1.2, d0 = R * (0.9 + r() * 0.1), dd = lerp(d0, R * 0.5, R2(k * (0.7 + r() * 0.5))); ctx.fillStyle = '#e8b878'; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * dd, cy + Math.sin(a) * dd, 12 + r() * 16, 0, 6.283); ctx.fill(); glow(ctx, cx + Math.cos(a) * dd, cy + Math.sin(a) * dd, 40, '255,240,180', 0.5); }
-  ctx.font = `800 32px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.fillText('magma ocean', cx, cy - R * 0.9 + 10); ctx.fillText("Earth's core", cx, cy + 10);
+// ================================================================ 12. the sea flash-boils
+function vBoilM(ctx, u) {
+  const k = easeInOut(prog(u, 0, 3)); bgSky(ctx, ['#c86a4a', '#ffa060', '#ffe0b0']); zoom(ctx, 1 + u * 0.05, 540, 1200);
+  sea(ctx, u, 1150, [mixHex('#3a8ad0', '#c8c0b0', k), mixHex('#1a5aa0', '#8a7a7a', k)], null, 9);
+  const r = rng(111); for (let i = 0; i < 120; i++) { const x = r() * W, ph = (u * (0.6 + r() * 0.6) + r()) % 1, y = 1150 + r() * 750 - ph * 700; puff(ctx, x, y, 40 + ph * 160, '#fff8ec', 0.75 * (0.3 + k) * (1 - ph)); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['The crust melts.', 'Mercury’s iron sinks', 'into Earth’s core'], 230, 0.15, { size: 88, out: OUT('magma') });
+  say(ctx, u, ['The oceans boil away', 'within weeks'], 230, 0.1, { size: 88, out: OUT('boil') });
 }
 
-// ================================================================ 11. toll
-function vTollM(ctx, u) {
-  bgSky(ctx, ['#2a1a3a', '#3a2040', '#4a2a4a']); stars(ctx, u, 0.4);
+// ================================================================ 13. molten rock rains on the mountains
+function vLavaM(ctx, u) {
+  const [sx, sy] = shakeOffset(u, 0.2, 3.2, 26); bgSky(ctx, ['#5a2a4a', '#b8503a', '#ff9a5a']); ctx.translate(sx, sy);
+  const r = rng(121); for (let i = 0; i < 70; i++) { const t0 = r() * 3.5, x0 = r() * 1300 - 100, d = u - t0; if (d < 0 || d > 0.9) continue; streak(ctx, x0 - d * 300, -80 + d * 1700, Math.atan2(1700, -300), 260, 22, 1 - d); }
+  mountainsS(ctx, 1350, 122, '#7a3a4a', 500);
+  ctx.fillStyle = '#ff9a3a'; ctx.beginPath(); ctx.moveTo(-100, 1500); for (let x = -100; x <= W + 100; x += 40) ctx.lineTo(x, 1500 + Math.sin(x * 0.02 + u * 3) * 14); ctx.lineTo(W + 100, H); ctx.lineTo(-100, H); ctx.fill();
+  ctx.fillStyle = 'rgba(255,240,180,0.5)'; for (let i = 0; i < 30; i++) ctx.fillRect((i * 83 + u * 120) % W, 1540 + (i % 6) * 60, 60, 8);
+  for (const [t0, x] of [[0.2, 300], [1.4, 760], [2.4, 520]]) fbl(ctx, x, 1420, u - t0, 1.1, 123 + x);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bigNum(ctx, u, 'Every living thing', 760, 0.2, { size: 100, color: '#ffd25a', out: OUT('toll') });
-  bigNum(ctx, u, 'on Earth: gone', 890, 0.9, { size: 70, color: '#ffffff', out: OUT('toll') });
+  say(ctx, u, ['The crust melts.', 'Every living thing: gone'], 230, 0.1, { size: 84, out: OUT('lava') });
 }
 
-// ================================================================ 12. orbit: a glowing Earth inside a ring of debris
-function vRingM(ctx, u) {
-  space(ctx, u);
-  const cx = 540, cy = 1200, R = 300;
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.25); const r = rng(91);
-  for (let i = 0; i < 500; i++) { const a = r() * 6.283 + u * 0.15 * (1 + r()), rr = R * (1.5 + r() * 0.9); if (Math.sin(a) < 0) { ctx.fillStyle = `rgba(255,${170 + r() * 70},${110 + r() * 60},0.8)`; ctx.beginPath(); ctx.arc(Math.cos(a) * rr, Math.sin(a) * rr * 0.28, 2 + r() * 5, 0, 6.283); ctx.fill(); } }
-  ctx.restore();
-  glow(ctx, cx, cy, R * 1.4, '255,170,100', 0.6); const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R); g.addColorStop(0, '#fff0c8'); g.addColorStop(0.6, '#ffa060'); g.addColorStop(1, '#b8503a'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.25); const r2 = rng(91);
-  for (let i = 0; i < 500; i++) { const a = r2() * 6.283 + u * 0.15 * (1 + r2()), rr = R * (1.5 + r2() * 0.9); if (Math.sin(a) >= 0) { ctx.fillStyle = `rgba(255,${170 + r2() * 70},${110 + r2() * 60},0.85)`; ctx.beginPath(); ctx.arc(Math.cos(a) * rr, Math.sin(a) * rr * 0.28, 2 + r2() * 5, 0, 6.283); ctx.fill(); } else { r2(); r2(); r2(); } }
-  ctx.restore();
+// ================================================================ 14. slow pull-back past the Moon: a glowing world inside a debris ring
+function ringDots(ctx, u, R, front) { const r = rng(91); for (let i = 0; i < 600; i++) { const a = r() * 6.283 + u * 0.12 * (1 + r()), rr = R * (1.5 + r() * 1.0), cg = r(), cb = r(), sz = r(); if ((Math.sin(a) >= 0) !== front) continue;
+  ctx.fillStyle = `rgba(255,${170 + cg * 70},${110 + cb * 60},${front ? 0.9 : 0.75})`; ctx.beginPath(); ctx.arc(Math.cos(a) * rr, Math.sin(a) * rr * 0.28, 2 + sz * 5, 0, 6.283); ctx.fill(); } }
+function vPullbackM(ctx, u) {
+  space(ctx, u); const k = easeInOut(prog(u, 0, 4.5)), s = lerp(1.6, 0.8, k);
+  ctx.save(); zoom(ctx, s, 540, 1100);
+  const cx = 540, cy = 1100, R = 320;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.25); ringDots(ctx, u, R, false); ctx.restore();
+  glow(ctx, cx, cy, R * 1.5, '255,170,100', 0.7); const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R); g.addColorStop(0, '#fff0c8'); g.addColorStop(0.6, '#ffa060'); g.addColorStop(1, '#b8503a'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.25); ringDots(ctx, u, R, true); ctx.restore(); ctx.restore();
+  moonD(ctx, lerp(1300, 880, k), lerp(1900, 1620, k), 220);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['A glowing ring of', 'debris wraps the', 'molten planet'], 230, 0.15, { size: 88, out: OUT('ring') });
+  say(ctx, u, ['From the Moon: a molten', 'Earth wrapped in a', 'ring of its own debris'], 230, 0.1, { size: 78, out: OUT('pullback') });
 }
 
-// ================================================================ 13. final: ages later, a cooled Earth with a new little moon
+// ================================================================ 15. final: years on, a ringed Earth and a newborn moon at sunrise
 function vFinalM(ctx, u) {
-  space(ctx, u);
-  const cx = 480, cy = 1380, R = 500;
-  globe(ctx, cx, cy, R, { lon0: 60 + u * 3, lat0: 10, t: u, ink: false, clouds: 0.7, lights: false, ice: false });
-  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.clip(); ctx.fillStyle = 'rgba(120,100,110,0.45)'; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
-  moonD(ctx, 200, 640, 60); const a = u * 0.3; mercury(ctx, 900 + Math.cos(a) * 30, 700 + Math.sin(a) * 15, 36);
-  ctx.font = `800 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillText('the Moon', 200, 740); ctx.fillText('new moon', 900, 790);
+  space(ctx, u); const k = easeOut(prog(u, 0, 4)); zoom(ctx, 1.12 - 0.1 * k, 540, 1200);
+  glow(ctx, 900, 820, 700 * k, '255,240,200', 0.75);
+  const cx = 480, cy = 1280, R = 480;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.2); ctx.strokeStyle = 'rgba(230,210,190,0.35)'; ctx.lineWidth = 50; ctx.beginPath(); ctx.ellipse(0, 0, R * 1.9, R * 0.42, 0, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.restore();
+  globe(ctx, cx, cy, R, { lon0: 60 + u * 3, lat0: 10, t: u, ink: false, clouds: 0.75, lights: false, ice: false, sun: [0.6, -0.5, 0.6] });
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.clip(); ctx.fillStyle = 'rgba(120,100,110,0.4)'; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.2); ctx.strokeStyle = 'rgba(240,220,200,0.55)'; ctx.lineWidth = 50; ctx.beginPath(); ctx.ellipse(0, 0, R * 1.9, R * 0.42, 0, 0, Math.PI); ctx.stroke(); ctx.restore();
+  moonD(ctx, 200, 640, 60); mercury(ctx, 930, 600, 34);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 560, 0.5);
-  say(ctx, u, ['Ages later, the debris', 'could clump into', 'a second moon'], 200, 0.15, { size: 80, out: OUT('final') });
+  scrim(ctx, 520, 0.5);
+  say(ctx, u, ['Earth gets a ring,', 'and the debris could', 'build a second moon'], 200, 0.1, { size: 84, out: OUT('final') });
 }
 function vEndM(ctx, u) {
   space(ctx, u);
   globe(ctx, W / 2, 1420, 260, { lon0: u * 4, lat0: 15, t: u, ink: false });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['WHAT IF,'], 720, 0.2, { size: 150, x: W / 2, align: 'center' });
-  say(ctx, u, ['THOUGH?'], 880, 0.4, { size: 150, x: W / 2, align: 'center', color: C.yellow });
-  say(ctx, u, ['Follow for more'], 1000, 0.9, { size: 50, weight: 800, x: W / 2, align: 'center' });
+  say(ctx, u, ['WHAT IF,'], 720, 0.1, { size: 150, x: W / 2, align: 'center' });
+  say(ctx, u, ['THOUGH?'], 880, 0.25, { size: 150, x: W / 2, align: 'center', color: C.yellow });
+  say(ctx, u, ['Follow for more'], 1000, 0.6, { size: 50, weight: 800, x: W / 2, align: 'center' });
 }
 
 // ================================================================ tsunami toolkit

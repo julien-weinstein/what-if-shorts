@@ -1231,27 +1231,29 @@ Earth is gone. Uranus is ~7% heavier, and may keep our Moon.
 
 ---
 
-## 46. What if Mercury crashed into Earth? (`videos/mercury-hits-earth.mp4`)
+## 46. What if Mercury crashed into Earth? (`videos/mercury-hits-earth.mp4`, v2 disaster-movie cut)
 
-**Title:** What if MERCURY crashed into Earth? ☄️🌍 #shorts
+**Title:** MERCURY hits Earth: the last 2 hours ☄️🔥 #shorts
 
 **Description:**
 
 ```
-Mercury is wider than the Moon and 4.5x as heavy. It's mostly iron: its core fills ~85% of its width.
-Two hours out, it's ~5x the Moon's width.
-Tides ~2,000x the Moon's: oceans heave over whole coastlines.
-Inside ~15,000 km, Earth's gravity starts tearing its crust off.
-It hits at ~13 km per second: ~70 million dinosaur-killer impacts. Boiling every ocean takes just 0.01% of it.
-Molten rock rains down on every continent.
-The crust melts, and Mercury's iron sinks into Earth's core.
-Every living thing on Earth: gone.
-A glowing ring of debris wraps the molten planet. Ages later, it could clump into a second moon.
+This is Earth, 20 seconds after Mercury hits. 2 hours earlier...
+From the ISS: Mercury just blew past the Moon at 13.5 km/s. On every screen: 5x the Moon, and growing.
+Its gravity hauls the ocean into the sky.
+330 quintillion tonnes. Nothing stops it.
+Earth's gravity rips its crust off, and the crust hits first.
+Thirty seconds: the sky is Mercury.
+Impact: ~70 million dinosaur-killers at once.
+A wall of molten rock taller than the sky. The shock wave circles the planet.
+The oceans boil away within weeks. The crust melts. Every living thing: gone.
+From the Moon: a molten Earth wrapped in a ring of its own debris.
+Earth gets a ring, and the debris could build a second moon.
 
-#whatif #mercury #space #planets #shorts
+#whatif #mercury #space #asteroid #shorts
 ```
 
-**Pinned comment:** Which planet should crash into Earth next? 🪐👇
+**Pinned comment:** Watch the countdown in the corner. ⏱️👇
 
 ---
 
