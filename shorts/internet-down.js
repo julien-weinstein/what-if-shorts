@@ -1,266 +1,451 @@
-// What if the internet crashed forever?
+// What if the internet suddenly stopped working?   (v2: disaster-movie cut; v1 archived in archive/internet-down-v1.js)
 //
-// FACTS (checked):
+// STRUCTURE (no formula): title -> orbital cold open of the undersea cables going dark -> an "OFFLINE" outage clock ticks from
+// seconds to DAY 30 across fast cuts (phones, tills, trading floor, airport, truck depot, supermarket, port, hospital, grid, street).
+//
+// FACTS (checked for v1; hedged):
 //  - ~5.5 billion people use the internet (ITU, 2024).
 //  - Undersea cables carry over 99% of intercontinental data (~1.4 million km of cable).
 //  - Visa alone processes roughly 600+ million transactions a day (~230 billion/yr).
-//  - Supermarkets typically hold only a few days of stock ("3 days", hedged est.); just-in-time restocking is digital.
-//  - July 2024 CrowdStrike faulty update: ~8.5 million computers crashed; thousands of flights cancelled; hospitals and
-//    banks disrupted. (Shown generically, no brand.)
-//  - Ships carry ~80% of world trade by volume (UNCTAD); bookings, customs and port operations are digital.
 //  - Global stock market value ~$110 trillion.
-//  - Data centres and networks use ~2-3% of world electricity (IEA). COVID lockdowns cut global CO2 ~5% in 2020.
-//  - World population ~5.3 billion in 1990 (pre-web), ~8.2 billion today.
-//  - First ARPANET message (29 Oct 1969, UCLA -> Stanford): "LOGIN" crashed after "LO".
-//  - Toll (est., hedged): failing hospitals, food and water systems could cost millions of lives.
-// PLOT HOLES: GPS still works (satellite), but most apps that use it need data. Radio and TV broadcast still work, which is
-//  why the rebuild runs on radio. "Forever" = the global network can't be restored (premise).
+//  - Airlines ground fleets when dispatch/booking systems fail (2024 faulty-update outage: thousands of flights cancelled);
+//    planes already flying land using radio and air-traffic control's own networks.
+//  - Supermarkets hold only a few days of stock (~3 days, hedged); restocking runs on digital orders.
+//  - Ships carry ~80% of world trade by volume (UNCTAD); bookings, customs and port systems are digital.
+//  - Grids run control on private networks but depend on internet links for coordination/markets -> "could" spread blackouts.
+//  - Water plants depend on chemical deliveries; hospitals on electronic records -> fallback to paper.
+//  - Looting has broken out in long city blackouts -> hedged "could".
+//  - World population ~5.3 billion in 1990 (pre-web), ~8.2 billion today -> "~3 billion more people".
+//  - Toll (hedged): failing food, water and medicine supply chains could cost millions of lives.
+// PREMISE: the global internet stops and can't be restarted. Radio and broadcast TV still work.
 
 const SCENES = [
-  ['hook', 3.5, [[0, 'swell:2.6']]],
-  ['phones', 4.5, [[0.8, 'impact'], [0.85, 'boom']]],
-  ['cable', 4.5, [[0.2, 'rumble:4.2'], [1.8, 'boom']]],
-  ['money', 4.5, [[1.0, 'impact']]],
-  ['food', 4.5, [[0.2, 'roar:4.2']]],
-  ['screens', 4.5, [[0.4, 'impact'], [1.2, 'boom']]],
-  ['blackout', 4.5, [[0.2, 'rumble:4.2'], [1.0, 'boom'], [2.2, 'boom']]],
-  ['geo', 5.0, [[0.2, 'heart:4.6'], [1.2, 'impact']]],
-  ['ports', 4.5, [[0.2, 'rumble:4.2']]],
-  ['planet', 5.0, [[0.2, 'swell:4.6']]],
-  ['rebuild', 5.0, [[0.2, 'swell:4.6']]],
-  ['lo', 4.5, [[1.8, 'impact']]],
-  ['end', 3.0, [[0.2, 'swell:2.5']]],
+  ['title', 2.5, [[0.1, 'swell:2.3']]],
+  ['cables', 4.0, [[0.3, 'rumble:3.6'], [1.0, 'boom']]],
+  ['phones', 3.0, [[0.2, 'impact'], [0.25, 'boom']]],
+  ['till', 3.5, [[0.4, 'impact'], [1.6, 'impact']]],
+  ['market', 3.0, [[0.2, 'boom'], [1.4, 'impact']]],
+  ['airport', 3.5, [[0.2, 'rumble:3.2']]],
+  ['trucks', 3.5, [[0.2, 'air']]],
+  ['shelves', 3.5, [[0.2, 'roar:3.2'], [1.6, 'impact']]],
+  ['port', 3.5, [[0.2, 'rumble:3.2']]],
+  ['hospital', 3.5, [[0.2, 'heart:3.2']]],
+  ['grid', 4.0, [[0.4, 'boom'], [0.42, 'impact'], [1.4, 'boom'], [2.4, 'boom'], [2.6, 'rumble:1.4']]],
+  ['street', 3.5, [[0.2, 'roar:3.2'], [1.2, 'boom']]],
+  ['toll', 3.5, [[0.2, 'heart:3.2'], [1.0, 'impact']]],
+  ['final', 5.0, [[0.2, 'swell:4.6']]],
+  ['end', 2.5, [[0.1, 'swell:2.2']]],
 ];
 const START = {}; let _acc = 0; const _sfx = [];
 for (const [n, d, cues] of SCENES) { START[n] = _acc; if (_acc > 0) _sfx.push([_acc, 'air']); for (const [lt, s] of cues) _sfx.push([+(_acc + lt).toFixed(2), s]); _acc += d; }
 const TOTAL = _acc;
 
 const SHORT = {
-  title: 'What if the internet crashed forever?',
+  title: 'What if the internet suddenly stopped working?',
   duration: TOTAL,
   fps: 60,
   motionSamples: 1,
   sfx: _sfx,
-  music: { bpm: 76, mode: 'cinematic', until: TOTAL - 0.3, duckAt: [] },
+  music: { bpm: 108, mode: 'cinematic', until: TOTAL - 0.3, duckAt: [] },
 };
 
-const FNS = { hook: vHook, phones: vPhones, cable: vCable, money: vMoney, food: vFood, screens: vScreens, blackout: vBlackout, geo: vGeo,
-              ports: vPorts, planet: vPlanet, rebuild: vRebuild, lo: vLO, end: vEnd };
-const OUT = n => SCENES.find(s => s[0] === n)[1] - 0.3;
-const MONO = '"JetBrains Mono", "Menlo", "Consolas", monospace';
+const FNS = { title: vTitleI, cables: vCablesI, phones: vPhonesI, till: vTillI, market: vMarketI, airport: vAirportI, trucks: vTrucksI, shelves: vShelvesI,
+              port: vPortI, hospital: vHospitalI, grid: vGridI, street: vStreetI, toll: vTollI, final: vFinalI, end: vEndI };
+const OUT = n => SCENES.find(s => s[0] === n)[1] - 0.25;
+// outage clock (seconds offline at each scene's start; real seconds tick within a scene)
+const OFF = { cables: 0, phones: 4, till: 60, market: 300, airport: 1800, trucks: 6 * 3600, shelves: 3 * 86400, port: 4 * 86400, hospital: 5 * 86400, grid: 7 * 86400, street: 10 * 86400, toll: 30 * 86400 };
 function render(ctx, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.26);
+  sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.2);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  offClock(ctx, t);
   if (t < START.end) { ctx.font = `800 26px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.textAlign = 'left'; ctx.fillText('WHAT IF, THOUGH?', 70, 1850); }
-  post(ctx, { bloom: 0.2, contrast: 1.06, saturate: 1.1 });
+  post(ctx, { bloom: 0.32, contrast: 1.07, saturate: 1.16, vignette: 0.36 });
 }
-function puff(ctx, x, y, r, col, a = 1) { if (r <= 0) return; const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, mixHex(col, '#ffffff', 0.2)); g.addColorStop(1, col);
-  ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
-function wifiIcon(ctx, x, y, s, col, cut = 0) {
-  ctx.save(); ctx.translate(x, y); ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = s * 0.12;
-  for (let i = 1; i <= 3; i++) { ctx.beginPath(); ctx.arc(0, 0, s * 0.3 * i, -Math.PI * 0.78, -Math.PI * 0.22); ctx.stroke(); }
-  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, s * 0.1, 0, 6.283); ctx.fill();
-  if (cut > 0) { ctx.strokeStyle = '#e63946'; ctx.lineWidth = s * 0.14; ctx.beginPath(); ctx.moveTo(-s * 0.9, -s * 1.0); ctx.lineTo(-s * 0.9 + s * 1.8 * cut, -s * 1.0 + s * 1.2 * cut); ctx.stroke(); }
+const p2 = n => String(Math.floor(n)).padStart(2, '0');
+function offClock(ctx, t) {
+  let n = null; for (const [k] of SCENES) if (t >= START[k]) n = k; if (OFF[n] === undefined) return;
+  const s = OFF[n] + (t - START[n]) * (OFF[n] < 3600 ? 1 : 0); const txt = s < 86400 ? `OFFLINE ${p2(s / 3600)}:${p2((s % 3600) / 60)}:${p2(s % 60)}` : `OFFLINE · DAY ${Math.floor(s / 86400)}`;
+  ctx.save(); ctx.font = `900 34px ${FONT}`; ctx.textAlign = 'right'; const w = ctx.measureText(txt).width + 76;
+  ctx.fillStyle = 'rgba(20,16,50,0.6)'; roundRect(ctx, W - 40 - w, 70, w, 58, 14); ctx.fill(); ctx.strokeStyle = '#ff9a7a'; ctx.lineWidth = 3; roundRect(ctx, W - 40 - w, 70, w, 58, 14); ctx.stroke();
+  const x0 = W - 40 - w + 22; ctx.fillStyle = 'rgba(255,154,122,0.35)'; for (let i = 0; i < 4; i++) ctx.fillRect(x0 + i * 8, 112 - i * 8, 5, 8 + i * 8); ctx.strokeStyle = '#ff9a7a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0 - 4, 84); ctx.lineTo(x0 + 34, 118); ctx.stroke();
+  ctx.fillStyle = '#ff9a7a'; ctx.fillText(txt, W - 60, 111); ctx.restore();
+}
+function stampI(ctx, u, at, out, lines, y, col = '#ffd25a', size = 96) {
+  if (u < at || u > out + 0.25) return; const p = prog(u, at, at + 0.22), s = lerp(1.8, 1, easeOut(p)), e = 1 - prog(u, out, out + 0.25);
+  ctx.save(); ctx.globalAlpha = R2(p * 3) * e; ctx.translate(W / 2, y); ctx.rotate(-0.04); ctx.scale(s, s); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  lines.forEach((l, i) => { const sz = i ? size * 0.55 : size; ctx.font = `900 ${sz}px ${FONT}`; ctx.lineWidth = sz * 0.16; ctx.strokeStyle = 'rgba(30,20,60,0.85)'; ctx.strokeText(l, 0, i * size * 0.85); ctx.fillStyle = i ? '#ffffff' : col; ctx.fillText(l, 0, i * size * 0.85); });
   ctx.restore();
 }
+const zoomI = (ctx, k, cx = W / 2, cy = H / 2) => { ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy); };
+function phoneI(ctx, x, y, s, u, state = 'error') {   // a phone, screen showing a spinner or the no-connection icon
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#2a2e48'; roundRect(ctx, -60, -110, 120, 220, 20); ctx.fill();
+  ctx.fillStyle = state === 'error' ? '#3a3e68' : '#4a6ab8'; roundRect(ctx, -52, -100, 104, 200, 14); ctx.fill();
+  if (state === 'spin') { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, 26, u * 4, u * 4 + 4.5); ctx.stroke(); }
+  else { ctx.strokeStyle = '#ff9a7a'; ctx.lineWidth = 7; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(0, 20, 14 + i * 14, -2.4, -0.74); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-34, -30); ctx.lineTo(34, 38); ctx.stroke(); }
+  ctx.restore(); }
+function arcGlobe(ctx, v, cx, cy, R, a, b, col, lw) {   // great-circle arc between two lon/lat points (visible part only)
+  const D = Math.PI / 180, va = wvec(a[0], a[1]), vb = wvec(b[0], b[1]), dot = Math.max(-1, Math.min(1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2])), om = Math.acos(dot);
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); let pen = false;
+  for (let i = 0; i <= 40; i++) { const f = i / 40, s1 = Math.sin((1 - f) * om) / Math.sin(om || 1e-6), s2 = Math.sin(f * om) / Math.sin(om || 1e-6), q = [va[0] * s1 + vb[0] * s2, va[1] * s1 + vb[1] * s2, va[2] * s1 + vb[2] * s2];
+    const lat = Math.asin(q[1]) / D, lon = Math.atan2(q[0], q[2]) / D, [x, y, z] = v(lon, lat); if (z > 0) { pen ? ctx.lineTo(cx + x * R, cy + y * R) : ctx.moveTo(cx + x * R, cy + y * R); pen = true; } else pen = false; }
+  ctx.stroke(); }
+const LINKS = [[[-74, 40.7], [-0.1, 51.5]], [[-74, 40.7], [2.3, 48.9]], [[-80, 25.8], [-46.6, -23.5]], [[-0.1, 51.5], [72.9, 19.1]], [[2.3, 48.9], [31.2, 30]], [[31.2, 30], [72.9, 19.1]], [[72.9, 19.1], [103.8, 1.3]],
+  [[103.8, 1.3], [139.7, 35.7]], [[103.8, 1.3], [151.2, -33.9]], [[-118.2, 34], [139.7, 35.7]], [[-122.4, 37.8], [121.5, 31.2]], [[-118.2, 34], [151.2, -33.9]], [[3.4, 6.5], [-0.1, 51.5]], [[18.4, -33.9], [3.4, 6.5]], [[-46.6, -23.5], [18.4, -33.9]], [[-74, 40.7], [-80, 25.8]]];
 
-// ================================================================ 1. hook
-function vHook(ctx, u) {
-  bgSky(ctx, ['#1b2a6b', '#3a4fc0', '#4f8bea']);
-  drift(ctx, u, 0, 3.5, 1.0, 1.06, W / 2, 1100);
-  const r = rng(3); for (let i = 0; i < 30; i++) { const x = r() * W, y = (r() * H + u * 60) % H; ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.font = `700 ${20 + r() * 20}px ${MONO}`; ctx.fillText(r() < 0.5 ? '0' : '1', x, y); }
-  const k = easeBack(R2(prog(u, 0.1, 0.8))); wifiIcon(ctx, W / 2, 1250, 420 * k, '#ffffff', easeInOut(prog(u, 1.4, 2.0)));
-  if (u > 1.4) glow(ctx, W / 2, 1100, 400, '230,57,70', 0.3 * R2((u - 1.4) / 0.6));
+// ================================================================ 1. title
+function vTitleI(ctx, u) {
+  bgSky(ctx, ['#1e2a68', '#3a4a90', '#5a6ab0']); zoomI(ctx, 1 + u * 0.04, 540, 1200);
+  phoneI(ctx, 540, 1250, 3.2, u, u < 1.2 ? 'spin' : 'error');
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (u < 3.4) { ctx.save(); ctx.globalAlpha = 1 - easeInOut(prog(u, 3.0, 3.4));
-    shadowed(ctx, () => blip(ctx, u, 890, 1700, u > 1.5 ? 'shock' : 'happy', 0.8, 0.3), 30, 14, 'rgba(0,0,0,0.35)'); ctx.restore(); }
-  say(ctx, u, ['What if the', 'internet crashed', 'forever?'], 300, 0.15, { size: 100, out: OUT('hook'), mark: { line: 1, from: 0, to: 8, color: '#e63946' } });
+  shadowed(ctx, () => blip(ctx, u, 880, 1720, u > 1.2 ? 'shock' : 'happy', 0.8, 0.2), 30, 14, 'rgba(0,0,0,0.35)');
+  say(ctx, u, ['What if the INTERNET', 'suddenly stopped', 'working?'], 220, 0.1, { size: 90, out: OUT('title'), mark: { line: 0, from: 12, to: 20, color: '#ff9a7a' } });
 }
 
-// ================================================================ 2. 5.5 billion phones go dark at once
-function vPhones(ctx, u) {
-  const cut = 0.8;
-  bgSky(ctx, ['#ffd6a8', '#ffb98a', '#ff9a7a']);
-  drift(ctx, u, 0, 4.5, 1.0, 1.06, W / 2, 1300);
-  cityLayer(ctx, u, { base: 1150, seed: 3, hMin: 120, hMax: 520, wMin: 50, wMax: 130, gap: 8, col: '#c87a6a', win: 'rgba(255,240,210,0.6)', winP: 0.4, ws: 7 });
-  ctx.fillStyle = '#e8a07a'; ctx.fillRect(0, 1150, W, H);
-  massCrowd(ctx, u, { n: 1500, yFar: 1170, yNear: 2150, sFar: 10, sNear: 200, seed: 4, col: '#6a3a3a', rim: 'rgba(255,240,200,0.4)', phones: u < cut ? 0.7 : 0, arms: u > cut + 0.4 ? 0.25 : 0 });
-  if (u > cut) { const r = rng(5); for (let i = 0; i < 40; i++) { const x = r() * W, y = 1250 + r() * 600, s = 30 + r() * 30; ctx.save(); ctx.globalAlpha = R2((u - cut - r() * 0.4) / 0.3);
-    ctx.fillStyle = '#1b1b2e'; roundRect(ctx, x - s * 0.5, y - s * 0.8, s, s * 1.6, s * 0.15); ctx.fill(); wifiIcon(ctx, x, y + s * 0.15, s * 0.4, '#9aa0b0', 1); ctx.restore(); } }
+// ================================================================ 2. orbit, night: the undersea cables go dark one by one
+function vCablesI(ctx, u) {
+  space(ctx, u); zoomI(ctx, 1.05 + u * 0.03, 540, 1250);
+  const R = 720, cx = 540, cy = 1250, lon0 = -30 + u * 3, lat0 = 20, v = gView(lon0, lat0);
+  globe(ctx, cx, cy, R, { lon0, lat0, t: u, ink: false, clouds: 0.2, lights: true, sun: [0.9, -0.2, -0.4] });
+  LINKS.forEach((l, i) => { const off = u > 0.8 + i * 0.13; arcGlobe(ctx, v, cx, cy, R, l[0], l[1], off ? 'rgba(255,154,122,0.25)' : 'rgba(120,230,255,0.95)', off ? 3 : 6); if (!off) { ctx.save(); ctx.globalAlpha = 0.4; arcGlobe(ctx, v, cx, cy, R, l[0], l[1], 'rgba(120,230,255,0.6)', 18); ctx.restore(); } });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 560, 0.6);
-  say(ctx, u, ['5.5 billion people', 'lose it at once'], 230, 0.15, { size: 88, out: OUT('phones') });
+  say(ctx, u, ['The cables on the', 'seabed carry 99% of', 'it. They all go dark'], 230, 0.1, { size: 80, out: OUT('cables') });
 }
 
-// ================================================================ 3. the undersea cables go dark
-function vCable(ctx, u) {
-  const off = 1.8, dark = R2((u - off) / 0.6);
-  bgSky(ctx, ['#0a3a5a', '#062a46', '#031a30']);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 6; i++) { const x = 100 + i * 180 + Math.sin(u + i) * 40; ctx.fillStyle = 'rgba(120,200,255,0.05)'; ctx.beginPath(); ctx.moveTo(x - 30, 0); ctx.lineTo(x + 30, 0); ctx.lineTo(x + 200, 1400); ctx.lineTo(x - 140, 1400); ctx.fill(); } ctx.restore();
-  ctx.fillStyle = '#c8b080'; ctx.beginPath(); ctx.moveTo(0, 1500); for (let x = 0; x <= W; x += 60) ctx.lineTo(x, 1480 + Math.sin(x * 0.01) * 30); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
-  const cy = x => 1380 + Math.sin(x * 0.004 + 1) * 120;
-  ctx.strokeStyle = '#1a1a22'; ctx.lineWidth = 46; ctx.lineCap = 'round'; ctx.beginPath(); for (let x = -40; x <= W + 40; x += 20) x === -40 ? ctx.moveTo(x, cy(x)) : ctx.lineTo(x, cy(x)); ctx.stroke();
-  ctx.strokeStyle = '#2a2a36'; ctx.lineWidth = 30; ctx.stroke();
-  for (let i = 0; i < 14; i++) { const x = ((u * 600 + i * 160) % (W + 200)) - 100, a = 1 - dark; if (a <= 0) break; glow(ctx, x, cy(x), 50, '90,220,255', 0.9 * a); ctx.fillStyle = `rgba(180,240,255,${a})`; ctx.fillRect(x - 24, cy(x) - 5, 48, 10); }
-  if (u > off && u < off + 0.6) glow(ctx, 540, cy(540), 300, '255,240,200', 0.9 * (1 - (u - off) / 0.6));
-  const r = rng(8); for (let i = 0; i < 10; i++) { const x = ((r() * W + u * (40 + r() * 60)) % (W + 100)) - 50, y = 500 + r() * 800; ctx.fillStyle = 'rgba(20,60,90,0.8)'; ctx.beginPath(); ctx.ellipse(x, y, 30, 12, 0, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.moveTo(x - 26, y); ctx.lineTo(x - 46, y - 12); ctx.lineTo(x - 46, y + 12); ctx.fill(); }
+// ================================================================ 3. a crowd of phones, all showing the same icon
+function vPhonesI(ctx, u) {
+  bgSky(ctx, ['#141a44', '#1e2458', '#2a2e68']); zoomI(ctx, 1.12 - u * 0.04, 540, 1200);
+  cityLayer(ctx, u, { base: 1300, seed: 3, hMin: 300, hMax: 800, wMin: 90, wMax: 160, gap: 10, col: '#2a2e60', win: 'rgba(255,230,150,0.5)', winP: 0.35, ws: 7 });
+  ctx.fillStyle = '#22264e'; ctx.fillRect(0, 1300, W, H);
+  massCrowd(ctx, u, { n: 900, yFar: 1320, yNear: 1950, sFar: 12, sNear: 120, seed: 9, col: '#121636', phones: 0.8, arms: 0.4 });
+  for (let i = 0; i < 3; i++) phoneI(ctx, 220 + i * 320, 1620 + (i % 2) * 60, 1.1, u, 'error');
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['99% of data between', 'continents runs through', 'cables on the seabed'], 230, 0.15, { size: 72, out: 1.9 });
-  say(ctx, u, ['1.4 million km of them.', 'All dark.'], 230, 2.3, { size: 84, out: OUT('cable') });
+  stampI(ctx, u, 0.2, OUT('phones'), ['5.5 BILLION', 'people offline at once'], 520, '#ff9a7a', 110);
 }
 
-// ================================================================ 4. money stops
-function vMoney(ctx, u) {
-  const fail = 1.0;
-  bgSky(ctx, ['#e8f4ff', '#d0e4f4', '#b8d4ea']);
-  for (let i = 0; i < 6; i++) person2(ctx, 140 + i * 160, 1260, 220, { seed: i + 1, t: u, dir: -1 });
-  ctx.fillStyle = '#8a6a4a'; ctx.fillRect(0, 1260, W, 120); ctx.fillStyle = '#6a4a30'; ctx.fillRect(0, 1380, W, H);
-  // hand-written sign
-  if (u > 2.4) { const k = easeBack(R2((u - 2.4) / 0.4)); ctx.save(); ctx.translate(800, 760); ctx.rotate(0.08); ctx.scale(k, k); ctx.fillStyle = '#fff6c8'; ctx.fillRect(-150, -80, 300, 160); ctx.font = `900 54px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#e63946'; ctx.fillText('CASH', 0, -10); ctx.fillText('ONLY', 0, 50); ctx.restore(); }
-  // the card terminal
-  const sh = u > fail && u < fail + 0.4 ? Math.sin(u * 80) * 8 : 0;
-  ctx.save(); ctx.translate(W / 2 + sh, 1500); ctx.fillStyle = '#20202a'; roundRect(ctx, -230, -320, 460, 620, 50); ctx.fill();
-  ctx.fillStyle = u < fail ? '#2ec4b6' : '#e63946'; roundRect(ctx, -190, -280, 380, 240, 24); ctx.fill();
-  ctx.font = `900 50px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.fillText(u < fail ? 'TAP CARD' : 'NO', 0, -170); if (u >= fail) ctx.fillText('CONNECTION', 0, -110);
-  ctx.fillStyle = '#3a3a48'; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { roundRect(ctx, -150 + c * 110, -10 + r * 70, 90, 54, 12); ctx.fill(); }
-  ctx.restore();
-  const cx = lerp(W + 200, W / 2 + 120, easeOut(R2(u / 0.8))); ctx.save(); ctx.translate(cx, 1300); ctx.rotate(-0.4); ctx.fillStyle = '#3a86ff'; roundRect(ctx, -110, -70, 220, 140, 14); ctx.fill(); ctx.fillStyle = '#ffd25a'; ctx.fillRect(-80, -30, 50, 40); ctx.restore();
+// ================================================================ 4. checkout: DECLINED
+function vTillI(ctx, u) {
+  bgSky(ctx, ['#f0e8d8', '#e8dcc8', '#d8ccb8']); zoomI(ctx, 1 + u * 0.06, 540, 1100);
+  ctx.fillStyle = '#c8b090'; ctx.fillRect(0, 1250, W, H); ctx.fillStyle = '#8a7a9a'; ctx.fillRect(0, 1180, W, 80);
+  ctx.save(); ctx.translate(540, 1000); ctx.rotate(-0.06); ctx.fillStyle = '#3a3e5a'; roundRect(ctx, -200, -260, 400, 520, 40); ctx.fill(); ctx.fillStyle = u > 0.4 ? '#ffb07a' : '#8ad8ff'; roundRect(ctx, -160, -220, 320, 200, 20); ctx.fill();
+  ctx.font = `900 64px ${FONT}`; ctx.fillStyle = '#2a2050'; ctx.textAlign = 'center'; ctx.fillText(u > 0.4 ? 'DECLINED' : 'PAY', 0, -100); ctx.fillStyle = '#ffffff'; ctx.font = `800 30px ${FONT}`; ctx.fillText(u > 0.4 ? 'NO CONNECTION' : '$12.40', 0, -50);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { ctx.fillStyle = '#5a5e7a'; roundRect(ctx, -130 + c * 95, 20 + r * 58, 70, 44, 10); ctx.fill(); } ctx.restore();
+  for (let i = 0; i < 5; i++) person2(ctx, 120 + i * 200, 1800, 200 + i * 6, { seed: i + 1, t: u });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['Cards stop working.', 'ATMs too.'], 230, 0.15, { size: 88, out: 2.3 });
-  say(ctx, u, ['Visa alone handles 600', 'million payments a day'], 230, 2.4, { size: 72, out: OUT('money') });
+  stampI(ctx, u, 1.6, OUT('till'), ['~600 MILLION', 'card payments a day: gone'], 400, '#ffd25a', 100);
 }
 
-// ================================================================ 5. supermarkets empty
-function vFood(ctx, u) {
-  bgSky(ctx, ['#f8f4ec', '#ece6da', '#ddd4c4']);
-  const vy = 900, empty = easeIn2(prog(u, 0.3, 4.0)), r0 = rng(11);
-  ctx.fillStyle = '#c8c0b0'; ctx.beginPath(); ctx.moveTo(W / 2 - 60, vy); ctx.lineTo(W / 2 + 60, vy); ctx.lineTo(W + 300, H); ctx.lineTo(-300, H); ctx.fill();
-  for (const side of [-1, 1]) for (let k = 9; k >= 0; k--) { const z = 1 + k * 0.7, z2 = z + 0.7, s = 1 / z, s2 = 1 / z2, xa = W / 2 + side * 420 * s, xb = W / 2 + side * 420 * s2;
-    for (let sh = 0; sh < 5; sh++) { const ya = vy - 700 * s + sh * 320 * s, yb = vy - 700 * s2 + sh * 320 * s2;
-      ctx.fillStyle = '#9a9286'; ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(xb, yb); ctx.lineTo(xb, yb + 18 * s2); ctx.lineTo(xa, ya + 18 * s); ctx.fill();
-      const r = rng(k * 31 + sh * 7 + (side > 0 ? 3 : 0)); for (let i = 0; i < 4; i++) { if (r() < empty * 1.2) { r(); continue; } const f = (i + 0.5) / 4, x = lerp(xa, xb, f), y = lerp(ya, yb, f), bs = lerp(s, s2, f) * 120;
-        ctx.fillStyle = ['#e63946', '#ffbe0b', '#3a86ff', '#2ec4b6', '#fb5607'][Math.floor(r() * 5)]; ctx.fillRect(x - bs * 0.4, y - bs, bs * 0.8, bs); } } }
-  for (let i = 0; i < 6; i++) { const z = 1.2 + ((i * 0.9 + u * 0.8) % 6), s = 1 / z; person2(ctx, W / 2 + ((i % 3) - 1) * 200 * s, vy + 1000 * s, 600 * s, { seed: i + 2, t: u * 2 }); }
+// ================================================================ 5. trading floor: every screen dead
+function vMarketI(ctx, u) {
+  const [sx, sy] = shakeOffset(u, 0.2, 1.2, 14); bgSky(ctx, ['#1a1e48', '#22285a', '#2a3068']); ctx.translate(sx, sy); zoomI(ctx, 1 + u * 0.05, 540, 1000);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const x = 60 + c * 250, y = 380 + r * 260, dead = u > 0.2 + (r * 4 + c) * 0.05; ctx.fillStyle = '#0e1230'; ctx.fillRect(x, y, 220, 220); ctx.fillStyle = dead ? '#2a2e50' : '#1a3a6a'; ctx.fillRect(x + 8, y + 8, 204, 204);
+    if (!dead) { ctx.strokeStyle = '#6ae8a0'; ctx.lineWidth = 4; ctx.beginPath(); for (let k = 0; k <= 10; k++) { const yy = y + 110 + Math.sin(k + c + r) * 50; k ? ctx.lineTo(x + 10 + k * 20, yy) : ctx.moveTo(x + 10, yy); } ctx.stroke(); }
+    else { ctx.font = `900 28px ${FONT}`; ctx.fillStyle = '#ff9a7a'; ctx.textAlign = 'center'; ctx.fillText('HALTED', x + 110, y + 120); } }
+  for (let i = 0; i < 6; i++) person2(ctx, 90 + i * 180, 1820, 220, { seed: i + 3, t: u, fall: i === 2 ? 0.3 : 0 });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 560, 0.6);
-  say(ctx, u, ['Trucks can’t be dispatched.', 'Stores hold ~3 days', 'of food (est.)'], 230, 0.15, { size: 70, out: OUT('food') });
+  stampI(ctx, u, 1.4, OUT('market'), ['$110 TRILLION', 'in stock markets, frozen'], 1500, '#ff9a7a', 100);
 }
 
-// ================================================================ 6. screens fail: airports, hospitals, banks
-function vScreens(ctx, u) {
-  bgSky(ctx, ['#0e1220', '#161c30', '#1e2640']);
-  const cols = 5, rows = 7;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c, x = 70 + c * 196, y = 520 + r * 170, at = 0.4 + ((i * 17) % 35) / 35 * 1.4, bad = u > at;
-    ctx.fillStyle = '#05060a'; roundRect(ctx, x, y, 180, 150, 10); ctx.fill();
-    ctx.fillStyle = bad ? '#1f5fd6' : (['#2ec4b6', '#ffbe0b', '#e8eef8'][i % 3]); ctx.fillRect(x + 10, y + 10, 160, 130);
-    ctx.font = `800 ${bad ? 28 : 20}px ${MONO}`; ctx.textAlign = 'center'; ctx.fillStyle = bad ? '#ffffff' : '#1b1b2e'; ctx.fillText(bad ? 'ERROR' : ['FLIGHTS', 'PATIENT', 'ACCOUNT'][i % 3], x + 90, y + 82);
-    if (bad && u < at + 0.15) glow(ctx, x + 90, y + 75, 120, '120,170,255', 0.8); }
+// ================================================================ 6. airport: everything cancelled, fleets grounded
+function vAirportI(ctx, u) {
+  bgSky(ctx, ['#6a8ad0', '#a8c4ec', '#e8f0f8']); zoomI(ctx, 1.08 - u * 0.03, 540, 1000);
+  ctx.fillStyle = '#9aa0b8'; ctx.fillRect(0, 1250, W, H);
+  for (let i = 0; i < 3; i++) { const x = 220 + i * 320; ctx.fillStyle = '#f0f0f8'; ctx.beginPath(); ctx.ellipse(x, 1200, 140, 34, 0, 0, 6.283); ctx.fill(); ctx.fillRect(x - 20, 1110, 40, 90); ctx.beginPath(); ctx.moveTo(x - 40, 1200); ctx.lineTo(x + 30, 1290); ctx.lineTo(x + 60, 1200); ctx.fill(); }
+  ctx.fillStyle = '#22264e'; roundRect(ctx, 60, 360, 960, 560, 20); ctx.fill();
+  const rows = ['LONDON', 'TOKYO', 'DUBAI', 'NEW YORK', 'PARIS', 'SINGAPORE', 'MUMBAI']; ctx.font = `900 40px ${FONT}`;
+  rows.forEach((c, i) => { const y = 440 + i * 70, flip = u > 0.3 + i * 0.25; ctx.textAlign = 'left'; ctx.fillStyle = '#e8e8f0'; ctx.fillText(c, 100, y); ctx.textAlign = 'right'; ctx.fillStyle = flip ? '#ff9a7a' : '#6ae8a0'; ctx.fillText(flip ? 'CANCELLED' : 'ON TIME', 980, y); });
+  massCrowd(ctx, u, { n: 300, yFar: 1300, yNear: 1920, sFar: 20, sNear: 120, seed: 12, col: '#3a3a6a' });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['Flights, hospitals,', 'banks: all down'], 230, 0.15, { size: 88, out: OUT('screens') });
-  if (u > 1.8) { scrimB(ctx, 1600, 0.7); say(ctx, u, ['In 2024, one bad update crashed', '8.5 million computers. For a day.'], 1720, 1.8, { size: 46, weight: 800, out: OUT('screens') }); }
+  scrim(ctx, 330, 0.5);
+  say(ctx, u, ['Planes in the air land.', 'Nothing else takes off'], 200, 0.1, { size: 74, out: OUT('airport') });
 }
 
-// ================================================================ 7. the city at night: blackouts and gridlock
-function vBlackout(ctx, u) {
-  bgSky(ctx, ['#05060e', '#0e1224', '#1a1e38']); stars(ctx, u, 1);
-  const off = q => R2(1 - prog(u, 0.8 + q, 1.2 + q));
-  for (let L = 0; L < 3; L++) cityLayer(ctx, u, { base: 1150 + L * 110, seed: 80 + L, hMin: 120 + L * 80, hMax: 480 + L * 140, wMin: 50 + L * 20, wMax: 120 + L * 40, gap: 8,
-    col: ['#141830', '#101426', '#0a0e1c'][L], win: `rgba(255,214,150,${(0.5 + L * 0.1) * off(L * 0.6)})`, winP: 0.45, ws: 6 + L * 2 });
-  ctx.fillStyle = '#0e0e16'; ctx.fillRect(0, 1480, W, H);
-  for (let lane = 0; lane < 3; lane++) for (let i = 0; i < 9; i++) { const x = 40 + i * 120 + lane * 40, y = 1560 + lane * 110, s = 0.7 + lane * 0.2;
-    ctx.fillStyle = '#05050a'; roundRect(ctx, x - 50 * s, y - 34 * s, 100 * s, 34 * s, 8 * s); ctx.fill();
-    glow(ctx, x + 50 * s, y - 16 * s, 40 * s, '255,240,200', 0.4); }
-  for (const x of [300, 780]) { ctx.fillStyle = '#05050a'; ctx.fillRect(x, 1180, 14, 300); roundRect(ctx, x - 20, 1180, 54, 130, 10); ctx.fill(); if (u < 1.0) glow(ctx, x + 7, 1290, 30, '80,255,120', 0.8); }
-  const r = rng(9); for (let i = 0; i < 6; i++) { const x = 100 + r() * 880, y = 1600 + r() * 200, a = Math.sin(u * 3 + i) * 0.6; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,255,220,0.12)'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 400 - 40, y - 300); ctx.lineTo(x + Math.cos(a) * 400 + 40, y - 300); ctx.fill(); ctx.restore(); }
+// ================================================================ 7. drone over a truck depot: nobody knows where to go
+function vTrucksI(ctx, u) {
+  ctx.fillStyle = '#9a9aa8'; ctx.fillRect(0, 0, W, H); zoomI(ctx, 1.15 - u * 0.05, 540, 1000);
+  ctx.fillStyle = '#c8c0b0'; ctx.fillRect(0, 300, W, 260); ctx.fillStyle = '#8a8a98'; for (let i = 0; i < 9; i++) ctx.fillRect(40 + i * 115, 560, 80, 40);
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const x = 70 + c * 140, y = 720 + r * 230; ctx.fillStyle = '#e8e8f0'; ctx.fillRect(x, y, 90, 190); ctx.fillStyle = COLS[(r * 7 + c) % COLS.length]; ctx.fillRect(x, y - 50, 90, 50); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['Many grids, water pumps', 'and traffic systems run', 'on networks'], 230, 0.15, { size: 72, out: 2.3 });
-  say(ctx, u, ['Cities flicker out.', 'Gridlock.'], 230, 2.4, { size: 88, out: OUT('blackout') });
+  scrim(ctx, 560, 0.5);
+  say(ctx, u, ['Trucks sit idle.', 'Every order and route', 'lived online'], 200, 0.1, { size: 84, out: OUT('trucks') });
 }
 
-// ================================================================ 8. geopolitics: markets frozen, governments half-blind
-function vGeo(ctx, u) {
+// ================================================================ 8. supermarket time-lapse: shelves stripped
+function vShelvesI(ctx, u) {
+  const k = easeInOut(prog(u, 0, 3)); bgSky(ctx, ['#f0f4f8', '#e8ecf4', '#dce4f0']); zoomI(ctx, 1 + u * 0.05, 540, 1100);
+  ctx.fillStyle = '#d8dce8'; ctx.fillRect(0, 1450, W, H);
+  for (let s = 0; s < 2; s++) { const x0 = s ? 600 : 40; ctx.fillStyle = '#b8c0d0'; ctx.fillRect(x0, 500, 440, 950);
+    const r = rng(10 + s); for (let row = 0; row < 6; row++) { ctx.fillStyle = '#8a92a8'; ctx.fillRect(x0, 600 + row * 150, 440, 12); for (let i = 0; i < 9; i++) if (r() > k) { ctx.fillStyle = COLS[(i + row) % COLS.length]; ctx.fillRect(x0 + 10 + i * 47, 530 + row * 150, 38, 70); } } }
+  for (let i = 0; i < 5; i++) { const x = ((i * 260 + u * 400 * (i % 2 ? 1 : -1)) % 1300 + 1300) % 1300 - 100; person2(ctx, x, 1820, 210, { seed: i + 2, t: u, dir: i % 2 ? 1 : -1 }); ctx.strokeStyle = '#8a92a8'; ctx.lineWidth = 6; ctx.strokeRect(x + 30, 1700, 120, 90); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  stampI(ctx, u, 1.6, OUT('shelves'), ['EMPTY IN ~3 DAYS', 'restocking was all digital'], 380, '#ffd25a', 92);
+}
+
+// ================================================================ 9. bird's-eye port: ships anchored, cranes frozen
+function vPortI(ctx, u) {
+  ctx.fillStyle = '#3a7ab0'; ctx.fillRect(0, 0, W, H); zoomI(ctx, 1.12 - u * 0.04, 540, 1000);
+  ctx.fillStyle = '#b8b0a0'; ctx.fillRect(0, 1300, W, H); const r = rng(21);
+  for (let y = 1360; y < H; y += 70) for (let x = 20; x < W; x += 110) { ctx.fillStyle = COLS[Math.floor(r() * COLS.length)]; ctx.fillRect(x, y, 96, 54); }
+  for (let i = 0; i < 4; i++) { ctx.strokeStyle = '#e8c840'; ctx.lineWidth = 14; ctx.strokeRect(120 + i * 250, 1180, 30, 160); }
+  for (let i = 0; i < 6; i++) { const x = 160 + (i % 3) * 320, y = 340 + Math.floor(i / 3) * 420; ctx.save(); ctx.translate(x, y); ctx.rotate(0.2 + i * 0.1); ctx.fillStyle = '#e8e0f0'; ctx.beginPath(); ctx.moveTo(-200, -40); ctx.lineTo(180, -40); ctx.lineTo(220, 0); ctx.lineTo(180, 40); ctx.lineTo(-200, 40); ctx.fill(); for (let c = 0; c < 7; c++) { ctx.fillStyle = COLS[(c + i) % COLS.length]; ctx.fillRect(-180 + c * 50, -30, 44, 60); } ctx.restore(); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scrim(ctx, 560, 0.5);
+  say(ctx, u, ['~80% of world trade', 'moves by ship. Ports', 'grind to a halt'], 200, 0.1, { size: 82, out: OUT('port') });
+}
+
+// ================================================================ 10. hospital: back to paper
+function vHospitalI(ctx, u) {
+  bgSky(ctx, ['#e8f4f8', '#d8eaf0', '#c8e0e8']); zoomI(ctx, 1 + u * 0.06, 540, 1100);
+  ctx.fillStyle = '#b8d8e0'; ctx.fillRect(0, 1350, W, H);
+  for (let i = 0; i < 3; i++) { const x = 100 + i * 320; ctx.fillStyle = '#2a3058'; roundRect(ctx, x, 500, 240, 170, 14); ctx.fill(); ctx.font = `900 28px ${FONT}`; ctx.fillStyle = '#ff9a7a'; ctx.textAlign = 'center'; ctx.fillText('NO RECORDS', x + 120, 595); }
+  ctx.fillStyle = '#ffffff'; roundRect(ctx, 180, 1050, 720, 280, 30); ctx.fill(); ctx.fillStyle = '#8ab8d8'; ctx.fillRect(180, 1050, 720, 40);
+  const r = rng(31); for (let i = 0; i < 14; i++) { const ph = (u * 0.8 + r()) % 1; ctx.save(); ctx.translate(200 + r() * 700, 700 + ph * 600); ctx.rotate(ph * 3 + i); ctx.fillStyle = '#f8f8f0'; ctx.fillRect(-40, -55, 80, 110); ctx.fillStyle = '#c8c8d8'; for (let l = 0; l < 5; l++) ctx.fillRect(-30, -40 + l * 18, 60, 5); ctx.restore(); }
+  for (let i = 0; i < 3; i++) person2(ctx, 220 + i * 320, 1820, 230, { seed: i + 6, t: u });
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scrim(ctx, 400, 0.55);
+  say(ctx, u, ['Hospitals go back', 'to paper'], 200, 0.1, { size: 88, out: OUT('hospital') });
+}
+
+// ================================================================ 11. night aerial: grid trips, transformers blow
+function vGridI(ctx, u) {
+  const [sx, sy] = shakeOffset(u, 0.4, 3, 18); bgSky(ctx, ['#0e1236', '#161a44', '#1e2252']); ctx.translate(sx, sy); zoomI(ctx, 1 + u * 0.05, 540, 1100);
+  const r = rng(41), k = easeInOut(prog(u, 0.3, 3.4));
+  for (let i = 0; i < 3200; i++) { const x = r() * W, y = 300 + r() * (H - 300), n = 0.5 + 0.5 * Math.sin(x * 0.005 + 0.8) * Math.cos(y * 0.004 - 0.5) + (r() - 0.5) * 0.15; if (n < k * 1.05) continue; ctx.fillStyle = i % 3 ? 'rgba(255,224,150,0.9)' : 'rgba(180,220,255,0.85)'; ctx.fillRect(x, y, 7, 7); }
+  for (const [t0, x, y] of [[0.4, 300, 900], [1.4, 760, 1300], [2.4, 420, 1600]]) { const d = u - t0; if (d > 0) { glow(ctx, x, y, 80 + d * 220, '170,220,255', 0.9 * R2(1.5 - d)); glow(ctx, x, y, 40 + d * 120, '255,255,255', 0.9 * R2(1 - d)); } }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scrim(ctx, 560, 0.5);
+  say(ctx, u, ['Grids lean on the', 'internet too. Blackouts', 'could cascade'], 200, 0.1, { size: 82, out: OUT('grid') });
+}
+
+// ================================================================ 12. street at night: fires in the dark, crowds
+function vStreetI(ctx, u) {
+  const [sx, sy] = shakeOffset(u, 1.2, 1.2, 14); bgSky(ctx, ['#1a1a44', '#2a2250', '#3a2a5a']); ctx.translate(sx, sy); zoomI(ctx, 1 + u * 0.05, 540, 1300);
+  cityLayer(ctx, u, { base: 1400, seed: 51, hMin: 300, hMax: 800, wMin: 90, wMax: 160, gap: 8, col: '#2a2a58', win: 'rgba(255,200,140,0.15)', winP: 0.2, ws: 7 });
+  ctx.fillStyle = '#26264e'; ctx.fillRect(-60, 1400, W + 120, H);
+  for (const [x, y] of [[200, 1520], [820, 1480], [520, 1640]]) { glow(ctx, x, y - 60, 220, '255,170,80', 0.75 + 0.1 * Math.sin(u * 3 + x)); for (let i = 0; i < 7; i++) puff(ctx, x + Math.sin(i + u) * 20, y - 80 - i * 70, 30 + i * 14, mixHex('#ffb060', '#5a4a6a', i / 6), 0.8); ctx.fillStyle = '#4a4a6a'; ctx.fillRect(x - 40, y - 60, 80, 70); }
+  massCrowd(ctx, u, { n: 700, yFar: 1420, yNear: 1950, sFar: 14, sNear: 120, seed: 14, col: '#141432', panic: 0.6, flow: 60 });
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scrim(ctx, 560, 0.5);
+  say(ctx, u, ['Dark cities, empty', 'shelves. Panic and', 'looting could spread'], 200, 0.1, { size: 82, out: OUT('street') });
+}
+
+// ================================================================ 13. toll over a water plant
+function vTollI(ctx, u) {
+  bgSky(ctx, ['#5a6aa0', '#9aa0c0', '#d8d0d8']); zoomI(ctx, 1.06 - u * 0.02, 540, 1200);
+  ctx.fillStyle = '#8a9aa8'; ctx.fillRect(0, 1200, W, H);
+  for (let i = 0; i < 4; i++) { const x = 150 + i * 260; ctx.fillStyle = '#6a8ab8'; ctx.beginPath(); ctx.ellipse(x, 1400, 110, 40, 0, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#c8ccd8'; ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(x, 1400, 110, 40, 0, 0, 6.283); ctx.stroke(); }
+  ctx.fillStyle = '#b8bcc8'; ctx.fillRect(380, 900, 320, 300); ctx.font = `900 30px ${FONT}`; ctx.fillStyle = '#ff9a7a'; ctx.textAlign = 'center'; ctx.fillText('CHLORINE: 0 DAYS', 540, 1060);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  stampI(ctx, u, 1.0, OUT('toll'), ['MILLIONS', 'could die as food, water', 'and medicine stall'], 440, '#ff9a7a', 120);
+}
+
+// ================================================================ 14. final: Earth at night, half dark, one radio tower still blinking
+function vFinalI(ctx, u) {
+  space(ctx, u); const k = easeInOut(prog(u, 0, 4.5)); zoomI(ctx, 1.15 - 0.12 * k, 540, 1200);
+  globe(ctx, 540, 1350, 720, { lon0: -30 + u * 3, lat0: 25, t: u, ink: false, clouds: 0.25, lights: true, sun: [0.9, -0.2, -0.4] });
+  ctx.save(); ctx.beginPath(); ctx.arc(540, 1350, 720, 0, 6.283); ctx.clip(); ctx.fillStyle = 'rgba(14,18,54,0.55)'; ctx.fillRect(0, 600, W, H); ctx.restore();
+  ctx.strokeStyle = '#c8ccd8'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(540, 620); ctx.lineTo(500, 760); ctx.moveTo(540, 620); ctx.lineTo(580, 760); ctx.stroke(); glow(ctx, 540, 610, 50 + 10 * Math.sin(u * 3), '255,180,120', 0.9);
+  for (let i = 0; i < 3; i++) { const rr = ((u * 120 + i * 90) % 270); ctx.strokeStyle = `rgba(255,200,150,${0.5 * (1 - rr / 270)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(540, 610, rr, -2.5, -0.64); ctx.stroke(); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  say(ctx, u, ['A world thrown back to', 'before the web, with', '3 billion more people'], 200, 0.1, { size: 80, out: OUT('final') });
+}
+function vEndI(ctx, u) {
   space(ctx, u);
-  const R = 500, cx = W / 2, cy = 1150, v = gView(10 + u * 6, 25);
-  globe(ctx, cx, cy, R, { lon0: 10 + u * 6, lat0: 25, t: u, ink: false, sun: [0.1, -0.1, -0.99] });
-  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.clip();
-  CITIES.forEach(([name, lon, lat, pop], i) => { const [x, y, z] = v(lon, lat); if (z < 0.05) return; const sx = cx + x * R, sy = cy + y * R, dim = R2((u - 0.6 - (i % 9) * 0.12) / 0.6);
-    glow(ctx, sx, sy, 30 + Math.sqrt(pop) * 4, '255,220,150', 0.6 * (1 - dim * 0.8)); });
-  for (let i = 0; i < 3; i++) { const sa = u * 2 + i * 2.1, sx = cx + Math.cos(i * 2.4) * R * 0.5, sy = cy + Math.sin(i * 2.4) * R * 0.4;
-    ctx.strokeStyle = 'rgba(120,255,160,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, 90, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(sa) * 90, sy + Math.sin(sa) * 90); ctx.stroke(); }
+  globe(ctx, W / 2, 1420, 260, { lon0: u * 4, lat0: 15, t: u, ink: false });
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  say(ctx, u, ['WHAT IF,'], 720, 0.1, { size: 150, x: W / 2, align: 'center' });
+  say(ctx, u, ['THOUGH?'], 880, 0.25, { size: 150, x: W / 2, align: 'center', color: C.yellow });
+  say(ctx, u, ['Follow for more'], 1000, 0.6, { size: 50, weight: 800, x: W / 2, align: 'center' });
+}
+
+// ================================================================ tsunami toolkit
+let _OC = null;
+function ocx() { if (!_OC) { _OC = document.createElement('canvas'); _OC.width = W; _OC.height = H; } const g = _OC.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.clearRect(0, 0, W, H); return g; }
+function gProj(v, cx, cy, R) { return ([lo, la]) => { let [x, y, z] = v(lo, la); if (z < 0) { const m = Math.hypot(x, y) || 1; x /= m; y /= m; } return [cx + x * R, cy + y * R]; }; }
+function discsGlobe(g, P, srcs, d) { g.beginPath(); for (const s of srcs) { for (let b = 0; b <= 6.3; b += 0.06) { const p = P(dest(s[0], s[1], b, d)); b ? g.lineTo(...p) : g.moveTo(...p); } g.closePath(); } }
+function landGlobe(g, P, v) { g.beginPath(); for (const poly of LAND) { let hid = 0; for (const [lo, la] of poly) if (v(lo, la)[2] < 0) hid++; if (hid > poly.length * 0.3 || poly.some(([lo, la]) => la < -60)) continue;
+  poly.forEach((p, i) => i ? g.lineTo(...P(p)) : g.moveTo(...P(p))); g.closePath(); } }
+// whole-ocean tsunami from orbit: passed water tinted, a bright front band, land masked out
+function tsunamiGlobe(ctx, v, cx, cy, R, srcs, dRad, band = 0.035) {
+  if (dRad <= 0) return; const P = gProj(v, cx, cy, R);
+  let g = ocx(); g.fillStyle = '#bfe8ff'; discsGlobe(g, P, srcs, dRad); g.fill('nonzero');
+  g.globalCompositeOperation = 'destination-out'; landGlobe(g, P, v); g.fill('nonzero'); g.beginPath(); g.rect(0, 0, W, H); g.arc(cx, cy, R, 2 * Math.PI, 0, true); g.fill();
+  ctx.save(); ctx.globalAlpha = 0.22; ctx.drawImage(_OC, 0, 0); ctx.restore();
+  g = ocx(); g.fillStyle = '#ffffff'; discsGlobe(g, P, srcs, dRad); g.fill('nonzero');
+  g.globalCompositeOperation = 'destination-out'; discsGlobe(g, P, srcs, Math.max(0, dRad - band)); g.fill('nonzero'); landGlobe(g, P, v); g.fill('nonzero'); g.beginPath(); g.rect(0, 0, W, H); g.arc(cx, cy, R, 2 * Math.PI, 0, true); g.fill();
+  ctx.save(); ctx.filter = 'blur(14px)'; ctx.globalAlpha = 0.9; ctx.drawImage(_OC, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.drawImage(_OC, 0, 0); ctx.restore();
+}
+
+// ================================================================ action kit
+const tm = (u, a, b, f) => (u < a ? u : u < b ? a + (u - a) * f : a + (b - a) * f + (u - b));   // slow-motion time remap
+function puff(ctx, x, y, r, col, a = 1) { if (r <= 0) return; const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, mixHex(col, '#ffffff', 0.25)); g.addColorStop(1, col);
+  ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+function dustBlast(ctx, x, y, dt, seed, o = {}) {   // a rolling dust cloud that grows toward the camera
+  const { n = 40, spread = 700, col = '#b8a090', up = 300, life = 3 } = o; if (dt <= 0) return; const r = rng(seed);
+  for (let i = 0; i < n; i++) { const a = -Math.PI * r(), sp = 0.3 + r() * 0.7, k = 1 - Math.exp(-dt * 2.2), px = x + Math.cos(a) * spread * sp * k * 1.3, py = y + Math.sin(a) * up * sp * k;
+    puff(ctx, px, py, (40 + r() * 70) * (0.5 + k * 1.6), mixHex(col, '#6a5a50', r() * 0.5), 0.9 * R2(1 - dt / life)); } }
+function debrisAtCam(ctx, x, y, dt, seed, n = 40, col = '#3a3030') {   // chunks that fly outward and swell as if toward the lens
+  if (dt <= 0) return; const r = rng(seed); ctx.fillStyle = col;
+  for (let i = 0; i < n; i++) { const a = r() * 6.283, sp = 300 + r() * 900, d = sp * dt, sc = 1 + dt * (1 + r() * 3), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * 0.7 + 400 * dt * dt, s = (6 + r() * 12) * sc;
+    if (px < -100 || px > W + 100 || py > H + 100) continue; ctx.save(); ctx.translate(px, py); ctx.rotate(dt * (4 + r() * 8) + i); ctx.fillRect(-s / 2, -s / 3, s, s * 0.66); ctx.restore(); } }
+function carSide(ctx, x, y, s, col, rot = 0, dir = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * dir, s);
+  ctx.fillStyle = col; roundRect(ctx, -80, -46, 160, 34, 12); ctx.fill(); roundRect(ctx, -46, -74, 86, 34, 14); ctx.fill();
+  ctx.fillStyle = '#bfe8ff'; roundRect(ctx, -38, -68, 34, 24, 6); ctx.fill(); roundRect(ctx, 2, -68, 30, 24, 6); ctx.fill();
+  ctx.fillStyle = '#16161e'; ctx.beginPath(); ctx.arc(-46, -10, 15, 0, 6.283); ctx.arc(48, -10, 15, 0, 6.283); ctx.fill();
+  ctx.fillStyle = '#ffe9a0'; ctx.fillRect(74, -40, 8, 8); ctx.fillStyle = '#ff3a3a'; ctx.fillRect(-82, -40, 6, 8); ctx.restore(); }
+function carRear(ctx, x, y, s, col, toward = false) { const w = 150 * s, h = 80 * s; ctx.fillStyle = col; roundRect(ctx, x - w / 2, y - h, w, h, 14 * s); ctx.fill();
+  ctx.fillStyle = 'rgba(20,24,40,0.6)'; roundRect(ctx, x - w * 0.36, y - h * 0.95, w * 0.72, h * 0.4, 8 * s); ctx.fill();
+  ctx.fillStyle = toward ? '#fff6d0' : '#ff2a2a'; ctx.fillRect(x - w * 0.46, y - h * 0.45, w * 0.16, h * 0.14); ctx.fillRect(x + w * 0.3, y - h * 0.45, w * 0.16, h * 0.14);
+  if (s > 0.12) glow(ctx, x, y - h * 0.4, w * 0.8, toward ? '255,240,200' : '255,60,40', 0.25); }
+function palm(ctx, x, base, h, sway = 0) { ctx.strokeStyle = '#2a1a24'; ctx.lineWidth = h * 0.035; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, base); ctx.quadraticCurveTo(x + h * 0.08, base - h * 0.5, x + sway, base - h); ctx.stroke();
+  ctx.lineWidth = h * 0.025; for (let i = 0; i < 7; i++) { const a = -Math.PI + i * Math.PI / 6 + sway * 0.002; ctx.beginPath(); ctx.moveTo(x + sway, base - h); ctx.quadraticCurveTo(x + sway + Math.cos(a) * h * 0.2, base - h - h * 0.12, x + sway + Math.cos(a) * h * 0.32, base - h + Math.abs(Math.sin(a)) * h * 0.05 + h * 0.08); ctx.stroke(); } }
+const CARCOL = ['#e63946', '#3a86ff', '#ffbe0b', '#f1f1f1', '#2ec4b6', '#8338ec', '#fb5607', '#16161e'];
+
+// ================================================================ 1. hook: LA at golden hour
+function vWave(ctx, u) {
+  const vy = 860, [sx, sy] = shakeOffset(u, 0.4, 4, 18);
+  bgSky(ctx, ['#3a4a8a', '#d07a6a', '#ffb07a']); ctx.translate(sx, sy);
+  cityLayer(ctx, u, { base: vy + 6, seed: 5, hMin: 60, hMax: 300, wMin: 30, wMax: 80, gap: 5, col: '#6a3a5a', win: 'rgba(255,220,160,0.5)', winP: 0.3, ws: 4 });
+  const zc = lerp(16, -3, easeIn2(prog(u, 0.2, 3.6))), disp = z => { const d = (z - zc) / 2.6; return Math.exp(-d * d) * Math.cos((z - zc) * 1.3) * 300; };
+  const Zs = []; for (let z = 1; z < 45; z *= 1.04) Zs.push(z);
+  const edge = (z, side) => { const s = 1 / z; return [W / 2 + side * 560 * s, vy + 900 * s - disp(z) * Math.min(1, s * 4)]; };
+  ctx.fillStyle = '#4a3a4a'; ctx.beginPath(); Zs.forEach((z, i) => { const [x, y] = edge(z, -1); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); [...Zs].reverse().forEach(z => ctx.lineTo(...edge(z, 1))); ctx.fill();
+  ctx.strokeStyle = '#ffd25a'; ctx.lineWidth = 6; ctx.beginPath(); Zs.forEach((z, i) => { const s = 1 / z, y = vy + 900 * s - disp(z) * Math.min(1, s * 4); i ? ctx.lineTo(W / 2, y) : ctx.moveTo(W / 2, y); }); ctx.stroke();
+  const cars = []; for (let lane = -2; lane <= 2; lane++) { if (lane === 0) continue; for (let z = 1.25; z < 18; z *= 1.32) cars.push([lane, z * (1 + ((lane * 13 + Math.floor(z * 9)) % 5) * 0.04)]); }
+  cars.sort((a, b) => b[1] - a[1]);
+  for (const [lane, z] of cars) { const s = 1 / z, x = W / 2 + (lane - Math.sign(lane) * 0.5) * 230 * s, y = vy + 900 * s - disp(z) * Math.min(1, s * 4) - Math.abs(disp(z)) * s * 0.4;
+    carRear(ctx, x, y, s * 1.6, CARCOL[(lane + 3 + Math.floor(z * 3)) % 8], lane < 0); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  bigNum(ctx, u, 'M10', 330, 0.2, { size: 190, color: '#ffd25a', out: 1.9 });
+  say(ctx, u, ['The ground rolls', 'like an ocean wave'], 230, 2.0, { size: 88, out: OUT('wave') });
+}
+
+function vOverpass(ctx, u) {
+  const brk = 1.2, vt = tm(u, brk, 4.6, 0.35), fdt = Math.max(0, vt - brk), drop = Math.min(700, 0.5 * 2400 * fdt * fdt), landed = drop >= 700;
+  const landAt = brk + Math.sqrt(700 * 2 / 2400) / 0.35, ldt = u - landAt;
+  const [sx, sy] = shakeOffset(u, 0, 5.4, 10 + (ldt > 0 ? 30 * Math.exp(-ldt * 2) : 0));
+  bgSky(ctx, ['#1e3a5a', '#2a7a8a', '#ffa06a']); ctx.translate(sx, sy);
+  glow(ctx, 820, 900, 380, '255,190,120', 0.6);
+  cityLayer(ctx, u, { base: 1300, seed: 7, hMin: 120, hMax: 520, wMin: 50, wMax: 120, gap: 8, col: '#1e3048', win: 'rgba(255,220,160,0.5)', winP: 0.35, ws: 6 });
+  ctx.fillStyle = '#3a3440'; ctx.fillRect(0, 1700, W, H);
+  // columns
+  ctx.fillStyle = '#8a8690'; for (const x of [60, 300, 760, 1000]) ctx.fillRect(x - 28, 1060, 56, 640);
+  const deck = (x0, x1, y, rot = 0, px = x0) => { ctx.save(); ctx.translate(px, y); ctx.rotate(rot); ctx.translate(-px, -y); ctx.fillStyle = '#b0acb6'; ctx.fillRect(x0, y, x1 - x0, 70); ctx.fillStyle = '#7a7680'; ctx.fillRect(x0, y + 54, x1 - x0, 16);
+    ctx.fillStyle = '#d0ccd6'; ctx.fillRect(x0, y - 18, x1 - x0, 18); ctx.restore(); };
+  deck(-60, 300, 1000); deck(760, 1140, 1000);
+  const rot = landed ? 0.12 : fdt * 0.08;
+  ctx.save(); ctx.translate(530, 1000 + drop); ctx.rotate(rot); ctx.translate(-530, -1000); deck(300, 760, 1000);
+  [[380, '#e63946'], [560, '#3a86ff'], [700, '#ffbe0b']].forEach(([x, c], i) => { const slide = landed ? Math.min(80, (u - landAt) * 120) * (i % 2 ? 1 : -1) : 0, flip = !landed ? fdt * (i - 1) * 0.6 : (i - 1) * 0.5;
+    carSide(ctx, x + slide, 982 - (landed ? 0 : fdt * 60 * (i % 2)), 0.9, c, flip); });
   ctx.restore();
-  // frozen ticker
-  ctx.fillStyle = 'rgba(10,14,24,0.95)'; ctx.fillRect(0, 1700, W, 90); ctx.font = `800 40px ${MONO}`; ctx.textAlign = 'left';
-  const x0 = W - Math.min(u, 1.2) * 600; ['DOW', 'NIKKEI', 'FTSE', 'DAX'].forEach((t2, i) => { ctx.fillStyle = u < 1.2 ? '#7dffb0' : '#9aa0b0'; ctx.fillText(u < 1.2 ? `${t2} ▲` : `${t2} --`, x0 + i * 300, 1758); });
-  if (u > 1.2) { ctx.fillStyle = '#e63946'; ctx.font = `900 44px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('MARKETS CLOSED', W / 2, 1680); }
+  // cars that stop at the brink
+  carSide(ctx, lerp(-100, 210, easeOut(R2(u / 1.4))), 982, 0.9, '#2ec4b6', u > brk ? Math.sin(u * 8) * 0.05 + 0.08 : 0);
+  carSide(ctx, lerp(W + 100, 870, easeOut(R2(u / 1.4))), 982, 0.9, '#f1f1f1', 0, -1);
+  if (u > brk && !landed) { const r = rng(2); ctx.fillStyle = '#9a96a0'; for (let i = 0; i < 16; i++) { const x = 300 + r() * 460, y = 1070 + drop * (0.6 + r() * 0.6); ctx.fillRect(x, y, 20 + r() * 30, 14 + r() * 20); } }
+  if (ldt > 0) { dustBlast(ctx, 530, 1700, ldt * 0.6, 5, { n: 46, spread: 900, up: 700, col: '#c8b0a0', life: 3 }); debrisAtCam(ctx, 530, 1600, ldt * 0.6, 9, 50, '#5a5058'); }
+  flash(ctx, u, landAt, 0.3);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['$110 trillion in markets,', 'frozen'], 230, 0.15, { size: 80, out: 2.4 });
-  say(ctx, u, ['Governments go half-blind.', 'Some suspect an attack.'], 230, 2.5, { size: 70, out: OUT('geo') });
+  scrim(ctx, 560, 0.55);
+  say(ctx, u, ['Every freeway', 'bridge is tested.', 'Many fall'], 230, 0.15, { size: 84, out: OUT('overpass') });
 }
 
-// ================================================================ 9. global trade stalls at the ports
-function vPorts(ctx, u) {
-  bgSky(ctx, ['#2a6a9a', '#3a86c8', '#5aa6e0']);
-  ctx.fillStyle = '#9a9286'; ctx.fillRect(0, 0, W, 520); ctx.fillStyle = '#7a7268'; ctx.fillRect(0, 480, W, 50);
-  for (let i = 0; i < 4; i++) { ctx.strokeStyle = '#e6c84a'; ctx.lineWidth = 12; const x = 160 + i * 250; ctx.beginPath(); ctx.moveTo(x - 50, 500); ctx.lineTo(x - 40, 260); ctx.moveTo(x + 50, 500); ctx.lineTo(x + 40, 260); ctx.moveTo(x - 140, 260); ctx.lineTo(x + 120, 260); ctx.stroke(); }
-  const r = rng(13), CC = ['#e63946', '#3a86ff', '#ffbe0b', '#2ec4b6', '#8338ec'];
-  for (let i = 0; i < 26; i++) { const x = 80 + r() * 920, y = 640 + r() * 1150, a = -0.3 + r() * 0.6, bob = Math.sin(u * 1.5 + i) * 3;
-    ctx.save(); ctx.translate(x, y + bob); ctx.rotate(a); ctx.fillStyle = '#1e2a4a'; ctx.beginPath(); ctx.moveTo(-26, -90); ctx.lineTo(26, -90); ctx.lineTo(26, 80); ctx.lineTo(0, 100); ctx.lineTo(-26, 80); ctx.fill();
-    for (let k = 0; k < 6; k++) { ctx.fillStyle = CC[(k + i) % 5]; ctx.fillRect(-20, -80 + k * 24, 40, 20); } ctx.fillStyle = '#f1f1f1'; ctx.fillRect(-18, 60, 36, 20); ctx.restore(); }
+function vCrack(ctx, u) {
+  const vy = 980, p = easeIn2(prog(u, 0.3, 1.5)), shear = easeOut(R2((u - 1.5) / 0.25)) * 240, [sx, sy] = shakeOffset(u, 0.3, 4, 16 + (u > 1.5 ? 20 : 0));
+  bgSky(ctx, ['#3a5a9a', '#e8a06a', '#ffd6a0']); ctx.translate(sx, sy);
+  mountainsS(ctx, vy, 3, '#8a6a7a', 160);
+  const crackX = y => W / 2 + 40 + (y - vy) * 0.18 + Math.sin(y * 0.03) * 14;
+  const world = () => { ctx.fillStyle = '#d0a070'; ctx.fillRect(-300, vy, W + 600, H); ctx.fillStyle = '#4a4048'; ctx.beginPath(); ctx.moveTo(W / 2 - 30, vy); ctx.lineTo(W / 2 + 30, vy); ctx.lineTo(W + 500, H); ctx.lineTo(-500, H); ctx.fill();
+    ctx.strokeStyle = '#ffd25a'; ctx.lineWidth = 10; ctx.setLineDash([60, 50]); ctx.beginPath(); ctx.moveTo(W / 2, vy); ctx.lineTo(W / 2, H); ctx.stroke(); ctx.setLineDash([]);
+    const r = rng(4); for (let i = 0; i < 14; i++) { const y = vy + 30 + r() * 900, x = r() < 0.5 ? r() * 200 : W - r() * 200; ctx.fillStyle = '#7a8a4a'; ctx.beginPath(); ctx.arc(x, y, 14 + (y - vy) * 0.05, 0, 6.283); ctx.fill(); } };
+  const half = (right, off) => { ctx.save(); ctx.beginPath(); ctx.moveTo(crackX(vy), vy); for (let y = vy; y <= H; y += 30) ctx.lineTo(crackX(y), y);
+    ctx.lineTo(right ? W + 600 : -600, H); ctx.lineTo(right ? W + 600 : -600, vy); ctx.closePath(); ctx.clip(); ctx.translate(off, 0); world(); ctx.restore(); };
+  half(false, 0); half(true, shear);
+  const yEnd = lerp(vy, H, p); ctx.strokeStyle = '#1a1014'; ctx.lineWidth = 14 + (u > 1.5 ? 30 : 0); ctx.beginPath(); ctx.moveTo(crackX(vy), vy); for (let y = vy; y <= yEnd; y += 30) ctx.lineTo(crackX(y) + shear * 0.5, y); ctx.stroke();
+  if (u > 0.3 && u < 1.6) { const tip = [crackX(yEnd), yEnd]; dustBlast(ctx, tip[0], tip[1], 0.4, Math.floor(u * 10), { n: 10, spread: 200, up: 160, col: '#c8a080', life: 1 }); }
+  if (u > 1.5) { for (let k = 0; k < 6; k++) { const y = vy + 100 + k * 150; dustBlast(ctx, crackX(y) + shear * 0.5, y, (u - 1.5) * 0.7, k + 20, { n: 8, spread: 300, up: 260, col: '#c8a080', life: 2.5 }); } debrisAtCam(ctx, crackX(1700), 1700, (u - 1.5) * 0.6, 4, 30, '#5a4038'); }
+  // a car skids to a stop at the edge
+  const k = easeOut(R2((u - 0.6) / 1.6)), cy = lerp(1050, 1560, k), cs = lerp(0.3, 1.5, k);
+  ctx.save(); ctx.translate(W / 2 - 140 * cs * 0.6, cy); ctx.rotate(k > 0.7 ? (k - 0.7) * 1.2 : 0); carRear(ctx, 0, 0, cs, '#e63946', true); ctx.restore();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 620, 0.55);
-  say(ctx, u, ['Ships carry ~80% of', 'world trade. Their', 'paperwork is digital.'], 230, 0.15, { size: 72, out: 2.4 });
-  say(ctx, u, ['Ports grind', 'to a halt'], 230, 2.5, { size: 96, out: OUT('ports') });
+  scrim(ctx, 560, 0.55);
+  say(ctx, u, ['The ground rips open', 'and lurches sideways'], 230, 0.15, { size: 84, out: OUT('crack') });
 }
 
-// ================================================================ 10. the toll, and the planet
-function vPlanet(ctx, u) {
-  const clear = easeInOut(prog(u, 2.2, 4.6));
-  bgSky(ctx, [mixHex('#8a8070', '#2a6ad0', clear), mixHex('#a89a86', '#7ab8f0', clear), mixHex('#c8b89c', '#d8eeff', clear)]);
-  cityLayer(ctx, u, { base: 1400, seed: 91, hMin: 200, hMax: 700, wMin: 70, wMax: 160, gap: 12, col: mixHex('#6a625a', '#3a4a6a', clear), win: 'rgba(40,40,50,0.4)', winP: 0.3, ws: 8 });
-  ctx.fillStyle = 'rgba(170,150,120,' + (0.45 * (1 - clear)) + ')'; ctx.fillRect(0, 600, W, 900);
-  ctx.fillStyle = mixHex('#5a5248', '#3a5a3a', clear); ctx.fillRect(0, 1400, W, H);
-  if (clear > 0.3) { const r = rng(4); for (let i = 0; i < 8; i++) { const x = r() * W, y = 1460 + r() * 60; ctx.strokeStyle = '#2a4a2a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.sin(u + i) * 6, y - 60 * clear); ctx.stroke(); } }
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 600, 0.6);
-  say(ctx, u, ['Hospitals, food and water', 'falter: millions could', 'die (est.)'], 230, 0.15, { size: 70, out: 2.2 });
-  say(ctx, u, ['The one upside: emissions', 'plunge. The skies clear.'], 230, 2.3, { size: 70, out: OUT('planet') });
+function mountainsS(ctx, base, seed, col, amp) { const r = rng(seed); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-50, base); let x = -50; while (x < W + 50) { const w = 140 + r() * 160; ctx.lineTo(x + w / 2, base - amp * (0.4 + r() * 0.6)); x += w; ctx.lineTo(x, base - r() * amp * 0.2); } ctx.lineTo(W + 50, base); ctx.fill(); }
+
+function crane(ctx, x, base, s, rot, col) { ctx.save(); ctx.translate(x, base); ctx.rotate(rot); ctx.scale(s, s); ctx.strokeStyle = col; ctx.lineWidth = 22; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-90, 0); ctx.lineTo(-70, -520); ctx.moveTo(90, 0); ctx.lineTo(70, -520); ctx.moveTo(-80, -260); ctx.lineTo(80, -260); ctx.moveTo(-90, 0); ctx.lineTo(70, -520); ctx.stroke();
+  ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(-420, -520); ctx.lineTo(260, -520); ctx.stroke(); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, -700); ctx.lineTo(-420, -520); ctx.moveTo(0, -700); ctx.lineTo(260, -520); ctx.moveTo(0, -700); ctx.lineTo(0, -520); ctx.stroke(); ctx.restore(); }
+
+function sea(ctx, u, hy, cols, swell = null, seed = 1) {
+  const g = ctx.createLinearGradient(0, hy, 0, H); g.addColorStop(0, cols[0]); g.addColorStop(1, cols[1]); ctx.fillStyle = g; ctx.fillRect(0, hy, W, H - hy);
+  const r = rng(seed);
+  for (let j = 0; j < 40; j++) { const q = (j + 1) / 40, y0 = hy + (H - hy) * q * q, n = 6 + Math.floor(q * 8);
+    for (let i = 0; i < n; i++) { const x = ((r() * W + u * 30 * (0.5 + q)) % (W + 100)) - 50, lift = swell ? swell(x / W, q) : 0, w = 20 + q * 120;
+      ctx.strokeStyle = `rgba(255,255,255,${0.12 + q * 0.25})`; ctx.lineWidth = 1 + q * 4; ctx.beginPath(); ctx.moveTo(x - w, y0 - lift); ctx.quadraticCurveTo(x, y0 - lift - 3 - q * 8, x + w, y0 - lift); ctx.stroke(); } }
+}
+// a breaking wave wall seen side-on; front edge at x moving left, height h, base y
+
+function waveWall(ctx, u, x, base, h, seed = 3, col = '#1f7fb0') {
+  if (h <= 0) return;
+  const g = ctx.createLinearGradient(0, base - h, 0, base); g.addColorStop(0, '#7fd4f0'); g.addColorStop(0.35, col); g.addColorStop(1, '#0f4f7a');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x + h * 0.9, base); ctx.lineTo(x, base);
+  ctx.quadraticCurveTo(x - h * 0.05, base - h * 0.6, x + h * 0.05, base - h * 0.95); ctx.quadraticCurveTo(x - h * 0.25, base - h * 1.05, x - h * 0.32, base - h * 0.82);
+  ctx.quadraticCurveTo(x - h * 0.05, base - h * 1.25, x + h * 0.6, base - h * 1.05); ctx.lineTo(W + 600, base - h * 0.95); ctx.lineTo(W + 600, base); ctx.fill();
+  const r = rng(seed); for (let i = 0; i < 26; i++) { const a = r() * 3.1, rr = h * (0.08 + r() * 0.12);
+    puff(ctx, x - h * 0.2 + Math.cos(a) * h * 0.35 + Math.sin(u * 3 + i) * 8, base - h * 0.95 - Math.sin(a) * h * 0.2, rr, '#e8f6fc', 0.85); }
+  for (let i = 0; i < 40; i++) { const px = x - r() * h * 0.6, py = base - h * (1 + r() * 0.4) - ((u * 200 * (0.5 + r())) % (h * 0.5)); puff(ctx, px, py, 4 + r() * 10, '#ffffff', 0.6); }
 }
 
-// ================================================================ 11. the rebuild: radio, paper, local
-function vRebuild(ctx, u) {
-  bgSky(ctx, ['#ffb07a', '#ffd6a0', '#fff0d0']);
-  drift(ctx, u, 0, 5, 1.0, 1.05, W / 2, 1300);
-  ctx.fillStyle = '#c89a6a'; ctx.fillRect(0, 1350, W, H);
-  ctx.strokeStyle = '#4a3a3a'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(W / 2 - 120, 1350); ctx.lineTo(W / 2, 640); ctx.lineTo(W / 2 + 120, 1350); for (let k = 1; k < 6; k++) { const y = 1350 - k * 120, w = 120 - k * 20; ctx.moveTo(W / 2 - w, y); ctx.lineTo(W / 2 + w, y); } ctx.stroke();
-  glow(ctx, W / 2, 640, 40, '255,80,80', 0.9);
-  for (let i = 0; i < 4; i++) { const rr = ((u * 260 + i * 160) % 640); ctx.strokeStyle = `rgba(255,255,255,${0.7 * (1 - rr / 640)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(W / 2, 640, rr, -Math.PI * 0.85, -Math.PI * 0.15); ctx.stroke(); }
-  [[180, 1, 'newspaper'], [380, 4], [720, 2], [900, 6]].forEach(([x, seed]) => person2(ctx, x, 1700, 300, { seed, t: u }));
-  ctx.fillStyle = '#f8f4ea'; ctx.save(); ctx.translate(180, 1500); ctx.rotate(-0.1); ctx.fillRect(-70, -50, 140, 100); ctx.fillStyle = '#1b1b2e'; ctx.fillRect(-60, -40, 120, 14); for (let k = 0; k < 4; k++) ctx.fillRect(-60, -16 + k * 14, 120, 6); ctx.restore();
+function dest(lon, lat, brg, d) { const D = Math.PI / 180, p1 = lat * D, l1 = lon * D;
+  const p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(brg));
+  const l2 = l1 + Math.atan2(Math.sin(brg) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2)); return [l2 / D, p2 / D]; }
+
+function ringOnGlobe(ctx, v, cx, cy, R, ctr, dRad, col, lw) {
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); let pen = false;
+  for (let b = 0; b <= 6.3; b += 0.02) { const [lo, la] = dest(ctr[0], ctr[1], b, dRad), [x, y, z] = v(lo, la);
+    if (z > 0) { pen ? ctx.lineTo(cx + x * R, cy + y * R) : ctx.moveTo(cx + x * R, cy + y * R); pen = true; } else pen = false; }
+  ctx.stroke(); }
+
+function vPort2(ctx, u) {
+  const k = easeInOut(prog(u, 0.3, 3.4)), lvl = lerp(1360, 1020, k), [sx, sy] = shakeOffset(u, 1.2, 2.5, 16);
+  bgSky(ctx, ['#4a8ad8', '#9ac8f0', '#ffe0b8']); ctx.translate(sx, sy);
+  cityLayer(ctx, u, { base: 1000, seed: 50, hMin: 80, hMax: 340, wMin: 40, wMax: 90, gap: 6, col: '#7a8ab0', win: 'rgba(255,240,200,0.4)', winP: 0.3, ws: 4 });
+  ctx.fillStyle = '#9a96a0'; ctx.fillRect(0, 1260, W, H);
+  [[260, 0], [700, 0.25]].forEach(([x, d]) => crane(ctx, x, 1260, 0.9, easeIn2(R2((u - 1.3 - d) / 1.6)) * 1.2, d ? '#e6c84a' : '#ff8a3a'));
+  const CC = ['#3a86ff', '#ffbe0b', '#2ec4b6', '#8338ec', '#fb5607', '#e8e8f0'], r = rng(51);
+  for (let i = 0; i < 24; i++) { const c = i % 8, rw = Math.floor(i / 8), bx = 40 + c * 130, by = 1250 - rw * 60, fl = R2((u - 1.0 - r() * 0.6) / 2);
+    ctx.save(); ctx.translate(bx + fl * (200 + r() * 300), Math.min(by, lvl - 30 - rw * 20 * fl) - fl * r() * 100); ctx.rotate(fl * (r() - 0.5) * 1.6); ctx.fillStyle = CC[(i * 5) % 6]; ctx.fillRect(-60, -28, 120, 56); ctx.fillStyle = 'rgba(0,0,0,0.15)'; for (let q = 0; q < 6; q++) ctx.fillRect(-52 + q * 20, -22, 6, 44); ctx.restore(); }
+  // ship shoved onto the dock
+  ctx.save(); ctx.translate(lerp(-300, 380, k), lvl - 20); ctx.rotate(-0.12 * k); ctx.fillStyle = '#263a6a'; ctx.beginPath(); ctx.moveTo(-380, -50); ctx.lineTo(380, -50); ctx.lineTo(330, 40); ctx.lineTo(-330, 40); ctx.fill(); ctx.fillStyle = '#e8e8f0'; ctx.fillRect(-340, -150, 90, 100); ctx.restore();
+  const g = ctx.createLinearGradient(0, lvl, 0, H); g.addColorStop(0, 'rgba(60,160,210,0.9)'); g.addColorStop(1, 'rgba(20,80,130,0.95)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 20) ctx.lineTo(x, lvl + Math.sin(x * 0.015 + u * 4) * 24); ctx.lineTo(W, H); ctx.fill();
+  for (let x = 0; x <= W; x += 60) puff(ctx, x, lvl + Math.sin(x * 0.015 + u * 4) * 24, 28, '#f0fbff', 0.7);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   scrim(ctx, 600, 0.55);
-  say(ctx, u, ['We rebuild on radio,', 'paper and cash'], 230, 0.15, { size: 84, out: 2.4 });
-  say(ctx, u, ['The world last ran offline', 'in 1990, with 5.3 billion', 'people. Now: 8.2 billion.'], 230, 2.5, { size: 66, out: OUT('rebuild') });
+  say(ctx, u, ['LA & Long Beach ports:', '~1/3 of US imports.', 'Wrecked.'], 230, 0.15, { size: 76, out: OUT('port') });
 }
 
-// ================================================================ 12. final image: the first message, "LO"
-function vLO(ctx, u) {
-  bgSky(ctx, ['#0a0e08', '#101810', '#0a0e08']);
-  ctx.fillStyle = '#c8c0a8'; roundRect(ctx, 140, 560, 800, 680, 60); ctx.fill(); ctx.fillStyle = '#0a1a0a'; roundRect(ctx, 200, 620, 680, 500, 40); ctx.fill();
-  glow(ctx, 540, 870, 380, '90,255,120', 0.15);
-  const txt = 'LOGIN', n = u < 0.6 ? 0 : u < 1.0 ? 1 : 2, crashed = u > 1.8;
-  ctx.font = `700 120px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5aff7a'; ctx.fillText('> ' + txt.slice(0, n) + (Math.floor(u * 3) % 2 && !crashed ? '_' : ''), 250, 900);
-  if (crashed && Math.floor(u * 8) % 2 === 0 && u < 2.6) { ctx.fillStyle = 'rgba(90,255,120,0.15)'; roundRect(ctx, 200, 620, 680, 500, 40); ctx.fill(); }
-  if (crashed) { ctx.font = `700 44px ${MONO}`; ctx.fillStyle = '#5aff7a'; ctx.fillText('CONNECTION LOST', 250, 1040); }
-  ctx.fillStyle = '#9a9278'; ctx.fillRect(420, 1240, 240, 60); ctx.fillRect(300, 1300, 480, 30);
+function vFires(ctx, u) {
+  bgSky(ctx, ['#2a2a6a', '#4a3a8a', '#6a4a9a']);
+  ctx.save(); ctx.translate(540, 1100); ctx.scale(1 + u * 0.02, 1 + u * 0.02); ctx.translate(-540, -1100);
+  ctx.fillStyle = '#5a5a8a'; ctx.fillRect(-100, 500, W + 200, H);
+  const r = rng(14); for (let j = 0; j < 30; j++) for (let i = 0; i < 20; i++) { const x = i * 58 - 20 + (j % 2) * 20, y = 520 + j * 50; ctx.fillStyle = ['#8a7aa8', '#9a8aa0', '#7a6a98'][(i + j) % 3]; ctx.fillRect(x, y, 48, 36); ctx.fillStyle = 'rgba(40,30,70,0.35)'; ctx.fillRect(x, y + 30, 48, 6); }
+  ctx.strokeStyle = '#9a9ac0'; ctx.lineWidth = 14; for (const y of [760, 1260, 1660]) { ctx.beginPath(); ctx.moveTo(-100, y); ctx.lineTo(W + 100, y); ctx.stroke(); }
+  const F = []; for (let i = 0; i < 12; i++) F.push([80 + r() * 920, 600 + r() * 1200, r() * 1.5, 80 + r() * 160]);
+  for (const [x, y, t0, sz] of F) { const g = R2((u - t0) / 2.5), s = sz * (0.4 + g); if (u < t0) continue;
+    glow(ctx, x, y, s * 1.6, '255,150,60', 0.75); for (let k = 0; k < 6; k++) puff(ctx, x + k * 30 + u * 40, y - 60 - k * 70, 40 + k * 22, '#6a5a80', 0.55);
+    ctx.fillStyle = '#ffb04a'; for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283 + u; ctx.beginPath(); ctx.arc(x + Math.cos(a) * s * 0.4, y + Math.sin(a) * s * 0.25, s * 0.18, 0, 6.283); ctx.fill(); }
+    ctx.fillStyle = '#ffe08a'; ctx.beginPath(); ctx.arc(x, y, s * 0.2, 0, 6.283); ctx.fill(); }
+  ctx.restore();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['The internet’s first message,', '1969: “LOGIN”'], 230, 0.15, { size: 70, out: OUT('lo') });
-  say(ctx, u, ['It crashed after', 'two letters.'], 1500, 2.0, { size: 84, out: OUT('lo'), x: W / 2, align: 'center' });
+  scrim(ctx, 600, 0.6);
+  say(ctx, u, ['Gas lines burst.', 'Thousands of fires'], 230, 0.15, { size: 76, out: 1.9 });
+  say(ctx, u, ['and no water', 'to fight them'], 230, 2.0, { size: 80, out: OUT('fires') });
 }
 
 function vEnd(ctx, u) {
   space(ctx, u);
-  globe(ctx, W / 2, 1420, 260, { lon0: u * 4, lat0: 20, t: u, ink: false });
+  globe(ctx, W / 2, 1420, 260, { lon0: -118 + u * 4, lat0: 30, t: u, ink: false });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   say(ctx, u, ['WHAT IF,'], 720, 0.2, { size: 150, x: W / 2, align: 'center' });
   say(ctx, u, ['THOUGH?'], 880, 0.4, { size: 150, x: W / 2, align: 'center', color: C.yellow });

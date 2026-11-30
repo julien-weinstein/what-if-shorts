@@ -267,33 +267,30 @@ Next big quake? Over 99% chance of an M6.7+ in California in the next 30 years.
 
 ---
 
-## 10. What if the internet crashed forever?
+## 10. What if the internet suddenly stopped working? (v2 disaster-movie cut)
 
 **File:** `videos/internet-down.mp4`
 
-**Title:** What If the Internet Crashed Forever? 🌐💀 #shorts
+**Title:** The INTERNET just stopped. Here's the next 30 days 🌐💀 #shorts
 
 **Description:**
 
 ```
-5.5 billion people lose it at once.
-99% of data between continents runs through cables on the seabed: 1.4 million km of them. All dark.
-Cards stop working. ATMs too. (Visa alone handles 600 million payments a day.)
-Trucks can't be dispatched. Stores hold ~3 days of food.
-Flights, hospitals, banks: all down. In 2024, one bad update crashed 8.5 million computers for a day.
-Cities flicker out. Gridlock.
-$110 trillion in markets, frozen. Governments go half-blind.
-Ships carry ~80% of world trade, and their paperwork is digital. Ports grind to a halt.
-Millions could die (est.). The one upside: emissions plunge.
+The cables on the seabed carry 99% of it, and they all go dark.
+5.5 billion people offline at once.
+~600 million card payments a day: gone. $110 trillion in stock markets, frozen.
+Planes in the air land. Nothing else takes off.
+Trucks sit idle: every order and route lived online. Shelves are empty in ~3 days.
+~80% of world trade moves by ship, and ports grind to a halt.
+Hospitals go back to paper. Grids lean on the internet too, so blackouts could cascade.
+Dark cities, empty shelves: panic and looting could spread.
+Millions could die as food, water and medicine stall.
+A world thrown back to before the web, with 3 billion more people.
 
-We rebuild on radio, paper and cash. The world last ran offline in 1990 with 5.3 billion people. Now: 8.2 billion.
-
-The internet's first message, in 1969, was "LOGIN". It crashed after two letters.
-
-#whatif #internet #technology #science #shorts
+#whatif #internet #technology #disaster #shorts
 ```
 
-**Pinned comment:** What's the first thing you'd miss? 👇
+**Pinned comment:** What would you miss first? 📵👇
 
 ---
 
