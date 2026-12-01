@@ -1527,6 +1527,30 @@ Hypothetical scale physics: the payload is scaled up in proportion like everythi
 
 ---
 
+## 58. What if a tornado hit F12? (`videos/tornado-f12.mp4`)
+
+**Title:** What if a tornado hit F12? 🌪️💥 #shorts
+
+**Description:**
+
+```
+The Fujita scale officially stops at F5. On paper it goes to F12: the speed of sound.
+~1,190 km/h winds: ~2.4x faster than any tornado on record.
+8x an F5's force, like a nonstop nuclear blast wave.
+Houses don't just lose roofs. They vanish. Cars become missiles, each hitting like ~16 kg of TNT.
+Skyscrapers could be stripped to bare steel, or fall.
+From above: a strip ~2 km wide, scraped to bare ground.
+Reality check: its core would need less than zero air pressure. Real air can't spin this fast.
+In a big city, 100,000+ could die.
+A gap where the city used to be.
+
+#whatif #tornado #weather #science #shorts
+```
+
+**Pinned comment:** F5 is the max we've ever seen. Would you chase an F12? 🌪️👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
