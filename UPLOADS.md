@@ -1426,6 +1426,30 @@ Sources: Grace et al. 2024 survey of AI researchers; "AI 2027" scenario (Kokotaj
 
 ---
 
+## 54. What if everyone in the world suddenly became cats? (`videos/humans-cats.mp4`)
+
+**Title:** What if every HUMAN became a CAT? 🐈🌍 #shorts
+
+**Description:**
+
+```
+Earth has a new top species: 8.1 billion new cats. Most immediately fall asleep.
+Everything humans were steering crashes at once.
+No thumbs, no can openers: the food runs out within days.
+Cats only eat meat, and 8.7 billion of them go hunting.
+There are ~50 billion wild birds on Earth. Every one of them adds up to only ~10 days of cat food.
+Cats are already on the list of the world's worst invasive species.
+Mice, frogs and lizards vanish. With no birds, insects could swarm.
+Then the prey runs out, and most of the cats could starve.
+Dawn, and not a single song. A silent planet, ruled by cats.
+
+#whatif #cats #nature #funny #shorts
+```
+
+**Pinned comment:** Dogs version or cats version: which world is worse? 🐶🐱👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
