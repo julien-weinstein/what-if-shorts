@@ -1476,6 +1476,31 @@ Hypothetical: black holes can't actually be destroyed this way.
 
 ---
 
+## 56. What if a rifle bullet was as big as a bus? (`videos/bus-bullet.mp4`)
+
+**Title:** What if a BULLET was as big as a BUS? 🚌💥 #shorts
+
+**Description:**
+
+```
+Scale a rifle round up ~385x: 540 tonnes, heavier than a loaded jumbo jet.
+The rifle: 235 m long and ~230,000 tonnes, twice an aircraft carrier. ~160 tonnes of gunpowder per shot.
+Muzzle blast: like ~150 tonnes of TNT.
+Recoil: it skids back at ~3 m/s, the same kick as a real rifle.
+Mach 2.4. Its sonic boom could shatter windows along the whole path.
+Air barely slows it: ~65 km, 2 minutes in the air.
+~4 m of steel: no warship armor stops it.
+On impact: ~44 tonnes of TNT, ~4x the biggest conventional bomb. It buries itself ~40 m into solid rock.
+
+Pure scale physics, fired at an empty test range.
+
+#whatif #physics #science #explosion #shorts
+```
+
+**Pinned comment:** What should we scale up next? 🔍👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
