@@ -1,8 +1,8 @@
-// What if a ballistic missile was as big as the Empire State Building?
+// What if a ballistic missile was as big as the Empire State Building?   (v2: payload scaled proportionally; v1 inert, archived)
 //
 // Scale physics only, from public figures for a Minuteman III-class missile (18.3 m, ~36 t, ~790 kN first stage, ~1,150 kg throw
-// weight, ~13,000 km range, ~1,100 km apogee, ~7 km/s reentry). INERT payload (no warhead scaling, no design detail), fired at an
-// empty ocean test range. STRUCTURE (no formula): a PHASE TRACKER (BOOST ▸ MIDCOURSE ▸ REENTRY ▸ IMPACT) + altitude readout.
+// weight, ~13,000 km range, ~1,100 km apogee, ~7 km/s reentry). v2 (owner: "it should be filled with as many explosives
+// proportionally"): the public ~300 kt warhead yield is scaled by mass (k³) like everything else. No design detail. Empty ocean test range. STRUCTURE (no formula): a PHASE TRACKER (BOOST ▸ MIDCOURSE ▸ REENTRY ▸ IMPACT) + altitude readout.
 //
 // NUMBERS (worked in python; hedged):
 //  - Scale k = 443/18.3 ≈ 24. Mass 36 t·k³ ≈ ~510,000 t (~1.5 Empire State Buildings, ~170 Saturn Vs).
@@ -12,6 +12,10 @@
 //  - Inert payload 1,150 kg·k³ ≈ ~16,000 t at ~7 km/s: ½mv² ≈ 4e14 J ≈ ~96 kt TNT (~6 Hiroshimas), with no explosives.
 //    Crater (pi-scaling, rock-equivalent) ~350 m; heavy blast damage ~1-2 km (kinetic couples less to air than a nuke).
 //  - A launch this big would light up early-warning satellites; it could trigger alerts worldwide (hedged).
+//  - v2 warhead: ~300 kt (public figure for this class) x k³ ≈ ~4,300 Mt ≈ ~85 Tsar Bombas (50 Mt) ≈ ~8x all nuclear tests ever
+//    (~540 Mt). Scaling rules (Glasstone-type): fireball radius ≈ 0.075 km·Y(kt)^0.4 ≈ ~34 km (~60 km wide); 5 psi blast ≈ ~75 km
+//    (surface burst) to ~120 km (airburst) -> "~100 km"; 3rd-degree burns ≈ ~300 km (line of sight permitting, hedged);
+//    cloud would rise far above 100 km -> "could punch into space" (hedged). Ozone damage from lofted NOx: "could".
 
 const SCENES = [
   ['title', 3.0, [[0.1, 'swell:2.8']]],
@@ -24,7 +28,8 @@ const SCENES = [
   ['alerts', 4.0, [[0.2, 'heart:3.6'], [1.0, 'impact']]],
   ['reentry', 4.0, [[0.2, 'roar:3.6'], [2.4, 'boom']]],
   ['impact', 5.0, [[0.6, 'boom'], [0.62, 'impact'], [0.7, 'roar:4.0'], [2.4, 'boom']]],
-  ['wave', 4.0, [[0.2, 'drawback:1.2'], [1.4, 'roar:2.4']]],
+  ['cloud', 4.5, [[0.2, 'rumble:4.2'], [1.6, 'boom']]],
+  ['ring', 4.5, [[0.2, 'roar:4.0'], [1.4, 'boom']]],
   ['final', 5.0, [[0.2, 'swell:4.6']]],
   ['end', 2.5, [[0.1, 'swell:2.2']]],
 ];
@@ -42,10 +47,10 @@ const SHORT = {
 };
 
 const FNS = { title: vTitleM, scale: vScaleM, silo: vSiloM, launch: vLaunchM, plume: vPlumeM, same: vSameM, space: vSpaceM, alerts: vAlertsM,
-              reentry: vReentryM, impact: vImpactM, wave: vWaveM, final: vFinalM, end: vEndM };
+              reentry: vReentryM, impact: vImpactM, cloud: vCloudM, ring: vRingM, final: vFinalM, end: vEndM };
 const OUT = n => SCENES.find(s => s[0] === n)[1] - 0.25;
-const PHASE = { silo: 0, launch: 0, plume: 0, same: 1, space: 1, alerts: 1, reentry: 2, impact: 3, wave: 3 };
-const ALT = { silo: [0, 0], launch: [0, 8], plume: [8, 90], same: [90, 400], space: [400, 1100], alerts: [1100, 900], reentry: [120, 5], impact: [5, 0], wave: [0, 0] };
+const PHASE = { silo: 0, launch: 0, plume: 0, same: 1, space: 1, alerts: 1, reentry: 2, impact: 3, cloud: 3, ring: 3 };
+const ALT = { silo: [0, 0], launch: [0, 8], plume: [8, 90], same: [90, 400], space: [400, 1100], alerts: [1100, 900], reentry: [120, 5], impact: [5, 0], cloud: [0, 0], ring: [0, 0] };
 function render(ctx, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.2);
@@ -180,39 +185,57 @@ function vReentryM(ctx, u) {
   say(ctx, u, ['Reentry at ~7 km/s:', 'a fireball lighting', 'up the ocean'], 300, 0.1, { size: 84, out: OUT('reentry') });
 }
 
-// ================================================================ 10. impact at the ocean test range
+// ================================================================ 10. impact: a fireball ~60 km wide over the ocean test range (single flash, no strobe)
 function vImpactM(ctx, u) {
-  const d = Math.max(0, u - 0.6), [sx, sy] = shakeOffset(u, 0.6, 4, 40);
-  bgSky(ctx, ['#4a7ad0', '#9ac4f0', '#f0e8d8']); ctx.translate(sx, sy); zoomM(ctx, 1 + u * 0.04, 540, 1300);
-  sea(ctx, u, 1300, ['#3a8ad0', '#1a5aa0'], null, 71);
-  if (u < 0.65) { const k = u / 0.6; ctx.save(); ctx.translate(lerp(1000, 540, k), lerp(200, 1290, k)); ctx.rotate(-2.6); ctx.fillStyle = '#ffd8a0'; ctx.beginPath(); ctx.moveTo(-30, 70); ctx.lineTo(0, -70); ctx.lineTo(30, 70); ctx.fill(); ctx.restore(); glow(ctx, lerp(1000, 540, k), lerp(200, 1290, k), 120, '255,220,170', 0.9); }
-  if (d > 0) { const h = Math.min(1, d * 1.5) * 1000; ctx.fillStyle = 'rgba(240,248,255,0.92)'; ctx.beginPath(); ctx.moveTo(440, 1300); ctx.quadraticCurveTo(480, 1300 - h, 540, 1300 - h * 1.05); ctx.quadraticCurveTo(600, 1300 - h, 640, 1300); ctx.fill();
-    boomM(ctx, 540, 1290, d * 0.8, 2.0, 72); dustBlast(ctx, 540, 1300, d, 73, { n: 40, spread: 1300, col: '#e8f0f8', up: 500, life: 4 }); }
+  const d = Math.max(0, u - 0.6), [sx, sy] = shakeOffset(u, 0.6, 4, 40), e = 1 - Math.exp(-d * 1.2);
+  bgSky(ctx, ['#4a7ad0', '#9ac4f0', '#f0e8d8']); ctx.translate(sx, sy); zoomM(ctx, 1 + u * 0.03, 540, 1300);
+  sea(ctx, u, 1350, ['#3a8ad0', '#1a5aa0'], null, 71);
+  if (u < 0.65) { const k = u / 0.6; ctx.save(); ctx.translate(lerp(1000, 540, k), lerp(200, 1100, k)); ctx.rotate(-2.6); ctx.fillStyle = '#ffd8a0'; ctx.beginPath(); ctx.moveTo(-30, 70); ctx.lineTo(0, -70); ctx.lineTo(30, 70); ctx.fill(); ctx.restore(); glow(ctx, lerp(1000, 540, k), lerp(200, 1100, k), 120, '255,220,170', 0.9); }
+  if (d > 0) { ctx.fillStyle = `rgba(255,252,240,${0.95 * R2(1 - d * 1.2)})`; ctx.fillRect(-100, -100, W + 200, H + 200);
+    const R = 200 + 900 * e, g = ctx.createRadialGradient(540, 1250, 0, 540, 1250, R); g.addColorStop(0, 'rgba(255,255,240,1)'); g.addColorStop(0.45, 'rgba(255,210,120,0.95)'); g.addColorStop(0.8, 'rgba(255,140,70,0.85)'); g.addColorStop(1, 'rgba(230,110,80,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(540, 1250, R, Math.PI, 0); ctx.fill();
+    ctx.strokeStyle = `rgba(255,255,255,${0.7 * R2(1.6 - d * 0.4)})`; ctx.lineWidth = 24; ctx.beginPath(); ctx.ellipse(540, 1350, 300 + d * 700, 60 + d * 120, 0, 0, 6.283); ctx.stroke(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  stampM(ctx, u, 1.6, OUT('impact'), ['~96 KILOTONS', 'with no explosives at all'], 330, '#ffb07a', 110);
+  stampM(ctx, u, 1.6, OUT('impact'), ['~4,300 MEGATONS', '≈ 85 Tsar Bombas in one flash'], 330, '#ffb07a', 100);
 }
 
-// ================================================================ 11. bird's-eye: the ring wave races out
-function vWaveM(ctx, u) {
-  ctx.fillStyle = '#2a7ab8'; ctx.fillRect(0, 0, W, H); zoomM(ctx, 1.1 - u * 0.04, 540, 1000);
-  ctx.fillStyle = '#e8d8a8'; ctx.beginPath(); ctx.ellipse(880, 1650, 200, 80, 0.3, 0, 6.283); ctx.fill(); ctx.fillStyle = '#6aa858'; ctx.beginPath(); ctx.ellipse(880, 1650, 150, 50, 0.3, 0, 6.283); ctx.fill();
-  for (let i = 0; i < 3; i++) { const rr = u * 380 - i * 70; if (rr > 0) { ctx.strokeStyle = `rgba(255,255,255,${0.85 - i * 0.2})`; ctx.lineWidth = 30 - i * 8; ctx.beginPath(); ctx.arc(480, 800, rr, 0, 6.283); ctx.stroke(); } }
-  puff(ctx, 480, 800, 120, '#f0f8ff', 0.8);
+// ================================================================ 11. from orbit: the cloud punches out of the atmosphere
+function vCloudM(ctx, u) {
+  space(ctx, u); const k = easeOut(prog(u, 0, 4.2)); globe(ctx, 540, 2300, 1300, { lon0: 170, lat0: 10, t: u, ink: false, clouds: 0.5, lights: false });
+  const top = lerp(1060, 520, k); ctx.fillStyle = 'rgba(230,210,200,0.95)'; ctx.fillRect(500, top + 120, 80, 1060 - top - 100);
+  for (let i = 0; i < 20; i++) { const a = i / 20 * 6.283; puff(ctx, 540 + Math.cos(a) * 260 * k, top + Math.sin(a) * 90 * k, 110 * k + 20, mixHex('#ffd8b0', '#c8b0b8', (i % 4) / 4), 0.95); }
+  glow(ctx, 540, top + 40, 300 * k, '255,200,140', 0.5);
+  ctx.strokeStyle = 'rgba(140,200,255,0.5)'; ctx.lineWidth = 3; ctx.setLineDash([10, 10]); ctx.beginPath(); ctx.arc(540, 2300, 1300 + 60, Math.PI * 1.3, Math.PI * 1.7); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `800 26px ${FONT}`; ctx.fillStyle = 'rgba(140,200,255,0.9)'; ctx.textAlign = 'left'; ctx.fillText('edge of space', 80, 1000);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 560, 0.5);
-  say(ctx, u, ['A ring of waves races', 'out across the range'], 300, 0.1, { size: 84, out: OUT('wave') });
+  say(ctx, u, ['Its cloud could punch', 'clean out of the', 'atmosphere'], 300, 0.1, { size: 84, out: OUT('cloud') });
+}
+
+// ================================================================ 12. map: the damage rings, wider than any metro area
+function vRingM(ctx, u) {
+  ctx.fillStyle = '#2a6aa8'; ctx.fillRect(0, 0, W, H); zoomM(ctx, 1.05 - u * 0.02, 540, 1100);
+  ctx.fillStyle = '#8ab878'; ctx.beginPath(); ctx.moveTo(-50, 1900); ctx.lineTo(-50, 1450); ctx.quadraticCurveTo(300, 1380, 520, 1560); ctx.quadraticCurveTo(760, 1700, W + 50, 1600); ctx.lineTo(W + 50, 1900); ctx.fill();
+  ctx.fillStyle = '#e8d8a8'; ctx.beginPath(); ctx.ellipse(540, 1000, 40, 18, 0.3, 0, 6.283); ctx.fill();
+  const k = easeOut(prog(u, 0.2, 2.6)), px = 2.6;   // ~2.6 px per km
+  for (const [r, col, lab] of [[300, 'rgba(255,210,90,', 'burns ~300 km'], [100, 'rgba(255,150,90,', 'flattened ~100 km'], [30, 'rgba(255,250,230,', 'fireball']]) {
+    const R = r * px * k; ctx.fillStyle = col + '0.18)'; ctx.beginPath(); ctx.arc(540, 1000, R, 0, 6.283); ctx.fill(); ctx.strokeStyle = col + '0.95)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(540, 1000, R, 0, 6.283); ctx.stroke();
+    if (k > 0.9) { ctx.font = `900 30px ${FONT}`; ctx.fillStyle = col + '1)'; ctx.textAlign = 'center'; ctx.fillText(lab, 540, 1000 - R - 14); } }
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(80, 1780, 260, 8); ctx.font = `800 28px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText('100 km', 140, 1765);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scrim(ctx, 330, 0.55);
+  say(ctx, u, ['Wider than any city', 'on Earth'], 230, 0.1, { size: 84, out: OUT('ring') });
 }
 
 // ================================================================ 12. final: the smoking 90 m silo, a contrail arc across the sky
 function vFinalM(ctx, u) {
-  bgSky(ctx, ['#4a5ab0', '#c890c0', '#ffc8a0']); zoomM(ctx, 1.1 - u * 0.03, 540, 1300);
-  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(540, 1400); ctx.quadraticCurveTo(700, -200, 1400, 400); ctx.stroke();
-  ctx.fillStyle = '#b8a878'; ctx.fillRect(0, 1400, W, H); ctx.fillStyle = '#2a2040'; ctx.beginPath(); ctx.ellipse(540, 1450, 240, 60, 0, 0, 6.283); ctx.fill();
-  for (let i = 0; i < 12; i++) puff(ctx, 540 + Math.sin(i * 1.3) * 60, 1400 - i * 70 - (u * 30) % 70, 60 + i * 10, mixHex('#c8b8c8', '#9a8aaa', i / 12), 0.6);
-  esbSil(ctx, 900, 1400, 0.6, '#7a6a9a');
+  bgSky(ctx, ['#4a5ab0', '#c890c0', '#ffc8a0']); zoomM(ctx, 1.1 - u * 0.03, 540, 1300); const rise = easeOut(prog(u, 0, 5));
+  sea(ctx, u, 1300, ['#6a6ab0', '#3a3a7a'], null, 101);
+  ctx.fillStyle = 'rgba(230,200,190,0.9)'; ctx.fillRect(480, 760 - 160 * rise, 120, 560 + 160 * rise);
+  for (let i = 0; i < 22; i++) { const a2 = i / 22 * 6.283; puff(ctx, 540 + Math.cos(a2) * 300, 640 - 160 * rise + Math.sin(a2) * 100, 130, mixHex('#ffd8b0', '#b8a0b0', (i % 4) / 4), 0.95); }
+  glow(ctx, 540, 1290, 380, '255,190,120', 0.5);
+  ctx.fillStyle = '#e8d8a8'; ctx.beginPath(); ctx.ellipse(540, 1750, 700, 160, 0, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#2a4a3a'; for (let i = 0; i < 4; i++) { ctx.fillRect(180 + i * 220, 1520, 14, 120); puff(ctx, 187 + i * 220, 1510, 50, '#3a6a4a', 1); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   scrim(ctx, 520, 0.5);
-  say(ctx, u, ['Left behind: a hole', 'you could drop a', 'skyscraper into'], 300, 0.1, { size: 86, out: OUT('final') });
+  say(ctx, u, ['One missile: ~8× every', 'nuclear test ever,', 'in a single flash'], 300, 0.1, { size: 84, out: OUT('final') });
 }
 function vEndM(ctx, u) {
   space(ctx, u);

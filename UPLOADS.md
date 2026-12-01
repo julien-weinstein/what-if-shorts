@@ -1501,9 +1501,9 @@ Pure scale physics, fired at an empty test range.
 
 ---
 
-## 57. What if a ballistic missile was as big as the Empire State Building? (`videos/esb-icbm.mp4`)
+## 57. What if a ballistic missile was as big as the Empire State Building? (`videos/esb-icbm.mp4`, v2: payload scaled proportionally)
 
-**Title:** What if a MISSILE was as big as the EMPIRE STATE BUILDING? 🚀🏙️ #shorts
+**Title:** What if a MISSILE was as big as the EMPIRE STATE BUILDING? 🚀☢️ #shorts
 
 **Description:**
 
@@ -1511,19 +1511,19 @@ Pure scale physics, fired at an empty test range.
 443 m tall and 510,000 tonnes: 1.5x the building itself.
 Its silo: 580 m deep, 90 m wide.
 Launch: the thrust of ~320 Saturn Vs. Its plume could be seen hundreds of km away.
-Same speed, same range: ~13,000 km, still intercontinental. A bigger rocket has the same fuel-to-weight ratio.
-1,100 km up, ~3x higher than the ISS.
+Same speed, same range: ~13,000 km, still intercontinental. 1,100 km up, ~3x higher than the ISS.
 Early-warning systems everywhere light up, and it could spark panic.
-Reentry at ~7 km/s: a fireball lighting up the ocean.
-~96 kilotons on impact, with no explosives at all. A ring of waves races out across the test range.
-Left behind: a hole you could drop a skyscraper into.
+Reentry at ~7 km/s, then ~4,300 megatons: ≈ 85 Tsar Bombas in one flash.
+Its cloud could punch clean out of the atmosphere.
+Flattened ~100 km out, burns ~300 km out: wider than any city on Earth.
+One missile: ~8x every nuclear test ever, in a single flash.
 
-Pure scale physics with an inert payload, aimed at an empty ocean test range.
+Hypothetical scale physics: the payload is scaled up in proportion like everything else, aimed at an empty ocean test range.
 
-#whatif #rocket #physics #space #shorts
+#whatif #rocket #nuclear #physics #shorts
 ```
 
-**Pinned comment:** Bigger rocket, same range. Did that surprise you? 🚀👇
+**Pinned comment:** Scale it up 24x, and the yield goes up 14,000x. 😳👇
 
 ---
 
