@@ -1450,6 +1450,32 @@ Dawn, and not a single song. A silent planet, ruled by cats.
 
 ---
 
+## 55. What if we destroyed a black hole? (`videos/destroy-black-hole.mp4`)
+
+**Title:** What if we DESTROYED a black hole? 🕳️💥 #shorts
+
+**Description:**
+
+```
+Target: Gaia BH1, the nearest known black hole: ~10 Suns of mass, 1,560 light-years away.
+Nukes? It swallows them and grows. Ram a whole star into it? It just gets bigger.
+On its own, it takes 10^70 years to evaporate.
+But what if it evaporated all at once? E = mc²: ~140 trillion years of sunshine in a single flash.
+It could strip the ozone off every planet within ~120,000 light-years: that's the whole Milky Way.
+At light speed, it takes 1,560 years to reach Earth. Then the night sky erupts in light.
+~6,000x the dose that strips the ozone layer, gone in seconds.
+Raw UV scorches the surface. Crops and plankton could die.
+Destroy one black hole, sterilize a galaxy.
+
+Hypothetical: black holes can't actually be destroyed this way.
+
+#whatif #blackhole #space #physics #shorts
+```
+
+**Pinned comment:** 1,560 years of warning. What would we do with it? 🕳️👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
