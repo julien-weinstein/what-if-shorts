@@ -1695,6 +1695,30 @@ The fastest marathon ever by nearly an hour, and no human body could survive it.
 
 ---
 
+## 65. What if Led Zeppelin played through every speaker on Earth? (`videos/zeppelin-speakers.mp4`)
+
+**Title:** What if Led Zeppelin used EVERY speaker on Earth? 🔊🎸 #shorts
+
+**Description:**
+
+```
+Every phone, car, TV and PA on the planet: ~30 billion speakers in one field ~14 km across.
+Power: ~330 GW, about 1/10 of Earth's electricity.
+First chord: ~3 billion watts of pure sound.
+Inside the field: ~135 dB. Ear damage in under a second.
+The far speakers land 23 s late, so the song melts into one roar.
+99% of the power becomes heat, more than sunlight per m². It could build its own thunderhead.
+London, 45 km away: ~110 dB, front-row loud all night.
+~25 million people inside the hearing-damage zone.
+Hypothetical, rough physics: still air, ~1% speaker efficiency.
+
+#whatif #ledzeppelin #rock #physics #shorts
+```
+
+**Pinned comment:** Which song would you open with? 🎸👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
