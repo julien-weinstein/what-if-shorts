@@ -1647,6 +1647,31 @@ Half the size, and the world is suddenly way too big.
 
 ---
 
+## 63. What if Usain Bolt ran a mile at his 100 m record pace? (`videos/bolt-mile.mp4`)
+
+**Title:** What if Usain Bolt ran a MILE at 100 m pace? 🏃‍♂️⚡ #shorts
+
+**Description:**
+
+```
+100 m in 9.58 s is 37.6 km/h: the speed of city traffic.
+Lap 1: 400 m in 38.3 s, ~5 s under the 400 m world record.
+Reality: sprinters hold top speed for ~10 s. This needs 1.6x any runner's max power. So let's say he somehow can.
+800 m in 1:16.6, ~24 s under the 800 m record.
+He laps the mile world-record pace, ~500 m ahead by the finish.
+2:34: 69 seconds under the mile world record.
+A racehorse would still beat him by about a minute.
+A marathon at that pace: 1h 07m, ~53 minutes under the world record.
+Fuel? About a candy bar, same as jogging a mile. It's the power that's impossible.
+The fastest mile ever, by over a minute, and no human could run it.
+
+#whatif #usainbolt #running #sports #shorts
+```
+
+**Pinned comment:** What distance should we run at sprint pace next? 🏁👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
