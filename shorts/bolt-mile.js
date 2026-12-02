@@ -1,32 +1,31 @@
-// What if Usain Bolt ran a mile at his 100 m world-record pace?
+// What if Usain Bolt ran a mile at his 100 m world-record pace?   (v2: anime cut; v1 archived)
 //
-// Real person: named for the record facts only; drawn as a faceless figure in a generic kit (no likeness, no signature pose).
-// STRUCTURE (no formula): a TV ATHLETICS OVERLAY (race clock, lap, split vs record, green world-record ghost line on a top-down
-// track) carries the race; a mid-race honesty beat ("he couldn't, so let's say he does"); then comparisons and the final.
+// Owner feedback on v1: torsos detached from bodies (runner was rotated about the feet; fixed: one connected figure leaning from
+// the hips) and "kinda lame... make it more intense and enthralling, maybe bring in some anime qualities".
+// v2: manga split-panel face-off, radial speed lines, afterimages, a power-up aura, impact frames, slow-motion lapping, SFX stamps.
+// Stylised effects are visual style only; captions stay factual. Real person: named for record facts only; faceless figure in a
+// generic kit (no likeness, no signature pose).
 //
 // NUMBERS (worked in python; hedged):
-//  - 100 m in 9.58 s -> average 10.44 m/s ≈ 37.6 km/h (city traffic speed).
-//  - Mile 1,609.344 m / 10.44 -> 154.2 s = 2:34.2. Mile world record 3:43.13 -> ~69 s faster. At his finish, a runner on
-//    world-record pace has covered ~1,112 m -> ~500 m behind: lapped (track 400 m).
-//  - Splits: 400 m 38.3 s (WR 43.03, ~4.7 s faster); 800 m 1:16.6 (WR 1:40.91, ~24 s faster).
-//  - Physiology: sprinters hold top speed only ~10 s. Cost of running ~4 J/kg/m -> ~42 W/kg at this speed vs an elite's
-//    max oxygen-powered output ~26 W/kg -> ~1.6x, for 2.5 minutes: impossible (hence "let's say he could").
-//    Energy ≈ 4 J/kg/m x 94 kg x 1,609 m ≈ ~145 kcal: about the same as jogging a mile (≈ a candy bar). It's the power that's impossible.
-//  - Racehorse mile ~1:32 -> still wins by ~1 min. Marathon at this pace 1:07 vs record 2:00:35 -> ~53 min faster.
+//  - 100 m in 9.58 s -> 10.44 m/s ≈ 37.6 km/h. Mile 1,609.344 m -> 154.2 s = 2:34.2 vs record 3:43.13 -> ~69 s faster.
+//  - Splits: 400 m 38.3 s (record 43.03); 800 m 1:16.6 (record 1:40.91); at 1,200 m (115 s) he leads world-record pace by ~370 m;
+//    at the finish by ~500 m (a full lap and then some).
+//  - Physiology: sprinters hold top speed only ~10 s; ~42 W/kg needed vs an elite's ~26 W/kg aerobic max -> ~1.6x: impossible.
+//    Energy ≈ ~145 kcal (≈ jogging a mile). Racehorse mile ~1:32 (still wins by ~1 min). Marathon 1:07 vs record 2:00:35.
 
 const SCENES = [
   ['title', 2.5, [[0.1, 'swell:2.3']]],
-  ['pace', 3.5, [[0.3, 'impact'], [1.8, 'air']]],
-  ['gun', 3.5, [[0.8, 'boom'], [0.82, 'impact'], [1.0, 'roar:2.4']]],
-  ['lap1', 4.5, [[0.2, 'roar:4.2'], [2.4, 'impact']]],
-  ['reality', 4.0, [[0.3, 'heart:3.6']]],
+  ['panels', 4.0, [[0.3, 'impact'], [1.3, 'impact'], [2.3, 'impact'], [2.6, 'drawback:1.2']]],
+  ['gun', 3.5, [[0.6, 'boom'], [0.62, 'impact'], [0.8, 'roar:2.6']]],
+  ['lap1', 4.0, [[0.2, 'roar:3.6'], [2.2, 'impact']]],
+  ['limit', 4.5, [[0.3, 'heart:2.0'], [2.4, 'boom'], [2.42, 'impact'], [2.6, 'roar:1.8']]],
   ['lap2', 4.0, [[0.2, 'roar:3.6'], [2.0, 'impact']]],
-  ['lapped', 4.5, [[0.2, 'roar:4.2'], [2.2, 'boom']]],
-  ['finish', 4.5, [[0.6, 'boom'], [0.62, 'impact'], [0.8, 'roar:3.4'], [2.0, 'boom']]],
-  ['horse', 3.5, [[0.2, 'rumble:3.2']]],
-  ['marathon', 4.0, [[0.3, 'impact']]],
-  ['fuel', 3.5, [[0.3, 'impact']]],
-  ['final', 5.5, [[0.2, 'swell:5.1']]],
+  ['bell', 3.5, [[0.2, 'swell:3.2'], [0.4, 'heart:3.0']]],
+  ['lapped', 4.5, [[0.3, 'drawback:1.2'], [1.6, 'boom'], [1.62, 'impact'], [1.8, 'roar:2.4']]],
+  ['straight', 4.0, [[0.2, 'heart:3.6'], [0.3, 'roar:3.6']]],
+  ['finish', 5.0, [[0.5, 'boom'], [0.52, 'impact'], [0.7, 'roar:3.8'], [2.2, 'boom']]],
+  ['stats', 4.5, [[0.3, 'impact'], [1.6, 'impact'], [2.9, 'impact']]],
+  ['final', 5.0, [[0.2, 'swell:4.6']]],
   ['end', 2.5, [[0.1, 'swell:2.2']]],
 ];
 const START = {}; let _acc = 0; const _sfx = [];
@@ -39,175 +38,198 @@ const SHORT = {
   fps: 60,
   motionSamples: 1,
   sfx: _sfx,
-  music: { bpm: 120, mode: 'cinematic', until: TOTAL - 0.3, duckAt: [] },
+  music: { bpm: 132, mode: 'cinematic', until: TOTAL - 0.3, duckAt: [] },
 };
 
-const FNS = { title: vTitleB, pace: vPaceB, gun: vGunB, lap1: vLap1B, reality: vRealityB, lap2: vLap2B, lapped: vLappedB, finish: vFinishB,
-              horse: vHorseB, marathon: vMarathonB, fuel: vFuelB, final: vFinalB, end: vEndB };
+const FNS = { title: vTitleB, panels: vPanelsB, gun: vGunB, lap1: vLap1B, limit: vLimitB, lap2: vLap2B, bell: vBellB, lapped: vLappedB,
+              straight: vStraightB, finish: vFinishB, stats: vStatsB, final: vFinalB, end: vEndB };
 const OUT = n => SCENES.find(s => s[0] === n)[1] - 0.25;
 const V = 100 / 9.58, VWR = 1609.344 / 223.13;
-// race clock (seconds of race time) per scene
-const RT = { gun: [0, 2], lap1: [2, 38.3], reality: [38.3, 45], lap2: [45, 76.6], lapped: [76.6, 140], finish: [140, 154.2] };
+const RT = { gun: [0, 2], lap1: [2, 38.3], limit: [38.3, 45], lap2: [45, 76.6], bell: [100, 115], lapped: [115, 135], straight: [135, 153.5], finish: [153.5, 154.2] };
 function render(ctx, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.2);
+  sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.16);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   overlay(ctx, t);
   if (t < START.end) { ctx.font = `800 26px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.textAlign = 'left'; ctx.fillText('WHAT IF, THOUGH?', 70, 1850); }
-  post(ctx, { bloom: 0.28, contrast: 1.06, saturate: 1.15, vignette: 0.32 });
+  post(ctx, { bloom: 0.36, contrast: 1.12, saturate: 1.25, vignette: 0.4 });
 }
 const fmt = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 function overlay(ctx, t) {
   let n = null; for (const [k] of SCENES) if (t >= START[k]) n = k; const r = RT[n]; if (!r) return;
   const dur = SCENES.find(s => s[0] === n)[1], rt = lerp(r[0], r[1], prog(t - START[n], 0, dur - 0.2)), dist = Math.min(1609.3, rt * V), lap = Math.min(4, Math.floor(dist / 400) + 1);
-  ctx.save(); ctx.fillStyle = 'rgba(20,16,50,0.75)'; roundRect(ctx, 40, 50, W - 80, 110, 14); ctx.fill(); ctx.fillStyle = '#ffd25a'; ctx.fillRect(40, 50, 14, 110);
+  ctx.save(); ctx.fillStyle = 'rgba(20,16,50,0.78)'; roundRect(ctx, 40, 50, W - 80, 110, 14); ctx.fill(); ctx.fillStyle = '#ffd25a'; ctx.fillRect(40, 50, 14, 110);
   ctx.font = `900 54px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.fillText(fmt(rt), 80, 126);
   ctx.font = `800 26px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fillText(`MILE · LAP ${lap}/4`, 330, 96); ctx.fillStyle = '#6ae8a0'; ctx.fillText(`${Math.round(dist)} m`, 330, 134);
   const lead = dist - Math.min(1609.3, rt * VWR); ctx.textAlign = 'right'; ctx.font = `900 30px ${FONT}`; ctx.fillStyle = '#6ae8a0'; ctx.fillText(`+${Math.round(lead)} m`, W - 70, 100); ctx.font = `800 22px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillText('AHEAD OF WR PACE', W - 70, 134); ctx.restore();
 }
 function stampB(ctx, u, at, out, lines, y, col = '#ffd25a', size = 96) {
-  if (u < at || u > out + 0.25) return; const p = prog(u, at, at + 0.22), s = lerp(1.8, 1, easeOut(p)), e = 1 - prog(u, out, out + 0.25);
-  ctx.save(); ctx.globalAlpha = R2(p * 3) * e; ctx.translate(W / 2, y); ctx.rotate(-0.04); ctx.scale(s, s); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  lines.forEach((l, i) => { const sz = i ? size * 0.55 : size; ctx.font = `900 ${sz}px ${FONT}`; ctx.lineWidth = sz * 0.16; ctx.strokeStyle = 'rgba(30,20,60,0.85)'; ctx.strokeText(l, 0, i * size * 0.85); ctx.fillStyle = i ? '#ffffff' : col; ctx.fillText(l, 0, i * size * 0.85); });
+  if (u < at || u > out + 0.25) return; const p = prog(u, at, at + 0.18), s = lerp(2.2, 1, easeOut(p)), e = 1 - prog(u, out, out + 0.25);
+  ctx.save(); ctx.globalAlpha = R2(p * 3) * e; ctx.translate(W / 2, y); ctx.rotate(-0.06); ctx.scale(s, s); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  lines.forEach((l, i) => { const sz = i ? size * 0.55 : size; ctx.font = `italic 900 ${sz}px ${FONT}`; ctx.lineWidth = sz * 0.2; ctx.strokeStyle = 'rgba(20,10,40,0.95)'; ctx.strokeText(l, 0, i * size * 0.85); ctx.fillStyle = i ? '#ffffff' : col; ctx.fillText(l, 0, i * size * 0.85); });
   ctx.restore();
 }
+// anime SFX lettering (onomatopoeia) slammed at an angle
+function sfxText(ctx, u, at, out, txt, x, y, rot, size, col) { if (u < at || u > out) return; const p = prog(u, at, at + 0.15), s = lerp(2.4, 1, easeOut(p)); ctx.save(); ctx.globalAlpha = R2(p * 3) * (1 - prog(u, out - 0.2, out)); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.font = `italic 900 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.22; ctx.strokeStyle = '#1a1030'; ctx.strokeText(txt, 0, 0); ctx.fillStyle = col; ctx.fillText(txt, 0, 0); ctx.restore(); }
 const zoomB = (ctx, k, cx = W / 2, cy = H / 2) => { ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy); };
-// sprinter side view (faceless, generic kit); run = stride phase
-function runner(ctx, x, y, s, u, col = '#ffd25a', shorts = '#3aa86a', spd = 1) {
-  const ph = u * 9 * spd; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = '#8d5a3b'; ctx.lineWidth = 14; ctx.lineCap = 'round';
-  for (const k of [0, Math.PI]) { const a = Math.sin(ph + k) * 0.8; ctx.beginPath(); ctx.moveTo(0, -95); ctx.lineTo(Math.sin(a) * 50, -50); ctx.lineTo(Math.sin(a) * 50 + Math.sin(a - 0.6) * 50, 0); ctx.stroke(); }
-  ctx.fillStyle = shorts; roundRect(ctx, -22, -110, 44, 30, 10); ctx.fill(); ctx.fillStyle = col; ctx.save(); ctx.rotate(0.25); roundRect(ctx, -20, -190, 40, 90, 16); ctx.fill(); ctx.restore();
-  for (const k of [0, Math.PI]) { const a = Math.sin(ph + k + Math.PI) * 0.9; ctx.beginPath(); ctx.moveTo(20, -175); ctx.lineTo(20 + Math.sin(a) * 45, -135); ctx.stroke(); }
-  ctx.fillStyle = '#8d5a3b'; ctx.beginPath(); ctx.arc(32, -212, 20, 0, 6.283); ctx.fill(); ctx.restore();
+// radial anime speed lines converging on (cx, cy); slow drift, low flicker (no strobe)
+function animeLines(ctx, u, cx, cy, n, seed, a = 0.7, col = '255,255,255', inner = 260) { const r = rng(seed); ctx.save(); for (let i = 0; i < n; i++) { const ang = r() * 6.283, w = 0.004 + r() * 0.012, r0 = inner + r() * 300 + ((u * 600 + r() * 400) % 200), r1 = 1600;
+  ctx.fillStyle = `rgba(${col},${a * (0.4 + r() * 0.6)})`; ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0); ctx.lineTo(cx + Math.cos(ang - w) * r1, cy + Math.sin(ang - w) * r1); ctx.lineTo(cx + Math.cos(ang + w) * r1, cy + Math.sin(ang + w) * r1); ctx.fill(); } ctx.restore(); }
+// horizontal speed streaks (side tracking shots)
+function streaks(ctx, u, n, seed, a = 0.6, sp = 2400) { const r = rng(seed); for (let i = 0; i < n; i++) { const y = r() * H, len = 120 + r() * 400, x = ((r() * 1600 - u * sp * (0.6 + r())) % 1600 + 1600) % 1600 - 300; ctx.fillStyle = `rgba(255,255,255,${a * (0.3 + r() * 0.7)})`; ctx.fillRect(x, y, len, 3 + r() * 6); } }
+// power aura: layered flame tongues around a figure (slow shape motion)
+function aura(ctx, u, x, y, s, k = 1, col = '255,210,90') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); glow(ctx, 0, -120, 200, col, 0.5 * k);
+  for (let j = 0; j < 3; j++) { ctx.fillStyle = `rgba(${col},${(0.35 - j * 0.08) * k})`; ctx.beginPath(); const R = 110 + j * 26; for (let i = 0; i <= 24; i++) { const a = Math.PI + i / 24 * Math.PI, wob = Math.sin(u * 5 + i * 1.7 + j) * 16 + (i % 2 ? 26 : 0); const px = Math.cos(a) * (R * 0.7 + wob * 0.3), py = -120 + Math.sin(a) * (R * 1.3 + wob); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.lineTo(R * 0.7, 0); ctx.lineTo(-R * 0.7, 0); ctx.fill(); } ctx.restore(); }
+// connected runner, side view: origin at foot level, hip at (0,-100); whole upper body leans forward from the hips
+function runner(ctx, x, y, s, u, o = {}) {
+  const { col = '#ffd25a', shorts = '#3aa86a', spd = 1, lean = 0.28, skin = '#8d5a3b', alpha = 1 } = o, ph = u * 9 * spd;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const leg = k => { const a = Math.sin(ph + k) * 0.85, kx = Math.sin(a) * 48, ky = -100 + Math.cos(a) * 48, b = a - 0.9 * Math.max(0, -Math.cos(ph + k)) - 0.3, fx = kx + Math.sin(b) * 48, fy = ky + Math.cos(b) * 48;
+    ctx.strokeStyle = skin; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(0, -100); ctx.lineTo(kx, ky); ctx.lineTo(fx, Math.min(0, fy)); ctx.stroke(); ctx.fillStyle = '#f4f4f8'; roundRect(ctx, fx - 6, Math.min(0, fy) - 8, 30, 12, 5); ctx.fill(); };
+  leg(Math.PI);
+  ctx.fillStyle = shorts; roundRect(ctx, -24, -116, 48, 34, 12); ctx.fill();
+  ctx.save(); ctx.translate(0, -104); ctx.rotate(lean);
+  const arm = k => { const b = Math.sin(ph + k + Math.PI) * 1.0, ex = Math.sin(b) * 40, ey = -80 + Math.cos(b) * 36, hx = ex + Math.sin(b + 1.4) * 34, hy = ey + Math.cos(b + 1.4) * 34 - 30; ctx.strokeStyle = skin; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(0, -84); ctx.lineTo(ex, ey); ctx.lineTo(hx, hy); ctx.stroke(); };
+  arm(Math.PI); ctx.fillStyle = col; roundRect(ctx, -22, -96, 44, 96, 18); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,0.12)'; roundRect(ctx, 6, -96, 16, 96, 10); ctx.fill();
+  ctx.fillStyle = skin; ctx.fillRect(-7, -108, 14, 16); ctx.beginPath(); ctx.arc(2, -126, 22, 0, 6.283); ctx.fill(); arm(0); ctx.restore();
+  leg(0); ctx.restore();
 }
-// top-down oval track; returns point at distance d (m) along lane 1 (400 m per lap)
-function trackPt(cx, cy, d) { const L = 400, f = ((d % L) + L) % L / L, straight = 0.2675, rx = 300, ry = 220, sl = 260;
+function afterimages(ctx, u, x, y, s, dx, n, o = {}) { for (let i = n; i >= 1; i--) runner(ctx, x - dx * i, y, s, u - i * 0.03, { ...o, alpha: 0.12 + 0.08 * (n - i) / n }); runner(ctx, x, y, s, u, o); }
+function trackPt(cx, cy, d) { const L = 400, f = ((d % L) + L) % L / L, straight = 0.2675, ry = 220, sl = 260;
   if (f < straight) return [cx - sl / 2 + (f / straight) * sl, cy + ry];
   if (f < 0.5) { const a = Math.PI / 2 - ((f - straight) / (0.5 - straight)) * Math.PI; return [cx + sl / 2 + Math.cos(a) * ry, cy + Math.sin(a) * ry]; }
   if (f < 0.5 + straight) return [cx + sl / 2 - ((f - 0.5) / straight) * sl, cy - ry];
   const a = -Math.PI / 2 - ((f - 0.5 - straight) / (0.5 - straight)) * Math.PI; return [cx - sl / 2 + Math.cos(a) * ry, cy + Math.sin(a) * ry]; }
-function trackTop(ctx, cx, cy) { ctx.fillStyle = '#6ab85a'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = '#d86a4a'; ctx.lineWidth = 110; ctx.beginPath(); ctx.moveTo(cx - 130, cy + 220); ctx.lineTo(cx + 130, cy + 220); ctx.arc(cx + 130, cy, 220, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(cx - 130, cy - 220); ctx.arc(cx - 130, cy, 220, -Math.PI / 2, Math.PI / 2, true); ctx.stroke();
+function trackTop(ctx, cx, cy) { ctx.fillStyle = '#4a9a4a'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = '#d86a4a'; ctx.lineWidth = 110; ctx.beginPath(); ctx.moveTo(cx - 130, cy + 220); ctx.lineTo(cx + 130, cy + 220); ctx.arc(cx + 130, cy, 220, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(cx - 130, cy - 220); ctx.arc(cx - 130, cy, 220, -Math.PI / 2, Math.PI / 2, true); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 3; for (const o of [-40, 0, 40]) { ctx.beginPath(); ctx.moveTo(cx - 130, cy + 220 + o); ctx.lineTo(cx + 130, cy + 220 + o); ctx.arc(cx + 130, cy, 220 + o, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(cx - 130, cy - 220 - o); ctx.arc(cx - 130, cy, 220 + o, -Math.PI / 2, Math.PI / 2, true); ctx.stroke(); }
   ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 133, cy + 160, 6, 120); }
-function dot(ctx, p, col, r = 18, label = '') { glow(ctx, p[0], p[1], r * 2.2, col === '#ffd25a' ? '255,210,90' : '106,232,160', 0.6); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill(); if (label) { ctx.font = `900 24px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(label, p[0], p[1] - r - 10); } }
-function wrLine(ctx, cx, cy, d) { const p = trackPt(cx, cy, d); ctx.strokeStyle = '#6ae8a0'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(p[0] - 50, p[1] - 50); ctx.lineTo(p[0] + 50, p[1] + 50); ctx.stroke(); }
+function dot(ctx, p, col, r = 18, label = '') { glow(ctx, p[0], p[1], r * 2.4, col === '#ffd25a' ? '255,210,90' : '106,232,160', 0.7); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill(); if (label) { ctx.font = `900 24px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(label, p[0], p[1] - r - 10); } }
+function trail(ctx, cx, cy, d, len) { ctx.save(); for (let i = 0; i < 30; i++) { const p = trackPt(cx, cy, d - i * len / 30); ctx.fillStyle = `rgba(255,210,90,${0.5 * (1 - i / 30)})`; ctx.beginPath(); ctx.arc(p[0], p[1], 16 * (1 - i / 40), 0, 6.283); ctx.fill(); } ctx.restore(); }
+const stadiumBg = (ctx, u, seed, arms = 0.3) => { bgSky(ctx, ['#141a44', '#22285a', '#3a3a7a']); for (let i = 0; i < 4; i++) glow(ctx, 150 + i * 260, 260, 120, '255,250,230', 0.6); ctx.fillStyle = '#2e3266'; ctx.fillRect(0, 600, W, 700); massCrowd(ctx, u, { n: 1300, yFar: 620, yNear: 1280, sFar: 8, sNear: 46, seed, col: '#1a1e44', phones: 0.5, arms }); };
+const trackFloor = (ctx, y0 = 1300) => { ctx.fillStyle = '#d86a4a'; ctx.fillRect(-100, y0, W + 200, H); ctx.fillStyle = 'rgba(255,255,255,0.6)'; for (let i = 0; i < 4; i++) ctx.fillRect(-100, y0 + 80 + i * 120, W + 200, 5); };
 
 // ================================================================ 1. title
 function vTitleB(ctx, u) {
-  bgSky(ctx, ['#2a3a7a', '#4a5aa0', '#7a8ac0']); zoomB(ctx, 1 + u * 0.04, 540, 1500);
-  ctx.fillStyle = '#3a4070'; ctx.fillRect(0, 800, W, 500); massCrowd(ctx, u, { n: 900, yFar: 820, yNear: 1250, sFar: 8, sNear: 40, seed: 3, col: '#22264e', phones: 0.3 });
-  ctx.fillStyle = '#d86a4a'; ctx.fillRect(0, 1300, W, H); ctx.fillStyle = 'rgba(255,255,255,0.6)'; for (let i = 0; i < 4; i++) ctx.fillRect(0, 1380 + i * 120, W, 5);
-  runner(ctx, lerp(-100, 600, prog(u, 0, 2.5)), 1700, 3, u);
+  stadiumBg(ctx, u, 3); trackFloor(ctx); zoomB(ctx, 1 + u * 0.04, 540, 1500);
+  animeLines(ctx, u, 540, 1500, 50, 1, 0.25); afterimages(ctx, u, lerp(-100, 620, prog(u, 0, 2.4)), 1780, 2.6, 60, 4);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   shadowed(ctx, () => blip(ctx, u, 880, 1720, u > 1.2 ? 'shock' : 'happy', 0.8, 0.2), 30, 14, 'rgba(0,0,0,0.35)');
   scrim(ctx, 560, 0.55);
   say(ctx, u, ['What if Usain Bolt', 'ran a MILE at his', '100 m record pace?'], 270, 0.1, { size: 84, out: OUT('title'), mark: { line: 1, from: 6, to: 10, color: '#ffd25a' } });
 }
 
-// ================================================================ 2. the pace: city-traffic speed
-function vPaceB(ctx, u) {
-  bgSky(ctx, ['#4a8ae0', '#9ac8f0', '#e8f4ff']); ctx.fillStyle = '#8a8a9a'; ctx.fillRect(0, 1350, W, H); ctx.fillStyle = '#f0f0f0'; for (let x = 0; x < W; x += 160) ctx.fillRect((x - u * 300) % (W + 160), 1520, 80, 8);
-  cityLayer(ctx, u, { base: 1350, seed: 21, hMin: 200, hMax: 600, wMin: 70, wMax: 140, gap: 8, col: '#8a9ac8', win: 'rgba(255,240,200,0.45)', winP: 0.4, ws: 6 });
-  carSide(ctx, 680, 1500, 1.2, '#4a9ae0', 0, 1); runner(ctx, 360, 1700, 1.8, u);
+// ================================================================ 2. manga split panels: the face-off
+function vPanelsB(ctx, u) {
+  ctx.fillStyle = '#f4f0e8'; ctx.fillRect(0, 0, W, H);
+  const panel = (pts, at, draw) => { if (u < at) return; const k = easeOut(prog(u, at, at + 0.3)); ctx.save(); ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); ctx.translate((1 - k) * 200, 0); draw(); ctx.restore(); ctx.strokeStyle = '#1a1030'; ctx.lineWidth = 14; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.stroke(); };
+  panel([[30, 200], [1050, 200], [1050, 640], [30, 760]], 0.3, () => { bgSky(ctx, ['#d86a4a', '#e88a5a', '#f0a070']); animeLines(ctx, u, 540, 480, 60, 3, 0.5, '255,240,220', 120); ctx.fillStyle = '#f4f4f8'; roundRect(ctx, 300, 470, 220, 70, 20); ctx.fill(); roundRect(ctx, 580, 450, 220, 70, 20); ctx.fill(); ctx.fillStyle = '#5a6488'; ctx.fillRect(260, 540, 600, 40); });
+  panel([[30, 800], [520, 740], [520, 1500], [30, 1500]], 1.3, () => { bgSky(ctx, ['#1a3a3a', '#2a5a4a', '#3a7a5a']); animeLines(ctx, u, 270, 1150, 40, 4, 0.4, '106,232,160', 80); runner(ctx, 300, 1450, 2.6, 0, { col: '#6ae8a0', shorts: '#3a4a8a', lean: 0.1 }); });
+  panel([[560, 735], [1050, 680], [1050, 1500], [560, 1500]], 2.3, () => { bgSky(ctx, ['#3a2a1a', '#6a4a1a', '#a0701a']); aura(ctx, u, 800, 1450, 2.6, 1); animeLines(ctx, u, 800, 1100, 40, 5, 0.4, '255,210,90', 80); runner(ctx, 780, 1450, 2.6, 0, { lean: 0.1 }); });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  stampB(ctx, u, 0.3, OUT('pace'), ['37.6 km/h', 'the speed of city traffic'], 420, '#ffd25a', 120);
+  ctx.font = `900 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#1a1030'; if (u > 1.5) ctx.fillText('MILE WORLD-RECORD PACE', 270, 1560); if (u > 2.5) ctx.fillText('BOLT · 100 m PACE', 800, 1560);
+  say(ctx, u, ['One mile. Sprint pace.', 'The whole way.'], 90, 0.1, { size: 58, out: OUT('panels'), color: '#1a1030', shadow: false });
 }
 
-// ================================================================ 3. the gun: slow-motion start
+// ================================================================ 3. the gun: burst off the blocks
 function vGunB(ctx, u) {
-  const ut = tm(u, 0.7, 2.4, 0.35), d = Math.max(0, ut - 0.8); bgSky(ctx, ['#2a3a7a', '#4a5aa0', '#7a8ac0']); zoomB(ctx, 1.1 + u * 0.03, 400, 1500);
-  ctx.fillStyle = '#3a4070'; ctx.fillRect(0, 700, W, 600); massCrowd(ctx, u, { n: 1200, yFar: 720, yNear: 1280, sFar: 8, sNear: 46, seed: 31, col: '#22264e', phones: 0.5, arms: d > 0 ? 0.5 : 0 });
-  ctx.fillStyle = '#d86a4a'; ctx.fillRect(0, 1300, W, H); ctx.fillStyle = '#ffffff'; ctx.fillRect(300, 1300, 10, H);
-  if (d > 0) glow(ctx, 900, 1000, 80 * R2(1 - d), '255,240,200', 0.8);
-  runner(ctx, 330 + d * 600, 1760, 3.2, d > 0 ? u : 0);
+  const d = Math.max(0, u - 0.6), [sx, sy] = shakeOffset(u, 0.6, 1.4, 22); stadiumBg(ctx, u, 31, d > 0 ? 0.6 : 0.2); ctx.translate(sx, sy); trackFloor(ctx); zoomB(ctx, 1.15 - d * 0.05, 400, 1600);
+  if (d > 0) { animeLines(ctx, u, 400, 1550, 90, 31, 0.55); dustBlast(ctx, 300, 1780, d, 32, { n: 18, spread: 400, col: '#e8a080', up: 120 }); }
+  afterimages(ctx, u, 330 + d * 500, 1800, 3.2, d > 0 ? 70 : 0, d > 0 ? 5 : 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['On your marks...'], 300, 0.1, { size: 96, out: 0.8 });
+  sfxText(ctx, u, 0.6, 2.2, 'BANG!', 760, 640, -0.2, 160, '#ffd25a');
+  stampB(ctx, u, 1.6, OUT('gun'), ['37.6 km/h', 'and he never slows down'], 1000, '#ffd25a', 120);
 }
 
-// ================================================================ 4. lap 1 from above: already past the 400 m record
+// ================================================================ 4. lap 1 from above, with a comet trail
 function vLap1B(ctx, u) {
-  const cx = 540, cy = 1050, rt = lerp(2, 38.3, prog(u, 0, 4.3)); trackTop(ctx, cx, cy);
-  wrLine(ctx, cx, cy, rt * VWR); dot(ctx, trackPt(cx, cy, rt * VWR), '#6ae8a0', 14, 'WR PACE'); dot(ctx, trackPt(cx, cy, rt * V), '#ffd25a', 18, 'BOLT');
+  const cx = 540, cy = 1050, rt = lerp(2, 38.3, prog(u, 0, 3.8)); trackTop(ctx, cx, cy);
+  trail(ctx, cx, cy, rt * V, 120); dot(ctx, trackPt(cx, cy, rt * VWR), '#6ae8a0', 14, 'WR PACE'); dot(ctx, trackPt(cx, cy, rt * V), '#ffd25a', 18, 'BOLT');
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  stampB(ctx, u, 2.4, OUT('lap1'), ['400 m IN 38.3 s', '~5 s under the 400 m world record'], 1600, '#ffd25a', 96);
+  stampB(ctx, u, 2.2, OUT('lap1'), ['400 m: 38.3 s', '~5 s under the 400 m world record'], 1600, '#ffd25a', 100);
 }
 
-// ================================================================ 5. reality check: muscles can't do this
-function vRealityB(ctx, u) {
-  bgSky(ctx, ['#2a1a3a', '#3a2048', '#4a2a56']); const k = easeInOut(prog(u, 0.2, 2.4));
-  ctx.fillStyle = 'rgba(255,255,255,0.15)'; roundRect(ctx, 140, 1000, 800, 90, 30); ctx.fill(); ctx.fillStyle = mixHex('#6ae8a0', '#ff9a7a', k); roundRect(ctx, 140, 1000, Math.max(20, 800 * (1 - k)), 90, 30); ctx.fill();
-  ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText('SPRINT FUEL', 540, 970);
+// ================================================================ 5. the limit break (honest): muscles quit at ~10 s... in this world, he doesn't
+function vLimitB(ctx, u) {
+  const k = easeInOut(prog(u, 0.2, 2.2)), brk = Math.max(0, u - 2.4), [sx, sy] = shakeOffset(u, 2.4, 1.8, 26);
+  bgSky(ctx, [mixHex('#2a1a3a', '#3a2a1a', R2(brk * 2)), mixHex('#3a2048', '#6a4a1a', R2(brk * 2)), mixHex('#4a2a56', '#a0701a', R2(brk * 2))]); ctx.translate(sx, sy);
+  if (brk > 0) { animeLines(ctx, u, 540, 1300, 110, 51, 0.6, '255,230,150', 220); aura(ctx, u, 540, 1750, 3.4, R2(brk * 2)); }
+  runner(ctx, 540, 1750, 3.4, u * (brk > 0 ? 1.2 : 0.5), { lean: brk > 0 ? 0.35 : 0.45 });
+  ctx.fillStyle = 'rgba(255,255,255,0.15)'; roundRect(ctx, 140, 700, 800, 70, 30); ctx.fill(); const fuel = brk > 0 ? R2(brk * 3) : 1 - k; ctx.fillStyle = brk > 0 ? '#ffd25a' : mixHex('#6ae8a0', '#ff9a7a', k); roundRect(ctx, 140, 700, Math.max(20, 800 * fuel), 70, 30); ctx.fill();
+  ctx.font = `900 34px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(brk > 0 ? 'LIMIT: BROKEN' : 'SPRINT FUEL · REAL LIMIT ~10 s', 540, 680);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['Reality: sprinters hold', 'top speed for ~10 s.', 'This needs 1.6× any', 'runner’s max power'], 300, 0.1, { size: 76, out: 2.7 });
-  stampB(ctx, u, 2.8, OUT('reality'), ['SO LET’S SAY', 'he somehow can'], 1350, '#6ae8a0', 100);
+  say(ctx, u, ['Real muscles quit after', '~10 s. This needs 1.6×', 'any runner’s max power'], 300, 0.1, { size: 78, out: 2.3 });
+  stampB(ctx, u, 2.5, OUT('limit'), ['IN THIS WORLD...', 'he doesn’t quit'], 450, '#ffd25a', 104);
 }
 
-// ================================================================ 6. lap 2: 800 m smashed by 24 s
+// ================================================================ 6. lap 2: low tracking shot, afterimages, streaks
 function vLap2B(ctx, u) {
-  const cx = 540, cy = 1050, rt = lerp(45, 76.6, prog(u, 0, 3.8)); trackTop(ctx, cx, cy);
-  wrLine(ctx, cx, cy, rt * VWR); dot(ctx, trackPt(cx, cy, rt * VWR), '#6ae8a0', 14, 'WR PACE'); dot(ctx, trackPt(cx, cy, rt * V), '#ffd25a', 18, 'BOLT');
+  bgSky(ctx, ['#2a3a7a', '#4a5aa0', '#7a8ac0']); ctx.fillStyle = '#2e3266'; ctx.fillRect(0, 700, W, 600);
+  const r = rng(61); for (let i = 0; i < 200; i++) { const x = ((r() * 1400 - u * 2200) % 1400 + 1400) % 1400 - 200, y = 720 + r() * 560; ctx.fillStyle = COLS[i % COLS.length]; ctx.fillRect(x, y, 60, 8); }
+  trackFloor(ctx); streaks(ctx, u, 60, 62, 0.5); afterimages(ctx, u, 520, 1800, 3, 80, 5);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  stampB(ctx, u, 2.0, OUT('lap2'), ['800 m IN 1:16.6', '~24 s under the 800 m record'], 1600, '#ffd25a', 96);
+  sfxText(ctx, u, 0.3, 1.9, 'WHOOSH', 760, 600, -0.15, 120, '#8ad8ff');
+  stampB(ctx, u, 2.0, OUT('lap2'), ['800 m: 1:16.6', '~24 s under the 800 m record'], 520, '#ffd25a', 100);
 }
 
-// ================================================================ 7. ground level: he laps the mile world-record pace runner
+// ================================================================ 7. the bell: the crowd is on its feet
+function vBellB(ctx, u) {
+  stadiumBg(ctx, u, 71, 0.9); trackFloor(ctx); zoomB(ctx, 1 + u * 0.06, 540, 1400);
+  const sw = Math.sin(u * 6) * 0.4; ctx.save(); ctx.translate(800, 1150); ctx.rotate(sw); ctx.fillStyle = '#ffd25a'; ctx.beginPath(); ctx.moveTo(-60, 0); ctx.quadraticCurveTo(-60, -120, 0, -130); ctx.quadraticCurveTo(60, -120, 60, 0); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  sfxText(ctx, u, 0.2, 3.3, 'DING DING', 700, 960, -0.2, 90, '#ffd25a');
+  stampB(ctx, u, 0.6, OUT('bell'), ['BELL LAP', '~370 m ahead of WR pace'], 420, '#ffffff', 120);
+}
+
+// ================================================================ 8. slow motion: he laps the world-record pace runner (impact frame)
 function vLappedB(ctx, u) {
-  bgSky(ctx, ['#2a3a7a', '#4a5aa0', '#7a8ac0']); ctx.fillStyle = '#3a4070'; ctx.fillRect(0, 700, W, 600); massCrowd(ctx, u, { n: 1200, yFar: 720, yNear: 1280, sFar: 8, sNear: 46, seed: 41, col: '#22264e', arms: 0.6 });
-  ctx.fillStyle = '#d86a4a'; ctx.fillRect(0, 1300, W, H); ctx.fillStyle = 'rgba(255,255,255,0.6)'; for (let i = 0; i < 4; i++) ctx.fillRect(0, 1380 + i * 120, W, 5);
-  const k = prog(u, 0.2, 3.6); runner(ctx, lerp(700, 640, k), 1760, 2.4, u * 0.8, '#6ae8a0', '#3a4a8a', 0.8); runner(ctx, lerp(-200, 1200, k), 1800, 2.6, u * 1.3, '#ffd25a', '#3aa86a', 1.3);
+  const ut = tm(u, 1.2, 2.6, 0.25), [sx, sy] = shakeOffset(u, 1.6, 1.6, 24); bgSky(ctx, ['#2a3a7a', '#4a5aa0', '#7a8ac0']); ctx.translate(sx, sy);
+  ctx.fillStyle = '#2e3266'; ctx.fillRect(0, 700, W, 600); massCrowd(ctx, u, { n: 1000, yFar: 720, yNear: 1280, sFar: 8, sNear: 46, seed: 81, col: '#1a1e44', arms: 0.9 }); trackFloor(ctx);
+  const imp = u > 1.6 && u < 1.75; if (imp) { ctx.fillStyle = '#fff4d8'; ctx.fillRect(-60, -60, W + 120, H + 120); }
+  animeLines(ctx, u, 560, 1500, 80, 82, imp ? 0.9 : 0.4, imp ? '30,20,60' : '255,255,255');
+  runner(ctx, lerp(720, 660, prog(ut, 0, 4)), 1760, 2.6, ut * 0.7, { col: '#6ae8a0', shorts: '#3a4a8a', spd: 0.8 });
+  afterimages(ctx, ut, lerp(-200, 1250, prog(ut, 0.3, 4.2)), 1820, 2.8, 70, 6);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 560, 0.55);
-  say(ctx, u, ['~500 m ahead by the', 'finish: a full lap', 'and then some'], 300, 0.1, { size: 80, out: 1.9 });
-  stampB(ctx, u, 2.2, OUT('lapped'), ['LAPPED', 'the mile world-record pace'], 450, '#6ae8a0', 120);
+  sfxText(ctx, u, 1.6, 4.2, 'LAPPED!!', 540, 640, -0.12, 170, '#6ae8a0');
 }
 
-// ================================================================ 8. the finish: 2:34, 69 s under the record
+// ================================================================ 9. the final straight: extreme close-up, heartbeat, clock
+function vStraightB(ctx, u) {
+  const p = 1 + 0.06 * Math.max(0, Math.sin(u * 7)); bgSky(ctx, ['#3a1a2a', '#6a2a3a', '#a04a4a']); animeLines(ctx, u, 540, 1100, 140, 91, 0.6, '255,220,200', 300);
+  ctx.save(); ctx.translate(540, 1150); ctx.scale(p, p); ctx.translate(-540, -1150); runner(ctx, 540, 1700, 5.2, u * 1.4, { lean: 0.32 }); ctx.restore();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  say(ctx, u, ['Final straight.', 'The clock shows', 'a time no human', 'has ever run'], 300, 0.1, { size: 82, out: OUT('straight') });
+}
+
+// ================================================================ 10. the finish: impact frame, time slam, confetti shockwave
 function vFinishB(ctx, u) {
-  const d = Math.max(0, u - 0.6), [sx, sy] = shakeOffset(u, 0.6, 2, 14); bgSky(ctx, ['#2a3a7a', '#4a5aa0', '#7a8ac0']); ctx.translate(sx, sy); zoomB(ctx, 1 + u * 0.03, 540, 1500);
-  ctx.fillStyle = '#3a4070'; ctx.fillRect(0, 700, W, 600); massCrowd(ctx, u, { n: 1300, yFar: 720, yNear: 1280, sFar: 8, sNear: 46, seed: 51, col: '#22264e', arms: d > 0 ? 0.9 : 0.3, phones: 0.4 });
-  ctx.fillStyle = '#d86a4a'; ctx.fillRect(0, 1300, W, H); ctx.fillStyle = '#ffffff'; ctx.fillRect(560, 1300, 10, H);
-  runner(ctx, lerp(200, 900, prog(u, 0, 1.4)), 1760, 3, u);
-  if (d > 0) { const r = rng(52); for (let i = 0; i < 120; i++) { const a = r() * 6.283, sp = 200 + r() * 700, x = 560 + Math.cos(a) * sp * d, y = 900 + Math.sin(a) * sp * d * 0.6 + 400 * d * d; ctx.fillStyle = COLS[i % COLS.length]; ctx.save(); ctx.translate(x, y); ctx.rotate(i + d * 6); ctx.fillRect(-8, -4, 16, 8); ctx.restore(); } }
+  const d = Math.max(0, u - 0.5), [sx, sy] = shakeOffset(u, 0.5, 2.2, 30); stadiumBg(ctx, u, 101, d > 0 ? 1 : 0.4); ctx.translate(sx, sy); trackFloor(ctx); ctx.fillStyle = '#ffffff'; ctx.fillRect(560, 1300, 10, H);
+  if (d < 0.12 && d > 0) { ctx.fillStyle = '#fff8e8'; ctx.fillRect(-60, -60, W + 120, H + 120); }
+  animeLines(ctx, u, 560, 1300, 100, 102, d > 0 ? 0.6 : 0.3, '255,230,160'); aura(ctx, u, lerp(200, 900, prog(u, 0, 1.2)), 1780, 3, d > 0 ? R2(1 - d * 0.4) : 1);
+  runner(ctx, lerp(200, 900, prog(u, 0, 1.2)), 1780, 3, u);
+  if (d > 0) { const r = rng(103); for (let i = 0; i < 160; i++) { const a = r() * 6.283, sp = 200 + r() * 900, x = 560 + Math.cos(a) * sp * d, y = 1000 + Math.sin(a) * sp * d * 0.6 + 400 * d * d; ctx.fillStyle = COLS[i % COLS.length]; ctx.save(); ctx.translate(x, y); ctx.rotate(i + d * 6); ctx.fillRect(-9, -4, 18, 8); ctx.restore(); }
+    ctx.strokeStyle = `rgba(255,240,200,${0.8 * R2(1.5 - d)})`; ctx.lineWidth = 30; ctx.beginPath(); ctx.arc(560, 1300, 100 + d * 900, 0, 6.283); ctx.stroke(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  stampB(ctx, u, 0.8, OUT('finish'), ['2:34', '69 s under the mile record'], 480, '#ffd25a', 120);
+  stampB(ctx, u, 0.6, OUT('finish'), ['2:34', '69 s under the record'], 520, '#ffd25a', 150);
 }
 
-// ================================================================ 9. a racehorse still wins
-function vHorseB(ctx, u) {
-  bgSky(ctx, ['#4a8ae0', '#9ac8f0', '#e8f4ff']); ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 1350, W, H); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 1340, W, 10);
-  const k = prog(u, 0, 3.5); ctx.save(); ctx.translate(lerp(200, 1200, k), 1650); const ph = u * 10; ctx.fillStyle = '#7a4a3a'; roundRect(ctx, -110, -170, 220, 90, 40); ctx.fill(); ctx.strokeStyle = '#7a4a3a'; ctx.lineWidth = 20; ctx.lineCap = 'round';
-  for (const [lx, o] of [[-80, 0], [-50, 1], [60, 1], [90, 0]]) { ctx.beginPath(); ctx.moveTo(lx, -90); ctx.lineTo(lx + Math.sin(ph + o * 3) * 40, 0); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(100, -150); ctx.lineTo(150, -240); ctx.stroke(); ctx.fillStyle = '#7a4a3a'; roundRect(ctx, 130, -270, 80, 40, 16); ctx.fill(); ctx.restore();
-  runner(ctx, lerp(100, 600, k), 1700, 1.8, u);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 520, 0.5);
-  say(ctx, u, ['A racehorse would', 'still beat him by', 'about a minute'], 300, 0.1, { size: 84, out: OUT('horse') });
+// ================================================================ 11. three manga panels of stats
+function vStatsB(ctx, u) {
+  ctx.fillStyle = '#f4f0e8'; ctx.fillRect(0, 0, W, H);
+  const P = [[150, 0.3, '#3a6a8a', 'A racehorse still wins', 'by ~1 minute'], [700, 1.6, '#6a3a6a', 'Marathon: 1h 07m', '~53 min under the record'], [1250, 2.9, '#3a6a3a', 'Fuel: ~one candy bar', 'it’s the POWER that’s impossible']];
+  P.forEach(([y, at, col, a, b]) => { if (u < at) return; const k = easeOut(prog(u, at, at + 0.3)); ctx.save(); ctx.translate((1 - k) * -300, 0); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(1040, y - 30); ctx.lineTo(1040, y + 470); ctx.lineTo(40, y + 500); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.clip(); animeLines(ctx, u, 540, y + 250, 40, y, 0.25, '255,255,255', 100); ctx.restore(); ctx.strokeStyle = '#1a1030'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(1040, y - 30); ctx.lineTo(1040, y + 470); ctx.lineTo(40, y + 500); ctx.closePath(); ctx.stroke();
+    ctx.font = `italic 900 70px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(a, 540, y + 230); ctx.font = `800 40px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillText(b, 540, y + 300); ctx.restore(); });
 }
 
-// ================================================================ 10. keep going: a marathon
-function vMarathonB(ctx, u) {
-  bgSky(ctx, ['#ffb88a', '#ffd8a8', '#fff0d0']); cityLayer(ctx, u, { base: 1400, seed: 61, hMin: 200, hMax: 600, wMin: 70, wMax: 140, gap: 8, col: '#b89aa8', win: 'rgba(255,240,200,0.45)', winP: 0.4, ws: 6 });
-  ctx.fillStyle = '#8a8a9a'; ctx.fillRect(0, 1400, W, H); massCrowd(ctx, u, { n: 300, yFar: 1420, yNear: 1560, sFar: 14, sNear: 40, seed: 62, col: '#5a4a6a', arms: 0.5 }); runner(ctx, 540, 1800, 2, u);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  stampB(ctx, u, 0.3, OUT('marathon'), ['MARATHON: 1h 07m', '~53 minutes under the world record'], 420, '#ffd25a', 100);
-}
-
-// ================================================================ 11. the fuel: about a candy bar
-function vFuelB(ctx, u) {
-  bgSky(ctx, ['#2a2a5a', '#3a3a6a', '#4a4a7a']);
-  ctx.save(); ctx.translate(540, 1150); ctx.rotate(-0.1); ctx.fillStyle = '#8a5a3a'; roundRect(ctx, -260, -70, 520, 140, 20); ctx.fill(); ctx.fillStyle = '#ffd25a'; roundRect(ctx, -140, -70, 280, 140, 6); ctx.fill(); ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#5a3a2a'; ctx.textAlign = 'center'; ctx.fillText('~145 kcal', 0, 16); ctx.restore();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['Fuel? About a candy', 'bar, same as jogging', 'a mile. It’s the POWER', 'that’s impossible'], 300, 0.1, { size: 76, out: OUT('fuel') });
-}
-
-// ================================================================ 12. final: the scoreboard and a roaring stadium
+// ================================================================ 12. final: a silhouette under stadium lights, aura fading
 function vFinalB(ctx, u) {
-  bgSky(ctx, ['#1a2050', '#2a3070', '#4a4a8a']); zoomB(ctx, 1.08 - u * 0.03, 540, 1200);
-  for (let i = 0; i < 4; i++) glow(ctx, 150 + i * 260, 300, 120, '255,250,230', 0.6);
-  ctx.fillStyle = '#1e2248'; roundRect(ctx, 200, 520, 680, 340, 20); ctx.fill(); ctx.font = `900 120px ${FONT}`; ctx.fillStyle = '#ffd25a'; ctx.textAlign = 'center'; ctx.fillText('2:34.2', 540, 720); ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#6ae8a0'; ctx.fillText('MILE · WORLD RECORD?', 540, 810);
-  ctx.fillStyle = '#3a4070'; ctx.fillRect(0, 1000, W, 600); massCrowd(ctx, u, { n: 1400, yFar: 1020, yNear: 1580, sFar: 8, sNear: 50, seed: 71, col: '#22264e', arms: 0.8, phones: 0.6 });
-  ctx.fillStyle = '#d86a4a'; ctx.fillRect(0, 1580, W, H);
+  bgSky(ctx, ['#1a2050', '#2a3070', '#4a4a8a']); zoomB(ctx, 1.08 - u * 0.03, 540, 1300);
+  for (let i = 0; i < 4; i++) glow(ctx, 150 + i * 260, 280, 140, '255,250,230', 0.6);
+  ctx.fillStyle = '#1e2248'; roundRect(ctx, 200, 560, 680, 300, 20); ctx.fill(); ctx.font = `900 120px ${FONT}`; ctx.fillStyle = '#ffd25a'; ctx.textAlign = 'center'; ctx.fillText('2:34.2', 540, 750); ctx.font = `900 36px ${FONT}`; ctx.fillStyle = '#6ae8a0'; ctx.fillText('FASTEST MILE EVER', 540, 820);
+  ctx.fillStyle = '#d86a4a'; ctx.fillRect(0, 1400, W, H); aura(ctx, u, 540, 1750, 3.4, R2(1 - u / 5)); runner(ctx, 540, 1750, 3.4, 0, { lean: 0.05 });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  say(ctx, u, ['The fastest mile ever,', 'by over a minute, and', 'no human could run it'], 290, 1.2, { size: 72, out: OUT('final') });
+  say(ctx, u, ['By over a minute, and', 'no human body could', 'ever run it'], 290, 0.6, { size: 76, out: OUT('final') });
 }
 function vEndB(ctx, u) {
   space(ctx, u);
