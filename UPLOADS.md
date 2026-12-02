@@ -1551,6 +1551,30 @@ A gap where the city used to be.
 
 ---
 
+## 59. What if the speed of light slowed down to 1 m/s? (`videos/light-1ms.mp4`)
+
+**Title:** What if LIGHT moved at 1 m/s? 💡🐌 #shorts
+
+**Description:**
+
+```
+The speed of light drops to 1 m/s: slower than you walk.
+Pretend physics first, where only light slows down:
+Light arrives 300 million times weaker, and noon turns pitch black.
+A friend 5 m away? You see them as they were 5 seconds ago.
+Fresh moonlight takes 12 years to reach us. Fresh sunlight: 4,700 years. Earth freezes.
+Radio and fibre crawl too: a text across the world takes ~8 months. Computers and the power grid fail.
+Now real physics: electrons inside atoms already move 2,200 km/s, 2 million times faster than the new speed limit.
+Physics says atoms can't hold together. No atoms means no chemistry, no life, no Earth.
+Slow light down to a walk, and the universe falls apart.
+
+#whatif #physics #light #science #shorts
+```
+
+**Pinned comment:** Which act was scarier: pretend physics or real physics? 💡👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
