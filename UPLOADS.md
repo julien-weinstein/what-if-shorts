@@ -1575,6 +1575,31 @@ Slow light down to a walk, and the universe falls apart.
 
 ---
 
+## 60. What if every raindrop became an egg? (`videos/rain-eggs.mp4`)
+
+**Title:** What if every RAINDROP became an EGG? 🥚🌧️ #shorts
+
+**Description:**
+
+```
+~1 quintillion raindrops are falling right now. Every one becomes an egg.
+~69 billion tonnes of eggs: ~790,000 years of the world's egg production.
+Each one hits at ~115 km/h. That could knock you out.
+Umbrellas don't stand a chance. Car roofs dent, windshields burst.
+Even light rain becomes ~1 tonne of eggs per m², and roofs collapse.
+In a thunderstorm: ~12 tonnes per m², ~10 m deep.
+From space, every storm belt on Earth turns yolk-yellow.
+Most rain falls on the ocean. Eggs sink and carpet the seafloor.
+Then they rot. The oceans suffocate: rotting needs ~2.5x all their oxygen.
+~9x today's CO2 could pour out of the rotting eggs. A reeking, overheating planet, all from one egg storm.
+
+#whatif #eggs #rain #science #shorts
+```
+
+**Pinned comment:** Scrambled or sunny side up? 🍳👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
