@@ -1671,6 +1671,30 @@ The fastest mile ever, by over a minute, and no human body could ever run it.
 
 ---
 
+## 64. What if Usain Bolt ran a marathon at his 100 m record pace? (`videos/bolt-marathon.mp4`)
+
+**Title:** What if Usain Bolt ran a MARATHON at 100 m pace? 🏃‍♂️🔥 #shorts
+
+**Description:**
+
+```
+42.2 km. Sprint pace. The whole way.
+37.6 km/h: faster than most cyclists.
+10 km in 15:58, ~10 min under the 10,000 m world record.
+He makes heat faster than sweat can dump it: heatstroke in ~20 min. In this world... he keeps going.
+~3,800 kcal burned, about 7 burgers.
+Halfway in 33:41.
+Finish: 1:07:22, 53 minutes under the world record.
+World-record pace is still 18.6 km from the line.
+The fastest marathon ever by nearly an hour, and no human body could survive it.
+
+#whatif #usainbolt #marathon #running #shorts
+```
+
+**Pinned comment:** How far do you think a real human could hold 37.6 km/h? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
