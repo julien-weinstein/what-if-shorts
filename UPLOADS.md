@@ -1624,6 +1624,29 @@ Billions could starve. Twice as big, and suddenly the world is far too small.
 
 ---
 
+## 62. What if all humans halved in size? (`videos/humans-half.mp4`)
+
+**Title:** What if every HUMAN shrank to HALF size? 🧍➡️👶 #shorts
+
+**Description:**
+
+```
+85 cm tall, ~8 kg: the size of a 1-year-old.
+Mid-drive, millions can't reach the pedals or see over the dash. Pilots can't see out the window, and landings could be impossible.
+Every stair is knee-high. Door handles: out of reach.
+Your dog now weighs ~4x more than you, and coyotes could see you as prey.
+Good news: at ~8 kg, eagles still can't carry you off. Falls hurt ~4x less.
+But small bodies lose heat 2x faster, so winter gets more dangerous.
+~420 kcal a day, a fifth of today: today's farms could feed ~7x more people. Up to 4/5 of farmland could go back to forest.
+Half the size, and the world is suddenly way too big.
+
+#whatif #humans #science #biology #shorts
+```
+
+**Pinned comment:** Double or half: which would you pick? 📏👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
