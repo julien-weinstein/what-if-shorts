@@ -1600,6 +1600,30 @@ Then they rot. The oceans suffocate: rotting needs ~2.5x all their oxygen.
 
 ---
 
+## 61. What if all humans doubled in size? (`videos/humans-2x.mp4`)
+
+**Title:** What if every HUMAN doubled in size? 🧍‍♂️➡️🧍‍♂️🧍‍♂️ #shorts
+
+**Description:**
+
+```
+3.4 m tall, ~500 kg each.
+The square-cube law kicks in: size x2, weight x8, but bone strength only x4. Bone stress x2.
+Cars, doors, chairs: nothing fits, and seats give way.
+An airliner's passengers gain +65 tonnes: ~1.7x its max weight.
+Crowds weigh 2x more per m². Stands and balconies could give way.
+A simple trip hits 16x harder and could break bones.
+Hearts must push blood 2x higher. Standing up could make you faint.
+~9,500 kcal a day each, almost 5x today. All the food we grow is enough for only 1 in 3.
+Billions could starve. Twice as big, and suddenly the world is far too small.
+
+#whatif #humans #science #biology #shorts
+```
+
+**Pinned comment:** What's the first thing that would break in your house? 🏠👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
