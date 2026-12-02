@@ -2,7 +2,9 @@
 //
 // Owner feedback on v1: torsos detached from bodies (runner was rotated about the feet; fixed: one connected figure leaning from
 // the hips) and "kinda lame... make it more intense and enthralling, maybe bring in some anime qualities".
-// v2: manga split-panel face-off, radial speed lines, afterimages, a power-up aura, impact frames, slow-motion lapping, SFX stamps.
+// v3 (owner: "you don't need the weird cartoon placards, I just meant the actual action"; "why does it look like his legs are going backwards"):
+// no manga panels / onomatopoeia / stat panels; keeps speed lines, afterimages, impact frames, slow motion. Legs rebuilt as a real
+// running gait (2-bone IK: foot plants ahead, pushes back along the ground, then kicks up and swings through; knees bend forward).
 // Stylised effects are visual style only; captions stay factual. Real person: named for record facts only; faceless figure in a
 // generic kit (no likeness, no signature pose).
 //
@@ -79,21 +81,23 @@ function animeLines(ctx, u, cx, cy, n, seed, a = 0.7, col = '255,255,255', inner
 // horizontal speed streaks (side tracking shots)
 function streaks(ctx, u, n, seed, a = 0.6, sp = 2400) { const r = rng(seed); for (let i = 0; i < n; i++) { const y = r() * H, len = 120 + r() * 400, x = ((r() * 1600 - u * sp * (0.6 + r())) % 1600 + 1600) % 1600 - 300; ctx.fillStyle = `rgba(255,255,255,${a * (0.3 + r() * 0.7)})`; ctx.fillRect(x, y, len, 3 + r() * 6); } }
 // power aura: layered flame tongues around a figure (slow shape motion)
-function aura(ctx, u, x, y, s, k = 1, col = '255,210,90') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); glow(ctx, 0, -120, 200, col, 0.5 * k);
+function aura(ctx, u, x, y, s, k = 1, col = '255,210,90') { k *= 0.55; if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); glow(ctx, 0, -120, 200, col, 0.5 * k);
   for (let j = 0; j < 3; j++) { ctx.fillStyle = `rgba(${col},${(0.35 - j * 0.08) * k})`; ctx.beginPath(); const R = 110 + j * 26; for (let i = 0; i <= 24; i++) { const a = Math.PI + i / 24 * Math.PI, wob = Math.sin(u * 5 + i * 1.7 + j) * 16 + (i % 2 ? 26 : 0); const px = Math.cos(a) * (R * 0.7 + wob * 0.3), py = -120 + Math.sin(a) * (R * 1.3 + wob); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.lineTo(R * 0.7, 0); ctx.lineTo(-R * 0.7, 0); ctx.fill(); } ctx.restore(); }
 // connected runner, side view: origin at foot level, hip at (0,-100); whole upper body leans forward from the hips
 function runner(ctx, x, y, s, u, o = {}) {
-  const { col = '#ffd25a', shorts = '#3aa86a', spd = 1, lean = 0.28, skin = '#8d5a3b', alpha = 1 } = o, ph = u * 9 * spd;
+  const { col = '#ffd25a', shorts = '#3aa86a', spd = 1, lean = 0.22, skin = '#8d5a3b', alpha = 1 } = o, L = 52, HIP = [0, -100];
   ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const leg = k => { const a = Math.sin(ph + k) * 0.85, kx = Math.sin(a) * 48, ky = -100 + Math.cos(a) * 48, b = a - 0.9 * Math.max(0, -Math.cos(ph + k)) - 0.3, fx = kx + Math.sin(b) * 48, fy = ky + Math.cos(b) * 48;
-    ctx.strokeStyle = skin; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(0, -100); ctx.lineTo(kx, ky); ctx.lineTo(fx, Math.min(0, fy)); ctx.stroke(); ctx.fillStyle = '#f4f4f8'; roundRect(ctx, fx - 6, Math.min(0, fy) - 8, 30, 12, 5); ctx.fill(); };
-  leg(Math.PI);
+  const footAt = f => { f = ((f % 1) + 1) % 1; if (f < 0.4) return [lerp(46, -54, f / 0.4), 0]; const q = (f - 0.4) / 0.6; return [lerp(-54, 46, easeInOut(q)) - Math.sin(Math.PI * q) * 20, -Math.sin(Math.PI * Math.min(1, q * 1.4)) * 78]; };
+  const leg = f => { const F = footAt(f), dx = F[0] - HIP[0], dy = F[1] - HIP[1], d = Math.min(2 * L - 1, Math.hypot(dx, dy)), th = Math.atan2(dy, dx), al = Math.acos(d / (2 * L)), kx = HIP[0] + Math.cos(th - al) * L, ky = HIP[1] + Math.sin(th - al) * L;
+    ctx.strokeStyle = skin; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(HIP[0], HIP[1]); ctx.lineTo(kx, ky); ctx.lineTo(F[0], F[1]); ctx.stroke(); ctx.fillStyle = '#f4f4f8'; roundRect(ctx, F[0] - 8, F[1] - 9, 30, 12, 5); ctx.fill(); };
+  const ph = u * 2.3 * spd;
+  leg(ph + 0.5);
   ctx.fillStyle = shorts; roundRect(ctx, -24, -116, 48, 34, 12); ctx.fill();
   ctx.save(); ctx.translate(0, -104); ctx.rotate(lean);
-  const arm = k => { const b = Math.sin(ph + k + Math.PI) * 1.0, ex = Math.sin(b) * 40, ey = -80 + Math.cos(b) * 36, hx = ex + Math.sin(b + 1.4) * 34, hy = ey + Math.cos(b + 1.4) * 34 - 30; ctx.strokeStyle = skin; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(0, -84); ctx.lineTo(ex, ey); ctx.lineTo(hx, hy); ctx.stroke(); };
-  arm(Math.PI); ctx.fillStyle = col; roundRect(ctx, -22, -96, 44, 96, 18); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,0.12)'; roundRect(ctx, 6, -96, 16, 96, 10); ctx.fill();
-  ctx.fillStyle = skin; ctx.fillRect(-7, -108, 14, 16); ctx.beginPath(); ctx.arc(2, -126, 22, 0, 6.283); ctx.fill(); arm(0); ctx.restore();
-  leg(0); ctx.restore();
+  const arm = f => { const b = Math.sin(2 * Math.PI * f) * 0.95, ex = -Math.sin(b) * 38, ey = -84 + Math.cos(b) * 38, hx = ex + Math.sin(-b + 1.5) * 32, hy = ey - 26 + Math.cos(-b + 1.5) * 10; ctx.strokeStyle = skin; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(0, -84); ctx.lineTo(ex, ey); ctx.lineTo(hx, hy); ctx.stroke(); };
+  arm(ph); ctx.fillStyle = col; roundRect(ctx, -22, -96, 44, 96, 18); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,0.12)'; roundRect(ctx, 6, -96, 16, 96, 10); ctx.fill();
+  ctx.fillStyle = skin; ctx.fillRect(-7, -108, 14, 16); ctx.beginPath(); ctx.arc(2, -126, 22, 0, 6.283); ctx.fill(); arm(ph + 0.5); ctx.restore();
+  leg(ph); ctx.restore();
 }
 function afterimages(ctx, u, x, y, s, dx, n, o = {}) { for (let i = n; i >= 1; i--) runner(ctx, x - dx * i, y, s, u - i * 0.03, { ...o, alpha: 0.12 + 0.08 * (n - i) / n }); runner(ctx, x, y, s, u, o); }
 function trackPt(cx, cy, d) { const L = 400, f = ((d % L) + L) % L / L, straight = 0.2675, ry = 220, sl = 260;
@@ -121,14 +125,13 @@ function vTitleB(ctx, u) {
 
 // ================================================================ 2. manga split panels: the face-off
 function vPanelsB(ctx, u) {
-  ctx.fillStyle = '#f4f0e8'; ctx.fillRect(0, 0, W, H);
-  const panel = (pts, at, draw) => { if (u < at) return; const k = easeOut(prog(u, at, at + 0.3)); ctx.save(); ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); ctx.translate((1 - k) * 200, 0); draw(); ctx.restore(); ctx.strokeStyle = '#1a1030'; ctx.lineWidth = 14; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.stroke(); };
-  panel([[30, 200], [1050, 200], [1050, 640], [30, 760]], 0.3, () => { bgSky(ctx, ['#d86a4a', '#e88a5a', '#f0a070']); animeLines(ctx, u, 540, 480, 60, 3, 0.5, '255,240,220', 120); ctx.fillStyle = '#f4f4f8'; roundRect(ctx, 300, 470, 220, 70, 20); ctx.fill(); roundRect(ctx, 580, 450, 220, 70, 20); ctx.fill(); ctx.fillStyle = '#5a6488'; ctx.fillRect(260, 540, 600, 40); });
-  panel([[30, 800], [520, 740], [520, 1500], [30, 1500]], 1.3, () => { bgSky(ctx, ['#1a3a3a', '#2a5a4a', '#3a7a5a']); animeLines(ctx, u, 270, 1150, 40, 4, 0.4, '106,232,160', 80); runner(ctx, 300, 1450, 2.6, 0, { col: '#6ae8a0', shorts: '#3a4a8a', lean: 0.1 }); });
-  panel([[560, 735], [1050, 680], [1050, 1500], [560, 1500]], 2.3, () => { bgSky(ctx, ['#3a2a1a', '#6a4a1a', '#a0701a']); aura(ctx, u, 800, 1450, 2.6, 1); animeLines(ctx, u, 800, 1100, 40, 5, 0.4, '255,210,90', 80); runner(ctx, 780, 1450, 2.6, 0, { lean: 0.1 }); });
+  stadiumBg(ctx, u, 7, 0.1); trackFloor(ctx); zoomB(ctx, 1.2 + u * 0.06, 420, 1650);
+  ctx.fillStyle = '#5a6488'; ctx.fillRect(250, 1760, 220, 30); ctx.fillStyle = '#f4f4f8'; roundRect(ctx, 270, 1740, 60, 26, 8); ctx.fill(); roundRect(ctx, 370, 1730, 60, 26, 8); ctx.fill();
+  const set = easeInOut(prog(u, 1.6, 2.6)); runner(ctx, 420, 1790, 3.0, 0.1, { lean: lerp(1.1, 0.9, set) });
+  runner(ctx, 820, 1700, 2.2, 0.35, { col: '#6ae8a0', shorts: '#3a4a8a', lean: 0.9 });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.font = `900 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#1a1030'; if (u > 1.5) ctx.fillText('MILE WORLD-RECORD PACE', 270, 1560); if (u > 2.5) ctx.fillText('BOLT · 100 m PACE', 800, 1560);
-  say(ctx, u, ['One mile. Sprint pace.', 'The whole way.'], 90, 0.1, { size: 58, out: OUT('panels'), color: '#1a1030', shadow: false });
+  scrim(ctx, 560, 0.55);
+  say(ctx, u, ['One mile. Sprint pace.', 'The whole way.'], 300, 0.1, { size: 84, out: OUT('panels') });
 }
 
 // ================================================================ 3. the gun: burst off the blocks
@@ -137,7 +140,6 @@ function vGunB(ctx, u) {
   if (d > 0) { animeLines(ctx, u, 400, 1550, 90, 31, 0.55); dustBlast(ctx, 300, 1780, d, 32, { n: 18, spread: 400, col: '#e8a080', up: 120 }); }
   afterimages(ctx, u, 330 + d * 500, 1800, 3.2, d > 0 ? 70 : 0, d > 0 ? 5 : 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  sfxText(ctx, u, 0.6, 2.2, 'BANG!', 760, 640, -0.2, 160, '#ffd25a');
   stampB(ctx, u, 1.6, OUT('gun'), ['37.6 km/h', 'and he never slows down'], 1000, '#ffd25a', 120);
 }
 
@@ -156,7 +158,7 @@ function vLimitB(ctx, u) {
   if (brk > 0) { animeLines(ctx, u, 540, 1300, 110, 51, 0.6, '255,230,150', 220); aura(ctx, u, 540, 1750, 3.4, R2(brk * 2)); }
   runner(ctx, 540, 1750, 3.4, u * (brk > 0 ? 1.2 : 0.5), { lean: brk > 0 ? 0.35 : 0.45 });
   ctx.fillStyle = 'rgba(255,255,255,0.15)'; roundRect(ctx, 140, 700, 800, 70, 30); ctx.fill(); const fuel = brk > 0 ? R2(brk * 3) : 1 - k; ctx.fillStyle = brk > 0 ? '#ffd25a' : mixHex('#6ae8a0', '#ff9a7a', k); roundRect(ctx, 140, 700, Math.max(20, 800 * fuel), 70, 30); ctx.fill();
-  ctx.font = `900 34px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(brk > 0 ? 'LIMIT: BROKEN' : 'SPRINT FUEL · REAL LIMIT ~10 s', 540, 680);
+  ctx.font = `900 34px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText('SPRINT FUEL · REAL LIMIT ~10 s', 540, 680);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   say(ctx, u, ['Real muscles quit after', '~10 s. This needs 1.6×', 'any runner’s max power'], 300, 0.1, { size: 78, out: 2.3 });
   stampB(ctx, u, 2.5, OUT('limit'), ['IN THIS WORLD...', 'he doesn’t quit'], 450, '#ffd25a', 104);
@@ -168,16 +170,14 @@ function vLap2B(ctx, u) {
   const r = rng(61); for (let i = 0; i < 200; i++) { const x = ((r() * 1400 - u * 2200) % 1400 + 1400) % 1400 - 200, y = 720 + r() * 560; ctx.fillStyle = COLS[i % COLS.length]; ctx.fillRect(x, y, 60, 8); }
   trackFloor(ctx); streaks(ctx, u, 60, 62, 0.5); afterimages(ctx, u, 520, 1800, 3, 80, 5);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  sfxText(ctx, u, 0.3, 1.9, 'WHOOSH', 760, 600, -0.15, 120, '#8ad8ff');
   stampB(ctx, u, 2.0, OUT('lap2'), ['800 m: 1:16.6', '~24 s under the 800 m record'], 520, '#ffd25a', 100);
 }
 
 // ================================================================ 7. the bell: the crowd is on its feet
 function vBellB(ctx, u) {
   stadiumBg(ctx, u, 71, 0.9); trackFloor(ctx); zoomB(ctx, 1 + u * 0.06, 540, 1400);
-  const sw = Math.sin(u * 6) * 0.4; ctx.save(); ctx.translate(800, 1150); ctx.rotate(sw); ctx.fillStyle = '#ffd25a'; ctx.beginPath(); ctx.moveTo(-60, 0); ctx.quadraticCurveTo(-60, -120, 0, -130); ctx.quadraticCurveTo(60, -120, 60, 0); ctx.closePath(); ctx.fill(); ctx.restore();
+  afterimages(ctx, u, lerp(-100, 1200, prog(u, 0, 3.4)), 1800, 2.6, 70, 5);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  sfxText(ctx, u, 0.2, 3.3, 'DING DING', 700, 960, -0.2, 90, '#ffd25a');
   stampB(ctx, u, 0.6, OUT('bell'), ['BELL LAP', '~370 m ahead of WR pace'], 420, '#ffffff', 120);
 }
 
@@ -190,7 +190,7 @@ function vLappedB(ctx, u) {
   runner(ctx, lerp(720, 660, prog(ut, 0, 4)), 1760, 2.6, ut * 0.7, { col: '#6ae8a0', shorts: '#3a4a8a', spd: 0.8 });
   afterimages(ctx, ut, lerp(-200, 1250, prog(ut, 0.3, 4.2)), 1820, 2.8, 70, 6);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  sfxText(ctx, u, 1.6, 4.2, 'LAPPED!!', 540, 640, -0.12, 170, '#6ae8a0');
+  stampB(ctx, u, 2.0, OUT('lapped'), ['LAPPED', 'the mile world-record pace'], 450, '#6ae8a0', 120);
 }
 
 // ================================================================ 9. the final straight: extreme close-up, heartbeat, clock
@@ -215,11 +215,15 @@ function vFinishB(ctx, u) {
 
 // ================================================================ 11. three manga panels of stats
 function vStatsB(ctx, u) {
-  ctx.fillStyle = '#f4f0e8'; ctx.fillRect(0, 0, W, H);
-  const P = [[150, 0.3, '#3a6a8a', 'A racehorse still wins', 'by ~1 minute'], [700, 1.6, '#6a3a6a', 'Marathon: 1h 07m', '~53 min under the record'], [1250, 2.9, '#3a6a3a', 'Fuel: ~one candy bar', 'it’s the POWER that’s impossible']];
-  P.forEach(([y, at, col, a, b]) => { if (u < at) return; const k = easeOut(prog(u, at, at + 0.3)); ctx.save(); ctx.translate((1 - k) * -300, 0); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(1040, y - 30); ctx.lineTo(1040, y + 470); ctx.lineTo(40, y + 500); ctx.closePath(); ctx.fill();
-    ctx.save(); ctx.clip(); animeLines(ctx, u, 540, y + 250, 40, y, 0.25, '255,255,255', 100); ctx.restore(); ctx.strokeStyle = '#1a1030'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(1040, y - 30); ctx.lineTo(1040, y + 470); ctx.lineTo(40, y + 500); ctx.closePath(); ctx.stroke();
-    ctx.font = `italic 900 70px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(a, 540, y + 230); ctx.font = `800 40px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillText(b, 540, y + 300); ctx.restore(); });
+  const [sx, sy] = shakeOffset(u, 0.6, 3, 10); bgSky(ctx, ['#4a8ae0', '#9ac8f0', '#e8f4ff']); ctx.translate(sx, sy);
+  ctx.fillStyle = '#2e3266'; ctx.fillRect(0, 700, W, 600); massCrowd(ctx, u, { n: 900, yFar: 720, yNear: 1280, sFar: 8, sNear: 46, seed: 111, col: '#1a1e44', arms: 0.7 });
+  ctx.fillStyle = '#c8a070'; ctx.fillRect(-60, 1300, W + 120, H); streaks(ctx, u, 40, 112, 0.4);
+  const k = prog(u, 0.2, 4.2), hx = lerp(-300, 1300, k), ph = u * 9; ctx.save(); ctx.translate(hx, 1740); ctx.fillStyle = '#7a4a3a'; roundRect(ctx, -140, -230, 280, 110, 50); ctx.fill(); ctx.strokeStyle = '#7a4a3a'; ctx.lineWidth = 24; ctx.lineCap = 'round';
+  for (const [lx, o] of [[-100, 0], [-64, 1.6], [76, 3.1], [112, 4.6]]) { ctx.beginPath(); ctx.moveTo(lx, -130); ctx.lineTo(lx + Math.sin(ph + o) * 50, -10); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(126, -200); ctx.lineTo(190, -300); ctx.stroke(); ctx.fillStyle = '#7a4a3a'; roundRect(ctx, 170, -335, 100, 50, 20); ctx.fill(); ctx.fillStyle = '#ff7a59'; roundRect(ctx, -30, -290, 70, 60, 16); ctx.fill(); ctx.restore();
+  runner(ctx, lerp(200, 700, k), 1800, 2.2, u);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scrim(ctx, 560, 0.55);
+  say(ctx, u, ['A racehorse would', 'still beat him by', 'about a minute'], 300, 0.1, { size: 84, out: OUT('stats') });
 }
 
 // ================================================================ 12. final: a silhouette under stadium lights, aura fading

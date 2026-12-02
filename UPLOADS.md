@@ -1647,7 +1647,7 @@ Half the size, and the world is suddenly way too big.
 
 ---
 
-## 63. What if Usain Bolt ran a mile at his 100 m record pace? (`videos/bolt-mile.mp4`, v2 anime cut)
+## 63. What if Usain Bolt ran a mile at his 100 m record pace? (`videos/bolt-mile.mp4`, v3 action cut)
 
 **Title:** What if Usain Bolt ran a MILE at 100 m pace? 🏃‍♂️⚡ #shorts
 
@@ -1659,9 +1659,9 @@ One mile. Sprint pace. The whole way.
 400 m: 38.3 s, ~5 s under the 400 m world record.
 Real muscles quit after ~10 s; this needs 1.6x any runner's max power. In this world... he doesn't quit.
 800 m: 1:16.6, ~24 s under the 800 m record.
-Bell lap: ~370 m ahead of world-record pace. LAPPED!!
+Bell lap: ~370 m ahead of world-record pace. Lapped.
 2:34: 69 seconds under the mile record.
-A racehorse still wins by ~1 minute. A marathon at this pace: 1h 07m. The fuel? About one candy bar. It's the POWER that's impossible.
+A racehorse would still beat him by about a minute.
 The fastest mile ever, by over a minute, and no human body could ever run it.
 
 #whatif #usainbolt #anime #running #shorts
