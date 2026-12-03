@@ -1790,6 +1790,31 @@ Hypothetical: Earth stops and restarts instantly.
 
 ---
 
+## 69. What if the Moon was made of gasoline? (`videos/gasoline-moon.mp4`)
+
+**Title:** What if the MOON was made of GASOLINE? ⛽🌕 #shorts
+
+**Description:**
+
+```
+Same size, every rock swapped for fuel: 16 quintillion tonnes. 5.8 sextillion gallons, ~$17 sextillion at the pump.
+Inside: ~33 minutes of the Sun's entire output, stored as fuel.
+From Earth: a dim, hazy disc with one blinding glint.
+The sunlit side boils in the vacuum. The night side freezes into a gasoline crust.
+It could wrap itself in haze, like Saturn's moon Titan.
+Gravity drops to 1/4 of the real Moon's: a small hop goes ~14 m up.
+Meteors don't leave craters. They splash, with no fireball.
+Earth's tides shrink to about half.
+Strike a match on it? Nothing. Space has no oxygen. Burning it all would need ~48,000x Earth's oxygen.
+If it ever fell, the crash alone would melt Earth's crust.
+
+#whatif #moon #gasoline #space #shorts
+```
+
+**Pinned comment:** Fill-up price: $17 sextillion. Cash or card? ⛽👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
