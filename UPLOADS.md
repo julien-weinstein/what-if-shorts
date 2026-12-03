@@ -1865,6 +1865,29 @@ Sources: UNEP Emissions Gap Report 2025, IPCC AR6 & SR1.5, Indicators of Global 
 
 ---
 
+## 72. What if the Sun disappeared for one minute? (`videos/sun-gone-1min.mp4`)
+
+**Title:** What if the Sun VANISHED for 60 seconds? ☀️⚫ #shorts
+
+**Description:**
+
+```
+The Sun blinks out for exactly one minute. For 8 min 20 s, nobody on Earth notices: light and gravity both travel at light speed.
+Then: night at noon across the whole day side. Stars appear. The Moon goes dark too.
+Birds roost and crickets start chirping, as in a total eclipse.
+Every solar panel drops to zero with no warning, so grids could black out. Drivers hit sudden night.
+With no pull from the Sun, Earth coasts in a straight line: ~11 m off course in 60 s.
+At 9:20, daylight snaps back, and it's barely a degree cooler.
+The dark minute travels on: Jupiter at 43 min, Neptune at ~4 h, and a star 100 light-years away in 2126.
+(Hypothetical: the Sun can't actually switch off.)
+
+#whatif #sun #space #physics #science #shorts
+```
+
+**Pinned comment:** The darkness travels as a shell ~18 million km thick (60 s × the speed of light). Where would you be when it hit? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
