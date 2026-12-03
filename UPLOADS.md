@@ -1766,6 +1766,30 @@ Hypothetical: a tank strong enough to hold it.
 
 ---
 
+## 68. What if the Earth stopped spinning for one second? (`videos/earth-stops-1s.mp4`)
+
+**Title:** What if Earth stopped spinning for just ONE second? ⏱️🌍 #shorts
+
+**Description:**
+
+```
+Right now, the ground under you is moving at up to 1,670 km/h.
+STOP. The rock stops; everything else keeps going.
+At the equator, anything not bolted down keeps flying east at 1,670 km/h.
+Buildings get a jolt far beyond any earthquake.
+The air keeps going too: a Mach-1.4 wind for one full second.
+The oceans slide 465 m east and slam into every west-facing coast.
+Then the Earth spins again, and the ground slams everything a second time.
+Who survives? People in planes, astronauts, sailors far at sea, and ~150 people at the South Pole.
+Hypothetical: Earth stops and restarts instantly.
+
+#whatif #earth #physics #science #shorts
+```
+
+**Pinned comment:** Where would you want to be for that one second? ✈️👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
