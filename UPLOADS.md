@@ -1719,6 +1719,29 @@ Hypothetical, rough physics: still air, ~1% speaker efficiency.
 
 ---
 
+## 66. What if all the helium in the air went into one balloon? (`videos/helium-balloon.mp4`)
+
+**Title:** What if ALL the air's helium went into ONE balloon? 🎈🏙️ #shorts
+
+**Description:**
+
+```
+Air is ~0.0005% helium. Worldwide, that's ~3.7 billion tonnes.
+In one balloon, it's ~35 km wide, ~4x taller than Everest, with its top in the stratosphere.
+Net lift: ~1.4 billion tonnes (most of the balloon sits in thin air).
+Tie it to the Empire State Building: ripped out using ~0.02% of the lift.
+Its shadow covers ~950 km², more than all of NYC.
+It could lift ~4,000 of those, so we hook up every building in New York.
+~1 billion tonnes of city torn from the bedrock, then the wind carries it east.
+Hypothetical: unbreakable balloon and cables.
+
+#whatif #helium #balloon #physics #shorts
+```
+
+**Pinned comment:** What should we tie it to next? 🎈👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
