@@ -1815,6 +1815,29 @@ If it ever fell, the crash alone would melt Earth's crust.
 
 ---
 
+## 70. What if we removed all the carbon dioxide from the atmosphere? (`videos/no-co2.mp4`)
+
+**Title:** What if we deleted ALL the CO₂ from the air? 🥶🌍 #shorts
+
+**Description:**
+
+```
+420 ppm to zero: ~3,300 billion tonnes of CO₂, gone.
+You wouldn't notice. Your body makes its own CO₂.
+But every plant on Earth stops making food from sunlight.
+Within weeks, crops start to starve. World grain stocks last a few months.
+The ocean breathes some CO₂ back out, but far too slowly.
+With no CO₂ blanket, heat leaks to space, the water vapor rains out, and the ice spreads.
+In a NASA climate model with CO₂ and the other trace greenhouse gases removed: -21 °C global average in 50 years.
+Remove just 0.04% of the air, and the whole planet freezes.
+
+#whatif #co2 #climate #science #shorts
+```
+
+**Pinned comment:** CO₂ is only 0.04% of the air, and it holds the thermostat. 🌡️👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
