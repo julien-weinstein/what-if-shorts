@@ -1742,6 +1742,30 @@ Hypothetical: unbreakable balloon and cables.
 
 ---
 
+## 67. What if all the oxygen on Earth went into one gas tank, and we struck a match? (`videos/oxygen-tank.mp4`)
+
+**Title:** What if ALL Earth's oxygen was in one tank... and we lit a MATCH? 🔥 #shorts
+
+**Description:**
+
+```
+Every O2 molecule in the air: ~1.2 quadrillion tonnes.
+Squeezed to 200 bar, it needs a tank ~200 km wide, sticking out into space.
+Its steel walls are ~2 km thick, heavier than the oxygen inside.
+With no oxygen left in the air, every flame dies and every animal suffocates.
+One astronaut on bottled air strikes a match. In pure oxygen it erupts like a flare.
+Then the steel tank itself catches fire.
+The burst alone is dinosaur-asteroid scale. If the whole tank burns: ~36x.
+~70% of the oxygen ends up locked in rust.
+Hypothetical: a tank strong enough to hold it.
+
+#whatif #oxygen #fire #physics #shorts
+```
+
+**Pinned comment:** Would you rather strike the match or hold the tank? 🔥👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
