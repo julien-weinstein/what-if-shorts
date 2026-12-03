@@ -1838,6 +1838,33 @@ Remove just 0.04% of the air, and the whole planet freezes.
 
 ---
 
+## 71. What if we keep emitting at today's rate? (`videos/emissions-path.mp4`)
+
+**Title:** What if we just KEEP emitting like we do now? 🌡️🌍 #shorts
+
+**Description:**
+
+```
+Today: ~58 billion tonnes of greenhouse gases a year.
+~3 years left of the 1.5 °C carbon budget. Around 2030, we pass 1.5 °C.
+Before 2050, the Arctic Ocean could go ice-free in September.
+~2 °C by mid-century: extreme heat waves ~14x as often. Over 99% of coral reefs could be lost.
+Up to 216 million people forced to move within their own countries by 2050.
+~250,000 extra deaths a year from 2030 to 2050 (WHO).
++2.8 °C by 2100 on today's policies (UNEP 2025).
+~2 billion people living in heat beyond the range humans have thrived in.
+Seas ~0.6 m higher by 2100, and rising for centuries.
+This is the path we're on. Every 0.1 °C we avoid still matters.
+
+Sources: UNEP Emissions Gap Report 2025, IPCC AR6 & SR1.5, Indicators of Global Climate Change 2025, WHO, World Bank Groundswell 2021, Lenton et al. 2023 (Nature Sustainability).
+
+#whatif #climatechange #climate #science #shorts
+```
+
+**Pinned comment:** All numbers come from UNEP, the IPCC, WHO and the World Bank. Sources are in the description. 🌍👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
