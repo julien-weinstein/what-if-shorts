@@ -2051,6 +2051,30 @@ Orbits were simulated numerically. Physics: lift ∝ v², atmospheric scale heig
 
 ---
 
+## 79. What if Earth's rotation kept doubling? (`videos/spin-doubling.mp4`)
+
+**Title:** What if Earth spun TWICE as fast… every day? 🌍🌀 #shorts
+
+**Description:**
+
+```
+Hypothetical: Earth's spin doubles every day.
+Day 1 (2x): 12-hour days. Oceans rush toward the bulging equator, because rock can't reshape fast enough. A wall of water hits the tropics, home to ~3 billion people.
+Day 2 (4x): up north the seas drain away and ships sit on dry seafloor. The crust is wrenched into a new shape, with huge quakes.
+Day 3 (8x): sunrise to sunset in just 90 minutes.
+Day 4 (16x): at the equator you weigh only ~12%. The spin holds the energy of 100+ million dino-killer impacts.
+Day 5 (32x): 45-minute days. The equator moves at ~15 km/s, faster than escape speed, and it lifts off. The spin energy now matches what it takes to blow Earth apart.
+Much of Earth could end up a ring of rubble.
+
+Physics: centrifugal acceleration ω²R, break-up at an 84-minute day, rotational energy ∝ ω², Earth's binding energy ~2×10³² J.
+
+#whatif #earth #physics #space #science #shorts
+```
+
+**Pinned comment:** Today's equator already moves at 1,670 km/h. Just 17x faster and it starts flying off. Which day would you survive to? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
