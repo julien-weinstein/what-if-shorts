@@ -2075,6 +2075,32 @@ Physics: centrifugal acceleration ω²R, break-up at an 84-minute day, rotationa
 
 ---
 
+## 80. What if Earth's core turned into solid gold? (`videos/gold-core.mp4`)
+
+**Title:** What if Earth's core was SOLID GOLD? 🌍🪙 #shorts
+
+**Description:**
+
+```
+Hypothetical: in an instant, Earth's whole core becomes solid gold.
+~4 billion trillion tonnes of it: ~15 quadrillion times all the gold ever mined, worth ~$400 octillion.
+Gold is ~2x denser than iron, so gravity jumps by about a third. A 70 kg person feels like 93 kg.
+The heavier core slows Earth's spin (days stretch to ~26–27 h), but the air doesn't slow: ~200 km/h winds.
+Oceans slosh onto coasts. Every low satellite is suddenly too slow to orbit, and thousands burn up.
+Planes must speed up ~15% or sink. The squeezed planet could quake everywhere.
+The Moon swings ~40% closer, and tides could get up to ~6x bigger.
+A solid core can't make a magnetic field, so over millennia the shield fades.
+And the treasure starts ~2,900 km down. The deepest hole ever is 12 km.
+
+Sources: core mass and density (PREM), gold price ~$116/g (Kitco, Dec 2026), World Gold Council above-ground stocks, Kola Superdeep Borehole.
+
+#whatif #gold #earth #science #physics #shorts
+```
+
+**Pinned comment:** Fun fact: the real core already holds most of Earth's gold. We just can't get to it. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
