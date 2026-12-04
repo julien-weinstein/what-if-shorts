@@ -1888,6 +1888,32 @@ The dark minute travels on: Jupiter at 43 min, Neptune at ~4 h, and a star 100 l
 
 ---
 
+## 73. What if the Moon disappeared for a year? (`videos/moon-gone-1yr.mp4`)
+
+**Title:** What if the Moon VANISHED for a whole year? 🌑🌊 #shorts
+
+**Description:**
+
+```
+The Moon blinks out for 365 days.
+The ocean's Moon bulge relaxes, and only the Sun pulls the tides. Tides everywhere shrink to less than half.
+Bay of Fundy: ~16 m tides become ~2 m. Rock pools dry out. Tidal power plants lose most of their power.
+Every night is a moonless night, ~100x darker than a full-moon night.
+In Tanzania, lion attacks on people peak on dark evenings. Now every evening is dark.
+Corals time their mass spawning by moonlight; it could fall out of sync.
+~40 million Christmas Island red crabs lose their spawning calendar.
+Day 365: the Moon is back, and the tides rebuild within hours.
+(Hypothetical: the Moon can't actually vanish.)
+
+Sources: NOAA tides, Packer et al. 2011 (PLoS ONE), Levy et al. 2007 (Science), Parks Australia.
+
+#whatif #moon #space #ocean #science #shorts
+```
+
+**Pinned comment:** The Sun still makes tides, just under half as big as the Moon's. Which Moon-timed animal surprised you most? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
