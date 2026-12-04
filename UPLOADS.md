@@ -1941,6 +1941,35 @@ Sources: METR time-horizon research (2025–2026), Epoch AI, IEA Energy and AI (
 
 ---
 
+## 75. What if Jensen Huang had never left Denny's? (`videos/huang-dennys.mp4`)
+
+**Title:** What if Nvidia's founder never left DENNY'S? 🥞💻 #shorts
+
+**Description:**
+
+```
+REAL: At 15, Jensen Huang washed dishes at Denny's, then bused and waited tables.
+In 1993, he and two engineers planned Nvidia in a Denny's booth in San Jose.
+Nvidia's chips went on to power the AI boom. Today it's worth ~$3.6 trillion, about 5,800 times what Denny's sold for.
+
+WHAT IF he never left the diner?
+1993: he refills the coffee at a booth where nothing gets founded.
+3D gaming still happens. Rivals like 3dfx and ATI could lead.
+No CUDA: using graphics chips for science could arrive years later.
+The 2012 deep-learning breakthrough (which ran on 2 Nvidia GPUs) could come later.
+AI might run on chips from Google, AMD or Intel instead.
+Today's AI boom: maybe smaller, later, or built by someone else.
+Nobody can know for sure. This is a thought experiment.
+
+Sources: NVIDIA blog (2023), Fortune (2024), Krizhevsky et al. 2012, StockAnalysis (Dec 2026), Denny's take-private deal (~$620M, 2025).
+
+#whatif #nvidia #history #ai #tech #shorts
+```
+
+**Pinned comment:** The booth in San Jose really has a plaque: "The booth that launched a $1 trillion company." Would AI have happened without Nvidia? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
