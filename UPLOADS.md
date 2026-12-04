@@ -1998,6 +1998,33 @@ Sources: 1961 test data (Britannica, Atomic Heritage Foundation), NUKEMAP via Un
 
 ---
 
+## 77. What if humans never existed? (`videos/no-humans.mp4`)
+
+**Title:** What if humans NEVER existed? 🌍🦣 #shorts
+
+**Description:**
+
+```
+No city lights. The night side of Earth is dark.
+Mammoths could still roam the frozen north.
+The Americas, and even Europe, could teem with giants, like Africa does today.
+Forests never get cleared (we've cut down about a third).
+30–60 million bison shake the plains. Billions of passenger pigeons dim the sky.
+Oceans full of whales: none of the ~3 million hunted last century.
+No dams. Every great river runs wild (today only 37% of long rivers flow freely).
+Today wild mammals are just 4% of all mammals by weight. Here: all of them.
+CO₂ stays ~280 ppm, and the planet runs ~1.3 °C cooler.
+And Neanderthals might still be around.
+
+Sources: Bar-On et al. 2018 (PNAS), Faurby & Svenning 2015, Sandom et al. 2014, Grill et al. 2019 (Nature), Rocha et al. 2014, Our World in Data, NOAA, WMO.
+
+#whatif #nature #earth #animals #science #shorts
+```
+
+**Pinned comment:** Wild animals are now just 4% of all mammals by weight. Which lost animal would you bring back? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
