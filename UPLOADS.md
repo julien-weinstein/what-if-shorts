@@ -2108,15 +2108,13 @@ Sources: core mass and density (PREM), gold price ~$116/g (Kitco, Dec 2026), Wor
 **Description:**
 
 ```
-Real history: by 1942 the Axis holds most of Europe and much of the Pacific. U-boats sink ~3,500 Allied supply ships and ~72,000 sailors die. The war kills 70–85 million people and ends in 1945 after two atomic bombs.
-
-Hypothetical: in mid-1942, the Allies suddenly get a 2026 arsenal.
+1942: the Axis is winning, and the war will kill 70–85 million. Hypothetical: in mid-1942, the Allies suddenly get a 2026 arsenal.
 Satellites track every ship, tank and convoy, live. Subs have nowhere to hide.
 Stealth jets fly at twice the speed of sound, invisible to 1940s radar.
 In WWII it often took hundreds of bombs to hit one target; a guided bomb needs one.
 Cheap drones hunt the heaviest tanks of the war.
 Modern trauma care: ~30% of wounded US soldiers died in WWII vs ~10% today.
-The war could be over by ~1943, sparing millions, including the ~437,000 Jews deported from Hungary in 1944.
+A war set to kill 70–85 million could be over by ~1943, sparing millions, including the ~437,000 Jews deported from Hungary in 1944.
 Hiroshima and Nagasaki might never be bombed.
 Engineers copy it all: computers, GPS, the internet, decades early. A Moon landing in the 1950s?
 And a world where one side is 80 years ahead. No Cold War as we know it. For better, or worse.

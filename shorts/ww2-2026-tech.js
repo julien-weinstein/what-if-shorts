@@ -19,11 +19,8 @@
 
 const SCENES = [
   ['title', 2.5, [[0.1, 'swell:2.3']]],
-  ['europe', 3.5, [[0.3, 'rumble:3']]],
-  ['atlantic', 3.5, [[0.6, 'boom'], [1.8, 'boom']]],
-  ['toll', 3.5, [[0.4, 'impact'], [0.5, 'heart:2.8']]],
-  ['abomb', 3.5, [[0.4, 'boom'], [0.42, 'impact']]],
-  ['split', 3.5, [[0.3, 'impact'], [1.6, 'boom']]],
+  ['reel', 3.0, [[0.2, 'rumble:2.8'], [1.4, 'boom']]],
+  ['tear', 3.5, [[0.85, 'impact'], [0.9, 'roar:2.4'], [1.0, 'boom']]],
   ['sats', 4.0, [[0.2, 'swell:3.6']]],
   ['uboat', 4.0, [[0.4, 'rumble:3.4'], [1.8, 'boom']]],
   ['jets', 4.0, [[0.3, 'roar:3.4'], [1.6, 'impact']]],
@@ -52,13 +49,12 @@ const SHORT = {
   music: { bpm: 96, mode: 'cinematic', until: TOTAL - 0.3, duckAt: [] },
 };
 
-const FNS = { title: vTitleW, europe: vEuropeW, atlantic: vAtlanticW, toll: vTollW, abomb: vAbombW, split: vSplitW, sats: vSatsW, uboat: vUboatW, jets: vJetsW,
+const FNS = { title: vTitleW, reel: vReelW, tear: vTearW, sats: vSatsW, uboat: vUboatW, jets: vJetsW,
               precise: vPreciseW, drones: vDronesW, medic: vMedicW, peace: vPeaceW, lives: vLivesW, japan: vJapanW, tech: vTechW, space: vSpaceW, power: vPowerW, final: vFinalW, end: vEnd };
 const OUT = n => SCENES.find(s => s[0] === n)[1] - 0.25;
-const REAL_S = ['europe', 'atlantic', 'toll', 'abomb'], WIF_S = ['sats', 'uboat', 'jets', 'precise', 'drones', 'medic', 'peace', 'lives', 'japan', 'tech', 'space', 'power', 'final'];
-const YEARS = { europe: [1942, 1942], atlantic: [1942, 1943], toll: [1939, 1945], abomb: [1945, 1945], split: [1942, 1942], sats: [1942, 1942], uboat: [1942, 1942],
-  jets: [1942, 1943], precise: [1943, 1943], drones: [1943, 1943], medic: [1943, 1943], peace: [1943, 1943], lives: [1944, 1944], japan: [1945, 1945],
-  tech: [1950, 1960], space: [1955, 1965], power: [1970, 2000], final: [2026, 2026] };
+const REAL_S = ['reel'], TEAR_AT = 0.95, WIF_S = ['sats', 'uboat', 'jets', 'precise', 'drones', 'medic', 'peace', 'lives', 'japan', 'tech', 'space', 'power', 'final'];
+const YEARS = { reel: [1942, 1942], tear: [1942, 1942], sats: [1942, 1942], uboat: [1942, 1942], jets: [1942, 1943], precise: [1943, 1943], drones: [1943, 1943], medic: [1943, 1943],
+  peace: [1943, 1943], lives: [1944, 1944], japan: [1945, 1945], tech: [1950, 1960], space: [1955, 1965], power: [1970, 2000], final: [2026, 2026] };
 function render(ctx, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.16);
@@ -69,9 +65,9 @@ function render(ctx, t) {
 }
 function modeHudW(ctx, t) {
   let n = null; for (const [k] of SCENES) if (t >= START[k]) n = k; const yr = YEARS[n]; if (!yr) return;
-  const u = t - START[n], dur = SCENES.find(s => s[0] === n)[1], a = R2(prog(u, 0, 0.3)) * R2(1 - prog(u, dur - 0.1, dur + 0.1)), real = REAL_S.includes(n), wif = WIF_S.includes(n);
+  const u = t - START[n], dur = SCENES.find(s => s[0] === n)[1], a = (n === 'tear' ? 1 : R2(prog(u, 0, 0.3))) * R2(1 - prog(u, dur - 0.1, dur + 0.1)), real = REAL_S.includes(n) || (n === 'tear' && u < TEAR_AT), wif = WIF_S.includes(n) || (n === 'tear' && u >= TEAR_AT);
   ctx.save();
-  if (wif) { ctx.globalAlpha = R2(prog(t - START.sats, 0, 0.4)); ctx.strokeStyle = 'rgba(230,57,70,0.85)'; ctx.lineWidth = 16; ctx.strokeRect(8, 8, W - 16, H - 16); }
+  if (wif) { ctx.globalAlpha = R2(prog(t - START.tear - TEAR_AT, 0, 0.4)); ctx.strokeStyle = 'rgba(230,57,70,0.85)'; ctx.lineWidth = 16; ctx.strokeRect(8, 8, W - 16, H - 16); }
   ctx.globalAlpha = a;
   const y = Math.floor(lerp(yr[0], yr[1], easeInOut(prog(u, 0.2, dur - 0.4)))); ctx.fillStyle = 'rgba(20,16,50,0.82)'; roundRect(ctx, 50, 48, 190, 60, 30); ctx.fill(); ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(String(y), 145, 92);
   if (real || wif) { const txt = real ? '✓ REAL HISTORY' : '⚠ WHAT IF', col = real ? '#2a9d5a' : '#e63946'; ctx.font = `900 36px ${FONT}`; const w = ctx.measureText(txt).width + 44, x = W - 60 - w;
@@ -107,52 +103,46 @@ function vTitleW(ctx, u) {
   say(ctx, u, ['What if the Allies got', '2026 TECH in the', 'middle of WW2?'], 270, 0.1, { size: 86, out: OUT('title'), mark: { line: 1, from: 0, to: 9, color: '#ffd25a' } });
 }
 
-// ================================================================ REAL 2. Europe 1942
-function vEuropeW(ctx, u) {
-  space(ctx, u); const cx = 540, cy = 1250, R = 520, lon0 = 15, lat0 = 48; globe(ctx, cx, cy, R, { lon0, lat0, t: 0, ink: false, lights: false, clouds: 0.15 });
-  const v = gView(lon0, lat0), P = gProj(v, cx, cy, R), k = easeOut(prog(u, 0.3, 2.8));
-  for (const [lo, la, rr] of [[10, 51, 70], [2, 47, 70], [20, 52, 60], [28, 50, 70], [12, 44, 50], [22, 43, 45], [35, 52, 60], [5, 52, 35], [18, 60, 40]]) { const [x, y] = P([lo, la]); ctx.fillStyle = `rgba(70,70,80,${0.55 * k})`; ctx.beginPath(); ctx.arc(x, y, rr * k * 1.2, 0, 6.283); ctx.fill(); }
-  sepia(ctx, 0.2);
-  scrim(ctx, 640, 0.6);
-  say(ctx, u, ['1942: the Axis holds', 'most of Europe and', 'much of the Pacific'], 330, 0.1, { size: 84, out: OUT('europe') });
+// ================================================================ 2. REAL: a 1942 newsreel (the only real-history beat)
+function reelShot(ctx, u) {   // sepia newsreel: convoy under attack, prop planes overhead, film bars + grain
+  bgSky(ctx, ['#5a5a60', '#8a8a88', '#b0aca0']); sea(ctx, u, 1150, ['#5a6068', '#3a4048'], null, 3);
+  for (let i = 0; i < 3; i++) { const x = 180 + i * 360 + u * 12, y = 1260 + i * 110, sink = i === 1 ? R2(prog(u, 0.6, 6)) : 0; ctx.save(); ctx.translate(x, y + sink * 120); ctx.rotate(sink * 0.25); shipW(ctx, 0, 0, 0.95 + i * 0.12, '#38383e'); ctx.restore(); }
+  for (let j = 0; j < 7; j++) puff(ctx, 540 + j * 16, 1300 - j * 70 - u * 20, 50 + j * 12, '#4a4a50', 0.55);
+  for (let i = 0; i < 4; i++) propPlane(ctx, ((i * 300 + u * 160) % (W + 400)) - 200, 520 + (i % 2) * 140, 0.55, u, '#5a5e5a');
+  ctx.fillStyle = 'rgba(160,120,70,0.38)'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(40,30,20,0.12)'; ctx.fillRect(0, 0, W, H);
+  const gr = rng(Math.floor(u * 4) + 3); ctx.fillStyle = 'rgba(255,245,220,0.22)'; for (let i = 0; i < 30; i++) ctx.fillRect(gr() * W, gr() * H, 2 + gr() * 3, 2 + gr() * 3);
+  ctx.fillStyle = 'rgba(255,245,220,0.12)'; ctx.fillRect(220 + Math.floor(u * 2) * 37 % 600, 0, 2, H);
+  for (const x of [0, W - 64]) { ctx.fillStyle = '#1e1a16'; ctx.fillRect(x, 0, 64, H); ctx.fillStyle = '#d8cbb0'; for (let y = -120 + (u * 240) % 120; y < H; y += 120) { roundRect(ctx, x + 16, y, 32, 60, 8); ctx.fill(); } }
 }
-
-// ================================================================ REAL 3. the U-boat war
-function vAtlanticW(ctx, u) {
-  bgSky(ctx, ['#3a4a6a', '#6a7a9a', '#a8b0c0']); sea(ctx, u, 1100, ['#2a4a6a', '#1a3050'], null, 3);
-  for (let i = 0; i < 3; i++) { const sink = R2(prog(u, 0.6 + i * 0.6, 3 + i * 0.4)); ctx.save(); ctx.translate(200 + i * 330, 1200 + i * 120 + sink * 200); ctx.rotate(sink * 0.4 * (i % 2 ? -1 : 1)); shipW(ctx, 0, 0, 0.8, '#6a6a72'); ctx.restore(); if (sink > 0) for (let j = 0; j < 4; j++) puff(ctx, 200 + i * 330 + j * 20, 1100 + i * 120 - j * 50 - u * 20, 50 + j * 10, '#4a4a52', 0.5); }
-  sepia(ctx, 0.25);
-  scrim(ctx, 640, 0.6);
-  say(ctx, u, ['U-boats sink ~3,500', 'Allied supply ships.', '~72,000 sailors die'], 330, 0.1, { size: 84, out: OUT('atlantic') });
+function colorShot(ctx, u) {   // the same sea in full 2026 colour: carrier group, stealth jets, satellite
+  bgSky(ctx, ['#2a7ae8', '#7ab8f0', '#e8f4ff']); sea(ctx, u, 1150, ['#1a7ac8', '#0a4a90'], null, 3);
+  shipW(ctx, 600 + u * 10, 1400, 1.5, '#8a96a8', true); shipW(ctx, 220, 1280, 0.8, '#7a8698', true); shipW(ctx, 900, 1250, 0.7, '#7a8698', true);
+  for (let i = 0; i < 2; i++) { const jx = lerp(-300, W + 500, easeIn2(prog(u, TEAR_AT + 0.1 + i * 0.35, TEAR_AT + 1.9 + i * 0.35))); stealthJet(ctx, jx, 640 + i * 180, 1.0 - i * 0.2, 0.04); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(jx - 110, 640 + i * 180); ctx.lineTo(jx - 800, 640 + i * 180); ctx.stroke(); }
+  satW(ctx, 860, 920, 0.5, 0.3);
 }
-
-// ================================================================ REAL 4. the toll
-function vTollW(ctx, u) {
-  bgSky(ctx, ['#3a3a4a', '#5a5060', '#8a7a7a']); ctx.fillStyle = '#4a4a3a'; ctx.fillRect(0, 1400, W, H);
-  const r = rng(4); for (let i = 0; i < 70; i++) { const x = 40 + (i % 14) * 75, y = 1450 + Math.floor(i / 14) * 90, k = R2(prog(u, 0.2 + i * 0.02, 0.6 + i * 0.02)); if (k <= 0) continue; ctx.fillStyle = `rgba(230,230,220,${k})`; ctx.fillRect(x - 4, y - 50, 8, 50); ctx.fillRect(x - 18, y - 38, 36, 8); }
-  sepia(ctx, 0.25);
-  stampB(ctx, u, 0.4, OUT('toll'), ['70-85 MILLION DEAD', 'the deadliest war ever'], 470, '#ffd25a', 90);
+function vReelW(ctx, u) {
+  zoomB(ctx, 1.04 + u * 0.02, 540, 1200); reelShot(ctx, u); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scrim(ctx, 560, 0.55);
+  say(ctx, u, ['1942. The Axis is', 'winning, and the war', 'will kill 70-85 million'], 330, 0.1, { size: 82, out: OUT('reel') });
 }
-
-// ================================================================ REAL 5. it ends with atomic bombs
-function vAbombW(ctx, u) {
-  bgSky(ctx, ['#4a6a9a', '#8aa8c8', '#d8d8d0']); const k = easeOut(prog(u, 0.4, 3.2)); ctx.fillStyle = '#6a6a5a'; ctx.fillRect(0, 1500, W, H);
-  for (let i = 0; i < 24; i++) { const f = i / 24; puff(ctx, 540 + Math.sin(i * 1.7) * 30, 1500 - f * 700 * k, 70 + f * 20, mixHex('#a89888', '#d8c8b8', f), 0.95); }
-  for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, rr = 170 + Math.sin(i * 2.3) * 40; puff(ctx, 540 + Math.cos(a) * rr * k, 1500 - 760 * k + Math.sin(a) * rr * 0.4 * k, 110 * k, '#e8d8c8', 0.95); }
-  sepia(ctx, 0.25);
-  scrim(ctx, 640, 0.6);
-  say(ctx, u, ['It ends in 1945,', 'after two atomic', 'bombs on Japan'], 330, 0.1, { size: 88, out: OUT('abomb') });
-}
-
-// ================================================================ 6. history splits here
-function vSplitW(ctx, u) {
-  ctx.fillStyle = '#141838'; ctx.fillRect(0, 0, W, H); const k = easeInOut(prog(u, 0.3, 1.6));
-  ctx.lineCap = 'round'; ctx.lineWidth = 30; ctx.strokeStyle = '#2a9d5a'; ctx.beginPath(); ctx.moveTo(540, 1900); ctx.lineTo(540, 1350); ctx.quadraticCurveTo(540, 1150, lerp(540, 260, k), lerp(1150, 800, k)); ctx.stroke();
-  ctx.strokeStyle = '#e63946'; ctx.beginPath(); ctx.moveTo(540, 1350); ctx.quadraticCurveTo(540, 1150, lerp(540, 820, k), lerp(1150, 800, k)); ctx.stroke();
-  ctx.font = `900 40px ${FONT}`; ctx.textAlign = 'center'; ctx.globalAlpha = k; ctx.fillStyle = '#6ae8a0'; ctx.fillText('1945', 260, 750); ctx.fillStyle = '#ff8a94'; ctx.fillText('2026 TECH', 820, 750); ctx.globalAlpha = 1;
-  glow(ctx, 540, 1350, 60 + 20 * Math.sin(u * 2), '255,255,255', 0.5);
-  scrim(ctx, 640, 0.6);
-  say(ctx, u, ['History splits here:', 'mid-1942, a 2026', 'arsenal appears'], 330, 0.1, { size: 88, out: OUT('split') });
+// ================================================================ 3. THE FORK: the old film rips open and 2026 tears through in colour
+function vTearW(ctx, u) {
+  const k = easeInOut(prog(u, TEAR_AT, TEAR_AT + 1.1)), off = k * 760, [sx, sy] = shakeOffset(u, TEAR_AT, 0.8, 10);
+  ctx.translate(sx, sy); zoomB(ctx, 1.06 - k * 0.04, 540, 1100); colorShot(ctx, u); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (k < 1) {
+    const r = rng(42), pts = []; for (let y = -40; y <= H + 40; y += 48) pts.push([540 + (r() - 0.5) * 90 + Math.sin(y * 0.01) * 40, y]);
+    const crack = u < TEAR_AT ? 0 : 1;   // before the rip: one sepia frame, a hairline glow starts along the tear line
+    for (const side of [-1, 1]) {
+      ctx.save(); ctx.translate(side * off, side * off * 0.08); ctx.rotate(side * k * 0.06);
+      ctx.beginPath(); ctx.moveTo(side < 0 ? -200 : W + 200, -200); for (const [x, y] of pts) ctx.lineTo(x, y); ctx.lineTo(side < 0 ? -200 : W + 200, H + 200); ctx.closePath(); ctx.clip();
+      ctx.translate(-sx, -sy); zoomB(ctx, 1.06 + u * 0.02, 540, 1200); reelShot(ctx, u + 3); ctx.restore();
+      if (crack) { ctx.save(); ctx.translate(side * off, side * off * 0.08); ctx.rotate(side * k * 0.06); ctx.strokeStyle = '#f4ead8'; ctx.lineWidth = 14; ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore(); }
+    }
+    const pre = R2(prog(u, 0.2, TEAR_AT)); if (pre > 0 && !crack) { ctx.strokeStyle = `rgba(255,236,170,${0.8 * pre})`; ctx.lineWidth = 3 + 5 * pre; ctx.beginPath(); pts.slice(0, Math.ceil(pts.length * pre)).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); glow(ctx, pts[Math.max(0, Math.ceil(pts.length * pre) - 1)][0], pts[Math.max(0, Math.ceil(pts.length * pre) - 1)][1], 120, '255,230,160', 0.6 * pre); }
+  }
+  const fl = R2(1 - prog(u, TEAR_AT, TEAR_AT + 0.35)) * (u >= TEAR_AT ? 1 : 0); if (fl > 0) { ctx.fillStyle = `rgba(255,250,235,${0.45 * fl})`; ctx.fillRect(0, 0, W, H); }   // one soft flash, no strobe
+  scrim(ctx, 560, 0.55);
+  say(ctx, u, ['...until the Allies', 'get a 2026 arsenal'], 360, TEAR_AT + 0.55, { size: 92, out: OUT('tear'), mark: { line: 1, from: 6, to: 10, color: '#ffd25a' } });
 }
 
 // ================================================================ WHAT IF 7. satellites see everything
@@ -227,7 +217,7 @@ function vPeaceW(ctx, u) {
   for (let i = 0; i < 7; i++) person2(ctx, 90 + i * 150, 1780 - Math.abs(Math.sin(u * 4 + i)) * 30, 220, { seed: i + 1 });
   const r = rng(3); for (let i = 0; i < 70; i++) { const x = r() * W, y = ((r() * 1400 + u * 200) % 1400) + 200, c = ['#ffd25a', '#6ae8a0', '#ff8a94', '#8ad0ff'][i % 4]; ctx.fillStyle = c; ctx.save(); ctx.translate(x, y); ctx.rotate(u * 3 + i); ctx.fillRect(-6, -3, 12, 6); ctx.restore(); }
   scrim(ctx, 640, 0.6);
-  say(ctx, u, ['The war could be', 'over by 1943, two', 'years early'], 330, 0.1, { size: 90, out: OUT('peace') });
+  say(ctx, u, ['A war set to kill', '70-85 million could', 'be over by 1943'], 330, 0.1, { size: 90, out: OUT('peace') });
 }
 
 // ================================================================ WHAT IF 14. lives that could be spared
