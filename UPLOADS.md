@@ -1970,6 +1970,34 @@ Sources: NVIDIA blog (2023), Fortune (2024), Krizhevsky et al. 2012, StockAnalys
 
 ---
 
+## 76. What if the Tsar Bomba exploded over Manhattan? (`videos/tsar-manhattan.mp4`)
+
+**Title:** What if the BIGGEST nuke ever hit Manhattan? ☢️🏙️ #shorts
+
+**Description:**
+
+```
+50 megatons: about 3,300 Hiroshimas at once, exploding ~4 km above Midtown.
+A fireball ~8 km wide, wider than Manhattan itself.
+The heat sets fires everywhere. Burns possible ~60 km away.
+Within ~10 km, even steel skyscrapers fall. Bridges snap.
+~20 km out, in Newark and Yonkers, most homes collapse, about a minute later.
+The cloud rises ~60 km, 7x higher than Everest.
+The flash could be seen ~1,000 km away.
+~7.6 million dead and ~4.2 million injured (NUKEMAP estimate).
+Its pressure wave circles the Earth 3 times.
+And the real 1961 test ran at only half its full design power (100 Mt).
+(Hypothetical. Effects only.)
+
+Sources: 1961 test data (Britannica, Atomic Heritage Foundation), NUKEMAP via Union of Concerned Scientists, OTA "The Effects of Nuclear War" (1979) with standard yield scaling.
+
+#whatif #tsarbomba #nuclear #newyork #science #shorts
+```
+
+**Pinned comment:** The real test in 1961 broke windows ~900 km away. Let's hope no one ever builds one again. 🕊️👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
