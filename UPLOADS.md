@@ -1914,6 +1914,33 @@ Sources: NOAA tides, Packer et al. 2011 (PLoS ONE), Levy et al. 2007 (Science), 
 
 ---
 
+## 74. What if AI keeps improving exponentially? (`videos/ai-exponential.mp4`)
+
+**Title:** What if AI keeps getting better EXPONENTIALLY? 🤖📈 #shorts
+
+**Description:**
+
+```
+Today, AI can finish ~16-hour tasks on its own, and that length has been doubling every ~4–7 months.
+If the trend holds (we use the slower 7 months):
+~2028: a month of work in one go.
+~2030: a full year of work. Data centres use ~945 TWh, about as much as all of Japan.
+Training compute: ~5x more every year.
+~40% of jobs worldwide are exposed to AI: some boosted, some replaced.
+Science could speed up: new drugs, materials, energy.
+~2033: a whole ~40-year career in one task. ~2035: ~260 years of human work.
+Surveyed AI researchers give a median ~5% chance of extinction-level outcomes.
+Trends can stall, and nothing here is guaranteed. The curve can't decide where this goes. We still can.
+
+Sources: METR time-horizon research (2025–2026), Epoch AI, IEA Energy and AI (2025), IMF (2024), Grace et al. 2024 survey of 2,778 AI researchers.
+
+#whatif #ai #artificialintelligence #future #technology #shorts
+```
+
+**Pinned comment:** Every number is a real, published trend, just extended forward. Do you think the curve keeps going? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
