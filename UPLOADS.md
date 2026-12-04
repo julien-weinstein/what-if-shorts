@@ -2025,6 +2025,32 @@ Sources: Bar-On et al. 2018 (PNAS), Faurby & Svenning 2015, Sandom et al. 2014, 
 
 ---
 
+## 78. What if gravity kept doubling? (`videos/gravity-doubling.mp4`)
+
+**Title:** What if gravity DOUBLED every hour? 🌍⬇️ #shorts
+
+**Description:**
+
+```
+Hypothetical: Earth's pull doubles every hour.
+Hour 1 (2x): you weigh double. The space station is suddenly too slow to orbit, and it plunges in within minutes. Planes need ~41% more speed to stay up.
+Hour 2 (4x): standing up makes you black out. Everyone lies down.
+Hour 3 (8x): buildings made for 1 g collapse. Breathing becomes a fight, and billions can't last long.
+Hour 4 (16x): the sky squashes into a thin layer ~0.5 km thick. Mountain peaks stick out into vacuum.
+Hour 7 (128x): rock can't hold up its own weight. Mountains slump.
+Hour 11 (2,048x): the Moon falls inside the Roche limit and is shredded into a ring of rubble.
+Hour 19 (524,288x): Earth pulls harder than the Sun.
+Hour 30 (~1 billion x): escape speed beats the speed of light. Earth is a black hole.
+
+Orbits were simulated numerically. Physics: lift ∝ v², atmospheric scale height ∝ 1/g, the Roche limit, and the Schwarzschild radius.
+
+#whatif #gravity #physics #space #blackhole #shorts
+```
+
+**Pinned comment:** At hour 30, a 70 kg person would weigh ~75 million tonnes. Which hour would you have made it to? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
