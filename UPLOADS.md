@@ -2153,6 +2153,31 @@ Sources: Alvarez et al. 1980 and Renne et al. 2013 (impact and date), K-Pg extin
 
 ---
 
+## 83. What if every battery in the world exploded at once? (`videos/all-batteries.mp4`)
+
+**Title:** What if EVERY battery exploded at once? 🔋💥 #shorts
+
+**Description:**
+
+```
+Hypothetical: every battery on Earth releases its energy in the same instant. (Real batteries burn, they don't detonate.)
+~100 million electric cars each hold the energy of ~40 kg of TNT. Every phone holds ~13 g.
+~10,000 planes are in the air, every phone and laptop aboard ignites, and many may not make it down.
+Grid battery farms (~1 TWh) become fields of fire. Data centers lose their backups, and the internet starts going dark.
+10,000+ satellites burst, and their shrapnel could shred orbit for years. Even the Mars rovers' batteries pop.
+All together: ~6 megatons, about 400 Hiroshimas spread across the planet.
+Substations run on batteries too, so grids could trip offline. Tens of millions could die in the first minutes.
+And ~1.5 billion cars won't start, because even gas cars need a starter battery.
+
+Sources: IEA Global EV Outlook 2025/2026 (EV fleet), BloombergNEF (grid storage, ~747 GWh end-2025), battery energy → TNT conversion (1 kWh = 3.6 MJ; 1 t TNT = 4.184 GJ), flight-tracking data (aircraft airborne).
+
+#whatif #battery #explosion #science #ev #shorts
+```
+
+**Pinned comment:** Your phone battery holds about as much energy as ~13 g of TNT. Glad it just burns slowly instead. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
