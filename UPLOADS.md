@@ -2178,6 +2178,31 @@ Sources: IEA Global EV Outlook 2025/2026 (EV fleet), BloombergNEF (grid storage,
 
 ---
 
+## 84. What if Antarctica's ice slid into the ocean? (`videos/antarctica-slide.mp4`)
+
+**Title:** What if Antarctica's ice SLID into the ocean? 🧊🌊 #shorts
+
+**Description:**
+
+```
+Hypothetical: the whole Antarctic ice sheet breaks loose and slides into the sea at once. No melting.
+26 million km³ of ice falls off the continent: ~60 million megatons of energy, about 2/3 of the dinosaur-killing impact.
+Cliffs of ice 2 km tall pour into the ocean, and mega-waves race north at ~700 km/h. Hobart in ~4 hours, Sydney in ~5.
+Floating ice displaces water, so the sea rises ~58 m without a single cube melting. Miami drowns to floor 19.
+Over a billion people live below the new waterline.
+Country-sized icebergs drift into the shipping lanes, and the chilled oceans could bring colder years.
+Antarctica is left bare: bedrock and a chain of islands. ~600,000 emperor penguins lose the ice they breed on.
+And with all that mass moved off the pole, every day gets ~0.7 s longer.
+
+Sources: Bedmap2 (Fretwell et al. 2013: ice volume, ~58 m sea-level equivalent), tsunami speed √(g·depth), elevation data (AWS Terrain Tiles), British Antarctic Survey (emperor penguins).
+
+#whatif #antarctica #tsunami #sealevel #science #shorts
+```
+
+**Pinned comment:** The wild part: the sea rises ~58 m before any ice melts, just from the ice floating. 🧊👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
