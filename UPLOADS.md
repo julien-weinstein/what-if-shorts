@@ -2128,6 +2128,31 @@ Sources: Imperial War Museums & Royal Navy (Battle of the Atlantic), National WW
 
 ---
 
+## 82. What if the dinosaur asteroid had missed? (`videos/asteroid-missed.mp4`)
+
+**Title:** What if the dinosaur asteroid MISSED? 🦖☄️ #shorts
+
+**Description:**
+
+```
+66 million years ago, a ~10 km asteroid hit Earth and ~75% of species died, including every non-bird dinosaur.
+Earth moves its own width every ~7 minutes. If the rock had arrived a few minutes late, it could have hit empty space.
+Hypothetical: it misses.
+Dinosaurs keep ruling the land. Mammals likely stay small and hidden.
+Giant sea reptiles keep the oceans, so whales might never evolve. Pterosaurs with ~10 m wings share the sky with birds.
+Ice ages still come, and feathered dinosaurs could adapt. Titanosaurs of ~70 tonnes, as heavy as ~10 elephants, keep walking.
+One scientist even imagined brainy, upright "dinosauroids" (pure speculation).
+And humans? Most likely never. Earth in 2026 would still be the planet of the dinosaurs.
+
+Sources: Alvarez et al. 1980 and Renne et al. 2013 (impact and date), K-Pg extinction studies (~75% of species), Earth's orbital speed ~30 km/s, Russell & Séguin 1982 (dinosauroid thought experiment).
+
+#whatif #dinosaurs #asteroid #trex #alternatehistory #shorts
+```
+
+**Pinned comment:** Fun fact: dinosaurs never fully left. Birds ARE dinosaurs, and there are ~11,000 species of them. 🐦👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
