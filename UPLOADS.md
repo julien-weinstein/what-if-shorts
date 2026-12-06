@@ -2203,6 +2203,31 @@ Sources: Bedmap2 (Fretwell et al. 2013: ice volume, ~58 m sea-level equivalent),
 
 ---
 
+## 85. What if a 1 km asteroid hit the Pacific? (`videos/pacific-asteroid.mp4`)
+
+**Title:** What if a 1 km asteroid hit the PACIFIC? ☄️🌊 #shorts
+
+**Description:**
+
+```
+A 1 km rock hits the deep Pacific ~400 km north of Hawaii at 72,000 km/h.
+~75,000 megatons: about 30x every nuclear weapon on Earth.
+It blasts a hole ~20 km wide straight down to the seafloor, 5 km below, and a plume of steam and rock shoots out of the atmosphere.
+Near the impact, waves could be hundreds of metres tall.
+Hawaii gets hit ~35 minutes later. How big? 10 m or 100+ m: the scientific models disagree.
+The waves cross the whole Pacific at ~800 km/h: California in ~5.5 h (the sea may pull back first), Japan in ~8.5 h.
+Vapour and salt thrown into the sky could thin the ozone layer for years.
+Rocks this size hit Earth about once every ~500,000 years.
+
+Sources: Wünnemann, Collins & Weiss 2010 (impact tsunami model), Ward & Asphaug 2000/2003 (impact tsunami models), Pierazzo et al. 2010 (ozone after ocean impacts), NASA (impact frequency), tsunami speed √(g·depth).
+
+#whatif #asteroid #tsunami #pacific #space #shorts
+```
+
+**Pinned comment:** Fun fact: scientists still argue about how big impact tsunamis get far from the crater. Which model do you believe? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
