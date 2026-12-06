@@ -2281,6 +2281,30 @@ Sources: Christian et al. 2003 (global flash rate, OTD), NOAA/NWS lightning safe
 
 ---
 
+## 88. What if the Titanic missed the iceberg? (`videos/titanic-missed.mp4`)
+
+**Title:** What if the TITANIC missed the iceberg? 🚢🧊 #shorts
+
+**Description:**
+
+```
+11:40 PM, 14 April 1912. Spot it a few seconds sooner, turn sooner, and she slips right past.
+~1,500 lives that history lost, saved. She docks in New York on schedule.
+But lifeboats for all and the International Ice Patrol came from the sinking. Without it, they might wait for another disaster.
+WWI: she could carry troops in dazzle paint, like her sister Olympic. 1930s: likely sold for scrap, just like Olympic.
+No wreck to find in 1985. No record-breaking 1997 movie. No fatal submersible dive in 2023.
+The survivors' descendants could number in the tens of thousands today.
+Not a legend. Just a ship that made it.
+
+Sources: US Senate & British Wreck Commissioner inquiries (1912), SOLAS 1914, US Coast Guard International Ice Patrol, Olympic service history.
+
+#whatif #titanic #history #alternatehistory #shorts
+```
+
+**Pinned comment:** Titanic carried 20 lifeboats with room for 1,178 people. There were ~2,224 aboard. What else would never have changed without the sinking? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
