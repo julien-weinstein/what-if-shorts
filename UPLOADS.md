@@ -2305,6 +2305,31 @@ Sources: US Senate & British Wreck Commissioner inquiries (1912), SOLAS 1914, US
 
 ---
 
+## 89. What if the Black Death never happened? (`videos/black-death.mp4`)
+
+**Title:** What if the BLACK DEATH never happened? 📜🏰 #shorts
+
+**Description:**
+
+```
+1347: in real history, plague kills up to half of Europe. Now turn the page. The ships dock, and no plague comes ashore.
+~25–50 million people who died in real history: alive.
+Hundreds of Jewish communities, blamed and attacked in 1348–51, live on. Siena's giant cathedral might finally get built.
+But Europe stays packed, right at the limit of what its farms can feed. One wet summer could mean famine (1315–17's killed ~1 in 10 in the north).
+No worker shortage, so wages stay low (in real history they ~doubled). Serfdom in the west could last centuries longer.
+Farms stay plowed, and the forests keep falling. With cheap hands, printing might come later (one historian's theory).
+Even your immune genes might differ: the plague favored variants like ERAP2 that are still common today.
+More people, less change. Maybe a slower road to today.
+
+Sources: McEvedy & Jones (population), Benedictow (mortality), Clark 2007 & Allen 2001 (wages), Herlihy 1997, Izdebski et al. 2022, Klunk et al. 2022 (Nature).
+
+#whatif #blackdeath #history #alternatehistory #medieval #shorts
+```
+
+**Pinned comment:** Historians still argue whether the Black Death made modern Europe possible. Would the world be better or worse without it? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
