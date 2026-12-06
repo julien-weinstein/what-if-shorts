@@ -2253,6 +2253,34 @@ Sources: UN World Population Prospects (population), Walpole et al. 2012 (averag
 
 ---
 
+## 87. What if lightning struck everywhere at once? (`videos/lightning-everywhere.mp4`)
+
+**Title:** What if LIGHTNING struck everywhere at once? ⚡🌍 #shorts
+
+**Description:**
+
+```
+Earth gets ~44 lightning flashes every second. Now cram a whole day's ~3.8 million into one second.
+That's ~200x all the power humanity uses, for one second. Power lines take hits on every continent, and grids could trip.
+Bigger: one bolt on every square kilometre of Earth. 510 million bolts, ~120 megatons, in one second.
+Every tower, pole and car takes a bolt. (Inside a car? Mostly safe.)
+~2 million people outdoors are within ~20 m of a bolt. Hundreds of thousands could die.
+Every forest takes thousands of bolts, with fires on every continent. ~10,000 airliners get struck, but they're built for it.
+Surges could fry the electronics in millions of homes, and ground current runs through whole herds in open fields.
+Bolts make smog gases: ~4 months' worth in one second.
+One second of lightning. Weeks of fires and darkness.
+
+(No strobing: the event is shown as one second in slow motion.)
+
+Sources: Christian et al. 2003 (global flash rate, OTD), NOAA/NWS lightning safety (energy, cars, aircraft), Schumann & Huntrieser 2007 (lightning NOx), IEA (world power use).
+
+#whatif #lightning #storm #science #weather #shorts
+```
+
+**Pinned comment:** Your car is one of the safest places in a lightning storm. The metal shell carries the current around you. 🚗⚡👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
