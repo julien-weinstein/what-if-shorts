@@ -2228,6 +2228,31 @@ Sources: Wünnemann, Collins & Weiss 2010 (impact tsunami model), Ward & Asphaug
 
 ---
 
+## 86. What if everyone on Earth jumped at once? (`videos/everyone-jumps.mp4`)
+
+**Title:** What if EVERYONE on Earth jumped at once? 🌍🦘 #shorts
+
+**Description:**
+
+```
+8.2 billion people. One countdown. ~400 million tonnes of humans leave the ground at the same moment.
+Earth recoils... by about a thousandth of the width of an atom.
+8 billion landings release ~0.4 kilotons of energy, spread across the whole planet. Seismographs barely twitch.
+Packed stadiums do shake nearby seismometers, and crowded bridges could start to sway.
+On the space station, a jump never comes down.
+Now pack all of us into one square 64 km wide and jump: a magnitude ~3 tremor. You'd barely feel it.
+The real damage? Maybe millions of twisted ankles.
+Earth outweighs all of us ~15 trillion to one.
+
+Sources: UN World Population Prospects (population), Walpole et al. 2012 (average body mass), momentum conservation, Gutenberg–Richter energy–magnitude relation.
+
+#whatif #physics #earth #science #jump #shorts
+```
+
+**Pinned comment:** Physics is humbling: all of humanity jumping together moves Earth less than an atom. 😅👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
