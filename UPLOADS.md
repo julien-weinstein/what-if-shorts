@@ -2382,6 +2382,30 @@ Numbers: free fall from 384,400 km; tides scale with 1/distance³; Chicxulub ≈
 
 ---
 
+## 92. What if a neutron star hit Earth? (`videos/neutron-star.mp4`)
+
+**Title:** What if a NEUTRON STAR hit Earth? ⭐💥 #shorts
+
+**Description:**
+
+```
+A dead star the size of a city: ~20 km across, with 1.4 Suns of mass crushed inside.
+One teaspoon of it weighs billions of tons, more than every person on Earth.
+4 days out, it pulls on Earth harder than the Sun. You can't even see it, just starlight bending around nothing.
+7 hours out, the oceans pile up toward it: tides ~2,000× the Moon's.
+25 minutes out, Earth is torn apart. What was Earth spirals in and hits the surface at 64% of light speed.
+The flash: as much energy as ~9 million years of sunshine.
+All of Earth, crushed into a layer ~1 cm thick.
+
+Numbers: 1.4 solar masses, 10 km radius, ~400 km/s approach; tides scale with mass/distance³; infall energy ≈ GMm/R.
+
+#whatif #neutronstar #space #science #astronomy #shorts
+```
+
+**Pinned comment:** A neutron star spins up to hundreds of times a second, and its surface gravity is ~200 billion times Earth's. What should we crash into Earth next? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
