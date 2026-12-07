@@ -2406,6 +2406,76 @@ Numbers: 1.4 solar masses, 10 km radius, ~400 km/s approach; tides scale with ma
 
 ---
 
+## 93. What if Earth fell into the Sun? (`videos/sun-fall.mp4`)
+
+**Title:** What if Earth fell into the SUN? ☀️🌍 #shorts
+
+**Description:**
+
+```
+Earth stops orbiting and falls inward. 65 days to the Sun.
+Past Venus's orbit (day 41), it's ~66°C: too hot to survive outside.
+Day 48: the oceans start to boil. Day 57: the Sun is 3× wider and the whole sky turns to steam.
+The last day: 100× the sunlight. Cities sag and glow. 5 hours left: the crust melts into one lava ocean.
+It hits in one piece at 615 km/s, releasing ~94 years of the Sun's output in one hit.
+And the Sun? It gets 0.0003% heavier. That's all.
+
+Numbers: free fall from 1 AU (64.6 days); temperatures scaled from today's 15°C average (rough, "~"); impact energy ½mv².
+
+#whatif #sun #space #science #earth #shorts
+```
+
+**Pinned comment:** Earth wouldn't even get torn apart on the way in: the Sun's tidal "breaking point" for Earth lies inside the Sun itself. 🤯👇
+
+---
+
+## 94. What if a black hole the size of a coin appeared on Earth? (`videos/black-hole-coin.mp4`)
+
+**Title:** What if a BLACK HOLE the size of a coin appeared on Earth? 🕳️🪙 #shorts
+
+**Description:**
+
+```
+Same size as a coin, 2.4 cm across. But it weighs 1.35 Earths.
+Everything nearby falls in at once: 100 km away, gravity is 5,500×; 1,000 km away, 55×.
+The air rushes in, faster than any hurricane. 3,000 km away, "down" now points sideways.
+In ~10 minutes, the whole planet caves in on it. Crushed rock glows hotter than the Sun.
+From the Moon: a glowing dot where Earth used to be.
+Swallowing what's left could take millions of years.
+
+Numbers: Schwarzschild radius r = 2GM/c²; collapse ≈ free-fall time (~580 s); Eddington limit throttles feeding.
+
+#whatif #blackhole #space #science #physics #shorts
+```
+
+**Pinned comment:** Fun fact: squeeze all of Earth into a black hole and it would be under 2 cm across, about the size of a marble. 👇
+
+---
+
+## 95. What if a gamma-ray burst hit Earth? (`videos/gamma-ray-burst.mp4`)
+
+**Title:** What if a GAMMA-RAY BURST hit Earth? 💥🌌 #shorts
+
+**Description:**
+
+```
+6,500 light-years away, a giant star collapses. In 10 seconds it puts out about a whole Sun's lifetime of energy.
+It arrives at light speed, so nothing can warn us first.
+The gamma rays never reach the ground, but the sky could glow.
+It tears through the ozone layer: up to 55% gone, ~35% worldwide, for years.
+A brown haze dims the Sun, and the planet could cool. Sunlight could burn skin in minutes.
+Plankton, the base of the ocean food chain, could die off. Crops wither, and harvests could fail.
+10 seconds of light. It could trigger a mass extinction.
+
+Sources: Thomas et al. 2005 (ApJ), Melott et al. 2004, Ejzak et al. 2007.
+
+#whatif #gammarayburst #space #science #astronomy #shorts
+```
+
+**Pinned comment:** Some scientists think a gamma-ray burst may have helped cause one of Earth's biggest mass extinctions, ~440 million years ago. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
