@@ -2330,6 +2330,32 @@ Sources: McEvedy & Jones (population), Benedictow (mortality), Clark 2007 & Alle
 
 ---
 
+## 90. What if Jupiter hit Earth? (`videos/jupiter-hits-earth.mp4`) — HOOK TEST
+
+> Experiment: new opening (the question stamped over the action on frame 1, boom on frame 0, no Blip card), ~28 s, no outro, loops.
+> Baseline to beat: 40.1% "stayed to watch" (channel, last 28 days). Check this short's stayed-to-watch after ~3 days.
+
+**Title:** What if JUPITER hit Earth? 🪐💥 #shorts
+
+**Description:**
+
+```
+Jupiter is 11× wider than Earth and 318× heavier. Drop it toward us from 1.5 million km and it arrives in ~50 hours.
+Its magnetic field swallows Earth, and auroras could fill every sky.
+At the Moon's distance it's 40× wider than the Moon in your sky, with tides ~25,000× stronger. Oceans rise toward it.
+Its pull stretches Earth until the crust cracks open.
+Then Earth falls in at 56 km/s: ~20 billion dinosaur-killer impacts at once.
+Jupiter gets 0.3% heavier. Earth is just… gone.
+
+Numbers: free fall from rest under Jupiter's gravity; tides scale with mass (Jupiter/Moon ≈ 25,800); Chicxulub ≈ 4.2×10²³ J.
+
+#whatif #jupiter #space #science #planets #shorts
+```
+
+**Pinned comment:** Jupiter has already taken hits like this: in 1994 comet Shoemaker-Levy 9 left scars on it bigger than Earth. What should hit Earth next? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
