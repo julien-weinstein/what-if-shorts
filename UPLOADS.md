@@ -2356,6 +2356,32 @@ Numbers: free fall from rest under Jupiter's gravity; tides scale with mass (Jup
 
 ---
 
+## 91. What if the Moon fell to Earth? (`videos/moon-falls.mp4`) — HOOK TEST #2
+
+> Same experiment as #90: question over the action on frame 1, boom on frame 0, ~28 s, no outro, loops. Baseline: 40.1% stayed to watch.
+
+**Title:** What if the MOON fell to Earth? 🌕💥 #shorts
+
+**Description:**
+
+```
+The Moon stops orbiting and falls. Impact in ~4.8 days.
+7 hours out: it's 4× wider in the sky and tides are 57× stronger. The sea pulls out…
+…then comes back hundreds of meters high. 1,000× tides on every coast on Earth.
+The crust flexes, and volcanoes could wake up everywhere.
+At ~18,000 km, Earth's pull starts to crack it apart. Then it fills the sky, falling at 10 km/s.
+Impact: ~8 million dinosaur-killer asteroids at once. Every ocean boils away.
+Earth's surface melts. The Moon? Maybe a ring of glowing rock.
+
+Numbers: free fall from 384,400 km; tides scale with 1/distance³; Chicxulub ≈ 4.2×10²³ J.
+
+#whatif #moon #space #science #shorts
+```
+
+**Pinned comment:** It would take almost 5 days to fall. What would you do with those 5 days? 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
