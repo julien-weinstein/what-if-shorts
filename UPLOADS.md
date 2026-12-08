@@ -2705,6 +2705,31 @@ Numbers: 1.3×10²¹ kg at 20 km/s ≈ 2.6×10²⁹ J; crater from impact scalin
 
 ---
 
+## 105. What if Saturn hit Earth? (`videos/saturn-hits-earth.mp4`)
+
+**Title:** What if SATURN hit Earth? 🪐🌍 #shorts
+
+**Description:**
+
+```
+At the Moon's distance, Saturn is 33× wider than the Moon.
+Its tides are ~7,700× the Moon's. The oceans heap up toward it.
+First, Earth plows through its rings.
+Ice rains in at ~85,000 km/h: ~30 dinosaur-killers' worth in ~10 minutes. The sky ignites.
+Then Earth slams in, whole, at 122,000 km/h. (Earth is denser than Saturn, so tides can't tear it apart first.)
+Its oceans and crust are ripped away as it sinks.
+A blast of ~10 billion dinosaur-killer asteroids.
+~8 billion people. Saturn just gets 1% heavier.
+
+Numbers: Saturn 95 Earth masses; fall speed √(2GM/r); ring density ~400 kg/m²; Roche limit for Earth lies inside Saturn.
+
+#whatif #saturn #space #science #physics #shorts
+```
+
+**Pinned comment:** Saturn's average density is lower than water's. In a big enough bathtub, it would float. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
