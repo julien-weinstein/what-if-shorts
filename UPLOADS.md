@@ -2653,6 +2653,32 @@ Map: real elevation data, sea surface reshaped without Earth's spin (after Fracz
 
 ---
 
+## 103. What if a black hole hit Earth? (`videos/black-hole-hits.mp4`)
+
+**Title:** What if a BLACK HOLE hit Earth? 🕳️🌍 #shorts
+
+**Description:**
+
+```
+10 Suns of mass, crushed into a ball ~60 km wide.
+It's invisible. Only the stars behind it warp into a ring.
+36 hours out: tides 100× the Moon's. The sea floods inland.
+Hours out, it could rip the Moon away.
+The crust flexes: quakes and eruptions everywhere.
+At ~1 million km, Earth is torn apart, falling at ~1,700 km/s and still speeding up.
+What's left swirls in at up to half the speed of light.
+Heated to millions of degrees, it could blaze in X-rays for years.
+~8 billion people. Not even a planet left.
+
+Numbers: Schwarzschild radius 2GM/c²; tides ∝ M/d³; tidal break-up ≈ R_Earth·(M/M_Earth)^⅓.
+
+#whatif #blackhole #space #science #physics #shorts
+```
+
+**Pinned comment:** The nearest known black hole, Gaia BH1, is ~1,560 light-years away. It isn't coming here. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
