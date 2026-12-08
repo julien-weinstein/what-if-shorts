@@ -2485,7 +2485,8 @@ Sources: Thomas et al. 2005 (ApJ), Melott et al. 2004, Ejzak et al. 2007.
 ```
 A magnetar: a dead star the size of a city, with the strongest magnetic field in the universe.
 Its field is about 2 quadrillion times Earth's.
-10 million km away: its field already beats Earth's, flipping every few seconds. Power grids could fail.
+10 million km away, its field is only 0.2% of Earth's, but it flips every few seconds. Power grids could fail.
+At 1 million km it's twice Earth's field.
 Satellites fry, compasses spin, and auroras cover the whole sky.
 Closer: the field gets stronger fast, as one over distance cubed.
 At ~600,000 km, its gravity tears Earth apart before the magnetism even gets going.
