@@ -2679,6 +2679,32 @@ Numbers: Schwarzschild radius 2GM/c²; tides ∝ M/d³; tidal break-up ≈ R_Ear
 
 ---
 
+## 104. What if an asteroid the size of Texas hit Earth? (`videos/texas-asteroid.mp4`)
+
+**Title:** What if an asteroid the size of TEXAS hit Earth? ☄️🤠 #shorts
+
+**Description:**
+
+```
+~1,000 km wide: 100× the asteroid that killed the dinosaurs.
+It crosses the whole atmosphere in ~5 seconds.
+Impact, with the energy of ~600,000 dinosaur-killer asteroids. An earthquake of magnitude ~13.
+The crust peels back, leaving a crater ~3,000 km wide.
+Within an hour, molten rock rains down on the whole planet.
+Even on the far side, the sky turns red-hot.
+Every ocean could boil away, with ~70× the energy it takes.
+Only microbes deep in the rock could survive.
+~8 billion people. Earth sterilized.
+
+Numbers: 1.3×10²¹ kg at 20 km/s ≈ 2.6×10²⁹ J; crater from impact scaling (Collins et al. 2005); ocean-boiling impacts: Sleep et al. 1989 (Nature).
+
+#whatif #asteroid #texas #space #science #shorts
+```
+
+**Pinned comment:** The biggest asteroid we know, Ceres, is ~940 km wide, almost exactly Texas-sized. Its orbit keeps it safely between Mars and Jupiter. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
