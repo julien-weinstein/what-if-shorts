@@ -2476,6 +2476,31 @@ Sources: Thomas et al. 2005 (ApJ), Melott et al. 2004, Ejzak et al. 2007.
 
 ---
 
+## 96. What if a magnetar came near Earth? (`videos/magnetar.mp4`)
+
+**Title:** What if a MAGNETAR came near Earth? 🧲💀 #shorts
+
+**Description:**
+
+```
+A magnetar: a dead star the size of a city, with the strongest magnetic field in the universe.
+Its field is about 2 quadrillion times Earth's.
+10 million km away: its field already beats Earth's, flipping every few seconds. Power grids could fail.
+Satellites fry, compasses spin, and auroras cover the whole sky.
+Closer: the field gets stronger fast, as one over distance cubed.
+At ~600,000 km, its gravity tears Earth apart before the magnetism even gets going.
+NASA says a magnetar could wipe your credit cards from half the Moon's distance. Earth wouldn't last that long.
+
+Numbers: dipole field B ∝ 1/r³ from ~10¹¹ T at the surface; Roche limit for a 1.4-Sun star.
+Sources: NASA, ESA, Chandra X-ray Center.
+
+#whatif #magnetar #neutronstar #space #science #shorts
+```
+
+**Pinned comment:** The closest known magnetars are thousands of light-years away, so we're safe. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
