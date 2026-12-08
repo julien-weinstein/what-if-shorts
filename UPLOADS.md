@@ -2578,6 +2578,32 @@ Numbers: Moon binding energy 3GM²/5R; impact energy ½mv² at ~11 km/s; Chicxul
 
 ---
 
+## 100. What if a star flew through our solar system? (`videos/star-flyby.mp4`)
+
+**Title:** What if a STAR flew through our solar system? ⭐🌍 #shorts
+
+**Description:**
+
+```
+16 years out, it already outshines the full Moon.
+A star like the Sun dives straight in, at 108,000 km/h.
+Its gravity could scramble the outer planets.
+Closest pass: two suns, double sunlight. Heatwaves everywhere.
+Its pull could fling Earth out of orbit, with no way back to the Sun.
+The Sun shrinks to a star. Noon dims to twilight.
+The oceans freeze. Then the air itself snows down, at ~-240°C.
+Life could hang on at deep-sea vents, under the ice.
+Earth becomes a frozen rogue planet, drifting alone.
+
+Numbers: 30 km/s pass; brightness ∝ 1/d²; geothermal heat alone ≈ 35 K. See Laughlin & Adams 2000, "The frozen Earth".
+
+#whatif #space #solarsystem #science #astronomy #shorts
+```
+
+**Pinned comment:** This is a real, if mild, thing: the star Gliese 710 should pass through the Sun's outer comet cloud in ~1.3 million years. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
