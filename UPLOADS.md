@@ -2528,6 +2528,31 @@ Numbers: a Sirius B-like white dwarf (1.02 Suns, ~5,800 km radius, 0.056 Suns of
 
 ---
 
+## 98. What if a supernova exploded nearby? (`videos/supernova.mp4`)
+
+**Title:** What if a SUPERNOVA exploded nearby? 💥⭐ #shorts
+
+**Description:**
+
+```
+26 light-years away, a giant star explodes, with the light of ~500 million Suns.
+At midnight it's ~100× brighter than the full Moon. You'd see shadows at night.
+It's visible at noon, for months.
+Then its radiation shreds the ozone layer: roughly half gone, for years.
+UV at the ground could double. Coral reefs, plankton and crops suffer.
+Cosmic rays could rain down for centuries.
+Centuries later, the blast itself slams into the solar system.
+Its glowing shell could fill half the night sky for thousands of years.
+
+Source: Gehrels et al. 2003 (ApJ), "Ozone depletion from nearby supernovae".
+
+#whatif #supernova #space #science #astronomy #shorts
+```
+
+**Pinned comment:** Relax: no star within 26 light-years is big enough to go supernova. Betelgeuse is ~550 light-years away, far enough to be just a spectacular light show. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
