@@ -2502,6 +2502,32 @@ Sources: NASA, ESA, Chandra X-ray Center.
 
 ---
 
+## 97. What if a white dwarf hit Earth? (`videos/white-dwarf.mp4`)
+
+**Title:** What if a WHITE DWARF hit Earth? ⚪☄️ #shorts
+
+**Description:**
+
+```
+A white dwarf: the dead core of a star. It has the Sun's mass, squeezed smaller than Earth.
+A teaspoon of it weighs ~12 tons.
+20 days out, its pull matches the Sun's.
+3 days out, Earth has a second sun.
+11 hours out: ~12× extra sunlight. The oceans could boil.
+2 hours out: ~100×. Forests catch fire.
+14 minutes out: ~1,250×. The crust melts.
+At ~560,000 km, its tides tear Earth apart. The pieces fall in at ~2% of light speed.
+Earth ends up as a ring of dust around a dead star.
+
+Numbers: a Sirius B-like white dwarf (1.02 Suns, ~5,800 km radius, 0.056 Suns of light); light ∝ 1/d²; Roche limit for Earth.
+
+#whatif #whitedwarf #space #science #astronomy #shorts
+```
+
+**Pinned comment:** The nearest white dwarf, Sirius B, is 8.6 light-years away, and it isn't coming here. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
