@@ -2730,6 +2730,32 @@ Numbers: Saturn 95 Earth masses; fall speed √(2GM/r); ring density ~400 kg/m²
 
 ---
 
+## 106. What if a black hole hit the Sun? (`videos/black-hole-sun.mp4`)
+
+**Title:** What if a BLACK HOLE hit the SUN? 🕳️☀️ #shorts
+
+**Description:**
+
+```
+A black hole 10× heavier than the Sun closes in.
+At ~1.5 million km, its tides stretch the Sun.
+From Earth, we see it happen 8 minutes late.
+The Sun is torn into a stream of plasma, falling into the hole at ~1,400 km/s.
+It blazes with ~300,000× the Sun's light, mostly X-rays.
+Earth's day side heats past the Sun's own surface temperature.
+The oceans could boil off in about a day.
+Half the Sun is flung into space. The rest feeds the hole.
+~8 billion people. No Sun. Just a hungry black hole.
+
+Numbers: tidal disruption radius ≈ R_Sun·(M/M_Sun)^⅓; Eddington luminosity of 10 Suns ≈ 1.3×10³² W. See Perets et al. 2016 on "micro tidal disruption events".
+
+#whatif #blackhole #sun #space #science #shorts
+```
+
+**Pinned comment:** Astronomers have actually watched black holes rip apart stars in other galaxies. They're called tidal disruption events, and they flare for months. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
