@@ -2629,6 +2629,30 @@ Numbers: Mars is 0.107 Earth masses; impact speed ≈ mutual escape speed (~9.5 
 
 ---
 
+## 102. What if Earth stopped spinning? (`videos/earth-stops.mp4`)
+
+**Title:** What if Earth STOPPED spinning? 🌍🛑 #shorts
+
+**Description:**
+
+```
+The ground stops. The air doesn't.
+At the equator, everything flies east at 1,670 km/h, faster than sound. New York: 1,270 km/h. London: 1,040 km/h.
+Winds ~3× the worst tornado ever recorded, everywhere at once.
+The oceans keep going too: over the coasts and inland.
+One day now lasts a whole year: months of baking sun, then months of frozen night.
+Then the oceans drain toward the poles, leaving one giant continent around the equator.
+Most people outdoors could die in the first hours.
+
+Map: real elevation data, sea surface reshaped without Earth's spin (after Fraczek 2013, Esri).
+
+#whatif #earth #physics #science #space #shorts
+```
+
+**Pinned comment:** Earth's spin really is slowing down, by ~2 milliseconds per century. Stopping would take far longer than the Sun has left. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
