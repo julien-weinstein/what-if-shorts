@@ -2553,6 +2553,31 @@ Source: Gehrels et al. 2003 (ApJ), "Ozone depletion from nearby supernovae".
 
 ---
 
+## 99. What if the Moon exploded? (`videos/moon-explodes.mp4`)
+
+**Title:** What if the MOON EXPLODED? 🌕💥 #shorts
+
+**Description:**
+
+```
+Blowing the Moon apart takes ~5 minutes of the Sun's entire output: 1.2×10²⁹ joules. Nothing we know of could do it.
+The pieces keep orbiting Earth, smashing each other into a belt of rubble.
+The night sky gets a blazing band of moon rubble.
+Tides shrink to about a third. Only the Sun's tides are left.
+Then the rubble could start raining down.
+If just 1% falls, it hits with the energy of ~100,000 dinosaur-killer asteroids.
+That's enough energy to boil the oceans ~10 times over.
+What's left could slowly clump into new moons.
+
+Numbers: Moon binding energy 3GM²/5R; impact energy ½mv² at ~11 km/s; Chicxulub ~4×10²³ J.
+
+#whatif #moon #space #science #physics #shorts
+```
+
+**Pinned comment:** The Moon also keeps Earth's tilt steady. Without it, our seasons could slowly go wild over millions of years. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
