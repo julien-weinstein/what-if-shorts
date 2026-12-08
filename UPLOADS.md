@@ -2604,6 +2604,31 @@ Numbers: 30 km/s pass; brightness ∝ 1/d²; geothermal heat alone ≈ 35 K. See
 
 ---
 
+## 101. What if Mars hit Earth? (`videos/mars-hits-earth.mp4`)
+
+**Title:** What if MARS hit Earth? 🔴🌍 #shorts
+
+**Description:**
+
+```
+At the Moon's distance, Mars looks twice the size of the Moon.
+Closer in, its tides are hundreds of times the Moon's. The sea floods inland.
+Earth's pull could start tearing Mars apart.
+Impact at ~34,000 km/h, with the energy of ~65 million dinosaur-killer asteroids.
+Molten rock sweeps around the planet. The crust melts into a magma ocean.
+Every ocean boils away. The surface sits at ~2,000°C.
+A ring of debris could clump into a new moon.
+~8 billion people. No survivors.
+
+Numbers: Mars is 0.107 Earth masses; impact speed ≈ mutual escape speed (~9.5 km/s); E = ½μv² ≈ 2.6×10³¹ J; Chicxulub ≈ 4×10²³ J.
+
+#whatif #mars #space #science #physics #shorts
+```
+
+**Pinned comment:** Scientists think something like this really happened: a Mars-sized world called Theia hit the young Earth, and the debris became our Moon. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
