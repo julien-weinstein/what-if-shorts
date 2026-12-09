@@ -2756,6 +2756,31 @@ Numbers: tidal disruption radius ≈ R_Sun·(M/M_Sun)^⅓; Eddington luminosity 
 
 ---
 
+## 107. What if you fell into Jupiter? (`videos/fall-into-jupiter.mp4`)
+
+**Title:** What if you fell into Jupiter? 🪐⬇️ #shorts
+
+**Description:**
+
+```
+You hit its air at ~210,000 km/h, braking at over 200 g.
+First come clouds of ammonia ice, at ~-145°C.
+Then water clouds, crackling with lightning.
+~150 km down, NASA's Galileo probe went silent: 22× Earth's air pressure, at 153°C.
+There's no surface. The air just gets thicker and hotter.
+~10,000 km down, hydrogen turns into liquid metal.
+The core is ~20,000°C, hotter than the Sun's surface, at ~40 million× Earth's air pressure.
+You never hit the ground. There isn't one.
+
+Sources: NASA Galileo probe (1995), Juno mission, Jupiter interior models (Guillot).
+
+#whatif #jupiter #space #science #nasa #shorts
+```
+
+**Pinned comment:** Galileo's probe sent back data for 58 minutes before it went silent. 👇
+
+---
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
