@@ -2859,6 +2859,19 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Anything bigger than a few hundred km across pulls itself into a ball. That's why big moons and planets are round, but small asteroids can be potato-shaped 🥔 Which face would you live on?
 
+### #114 — What if the Sun became a red giant tomorrow?
+**Title:** What if the Sun became a RED GIANT tomorrow? ☀️🔴 #shorts
+
+**Description:**
+What if the Sun skipped 5 billion years and turned into a red giant overnight? 🔴
+It swells ~200× wider, swallowing Mercury and Venus. From Earth it fills half the sky and pours ~2,700× more sunlight on us. Night almost disappears.
+Streets get hotter than an oven within hours. Forests on the day side burst into flame. The oceans boil away in ~months. Then the ground itself melts, at ~1,500 °C, and Earth becomes a lava world with its air blown away by the star.
+Good news: the real one is ~5 billion years away.
+Hypothetical scenario; numbers are rough estimates.
+#sun #space #redgiant #whatif #science #shorts
+
+**Pinned comment:** As a red giant, the Sun's surface will actually be COOLER than today (~3,000 °C vs ~5,500 °C). It's just enormous 🔴 Would Earth survive?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
