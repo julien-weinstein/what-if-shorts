@@ -2820,6 +2820,32 @@ Hypothetical worst case; numbers are rough estimates.
 
 **Pinned comment:** Sunspots look black, but they're still ~4,000 °C. They only look dark next to the ~5,500 °C surface around them ☀️ Would your town's power survive this?
 
+### #111 — What if Yellowstone erupted, seen from space?
+**Title:** What if YELLOWSTONE erupted? (seen from space) 🌋🛰️ #shorts
+
+**Description:**
+What would a Yellowstone supereruption look like from orbit? 🌋
+From the ISS, the ash column climbs ~40 km high, about 4× higher than airliners fly. Infrared satellites see a ring of vents ~80 km across erupting at once. At night, lightning flickers inside the cloud and glowing flows race up to ~100 km from the caldera.
+Within a day the ash cloud could be wider than 1,000 km. Ash falls over most of the US, up to a metre deep near the park. Jets can't fly through it, so the sky empties.
+In weeks, a sulfur haze wraps the planet and dims the Sun. Summers could fail, and famine could kill millions worldwide.
+Hypothetical scenario; numbers are rough estimates (USGS models).
+#yellowstone #volcano #space #whatif #science #shorts
+
+**Pinned comment:** The USGS puts the odds of a Yellowstone supereruption at about 1 in 730,000 per year, and it is NOT "overdue" 🌋 Where would you watch it from?
+
+### #112 — What if you stood on a neutron star?
+**Title:** What if you stood on a NEUTRON STAR? 🌟👨‍🚀 #shorts
+
+**Description:**
+Imagine standing on a neutron star in an indestructible suit 🌟
+Gravity is ~200 billion times Earth's. Light bends so much that the horizon curves up and you can see over half the star at once. Drop an apple from waist height and it hits at ~1,900 km/s, with the energy of ~45 tonnes of TNT.
+The tallest mountain is maybe a millimetre high. The whole atmosphere is a few centimetres deep and X-ray hot. Some neutron stars spin hundreds of times a second. Your clock runs ~23% slower than one on Earth, and leaving takes ~64% of the speed of light.
+Without the suit, you'd be flatter than paper in a microsecond.
+Hypothetical scenario; numbers are rough estimates for a typical neutron star.
+#space #neutronstar #physics #whatif #science #shorts
+
+**Pinned comment:** A neutron star packs more mass than the Sun into a ball ~20 km across, about the size of a city 🌟 What should we drop on it next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
