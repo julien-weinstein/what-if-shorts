@@ -2807,6 +2807,19 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Earth may have had a ring for real ~466 million years ago, according to a 2024 study of ancient craters 🪐 Where would you want to watch it from?
 
+### #110 — What if a sunspot as big as Jupiter aimed at Earth?
+**Title:** What if a sunspot as big as JUPITER aimed at Earth? ☀️⚡ #shorts
+
+**Description:**
+What if a sunspot as big as Jupiter fired a monster flare straight at us? ☀️
+8 minutes later the flash hits and radios go dead. Then a radiation storm, and astronauts hide in the shielded module.
+About 14 hours later, billions of tonnes of plasma slam into Earth's magnetic shield. Auroras could reach the tropics. Power lines act like antennas and giant transformers fry; replacements can take 1–2 years to build.
+Grids could go dark across continents. GPS, internet and card payments fail. And the spot keeps facing us for two more weeks.
+Hypothetical worst case; numbers are rough estimates.
+#space #sun #solarstorm #whatif #science #shorts
+
+**Pinned comment:** Sunspots look black, but they're still ~4,000 °C. They only look dark next to the ~5,500 °C surface around them ☀️ Would your town's power survive this?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
