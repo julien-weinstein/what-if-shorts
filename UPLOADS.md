@@ -2781,6 +2781,19 @@ Sources: NASA Galileo probe (1995), Juno mission, Jupiter interior models (Guill
 
 ---
 
+### #108 — What if the Moon was as close as the ISS?
+**Title:** What if the MOON was as close as the ISS? 🌕🛰️ #shorts
+
+**Description:**
+What if the Moon's surface was just 400 km above ours? 🌕
+It would fill most of the sky and race across it in about an hour, with one lap every 2 h 10 min.
+When it passes overhead you'd feel ~10% lighter. Tides could be kilometres high, every two hours. The crust heaves and volcanoes could erupt.
+But it's too close: inside the Roche limit. Earth's pull rips it apart into a ring, and mountain-sized chunks rain down.
+Hypothetical scenario; numbers are rough estimates.
+#space #moon #whatif #science #shorts
+
+**Pinned comment:** The real Moon is drifting AWAY from us by about 3.8 cm every year 🌙 Which close-up planet should we try next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
