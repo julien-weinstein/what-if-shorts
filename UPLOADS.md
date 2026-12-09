@@ -2846,6 +2846,19 @@ Hypothetical scenario; numbers are rough estimates for a typical neutron star.
 
 **Pinned comment:** A neutron star packs more mass than the Sun into a ball ~20 km across, about the size of a city 🌟 What should we drop on it next?
 
+### #113 — What if Earth was a cube?
+**Title:** What if EARTH was a CUBE? 🧊🌍 #shorts
+
+**Description:**
+What if Earth was a cube with the same mass? 🧊
+All the water would run to the middle of each face, making six round seas. The air would pool there too, while the edges and corners poke ~2,000 km up into space.
+Walk away from the sea and flat ground feels like a hill. At the edge there's black sky, no air, and a ~45° slope both ways. On a flat face, the Sun rises for everyone at the same instant, and every river flows into the same central sea.
+But rock can't hold this shape. Gravity pulls it into a ball, mountains taller than the sky collapse, and the crust could melt as Earth becomes round again.
+Hypothetical scenario; numbers are rough estimates.
+#earth #physics #planet #whatif #science #shorts
+
+**Pinned comment:** Anything bigger than a few hundred km across pulls itself into a ball. That's why big moons and planets are round, but small asteroids can be potato-shaped 🥔 Which face would you live on?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
