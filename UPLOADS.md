@@ -2794,6 +2794,19 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** The real Moon is drifting AWAY from us by about 3.8 cm every year 🌙 Which close-up planet should we try next?
 
+### #109 — What if Earth had rings like Saturn?
+**Title:** What if EARTH had rings like Saturn? 🪐🌍 #shorts
+
+**Description:**
+What if icy rings circled Earth, out to ~20,000 km? 🪐
+At the equator you'd only see a thin line straight overhead. Further north, a giant arch would fill the sky, even by day.
+Sunlight bouncing off the rings could make nights bright enough to read by. In winter, the ring shadow would cover whole countries for months, so places that never freeze could get real winters.
+Bits of ring would rain down nonstop as shooting stars, and every rocket launch would have to dodge a sky full of ice.
+Hypothetical scenario; numbers are rough estimates.
+#space #earth #saturn #whatif #science #shorts
+
+**Pinned comment:** Earth may have had a ring for real ~466 million years ago, according to a 2024 study of ancient craters 🪐 Where would you want to watch it from?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
