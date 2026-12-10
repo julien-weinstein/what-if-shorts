@@ -2897,6 +2897,19 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Io is the most volcanic place in the solar system, heated by Jupiter's tides squeezing it 🌋 Would you still want Jupiter in your sky?
 
+### #117 — What if Earth was a donut?
+**Title:** What if EARTH was a DONUT? 🍩🌍 #shorts
+
+**Description:**
+What if Earth was shaped like a donut? 🍩
+To keep this shape, it would have to spin really fast, with a day of only a few hours. Inside the hole, the other side of the planet would arch right over your head. Walk to the outer edge and you'd weigh less, because the spin flings you outward. The ring could even block its own sunlight, so noon goes dark.
+The fast spin could whip the weather into stripes like Jupiter's, and a moon could even fly straight through the hole.
+But if the spin slows, the donut could tear itself apart: continents rip open, and one planet becomes a ring of broken worlds.
+Hypothetical scenario, based on physicists' work on torus-shaped planets.
+#earth #physics #planet #whatif #science #shorts
+
+**Pinned comment:** A donut planet is actually possible in theory, as long as it spins fast enough. None has ever been found 🍩 Would you live on the inner rim or the outer edge?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
