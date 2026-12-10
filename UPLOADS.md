@@ -2885,6 +2885,18 @@ Hypothetical scenario; numbers are for a black hole like Sagittarius A*.
 
 **Pinned comment:** With a SMALL black hole, you'd be stretched long before reaching the edge. Giant ones are "gentler", so you'd cross the edge in one piece 🕳️ Which would you pick?
 
+### #116 — What if Jupiter was as close as the Moon?
+**Title:** What if JUPITER was as close as the Moon? 🪐🌕 #shorts
+
+**Description:**
+What if Jupiter sat where the Moon is, 384,400 km away? 🪐
+It would look ~40 times wider than the full Moon. It's 318× heavier than Earth, so now WE orbit it: one lap every ~37 hours. Midnight could be as bright as a cloudy afternoon, and every lap brings a ~2-hour eclipse of the Sun.
+Its pull is ~25,000× the Moon's, so tides could be kilometres high. Squeezed like Io, Earth's crust could erupt everywhere. Its radiation belts could light up every night sky with auroras. And Jupiter's moon Io orbits only ~37,000 km from our path…
+Hypothetical scenario; numbers are rough estimates.
+#space #jupiter #moon #whatif #science #shorts
+
+**Pinned comment:** Io is the most volcanic place in the solar system, heated by Jupiter's tides squeezing it 🌋 Would you still want Jupiter in your sky?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
