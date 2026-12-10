@@ -2872,6 +2872,19 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** As a red giant, the Sun's surface will actually be COOLER than today (~3,000 °C vs ~5,500 °C). It's just enormous 🔴 Would Earth survive?
 
+### #115 — What if you fell into a black hole?
+**Title:** What if you fell into a BLACK HOLE? 🕳️👨‍🚀 #shorts
+
+**Description:**
+What happens if you fall into a giant black hole of 4 million Suns? 🕳️
+Its edge is ~18× wider than the Sun. Closer in, light orbits the hole, so you could see your own back. To a friend watching from far away, you slow down, turn red and freeze at the edge.
+You cross the edge and feel nothing, but there's no way back. The rest of the universe shrinks into a glowing circle behind you. From here it's ~30 seconds to the centre, and rockets won't help. In the last split second, gravity stretches you like spaghetti.
+And at the centre? Our physics breaks. Nobody knows.
+Hypothetical scenario; numbers are for a black hole like Sagittarius A*.
+#space #blackhole #physics #whatif #science #shorts
+
+**Pinned comment:** With a SMALL black hole, you'd be stretched long before reaching the edge. Giant ones are "gentler", so you'd cross the edge in one piece 🕳️ Which would you pick?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
