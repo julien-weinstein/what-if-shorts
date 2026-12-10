@@ -2933,6 +2933,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** A black hole as heavy as Earth would only be about 1.8 cm wide, the size of a marble 🕳️ Would you watch this from Earth?
 
+### #120 — What if Earth was flat?
+**Title:** What if Earth was actually FLAT? 🌍➡️💿 #shorts
+
+**Description:**
+What if Earth really were a flat disc, with the same mass squashed into one ~40,000 km wide and ~860 km thick? 💿
+Gravity would pull toward the middle of the disc. At the centre it would be only ~1/5 of today, so you could jump 5× higher. All the water and air would slide "downhill" into one giant central ocean, leaving an airless rim. Driving outward would feel like climbing an endless hill, and you couldn't fall off the edge, because "down" points back to the middle.
+With no room for a molten core there'd be no magnetic field. And anything that heavy pulls itself into a ball: the disc would crumple back into a sphere.
+Hypothetical scenario; numbers are rough estimates.
+#flatearth #earth #physics #whatif #science #shorts
+
+**Pinned comment:** Fun fact: on a flat Earth you couldn't fall off the edge. Gravity would always pull you back toward the middle 💿 Which part surprised you most?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
