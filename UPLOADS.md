@@ -2910,6 +2910,18 @@ Hypothetical scenario, based on physicists' work on torus-shaped planets.
 
 **Pinned comment:** A donut planet is actually possible in theory, as long as it spins fast enough. None has ever been found 🍩 Would you live on the inner rim or the outer edge?
 
+### #118 — What if you fell into the Sun?
+**Title:** What if you fell into the SUN? ☀️👨‍🚀 #shorts
+
+**Description:**
+What would it be like to fall into the Sun in a heat-proof probe? ☀️
+First you'd have to cancel Earth's 30 km/s orbit, which is harder than leaving the solar system. Then let go: the fall takes ~65 days. Past Mercury, the sunlight is already ~7× stronger. Closer than any spacecraft has ever been, it's ~500× stronger and you're falling at ~200 km/s.
+The corona is over a million degrees but too thin to burn you. You dive past loops of plasma taller than many Earths, down to a "surface" of bubbles the size of Texas that's thinner than air. You hit it at ~600 km/s, and within seconds you're part of the Sun.
+Hypothetical scenario; numbers are rough estimates.
+#sun #space #physics #whatif #science #shorts
+
+**Pinned comment:** It's actually easier to fly OUT of the solar system than to fall into the Sun, because you have to cancel Earth's 30 km/s orbit first ☀️ Did you know that?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
