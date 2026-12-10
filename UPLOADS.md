@@ -2922,6 +2922,17 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** It's actually easier to fly OUT of the solar system than to fall into the Sun, because you have to cancel Earth's 30 km/s orbit first ☀️ Did you know that?
 
+### #119 — What if a black hole hit the Moon?
+**Title:** What if a BLACK HOLE hit the Moon? 🕳️🌕 #shorts
+
+**Description:**
+What if a tiny primordial black hole, about as heavy as Earth but only the size of a marble, slammed into the Moon at ~200 km/s? 🕳️
+It would punch straight through and eat a tunnel ~40 km across in about 17 seconds. Its gravity would pull the Moon around so hard that pieces could reach the Moon's escape speed. The tides on Earth would jump ~80× while it passed. Moon rocks could rain down for years, and with no Moon, tides would fall to about a third.
+Hypothetical scenario; numbers are rough estimates.
+#blackhole #moon #space #physics #whatif #shorts
+
+**Pinned comment:** A black hole as heavy as Earth would only be about 1.8 cm wide, the size of a marble 🕳️ Would you watch this from Earth?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
