@@ -2945,6 +2945,30 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Fun fact: on a flat Earth you couldn't fall off the edge. Gravity would always pull you back toward the middle 💿 Which part surprised you most?
 
+### #121 — What if the Moon was as big as Earth?
+**Title:** What if the Moon was as big as EARTH? 🌕🌍 #shorts
+
+**Description:**
+What if the Moon swelled to Earth's size, still made of moon rock and at the same distance? 🌕
+It would look 3.7× wider and fill ~13× more sky, and full-moon nights would be ~13× brighter. At ~49× its mass, Earth and Moon would circle a point in empty space between them, a true double planet with a ~22-day month.
+Tides would be ~50× stronger: the sea could climb ~30 m on coasts twice a day, and even the solid ground could rise and fall ~15 m. All that flexing could set off more quakes and eruptions. Solar eclipses would cast a ~9,000 km shadow for up to ~3 hours.
+Hypothetical scenario; numbers are rough estimates.
+#moon #earth #space #physics #whatif #shorts
+
+**Pinned comment:** With an Earth-sized Moon, Earth wouldn't orbit the Moon or the other way round. Both would circle a point in empty space 🌕🌍 Would you want this sky?
+
+### #122 — What if you landed on Venus?
+**Title:** What if you LANDED on Venus? 🪐🔥 #shorts
+
+**Description:**
+What would it be like to ride a lander all the way down to the surface of Venus? 🔥
+First you fall through clouds of sulfuric acid, where the winds race around the whole planet in ~4 days. Below them the air gets ~50× thicker than ours, so you sink like you're underwater.
+At the surface the pressure is 92× Earth's, like being ~900 m under the sea, and it's ~465 °C, hot enough to melt lead. A day lasts ~117 Earth days, the Sun rises in the west, and ~85,000 volcanoes dot the plains. Your lander would last about 2 hours.
+Numbers are rough estimates.
+#venus #space #planets #whatif #science #shorts
+
+**Pinned comment:** Venus isn't the closest planet to the Sun, but it's the hottest, because of its thick CO₂ atmosphere 🔥 Would you go?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
