@@ -3017,6 +3017,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Two suns sounds cool until you realise it means double the sunlight, enough to eventually turn Earth into Venus ☀️☀️ Would you still want them?
 
+### #127 — What if the Sun was a blue giant?
+**Title:** What if the Sun was a BLUE GIANT? 🔵☀️ #shorts
+
+**Description:**
+What if we swapped the Sun for a blue giant like Spica, ~11× heavier and ~20,000× brighter? 🔵
+It would look ~7.5× wider, and most of its light would be ultraviolet. Anything in sunlight would burst into flames, the oceans would boil away in ~17 days, and then the rock itself would melt into a ~3,000 °C magma sea.
+Being 11× heavier, it would drag Earth into a tight 41-day loop that skims ~1.6 million km above its surface every 6 weeks, so Earth could slowly boil off into space. And in ~20 million years the star explodes as a supernova.
+Hypothetical scenario; numbers are rough estimates.
+#bluegiant #sun #stars #space #whatif #shorts
+
+**Pinned comment:** Blue giants burn so fast they only live ~20 million years. Our Sun will last about 10 billion 🔵 Which star should replace the Sun next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
