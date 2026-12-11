@@ -2981,6 +2981,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Fun fact: inside a hollow planet you'd feel zero gravity, because the shell pulls you equally in every direction 🕳️ Would you float in there?
 
+### #124 — What if Earth was a cylinder?
+**Title:** What if Earth was a CYLINDER? 🥫🌍 #shorts
+
+**Description:**
+What if all of Earth's rock were rolled into a giant can, ~11,000 km wide and ~11,000 km tall? 🥫
+"Down" would point toward the middle of each face, so the oceans would drain into a round sea at the centre of each end, plus a ring-shaped ocean around the waist. Near the rims, flat ground would feel like a ~40° mountainside, and the rims themselves would poke out above the air.
+But rock can't hold that shape: the rims sit ~1,500 km "uphill", ~170× Everest. They collapse, whole continents slide downhill, and the can sags into a ball, heating the planet by ~800 °C.
+Hypothetical scenario; numbers are rough estimates.
+#earth #cylinder #physics #whatif #science #shorts
+
+**Pinned comment:** Gravity always pulls toward the middle of each face, so on a cylinder Earth the edge would feel like the top of a giant mountain 🥫 Which shape should Earth be next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
