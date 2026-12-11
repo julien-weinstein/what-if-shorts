@@ -2993,6 +2993,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Gravity always pulls toward the middle of each face, so on a cylinder Earth the edge would feel like the top of a giant mountain 🥫 Which shape should Earth be next?
 
+### #125 — What if Earth had rings like Saturn?
+**Title:** What if Earth had RINGS like Saturn? 🪐🌍 #shorts
+
+**Description:**
+What if a moon wandered too close to Earth and got torn apart by our tides? 🪐
+The rubble would spread into rings like Saturn's, ~1,300–8,000 km up. From most of the world you'd see a giant arch across the sky, day and night. At the equator it would shrink to a thin line splitting the sky in two. Nights would be lit brighter than any full moon.
+In winter the rings' shadow would fall across your half of the planet, so winters could get colder. Every trip to the Moon would have to cross a debris field, and ring bits could keep raining down as meteors.
+Hypothetical scenario; numbers are rough estimates.
+#rings #saturn #earth #space #whatif #shorts
+
+**Pinned comment:** Saturn's rings may have formed exactly like this, from a moon that got too close and was ripped apart 🪐 Would you want rings in your sky?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.

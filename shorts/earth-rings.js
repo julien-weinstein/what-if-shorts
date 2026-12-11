@@ -1,32 +1,34 @@
 // What if Earth had rings like Saturn?   (current format: frame 1 = spectacle + question, ~30 s, loops)
 //
-// Running device (new): a location pin pill ("YOU ARE IN: ...") that changes with each shot.
+// Running device (new): a location tag (bottom right) — a little globe with a pin and the latitude we're standing at.
 //
-// SCENARIO + NUMBERS (hypothetical; icy rings like Saturn's in Earth's equatorial plane):
-//  - Rings live inside the Roche limit: for ice (~900 kg/m³) around Earth, 2.44·R_E·(5510/900)^⅓ ≈ 28,000 km; Saturn-like
-//    rings would sit roughly 1.5-3 Earth radii out -> "out to ~20,000 km" ("~").
-//  - Seen from the equator the rings are edge-on: a thin line straight overhead. From mid-latitudes (e.g. New York, 41°N) they
-//    form a huge arch across the southern sky. They drop below the horizon above ~70° latitude (arccos(1/3)).
-//  - Earth's 23.4° tilt means the ring shadow falls on the winter hemisphere: months of shade over a wide band of the
-//    subtropics -> colder winters there ("could").
-//  - Sunlit rings at night: ice albedo ~0.5 over a sky area thousands of times the full Moon's (Moon ~0.25 lux) -> nights
-//    "could be bright enough to read by" (hedged; Earth's shadow darkens part of the ring around midnight).
-//  - Ring particles slowly drift inward and burn up in the atmosphere (Saturn has real "ring rain") -> constant meteors,
-//    occasional bigger chunks ("could").
-//  - Rockets launching into low orbits would have to avoid crossing the ring plane -> "launches get risky".
+// NUMBERS (hypothetical: Saturn-like rings scaled to Earth, ~1.2–2.3 Earth radii, in the equatorial plane):
+//  - Roche limit for a rubble/ice moon: d ≈ 2.44 R (ρEarth/ρmoon)^(1/3): ice (0.9 g/cm³) ≈ 4.5 R ≈ 28,500 km; rock (3.3) ≈
+//    2.9 R ≈ 18,500 km. A moon that strays inside is torn apart by tides and the pieces spread into a ring (how Saturn's rings
+//    may have formed).
+//  - Saturn's main rings span ~1.2–2.3 Saturn radii -> scaled to Earth: ~1,300 to ~8,300 km above the surface.
+//  - Rings lie over the equator; Earth's 23.4° tilt means: from mid-latitudes a huge arch across the sky; from the equator
+//    seen edge-on as a thin line straight overhead.
+//  - Night: the ring arch is sunlit (except where it passes through Earth's shadow, a dark gap around midnight) -> nights
+//    brighter than any full moon (ice albedo ~0.5 vs Moon 0.12, and thousands of times the sky area).
+//  - The winter hemisphere sits on the far side of the ring plane from the Sun -> a ring shadow band crosses it ->
+//    winters could get colder (hedged).
+//  - Satellites: the ISS (400 km) orbits below the rings; GPS (20,200 km) and geostationary (35,786 km) orbits lie beyond
+//    them -> trips there and to the Moon must cross the ring plane.
+//  - Ring particles slowly lose orbit ("ring rain" at Saturn) -> could feed a steady shower of meteors.
 // No gore; faceless figures only.
 
 const SCENES = [
-  ['hook', 2.8, [[0, 'boom'], [0, 'swell:2.7']]],
-  ['orbit', 3.0, [[0.1, 'swell:2.8']]],
-  ['equator', 3.0, [[0.1, 'air'], [0.2, 'swell:2.7']]],
-  ['arch', 3.0, [[0.1, 'swell:2.8']]],
+  ['hook', 2.8, [[0, 'boom'], [0, 'roar:2.7']]],
+  ['torn', 3.0, [[0.2, 'impact'], [0.3, 'rumble:2.7']]],
+  ['ring', 3.0, [[0.1, 'swell:2.8']]],
+  ['arch', 3.0, [[0.1, 'air'], [0.2, 'swell:2.7']]],
+  ['equator', 3.0, [[0.1, 'swell:2.8']]],
   ['night', 3.0, [[0.1, 'heart:2.8']]],
-  ['shadow', 3.2, [[0.1, 'rumble:3.0']]],
-  ['winter', 3.0, [[0.1, 'roar:2.8']]],
-  ['meteors', 3.0, [[0.4, 'boom'], [1.8, 'boom']]],
-  ['rocket', 3.0, [[0.1, 'roar:2.6'], [1.6, 'impact']]],
-  ['final', 3.5, [[0.1, 'swell:3.3']]],
+  ['shadow', 3.0, [[0.1, 'rumble:2.8']]],
+  ['rocket', 3.2, [[0.1, 'roar:3.0'], [1.4, 'impact'], [2.0, 'impact']]],
+  ['meteor', 3.0, [[0.4, 'air'], [1.0, 'boom'], [1.1, 'rumble:1.8']]],
+  ['final', 3.3, [[0.1, 'swell:3.1'], [2.9, 'boom']]],
 ];
 const START = {}; let _acc = 0; const _sfx = [];
 for (const [n, d, cues] of SCENES) { START[n] = _acc; if (_acc > 0) _sfx.push([_acc, 'air']); for (const [lt, s] of cues) _sfx.push([+(_acc + lt).toFixed(2), s]); _acc += d; }
@@ -41,146 +43,176 @@ const SHORT = {
   music: { bpm: 90, mode: 'cinematic', until: TOTAL - 0.1, duckAt: [] },
 };
 
-const FNS = { hook: vHookR, orbit: vOrbitR, equator: vEquatorR, arch: vArchR, night: vNightR, shadow: vShadowR, winter: vWinterR, meteors: vMeteorsR, rocket: vRocketR, final: vFinalR };
+const FNS = { hook: vHookR, torn: vTornR, ring: vRingR, arch: vArchR, equator: vEquatorR, night: vNightR, shadow: vShadowR, rocket: vRocketR, meteor: vMeteorR, final: vFinalR };
 const OUT = n => SCENES.find(s => s[0] === n)[1] - 0.25;
-const LOC = { equator: 'THE EQUATOR', arch: 'NEW YORK', night: 'NEW YORK, MIDNIGHT', winter: 'MEXICO CITY, WINTER', meteors: 'ANYWHERE', rocket: 'FLORIDA' };
+const LOC = { arch: 40, equator: 0, night: 35, meteor: 45 };
 function render(ctx, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   sequence(ctx, t, SCENES.map(([n]) => [START[n], (c, tt) => FNS[n](c, Math.max(0, tt - START[n]))]), 0.12);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.font = `800 26px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.textAlign = 'left'; ctx.fillText('WHAT IF, THOUGH?', 70, 1850);
-  hudR(ctx, t);
-  post(ctx, { bloom: 0.4, contrast: 1.06, saturate: 1.15, vignette: 0.28 });
+  locR(ctx, t);
+  post(ctx, { bloom: 0.4, contrast: 1.05, saturate: 1.12, vignette: 0.22 });
 }
-function hudR(ctx, t) {
-  let n = null; for (const [k] of SCENES) if (t >= START[k]) n = k; const c = LOC[n]; if (!c) return;
-  const u = t - START[n], dur = SCENES.find(s => s[0] === n)[1], a = R2(prog(u, 0, 0.2)) * R2(1 - prog(u, dur - 0.08, dur + 0.05));
-  ctx.save(); ctx.globalAlpha = a; ctx.font = `900 34px ${FONT}`; ctx.textAlign = 'left'; const txt = 'YOU ARE IN: ' + c, w = ctx.measureText(txt).width + 96;
-  ctx.fillStyle = 'rgba(255,255,255,0.92)'; roundRect(ctx, 50, 48, w, 66, 33); ctx.fill();
-  ctx.fillStyle = '#e8503a'; ctx.beginPath(); ctx.arc(92, 74, 16, Math.PI, 0); ctx.lineTo(92, 104); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(92, 74, 6, 0, 6.283); ctx.fill();
-  ctx.fillStyle = '#1a1a3a'; ctx.fillText(txt, 122, 93); ctx.restore();
+function locR(ctx, t) {
+  let n = null; for (const [k] of SCENES) if (t >= START[k]) n = k; const lat = LOC[n]; if (lat === undefined) return;
+  const x = 760, y = 1620, w = 280, h = 130, gx = x + 62, gy = y + 65, gr = 44;
+  ctx.save(); ctx.fillStyle = 'rgba(255,248,235,0.92)'; roundRect(ctx, x, y, w, h, 18); ctx.fill();
+  ctx.fillStyle = '#3a8ad8'; ctx.beginPath(); ctx.arc(gx, gy, gr, 0, 6.283); ctx.fill(); ctx.fillStyle = '#5ab06a'; ctx.beginPath(); ctx.ellipse(gx - 10, gy - 12, 18, 22, 0.4, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.ellipse(gx + 16, gy + 16, 12, 16, 0, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = '#d8b878'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(gx, gy, gr * 1.5, gr * 0.3, -0.3, 0, 6.283); ctx.stroke();
+  const py = gy - Math.sin(lat * Math.PI / 180) * gr; ctx.fillStyle = '#ff7a3a'; ctx.beginPath(); ctx.arc(gx + 4, py, 8, 0, 6.283); ctx.fill();
+  ctx.textAlign = 'left'; ctx.font = `800 22px ${FONT}`; ctx.fillStyle = '#5a5a7a'; ctx.fillText('YOU ARE AT', x + 128, y + 50); ctx.font = `900 ${lat ? 40 : 30}px ${FONT}`; ctx.fillStyle = '#2a2a5a'; ctx.fillText(lat ? `${lat}° N` : 'EQUATOR', x + 128, y + 94);
+  ctx.restore();
 }
 
 // ---------------------------------------------------------------- props
 function hookTitleR(ctx, u, out) {
   if (u > out + 0.3) return; const s = lerp(1.12, 1, easeOut(prog(u, 0, 0.25))), e = 1 - prog(u, out, out + 0.3);
   ctx.save(); ctx.globalAlpha = e; ctx.translate(540, 300); ctx.scale(s, s); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  for (const [txt, col, sz, y] of [['What if Earth', '#ffffff', 100, -120], ['had RINGS?', '#ffe08a', 160, 40]]) {
-    ctx.font = `900 ${sz}px ${FONT}`; ctx.lineWidth = sz * 0.16; ctx.strokeStyle = 'rgba(20,10,40,0.95)'; ctx.strokeText(txt, 0, y); ctx.fillStyle = col; ctx.fillText(txt, 0, y); }
+  for (const [txt, col, sz, y] of [['What if Earth had', '#ffffff', 92, -70], ['RINGS', '#ffd890', 220, 130], ['like Saturn?', '#ffffff', 92, 240]]) {
+    ctx.font = `900 ${sz}px ${FONT}`; ctx.lineWidth = sz * 0.16; ctx.strokeStyle = 'rgba(30,24,70,0.95)'; ctx.strokeText(txt, 0, y); ctx.fillStyle = col; ctx.fillText(txt, 0, y); }
   ctx.restore();
 }
-// a ring arch across the sky from ground level: band of concentric arcs centred below the frame
-function archR(ctx, cx, cy, R, w, a = 1, tint = '#f4ead4', shadowGap = 0) {
-  for (let j = 0; j < 16; j++) { const q = j / 15, rr = R + q * w, gap = q > 0.62 && q < 0.68; if (gap) continue; ctx.strokeStyle = mixHex(tint, '#c8b08a', ((j * 5) % 7) / 7); ctx.globalAlpha = a * (0.55 + 0.4 * Math.sin(j * 1.9) ** 2); ctx.lineWidth = w / 15 + 1.5;
-    ctx.beginPath(); ctx.arc(cx, cy, rr, Math.PI * 1.02, Math.PI * 1.98); ctx.stroke(); }
-  ctx.globalAlpha = 1; if (shadowGap > 0) { ctx.strokeStyle = 'rgba(20,20,60,0.4)'; ctx.lineWidth = w * 1.1; ctx.beginPath(); ctx.arc(cx, cy, R + w / 2, Math.PI * (1.5 - shadowGap), Math.PI * (1.5 + shadowGap)); ctx.stroke(); }
+function stampR(ctx, u, at, out, lines, y, col = '#ffd890', size = 96, x = 540) {
+  if (u < at || u > out + 0.25) return; const p = prog(u, at, at + 0.15), s = lerp(1.6, 1, easeOut(p)), e = 1 - prog(u, out, out + 0.25);
+  ctx.save(); ctx.globalAlpha = R2(p * 3) * e; ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.04); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  lines.forEach((l, i) => { const sz = i ? size * 0.42 : size; ctx.font = `900 ${sz}px ${FONT}`; ctx.lineWidth = sz * 0.16; ctx.strokeStyle = 'rgba(30,24,70,0.92)'; const yy = i ? size * 0.75 : 0; ctx.strokeText(l, 0, yy); ctx.fillStyle = i ? '#ffffff' : col; ctx.fillText(l, 0, yy); });
+  ctx.restore(); }
+// ring bands: [inner, outer] in Earth radii with brightness
+const BANDS = [[1.22, 1.5, 0.35], [1.5, 1.92, 0.85], [1.98, 2.3, 0.6]];
+// draw ring half (back: upper half of ellipse, front: lower half) around a globe at cx,cy radius R; sy = ellipse squash; rot tilt
+function ringsR(ctx, cx, cy, R, sy, rot, half, o = {}) { const { amt = 1, shadowGap = true } = o;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  for (const [a, b, br] of BANDS) { const n = 10; for (let i = 0; i < n; i++) { const rr = R * lerp(a, b, (i + 0.5) / n) * lerp(1.4, 1, amt), w = R * (b - a) / n + 1, al = br * amt * (0.75 + 0.25 * Math.sin(i * 2.1 + a * 9));
+      ctx.strokeStyle = `rgba(${235 - i * 3},${215 - i * 4},${180 - i * 5},${al})`; ctx.lineWidth = w; ctx.beginPath(); if (half === 'back') ctx.ellipse(0, 0, rr, rr * sy, 0, Math.PI, 2 * Math.PI); else ctx.ellipse(0, 0, rr, rr * sy, 0, 0, Math.PI); ctx.stroke(); } }
+  if (half === 'front' && shadowGap) { ctx.fillStyle = 'rgba(20,20,50,0.45)'; ctx.beginPath(); ctx.rect(R * 0.15, 0, R * 0.95, R * 2.4 * sy); ctx.fill(); }
+  ctx.restore(); }
+function ringedEarthR(ctx, cx, cy, R, sy, rot, u, o = {}) { ringsR(ctx, cx, cy, R, sy, rot, 'back', o); globe(ctx, cx, cy, R, { lon0: -60 + u * 5, lat0: 18, t: u, clouds: 0.45, lights: false }); ringsR(ctx, cx, cy, R, sy, rot, 'front', { ...o, shadowGap: false }); }
+// the arch of the rings as seen from the ground; base = horizon y, alt = how high the arch peaks, thick = band width scale
+function skyArchR(ctx, base, peak, thick, alpha = 1, gap = 0) {
+  const cy = base + 900, rx = 1500, ry = cy - peak;
+  for (const [a, b, br] of BANDS) { const n = 8; for (let i = 0; i < n; i++) { const k = (lerp(a, b, (i + 0.5) / n) - 1.22) / 1.08, ryy = ry - k * thick * 6, rxx = rx - k * thick * 4, w = thick * (b - a) / 1.08 * 6 / n + 2;
+      ctx.strokeStyle = `rgba(${245 - i * 3},${228 - i * 4},${195 - i * 5},${br * alpha * (0.75 + 0.25 * Math.sin(i * 2.1 + a * 9))})`; ctx.lineWidth = w; ctx.beginPath(); ctx.ellipse(540, cy, rxx, ryy, 0, Math.PI, 2 * Math.PI); ctx.stroke(); } }
+  if (gap > 0) { ctx.save(); ctx.globalCompositeOperation = 'source-over'; const g = ctx.createRadialGradient(540, peak, 0, 540, peak, 260); g.addColorStop(0, `rgba(14,20,60,${0.85 * gap})`); g.addColorStop(1, 'rgba(14,20,60,0)'); ctx.fillStyle = g; ctx.fillRect(240, peak - 300, 600, 600); ctx.restore(); }
 }
-// Earth with rings from space: back half, globe, front half
-function ringsR(ctx, cx, cy, R, tilt, rot, side) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
-  for (let j = 0; j < 22; j++) { const q = j / 21; if (q > 0.62 && q < 0.68) continue; const rr = R * lerp(1.5, 3.0, q); ctx.strokeStyle = mixHex('#f4ead4', '#c8b08a', ((j * 5) % 7) / 7); ctx.globalAlpha = 0.6 + 0.35 * Math.sin(j * 1.9) ** 2; ctx.lineWidth = R * 1.5 / 21 + 1;
-    ctx.beginPath(); ctx.ellipse(0, 0, rr, rr * tilt, 0, side === 'front' ? 0 : Math.PI, side === 'front' ? Math.PI : 2 * Math.PI); ctx.stroke(); } ctx.globalAlpha = 1; ctx.restore(); }
-function earthRingsR(ctx, cx, cy, R, u, o = {}) { const { tilt = 0.25, rot = -0.35 } = o; ringsR(ctx, cx, cy, R, tilt, rot, 'back'); globe(ctx, cx, cy, R, { lon0: -60 + u * 5, lat0: 15, t: u, clouds: 0.45 }); ringsR(ctx, cx, cy, R, tilt, rot, 'front'); }
-function starsR(ctx, n, seed, a = 0.8, yMax = H) { const r = rng(seed); ctx.fillStyle = `rgba(255,255,255,${a})`; for (let i = 0; i < n; i++) ctx.fillRect(r() * W, r() * yMax, 2 + r() * 2, 2 + r() * 2); }
-function meteorR(ctx, x, y, ang, len, a = 1, w = 5) { const dx = Math.cos(ang), dy = Math.sin(ang), g = ctx.createLinearGradient(x, y, x - dx * len, y - dy * len); g.addColorStop(0, `rgba(255,250,230,${a})`); g.addColorStop(1, 'rgba(255,200,140,0)'); ctx.strokeStyle = g; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - dx * len, y - dy * len); ctx.stroke(); }
+// a moon being pulled into a stream of rubble along an orbit ellipse
+function shredR(ctx, cx, cy, rx, ry, rot, u, k, seed = 3) { const r = rng(seed);
+  for (let i = 0; i < 140; i++) { const s = r(), a0 = -0.6 + u * 0.35, a = a0 - s * k * 4.2, sp = (r() - 0.5) * 40 * (0.3 + s) * k, x = cx + Math.cos(rot) * (Math.cos(a) * (rx + sp)) - Math.sin(rot) * (Math.sin(a) * (ry + sp * 0.3)), y = cy + Math.sin(rot) * (Math.cos(a) * (rx + sp)) + Math.cos(rot) * (Math.sin(a) * (ry + sp * 0.3));
+    ctx.fillStyle = mixHex('#c8c0b8', '#e8dcc8', r()); ctx.beginPath(); ctx.arc(x, y, (3 + r() * 9) * (1 - s * 0.5), 0, 6.283); ctx.fill(); }
+  const a0 = -0.6 + u * 0.35, mx = cx + Math.cos(rot) * Math.cos(a0) * rx - Math.sin(rot) * Math.sin(a0) * ry, my = cy + Math.sin(rot) * Math.cos(a0) * rx + Math.cos(rot) * Math.sin(a0) * ry, mR = lerp(70, 30, k);
+  if (mR > 0) { moonFx(ctx, mx, my, mR, { sun: [-0.6, -0.3, 0.75], crack: Math.min(1, k * 1.4) }); glow(ctx, mx, my, mR * 2, '255,230,190', 0.3); }
+}
 
-// ================================================================ 1. HOOK: a gigantic ring arch over a city at sunset
+// ================================================================ 1. HOOK: a moon is shredded into a ring around Earth
+function hookShotR(ctx, u, z) {
+  space(ctx, u); zoomB(ctx, z, 540, 1200); const R = 300, cx = 540, cy = 1250, sy = 0.22, rot = -0.22;
+  ringsR(ctx, cx, cy, R, sy, rot, 'back', { amt: 0.55 }); globe(ctx, cx, cy, R, { lon0: -60 + u * 5, lat0: 18, t: u, clouds: 0.45, lights: false }); ringsR(ctx, cx, cy, R, sy, rot, 'front', { amt: 0.55, shadowGap: false });
+  shredR(ctx, cx, cy, R * 2.1, R * 2.1 * sy, rot, u, 0.7);
+}
 function vHookR(ctx, u) {
-  bgSky(ctx, ['#3a3a8a', '#c86a8a', '#ffc080']); zoomB(ctx, 1.08 - u * 0.03, 540, 1300);
-  archR(ctx, 540, 2600, 1500, 520, 1);
-  cityLayer(ctx, u, { base: 1600, seed: 801, hMin: 160, hMax: 560, col: '#4a3a7a', win: '#ffd27a', winP: 0.45 }); ctx.fillStyle = '#3a2e66'; ctx.fillRect(-50, 1600, W + 100, H);
-  for (let i = 0; i < 6; i++) person2(ctx, 120 + i * 170, 1770 + (i % 2) * 30, 180, { seed: i + 3, t: u });
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 560, 0.55);
+  const [sx, sy] = shakeOffset(u, 0, 0.7, 12); ctx.translate(sx, sy); hookShotR(ctx, u, 1.12 - u * 0.04);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); const f = Math.max(0, 1 - u / 0.35); if (f > 0) { ctx.fillStyle = `rgba(255,245,225,${0.8 * f})`; ctx.fillRect(0, 0, W, H); }
+  scrim(ctx, 700, 0.55);
   hookTitleR(ctx, u, OUT('hook'));
 }
 
-// ================================================================ 2. from space: icy rings out to ~20,000 km
-function vOrbitR(ctx, u) {
-  space(ctx, u); zoomB(ctx, 1.12 - u * 0.04, 540, 1200); earthRingsR(ctx, 540, 1200, 260, u);
+// ================================================================ 2. close-up: tides tear the moon apart
+function vTornR(ctx, u) {
+  space(ctx, u); const k = easeOut(prog(u, 0.2, 2.8)), cx = 640, cy = 1180;
+  globe(ctx, -260, 2200, 1100, { lon0: 20, lat0: 10, t: u, clouds: 0.5, lights: false });
+  const r = rng(9); for (let i = 0; i < 90; i++) { const s = r() - 0.5, d = s * 900 * k, x = cx + d * 0.9, y = cy + d * 0.55 + (r() - 0.5) * 60 * k; ctx.fillStyle = mixHex('#b8b0a8', '#e8dcc8', r()); ctx.beginPath(); ctx.arc(x, y, 4 + r() * 14 * (1 - Math.abs(s)), 0, 6.283); ctx.fill(); }
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(0.55); ctx.scale(1 + k * 0.6, 1 - k * 0.3); moonFx(ctx, 0, 0, 200, { sun: [-0.6, -0.3, 0.75], crack: k }); ctx.restore();
+  scrim(ctx, 600, 0.55);
+  say(ctx, u, ['A moon wanders too', 'close. Earth’s tides', 'rip it apart'], 330, 0.05, { size: 88, out: OUT('torn') });
+}
+
+// ================================================================ 3. orbit: the pieces spread into rings
+function vRingR(ctx, u) {
+  space(ctx, u); const k = easeInOut(prog(u, 0, 2.6)); zoomB(ctx, lerp(1.2, 1, k), 540, 1200);
+  ringedEarthR(ctx, 540, 1220, 220, lerp(0.15, 0.3, k), -0.2, u, { amt: lerp(0.5, 1, k) });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   scrim(ctx, 600, 0.55);
-  say(ctx, u, ['Ice and rock, circling', 'out to ~20,000 km'], 330, 0.05, { size: 92, out: OUT('orbit') });
+  say(ctx, u, ['The rubble spreads into', 'rings like Saturn’s'], 330, 0.05, { size: 88, out: OUT('ring') });
+  stampR(ctx, u, 1.2, OUT('ring'), ['~1,300–8,000 KM UP'], 1660, '#ffd890', 72, 400);
 }
 
-// ================================================================ 3. the equator: a thin line straight overhead
-function vEquatorR(ctx, u) {
-  bgSky(ctx, ['#2a7ad8', '#6ab0f0', '#c8e8fa']); ctx.save(); ctx.translate(540, 900); ctx.rotate(-0.05);
-  const g = ctx.createLinearGradient(0, -1200, 0, 1200); g.addColorStop(0, 'rgba(255,250,235,0)'); g.addColorStop(0.5, 'rgba(255,250,235,0.95)'); g.addColorStop(1, 'rgba(255,250,235,0)'); ctx.fillStyle = g; ctx.fillRect(-10, -1200, 20, 2400); ctx.restore();
-  ctx.fillStyle = '#2a9ad0'; ctx.fillRect(0, 1450, W, 200); ctx.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 8; i++) ctx.fillRect(((i * 173 + u * 40) % 1200) - 60, 1480 + i * 20, 120, 4);
-  ctx.fillStyle = '#f0dca8'; ctx.fillRect(0, 1640, W, H);
-  for (let i = 0; i < 4; i++) person2(ctx, 200 + i * 230, 1800 + (i % 2) * 40, 220, { seed: i + 11, t: u });
-  scrim(ctx, 600, 0.5);
-  say(ctx, u, ['At the equator, you see', 'them edge-on: a thin', 'line overhead'], 330, 0.05, { size: 88, out: OUT('equator') });
-}
-
-// ================================================================ 4. New York: an arch across the whole southern sky
+// ================================================================ 4. mid-latitude city: a giant arch across the sky
 function vArchR(ctx, u) {
-  bgSky(ctx, ['#3a7ad8', '#8ab8e8', '#e0ecf8']); zoomB(ctx, 1.05 + u * 0.03, 540, 1400); archR(ctx, 540, 2200, 1150, 420, 1);
-  cityLayer(ctx, u, { base: 1600, seed: 802, hMin: 260, hMax: 760, col: '#6a7ab8', win: '#e8f0ff', winP: 0.25 }); ctx.fillStyle = '#7a8aa8'; ctx.fillRect(-50, 1600, W + 100, H);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  bgSky(ctx, ['#3a6ad8', '#7ab0f0', '#d0e8ff']); const k = easeOut(prog(u, 0, 2.8)); ctx.save(); ctx.translate(0, lerp(120, 0, k));
+  skyArchR(ctx, 1450, 820, 60, 0.95);
+  ctx.restore();
+  cityLayer(ctx, u, { base: 1500, seed: 3, col: '#5a6a98', win: 'rgba(255,255,255,0.3)', winP: 0.3, hMin: 200, hMax: 560, wMin: 80, wMax: 160 });
+  ctx.fillStyle = '#4a5a80'; ctx.fillRect(0, 1500, W, H); person2(ctx, 300, 1640, 170, { seed: 2, t: u });
   scrim(ctx, 600, 0.5);
-  say(ctx, u, ['Further north, a giant', 'arch fills the sky,', 'even by day'], 330, 0.05, { size: 90, out: OUT('arch') });
+  say(ctx, u, ['From most of Earth:', 'a giant arch across', 'the sky, day and night'], 330, 0.05, { size: 86, out: OUT('arch') });
 }
 
-// ================================================================ 5. midnight lit by ringshine
+// ================================================================ 5. equator: edge-on, a thin line straight overhead
+function vEquatorR(ctx, u) {
+  bgSky(ctx, ['#2a7ae8', '#6ab8f8', '#c8ecff']); const k = easeInOut(prog(u, 0, 2.8));
+  ctx.save(); ctx.translate(540, 1000); ctx.rotate(lerp(0.15, 0, k)); const g = ctx.createLinearGradient(0, -6, 0, 6); ctx.fillStyle = 'rgba(255,245,220,0.95)'; ctx.fillRect(-1200, -5, 2400, 10); glow(ctx, 0, 0, 300, '255,245,220', 0.2); ctx.restore();
+  ctx.fillStyle = '#f0d8a0'; ctx.fillRect(0, 1500, W, H); sea(ctx, u, 1380, ['#3aa8d8', '#2a88c8'], null, 5); ctx.fillStyle = '#f0d8a0'; ctx.beginPath(); ctx.moveTo(0, 1560); ctx.quadraticCurveTo(540, 1500, W, 1580); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+  palm(ctx, 150, 1620, 560, Math.sin(u * 1.5) * 0.05); person2(ctx, 600, 1700, 180, { seed: 8, t: u });
+  scrim(ctx, 600, 0.5);
+  say(ctx, u, ['At the equator: just', 'a thin line splitting', 'the sky in two'], 330, 0.05, { size: 86, out: OUT('equator') });
+}
+
+// ================================================================ 6. night: lit by the rings
 function vNightR(ctx, u) {
-  bgSky(ctx, ['#14184a', '#2a2a6a', '#5a5aa0']); starsR(ctx, 80, 3, 0.6, 1200); archR(ctx, 540, 2200, 1150, 420, 0.95, '#e8ecff', 0.08); glow(ctx, 540, 1000, 900, '200,210,255', 0.25);
-  ctx.fillStyle = '#2a2a5a'; ctx.fillRect(0, 1550, W, H); ctx.fillStyle = 'rgba(20,20,50,0.4)'; ctx.beginPath(); ctx.ellipse(420, 1730, 150, 18, 0, 0, 6.283); ctx.fill();
-  person2(ctx, 540, 1730, 300, { seed: 9, t: u }); ctx.fillStyle = '#f4f0e0'; ctx.beginPath(); ctx.moveTo(470, 1550); ctx.lineTo(610, 1530); ctx.lineTo(610, 1610); ctx.lineTo(470, 1630); ctx.fill();
+  bgSky(ctx, ['#141a4a', '#24306a', '#3a4a8a']); const r = rng(4); ctx.fillStyle = 'rgba(255,255,255,0.6)'; for (let i = 0; i < 80; i++) ctx.fillRect(r() * W, r() * 1300, 2, 2);
+  glow(ctx, 540, 900, 900, '255,240,210', 0.18); skyArchR(ctx, 1450, 760, 60, 1, 1);
+  ctx.font = `800 26px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillText('EARTH’S SHADOW', 540, 760);
+  ctx.fillStyle = '#4a5a8a'; ctx.beginPath(); ctx.moveTo(0, 1520); for (let x = 0; x <= W; x += 60) ctx.lineTo(x, 1480 - 50 * Math.sin(x * 0.008)); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+  ctx.fillStyle = 'rgba(30,40,80,0.4)'; ctx.beginPath(); ctx.ellipse(470, 1680, 110, 14, 0, 0, 6.283); ctx.fill(); person2(ctx, 560, 1680, 190, { seed: 19, t: u });
   scrim(ctx, 600, 0.55);
-  say(ctx, u, ['Nights could be', 'bright enough', 'to read by'], 330, 0.05, { size: 100, out: OUT('night') });
+  say(ctx, u, ['Nights lit brighter', 'than any full moon'], 330, 0.05, { size: 96, out: OUT('night') });
 }
 
-// ================================================================ 6. from space: the ring shadow over the winter hemisphere
+// ================================================================ 7. orbit: the ring shadow falls on the winter half
 function vShadowR(ctx, u) {
-  space(ctx, u); const cx = 540, cy = 1200, R = 400, k = easeInOut(prog(u, 0.2, 2.6));
-  ringsR(ctx, cx, cy, R, 0.12, -0.1, 'back'); globe(ctx, cx, cy, R, { lon0: -80 + u * 4, lat0: -10, t: u, clouds: 0.4 });
-  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.clip(); ctx.fillStyle = `rgba(10,12,40,${0.72 * k})`; ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.1); ctx.beginPath(); ctx.ellipse(0, R * 0.05, R * 1.1, R * 0.62, 0, 0.12, Math.PI - 0.12); ctx.ellipse(0, R * 0.05, R * 1.1, R * 0.3, 0, Math.PI - 0.12, 0.12, true); ctx.fill(); ctx.restore(); ctx.restore();
-  ringsR(ctx, cx, cy, R, 0.12, -0.1, 'front');
-  ctx.font = `900 34px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = `rgba(255,255,255,${k})`; ctx.fillText('RING SHADOW', cx + 260, cy + R * 0.42);
+  space(ctx, u); const cx = 540, cy = 1200, R = 420, sy = 0.12;
+  ringsR(ctx, cx, cy, R, sy, 0.15, 'back', { amt: 1 });
+  globe(ctx, cx, cy, R, { lon0: -80 + u * 6, lat0: 20, t: u, clouds: 0.4, lights: false, sun: [-0.3, -0.5, 0.8] });
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.clip(); ctx.translate(cx, cy); ctx.rotate(0.15); const p = 0.6 + 0.4 * easeOut(prog(u, 0.2, 1.4));
+  ctx.fillStyle = `rgba(20,24,70,${0.55 * p})`; ctx.beginPath(); ctx.ellipse(0, R * 0.35, R * 1.2, R * 0.2, 0, 0, 6.283); ctx.fill(); ctx.fillStyle = `rgba(20,24,70,${0.3 * p})`; ctx.beginPath(); ctx.ellipse(0, R * 0.62, R * 1.2, R * 0.08, 0, 0, 6.283); ctx.fill(); ctx.restore();
+  ringsR(ctx, cx, cy, R, sy, 0.15, 'front', { amt: 1, shadowGap: false });
+  ctx.font = `900 34px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ffd890'; ctx.fillText('RING SHADOW', 540, 1430);
   scrim(ctx, 600, 0.55);
-  say(ctx, u, ['In winter, their shadow', 'covers whole countries', 'for months'], 330, 0.05, { size: 88, out: OUT('shadow') });
+  say(ctx, u, ['In winter their shadow', 'falls across your half:', 'colder winters'], 330, 0.05, { size: 86, out: OUT('shadow') });
 }
 
-// ================================================================ 7. a subtropical city in a shadowed winter: snow
-function vWinterR(ctx, u) {
-  bgSky(ctx, ['#4a5a8a', '#7a88b0', '#a8b0c8']); archR(ctx, 540, 2200, 1150, 420, 0.8, '#d8dce8', 0.3);
-  cityLayer(ctx, u, { base: 1600, seed: 803, hMin: 160, hMax: 460, col: '#8a8ab0', win: '#ffe8b0', winP: 0.35 }); ctx.fillStyle = '#e8eef8'; ctx.fillRect(-50, 1600, W + 100, H);
-  const r = rng(5); for (let i = 0; i < 140; i++) { const x = (r() * W + u * 30) % W, y = (r() * H + u * (80 + r() * 80)) % H; ctx.fillStyle = 'rgba(245,250,255,0.85)'; ctx.beginPath(); ctx.arc(x, y, 3 + r() * 4, 0, 6.283); ctx.fill(); }
-  scrim(ctx, 600, 0.55);
-  say(ctx, u, ['Places that never', 'freeze could get', 'real winters'], 330, 0.05, { size: 96, out: OUT('winter') });
-}
-
-// ================================================================ 8. ring rain: endless shooting stars, sometimes a big one
-function vMeteorsR(ctx, u) {
-  const [sx, sy] = shakeOffset(u, 1.8, 1.0, 8); ctx.translate(sx, sy);
-  bgSky(ctx, ['#14184a', '#2a2a6a', '#4a4a88']); starsR(ctx, 100, 5, 0.6, 1300); archR(ctx, 540, 2200, 1150, 420, 0.7, '#e8ecff', 0.08);
-  const r = rng(6); for (let i = 0; i < 30; i++) { const q = (u * (0.5 + r() * 0.5) + r()) % 1; meteorR(ctx, r() * W + 200 * q, lerp(200, 1300, q), 2.2, 150 + r() * 150, 0.9 * (1 - q), 3 + r() * 3); }
-  const b = prog(u, 1.2, 1.8); if (b > 0 && b < 1) meteorR(ctx, lerp(900, 300, b), lerp(300, 1450, b), 2.0, 400, 1, 14); const f = Math.max(0, 1 - Math.abs(u - 1.8) / 0.5); if (f > 0) glow(ctx, 300, 1450, 600, '255,200,140', 0.8 * f);
-  ctx.fillStyle = '#20204a'; ctx.beginPath(); ctx.moveTo(0, 1560); for (let x = 0; x <= W; x += 60) ctx.lineTo(x, 1510 - Math.sin(x * 0.007) * 60); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  scrim(ctx, 600, 0.55);
-  say(ctx, u, ['Bits of ring rain', 'down nonstop. Some', 'are big ones'], 330, 0.05, { size: 92, out: OUT('meteors') });
-}
-
-// ================================================================ 9. a rocket climbs toward the ring plane
+// ================================================================ 8. rocket POV: crossing the ring plane
 function vRocketR(ctx, u) {
-  bgSky(ctx, ['#1a2a6a', '#3a6ac8', '#8ac0f0']); archR(ctx, 540, 2400, 1000, 380, 0.9); const k = easeIn2(prog(u, 0, 3)), ry = lerp(1500, 600, k);
-  ctx.fillStyle = '#e8e8f0'; roundRect(ctx, 520, ry - 160, 40, 170, 18); ctx.fill(); ctx.fillStyle = '#e8503a'; ctx.beginPath(); ctx.moveTo(520, ry - 150); ctx.lineTo(540, ry - 200); ctx.lineTo(560, ry - 150); ctx.fill();
-  plume(ctx, u, 540, ry + 20, { height: -500, width: 90, seed: 3, col: [220, 220, 230], light: [255, 255, 255], count: 40, alpha: 0.5, drift: 0 }); glow(ctx, 540, ry + 20, 80, '255,200,120', 0.9);
-  ctx.fillStyle = '#5a6a8a'; ctx.fillRect(0, 1640, W, H);
-  scrim(ctx, 600, 0.5);
-  say(ctx, u, ['And every rocket has', 'to dodge a sky', 'full of ice'], 330, 0.05, { size: 92, out: OUT('rocket') });
+  const [sx, sy] = shakeOffset(u, 0, 3, 10); ctx.translate(sx, sy); space(ctx, u);
+  const k = prog(u, 0, 3.2), py = lerp(-400, 2400, k);
+  ctx.save(); ctx.translate(540, py); ctx.rotate(-0.25); for (let i = 0; i < 6; i++) { ctx.fillStyle = `rgba(240,225,195,${0.25 + 0.1 * i})`; ctx.fillRect(-1400, -160 + i * 50, 2800, 34); } ctx.restore();
+  const r = rng(6); for (let i = 0; i < 50; i++) { const x = r() * W, y0 = py + (r() - 0.5) * 500, y = y0 + u * 0; ctx.fillStyle = mixHex('#c8c0b8', '#f0e8d8', r()); ctx.beginPath(); ctx.arc(x, y, 4 + r() * 12, 0, 6.283); ctx.fill(); }
+  ctx.fillStyle = '#e8ecf8'; ctx.beginPath(); ctx.moveTo(540, 1000); ctx.lineTo(600, 1120); ctx.lineTo(600, 1500); ctx.lineTo(480, 1500); ctx.lineTo(480, 1120); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#5a7ad8'; ctx.fillRect(480, 1300, 120, 30);
+  glow(ctx, 540, 1560, 120, '255,200,120', 0.9); ctx.fillStyle = '#ffd890'; ctx.beginPath(); ctx.moveTo(500, 1500); ctx.lineTo(540, 1640 + Math.sin(u * 30) * 10); ctx.lineTo(580, 1500); ctx.fill();
+  if (u > 1.4) { const f = 1 - prog(u, 1.4, 1.8); if (f > 0) glow(ctx, 600, 1180, 120, '255,255,255', 0.8 * f); }
+  scrim(ctx, 600, 0.55);
+  say(ctx, u, ['Every trip to the Moon', 'must cross the rings'], 330, 0.05, { size: 88, out: OUT('rocket') });
+  stampR(ctx, u, 1.4, OUT('rocket'), ['DEBRIS FIELD'], 820, '#ffd890', 100);
 }
 
-// ================================================================ 10. final: back to the sunset arch (loops)
-function vFinalR(ctx, u) {
-  bgSky(ctx, ['#3a3a8a', '#c86a8a', '#ffc080']); zoomB(ctx, 1.0 + u * 0.02, 540, 1300); archR(ctx, 540, 2600, 1500, 520, 1);
-  cityLayer(ctx, u, { base: 1600, seed: 801, hMin: 160, hMax: 560, col: '#4a3a7a', win: '#ffd27a', winP: 0.45 }); ctx.fillStyle = '#3a2e66'; ctx.fillRect(-50, 1600, W + 100, H);
-  for (let i = 0; i < 6; i++) person2(ctx, 120 + i * 170, 1770 + (i % 2) * 30, 180, { seed: i + 3, t: u });
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+// ================================================================ 9. ground: ring bits rain down as meteors
+function vMeteorR(ctx, u) {
+  bgSky(ctx, ['#1a2058', '#2a3478', '#4a4a98']); skyArchR(ctx, 1450, 720, 55, 0.8, 0.6);
+  const r = rng(13); for (let i = 0; i < 10; i++) { const t0 = r() * 2.4, x0 = r() * W, y0 = 600 + r() * 300, p = (u - t0) / 0.6; if (p < 0 || p > 1) continue; const x = x0 - p * 300, y = y0 + p * 400;
+    ctx.strokeStyle = `rgba(255,240,200,${0.8 * (1 - p)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 120, y - 160); ctx.stroke(); }
+  const fp = prog(u, 0.4, 1.0); if (u < 1.2) { const x = lerp(900, 560, fp), y = lerp(600, 1380, fp); glow(ctx, x, y, 80, '255,220,150', 0.9); ctx.strokeStyle = 'rgba(255,230,170,0.8)'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 200, y - 460); ctx.stroke(); }
+  ctx.fillStyle = '#3a4a6a'; ctx.beginPath(); ctx.moveTo(0, 1500); for (let x = 0; x <= W; x += 60) ctx.lineTo(x, 1460 - 40 * Math.sin(x * 0.01 + 1)); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+  if (u > 1.0) { glow(ctx, 560, 1420, 300 * (1 - prog(u, 1.0, 3)), '255,190,110', 0.8); dustBlast(ctx, 560, 1460, u - 1.0, 12, { n: 22, spread: 420, up: 200, col: '#a8a0b8' }); }
   scrim(ctx, 600, 0.55);
-  say(ctx, u, ['The most beautiful', 'sky in the', 'solar system'], 330, 0.05, { size: 100, out: OUT('final') + 0.2 });
+  say(ctx, u, ['Ring bits could keep', 'raining down as meteors'], 330, 0.05, { size: 86, out: OUT('meteor') });
+}
+
+// ================================================================ 10. final: pull back to the ringed Earth (loops to the hook)
+function vFinalR(ctx, u) {
+  const k = easeInOut(prog(u, 0, 3.3)); hookShotR(ctx, 0, lerp(1.6, 1.12, k));
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scrim(ctx, 600, 0.5);
+  say(ctx, u, ['The best view in the', 'whole solar system'], 330, 0.1, { size: 92, out: 3.0 });
 }
 
 // ---------------------------------------------------------------- action helpers (from bolt-mile v3)
