@@ -3005,6 +3005,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Saturn's rings may have formed exactly like this, from a moon that got too close and was ripped apart 🪐 Would you want rings in your sky?
 
+### #126 — What if we had two Suns?
+**Title:** What if we had TWO SUNS? ☀️☀️ #shorts
+
+**Description:**
+What if a second Sun-like star appeared right next to ours? ☀️☀️
+Everything would cast two shadows, and the two suns would circle each other every ~8 days, swapping places in the sky. You'd get double sunsets, and with twice the mass pulling on us, a year would last only ~258 days.
+But sunlight doubles too. UV doubles, so you'd burn in half the time, and heat waves would beat anything on record. Over the centuries the ice caps melt and seas rise ~70 m. Eventually the oceans could start to boil away, turning Earth into another Venus.
+Hypothetical scenario; numbers are rough estimates.
+#sun #binarystar #space #climate #whatif #shorts
+
+**Pinned comment:** Two suns sounds cool until you realise it means double the sunlight, enough to eventually turn Earth into Venus ☀️☀️ Would you still want them?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
