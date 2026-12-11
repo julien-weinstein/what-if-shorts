@@ -2969,6 +2969,18 @@ Numbers are rough estimates.
 
 **Pinned comment:** Venus isn't the closest planet to the Sun, but it's the hottest, because of its thick CO₂ atmosphere 🔥 Would you go?
 
+### #123 — What if Earth was hollow?
+**Title:** What if Earth was HOLLOW? 🌍🕳️ #shorts
+
+**Description:**
+What if Earth were just a 1,000 km shell of rock, empty inside? 🌍
+With so much less rock, gravity on the surface would drop to ~1/4, so you'd weigh like a small child. Inside the shell there'd be no gravity at all, and you'd float anywhere. With no iron core there's no magnetic shield, so the air could slowly leak into space.
+But the shell can't hold itself up: its own weight squeezes the rock ~60× harder than rock can take. The ground starts falling inward, and the whole planet caves in in under an hour. The crash releases about 3× the heat needed to melt all that rock.
+Hypothetical scenario; numbers are rough estimates.
+#hollowearth #earth #physics #whatif #science #shorts
+
+**Pinned comment:** Fun fact: inside a hollow planet you'd feel zero gravity, because the shell pulls you equally in every direction 🕳️ Would you float in there?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
