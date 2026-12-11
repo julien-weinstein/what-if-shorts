@@ -3029,6 +3029,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Blue giants burn so fast they only live ~20 million years. Our Sun will last about 10 billion 🔵 Which star should replace the Sun next?
 
+### #128 — What if Saturn was as close as the Moon?
+**Title:** What if SATURN was as close as the Moon? 🪐🌆 #shorts
+
+**Description:**
+What if Saturn sat where the Moon is, just 384,400 km away? 🪐
+It would look ~34× wider than the Moon, and its rings would span about four fists at arm's length. Earth would circle Saturn every ~2.8 days, in a near-miss orbit with Saturn's moon Dione. Nights would be ~3,000× brighter than a full moon, and every lap Saturn would hide the Sun for ~3 hours.
+But its pull on our oceans would be ~7,700× the Moon's. Tides could rise kilometres high, and all that squeezing could heat the crust into volcanoes. This close to the Sun, Saturn's icy rings would boil away within decades.
+Hypothetical scenario; numbers are rough estimates.
+#saturn #moon #space #planets #whatif #shorts
+
+**Pinned comment:** Saturn is so light for its size that it would float in a big enough bathtub, but its gravity would still pull tides kilometres high 🪐 Which planet should we bring closer next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
