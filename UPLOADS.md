@@ -3065,6 +3065,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Earth's day is slowly getting LONGER, not shorter, as the Moon's tides brake its spin 🌀 What should we speed up next?
 
+### #131 — What if Earth was twice as big?
+**Title:** What if Earth was TWICE as big? 🌍🌍 #shorts
+
+**Description:**
+What if Earth was twice as wide, made of the same rock? 🌍
+It would be 8× heavier with 2× the gravity, so everything would weigh twice as much. You'd jump half as high and every fall would hit twice as hard. Mountains taller than ~5 km could crumble, planes would need twice the lift, and today's rockets couldn't reach orbit (it would take 15.8 km/s).
+Then the Moon: an 8× heavier Earth would pull it into a tight loop passing just ~26,000 km away, close enough for tides that could tear it apart into a ring of rubble.
+Hypothetical scenario; numbers are rough estimates.
+#earth #gravity #physics #whatif #science #shorts
+
+**Pinned comment:** Gravity grows with planet size, so a bigger Earth is a much harder place to live 🌍 Want to see Earth twice as SMALL?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
