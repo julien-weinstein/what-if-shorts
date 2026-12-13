@@ -3077,6 +3077,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Gravity grows with planet size, so a bigger Earth is a much harder place to live 🌍 Want to see Earth twice as SMALL?
 
+### #132 — What if Earth was made of gold?
+**Title:** What if Earth was made of GOLD? 🪙🌍 #shorts
+
+**Description:**
+What if all of Earth's rock was solid gold? 🪙
+Gold is 3.5× denser than Earth, so gravity would triple and then some: 70 kg would feel like 245 kg. Gold is soft, so mountains would sag flat (no peaks above ~150 m), and with ~100 quadrillion times all the gold ever mined, gold could be worth about as much as gravel.
+Then the Moon: the heavier planet would drag it into a tight swing just ~65,000 km away, looking ~6× wider. Tides would be ~740× stronger, hundreds of metres tall, and could sweep the coasts every 6.5 days.
+Hypothetical scenario; numbers are rough estimates.
+#earth #gold #physics #whatif #science #shorts
+
+**Pinned comment:** Most of Earth's real gold sank into the core billions of years ago. There's likely enough down there to coat the whole surface 🪙 What should Earth be made of next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
