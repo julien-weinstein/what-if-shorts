@@ -3101,6 +3101,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Water worlds may be real: some exoplanets look like they're mostly water, with high-pressure ice deep inside 💧 What should Earth be made of next?
 
+### #134 — What if Earth was made of ice?
+**Title:** What if Earth was made of ICE? 🧊🌍 #shorts
+
+**Description:**
+What if Earth was solid ice, all the way down? 🧊
+A white planet reflects ~80% of sunlight, so it would average about −50 °C. Gravity would drop to ~0.17 g (you could jump ~6× higher), every sea would freeze solid, and heavy cities could slowly sink into the ice. With no rock there'd be no soil, so crops couldn't grow.
+And with so little gravity, the Moon would drift away for good, leaving a frozen snowball alone in space.
+Hypothetical scenario; numbers are rough estimates.
+#earth #ice #physics #whatif #science #shorts
+
+**Pinned comment:** Jupiter's moon Europa and Saturn's Enceladus are real ice worlds, with oceans hidden under their shells 🧊 What should Earth be made of next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
