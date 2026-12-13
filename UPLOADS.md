@@ -3125,6 +3125,18 @@ Hypothetical scenario; no material could hold such a tunnel open.
 
 **Pinned comment:** Fun physics fact: on a perfectly uniform Earth, ANY straight frictionless tunnel takes the same ~42 minutes, even one between two nearby cities 🕳️ Where would your tunnel go?
 
+### #136 — What if Earth had two Moons?
+**Title:** What if Earth had TWO Moons? 🌕🌕 #shorts
+
+**Description:**
+What if Earth had a second Moon, a twin of ours orbiting at ~270,000 km? 🌕🌕
+It would look 1.4× wider than our Moon and circle us every ~16 days. With both full, nights could be up to 3× brighter. Lined up, the two would make tides up to ~4× stronger, high tides could flood the coasts, and total eclipses would come far more often.
+But two moons this close tug on each other too hard to stay stable. Their orbits could go chaotic until they smash together, leaving one lumpy Moon and debris that could rain down as meteors.
+Hypothetical scenario; numbers are rough estimates.
+#moon #earth #space #physics #whatif #science #shorts
+
+**Pinned comment:** Earth sometimes catches tiny "mini-moons", asteroids just a few metres wide that orbit for a while and then leave 🌕 What should orbit Earth next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
