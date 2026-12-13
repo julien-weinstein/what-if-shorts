@@ -3053,6 +3053,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Planets are round because anything this big pulls itself into a ball. Even a pyramid Earth would melt itself back into a sphere 🔺 Which shape should be next?
 
+### #130 — What if Earth spun 10× faster?
+**Title:** What if Earth spun 10× FASTER? 🌀🌍 #shorts
+
+**Description:**
+What if Earth spun ten times faster, so a whole day lasted just 2.4 hours? 🌀
+Sunrise to sunset would take about an hour. Winds could reach ~15,000 km/h, and walls of water would pile up as the oceans rushed to the equator. At the equator you'd weigh ~35% less. The clouds would stretch into Jupiter-like stripes, and the whole planet would squash flat at the poles.
+Spin it a bit faster still (days of ~1.4 hours) and the equator would start flinging itself into space.
+Hypothetical scenario; numbers are rough estimates.
+#earth #rotation #physics #whatif #science #shorts
+
+**Pinned comment:** Earth's day is slowly getting LONGER, not shorter, as the Moon's tides brake its spin 🌀 What should we speed up next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
