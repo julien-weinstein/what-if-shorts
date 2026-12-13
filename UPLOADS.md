@@ -3113,6 +3113,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Jupiter's moon Europa and Saturn's Enceladus are real ice worlds, with oceans hidden under their shells 🧊 What should Earth be made of next?
 
+### #135 — What if there was a hole through Earth?
+**Title:** What if there was a HOLE through Earth? 🕳️🌍 #shorts
+
+**Description:**
+What if you dug an airless tunnel straight through Earth, pole to pole, and jumped in? 🕳️
+Gravity would pull you faster and faster, and since you'd be in free fall, you'd float the whole way. You'd shoot through a core of ~5,200 °C under 3.6 million atmospheres of pressure, and 19 minutes in you'd pass the centre at ~36,000 km/h.
+Then gravity would pull back and slow you down, until 38 minutes after jumping you'd pop out in Antarctica at a dead stop. Miss the edge and you'd fall back in, every ~76 minutes, forever.
+Hypothetical scenario; no material could hold such a tunnel open.
+#earth #physics #gravity #whatif #science #shorts
+
+**Pinned comment:** Fun physics fact: on a perfectly uniform Earth, ANY straight frictionless tunnel takes the same ~42 minutes, even one between two nearby cities 🕳️ Where would your tunnel go?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
