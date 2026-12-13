@@ -3041,6 +3041,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Saturn is so light for its size that it would float in a big enough bathtub, but its gravity would still pull tides kilometres high 🪐 Which planet should we bring closer next?
 
+### #129 — What if Earth was a pyramid?
+**Title:** What if Earth was a PYRAMID? 🔺🌍 #shorts
+
+**Description:**
+What if all of Earth's rock formed a giant pyramid, four triangle faces with edges ~21,000 km long? 🔺
+"Down" would point to the middle of each face, so the oceans would collect into four round seas. Walk toward a corner and the "flat" ground would tilt up to ~70°. You'd be heavier in the middle (1.1 g) and feather-light at the corners (0.4 g), which poke out far above the air.
+But the corners sit ~3,800 km "uphill", about 430× Everest, and rock can't hold that. They collapse, mountainsides the size of continents slide downhill, and the planet slumps into a ball with about twice the heat needed to melt it.
+Hypothetical scenario; numbers are rough estimates.
+#earth #pyramid #physics #whatif #science #shorts
+
+**Pinned comment:** Planets are round because anything this big pulls itself into a ball. Even a pyramid Earth would melt itself back into a sphere 🔺 Which shape should be next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
