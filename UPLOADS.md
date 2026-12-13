@@ -3089,6 +3089,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Most of Earth's real gold sank into the core billions of years ago. There's likely enough down there to coat the whole surface 🪙 What should Earth be made of next?
 
+### #133 — What if Earth was made of water?
+**Title:** What if Earth was made of WATER? 💧🌍 #shorts
+
+**Description:**
+What if Earth was one giant drop of water: no rock, no land, water all the way down? 💧
+Gravity would drop to ~0.18 g (70 kg would weigh like 13 kg), and every city would sink ~1,300 km to a floor of ice crushed so hard it stays frozen even when scalding hot. Storm waves could grow ~5× taller, and the air would be as thin as 12 km up.
+And the Moon? At 1.0 km/s it's moving faster than the new escape speed (0.6 km/s), so it would drift away for good.
+Hypothetical scenario; numbers are rough estimates.
+#earth #water #ocean #physics #whatif #science #shorts
+
+**Pinned comment:** Water worlds may be real: some exoplanets look like they're mostly water, with high-pressure ice deep inside 💧 What should Earth be made of next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
