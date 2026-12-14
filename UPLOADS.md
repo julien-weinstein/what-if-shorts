@@ -3161,6 +3161,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Lava worlds are likely real: the exoplanet 55 Cancri e orbits so close to its star that its surface may be partly molten. Early Earth had a magma ocean too 🌋 What should Earth be made of next?
 
+### #139 — What if Earth was shaped like an egg?
+**Title:** What if Earth was shaped like an EGG? 🥚🌍 #shorts
+
+**Description:**
+What if Earth was stretched into an egg ~17,000 km long? 🥚
+A planet only keeps a stretched shape if it spins fast, so this one would have to turn every ~2.7 hours: ~9 sunrises a day. Gravity would change across the planet, ~0.5 g at the tips and ~1 g at the flat poles, and the tips would whirl through space at ~20,000 km/h.
+But if the spin ever stopped, gravity would crush the tips ~2,200 km back down. The egg would slump into a ball hot enough to melt. Round again, the hard way.
+Hypothetical scenario; numbers are rough estimates.
+#earth #physics #space #whatif #science #shorts
+
+**Pinned comment:** Egg-shaped worlds exist: the dwarf planet Haumea is stretched like this because it spins every 3.9 hours 🥚 What shape should Earth be next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
