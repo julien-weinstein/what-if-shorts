@@ -3137,6 +3137,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Earth sometimes catches tiny "mini-moons", asteroids just a few metres wide that orbit for a while and then leave 🌕 What should orbit Earth next?
 
+### #137 — What if Earth was cut in half?
+**Title:** What if Earth was CUT IN HALF? 🔪🌍 #shorts
+
+**Description:**
+What if Earth was sliced straight through the middle and the two halves pulled one Earth-width apart? 🔪
+Each cut face would be a plain of glowing rock around a ~5,200 °C core, and with the crushing pressure gone, the core could boil and erupt into space. At the rim, "down" tilts ~60° toward the cut, so the oceans pour over the edge. Look up and the other half fills your sky.
+Then gravity pulls the halves back together. About an hour later they slam into each other at ~11 km/s, with enough energy (~15 MJ per kg) to melt the whole planet into one glowing ball of magma.
+Hypothetical scenario; numbers are rough estimates.
+#earth #physics #space #whatif #science #shorts
+
+**Pinned comment:** Something like this really happened: scientists think the Moon formed when a Mars-sized planet smashed into the early Earth and melted it 🔪 What should we do to Earth next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
