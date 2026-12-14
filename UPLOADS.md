@@ -3197,6 +3197,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** It's called Newton's shell theorem: inside any hollow sphere, the pull from every side cancels out exactly 🔄 What should we flip next?
 
+### #142 — What if Earth spun backwards?
+**Title:** What if Earth spun BACKWARDS? 🔄🌍 #shorts
+
+**Description:**
+What if Earth had always spun the other way? 🔄
+The Sun would rise in the west. A real 2018 Max Planck Institute climate simulation found that the Sahara and Arabian deserts would turn green as rain returned to North Africa and the Middle East. New deserts would spread across the US Southeast, Brazil and Argentina, where farmland could turn to dust.
+The Atlantic's warm current would shut down and a new one would start in the Pacific, and huge blooms of bacteria could tint the seas green. In total there'd be ~11 million km² less desert worldwide. Same planet, a different world.
+Hypothetical scenario based on climate-model results (Mikolajewicz et al. 2018).
+#earth #climate #physics #whatif #science #shorts
+
+**Pinned comment:** Scientists really ran this experiment in a climate supercomputer, and the backwards Earth ended up with LESS desert overall 🔄 Would you live in a backwards world?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
