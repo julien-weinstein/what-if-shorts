@@ -3185,6 +3185,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** A Moon-sized Earth would still be ~1.6× heavier than the Moon, because Earth's rock and iron are denser 🌍 Should we make it even SMALLER next?
 
+### #141 — What if Earth was inside out?
+**Title:** What if Earth was INSIDE OUT? 🔄🌍 #shorts
+
+**Description:**
+What if Earth's layers flipped, with the iron core on the outside and us living on the inside of a hollow shell? 🔄
+Outside would be a sea of boiling iron at ~5,000 °C. Inside, the land would curve up over your head. Inside a shell, gravity cancels out, so people, cars and whole oceans would drift off the ground. The oceans would gather into one floating ball ~1,400 km wide.
+The air would spread through the hollow until it was ~250× thinner, like being 40 km up, and no sunlight would ever get in.
+Hypothetical scenario; numbers are rough estimates.
+#earth #physics #gravity #whatif #science #shorts
+
+**Pinned comment:** It's called Newton's shell theorem: inside any hollow sphere, the pull from every side cancels out exactly 🔄 What should we flip next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
