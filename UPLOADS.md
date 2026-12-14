@@ -3209,6 +3209,18 @@ Hypothetical scenario based on climate-model results (Mikolajewicz et al. 2018).
 
 **Pinned comment:** Scientists really ran this experiment in a climate supercomputer, and the backwards Earth ended up with LESS desert overall 🔄 Would you live in a backwards world?
 
+### #143 — What if Earth was tipped on its side?
+**Title:** What if Earth was tipped on its SIDE? 🔄🌍 #shorts
+
+**Description:**
+What if Earth's axis tipped all the way over, so it rolled around the Sun on its side like Uranus? 🔄
+In summer the Sun would never set, circling the sky for ~3 months, even at 3 AM. The North Pole would get blasted with 3× more sunlight than the equator gets today, melting the Arctic ice. Then winter would bring ~3 months of nonstop night, and wild swings like that could brew monster storms.
+The twist: the equator would get the least sunlight of anywhere and could ice over.
+Hypothetical scenario; numbers are rough estimates.
+#earth #space #seasons #physics #whatif #science #shorts
+
+**Pinned comment:** Uranus really does this: tipped 98°, each of its poles gets ~42 years of sunlight followed by ~42 years of darkness 🔄 What should we tilt next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
