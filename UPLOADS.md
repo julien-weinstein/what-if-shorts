@@ -3221,6 +3221,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Uranus really does this: tipped 98°, each of its poles gets ~42 years of sunlight followed by ~42 years of darkness 🔄 What should we tilt next?
 
+### #144 — What if Earth became a black hole?
+**Title:** What if Earth became a BLACK HOLE? 🕳️🌍 #shorts
+
+**Description:**
+What if all of Earth's mass was suddenly squeezed into a black hole? 🕳️
+It would be about the size of a marble, ~1.8 cm across. The ground would vanish and everything on it would fall, with the oceans and air plunging in through ~15 minutes of free fall. As they swirled in they'd heat up and could glow up to ~1/10 as bright as the Sun.
+The Moon wouldn't notice: same mass, same orbit. The black hole would bend starlight into rings, and up close its pull would hit ~40 trillion g at arm's length. Colder than space itself, it would only grow.
+Hypothetical scenario; numbers are rough estimates.
+#blackhole #earth #space #physics #whatif #science #shorts
+
+**Pinned comment:** Any object becomes a black hole if you squeeze it enough. For the Sun, that's a ball just ~6 km across 🕳️ What should we squeeze next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
