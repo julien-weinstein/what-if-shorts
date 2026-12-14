@@ -3173,6 +3173,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Egg-shaped worlds exist: the dwarf planet Haumea is stretched like this because it spins every 3.9 hours 🥚 What shape should Earth be next?
 
+### #140 — What if Earth shrank to the size of the Moon?
+**Title:** What if Earth SHRANK to the size of the Moon? 🌍🌕 #shorts
+
+**Description:**
+What if Earth shrank to the Moon's size, but we stayed the same? 🌍🌕
+There'd be 13× less land, so cities could crunch together and 8 billion people would squeeze into a fraction of the space. Gravity would drop to 0.27 g (70 kg would feel like 19 kg), so you could leap onto a rooftop. The horizon would be just ~2.4 km away, and you could drive around the world in ~5 days.
+But the tiny planet couldn't hold on to the Moon, which would drift away. Over time, the air could leak into space too.
+Hypothetical scenario; numbers are rough estimates.
+#earth #moon #physics #space #whatif #science #shorts
+
+**Pinned comment:** A Moon-sized Earth would still be ~1.6× heavier than the Moon, because Earth's rock and iron are denser 🌍 Should we make it even SMALLER next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
