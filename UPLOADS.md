@@ -3149,6 +3149,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Something like this really happened: scientists think the Moon formed when a Mars-sized planet smashed into the early Earth and melted it 🔪 What should we do to Earth next?
 
+### #138 — What if Earth was made of lava?
+**Title:** What if Earth was made of LAVA? 🌋🌍 #shorts
+
+**Description:**
+What if all of Earth was molten rock, a planet-wide ocean of ~1,200 °C lava? 🌋
+Every ocean would boil away into a steam sky ~270× heavier than our air. Cities could float for a moment, then melt and sink. Escaping gas could hurl lava fountains into the sky, and the surface would shine out ~200× more heat than sunlight brings in.
+A thin crust would keep forming, cracking and sinking, and even the night side would glow like an ember. No oceans, no cities, just glowing rock.
+Hypothetical scenario; numbers are rough estimates.
+#earth #lava #volcano #physics #whatif #science #shorts
+
+**Pinned comment:** Lava worlds are likely real: the exoplanet 55 Cancri e orbits so close to its star that its surface may be partly molten. Early Earth had a magma ocean too 🌋 What should Earth be made of next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
