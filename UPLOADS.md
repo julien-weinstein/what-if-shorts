@@ -3293,6 +3293,30 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Mountains on Mars can grow this tall because its gravity is only 38% of ours 🏔️ What should we bring back from Mars next?
 
+### #150 — What if the Moon was a cube?
+**Title:** What if the Moon was a CUBE? 🧊🌕 #shorts
+
+**Description:**
+What if the Moon was a giant cube, 2,800 km on each side? 🌕
+A square would rise every night. On the Moon, every face would act like a giant bowl, with rocks rolling toward the middle. Reaching a corner would be like a ~650 km climb, and there gravity is ~35% weaker.
+No rock can hold that shape, so ~1,000 km of each corner would cave in, slamming down at ~5,000 km/h with moonquakes and heat that could melt rock. Earth's tides would barely change: from far away, a cube pulls just like a ball.
+Hypothetical scenario; numbers are rough estimates.
+#moon #space #physics #gravity #whatif #science #shorts
+
+**Pinned comment:** Anything bigger than a few hundred km gets pulled into a ball by its own gravity 🌕 What shape should we try next?
+
+### #151 — What if the Moon had air?
+**Title:** What if the Moon had AIR? 🌬️🌕 #shorts
+
+**Description:**
+What if the Moon had an atmosphere like Earth's? 🌬️
+We'd see a blue, cloudy Moon and brighter nights. On the Moon there'd be blue skies, but making 1 bar of air there would take ~half of Earth's whole atmosphere. With 1/6 the gravity, the sky would stack ~6× taller, and you could fly just by flapping wings with ~15× less effort.
+Two-week days could whip up dust storms, and meteors would burn up as shooting stars. But the Moon's gravity can't hold air forever: it would slowly leak into space.
+Hypothetical scenario; numbers are rough estimates.
+#moon #space #physics #atmosphere #whatif #science #shorts
+
+**Pinned comment:** Billions of years ago, volcanoes may have given the Moon a thin atmosphere for millions of years 🌋 Would you fly on the Moon?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
