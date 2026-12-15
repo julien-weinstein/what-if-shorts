@@ -83,7 +83,7 @@ function vSkyJ(ctx, u) {
   ctx.save(); zoomB(ctx, z, 540, 1500); jupPhase(ctx, 640, 900, 520, u, 0.25);
   ctx.fillStyle = '#e8f0ff'; ctx.beginPath(); ctx.arc(70, 760, 22, 0, 6.283); ctx.fill(); ctx.font = `800 30px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.fillText('← our Moon', 40, 820);
   cityLayer(ctx, 0, { base: 1560, seed: 311, col: '#1a1838', win: '#ffd890', winP: 0.5, hMin: 140, hMax: 460, wMin: 60, wMax: 130 }); ctx.fillStyle = '#141230'; ctx.fillRect(0, 1560, W, H);
-  for (let i = 0; i < 5; i++) person2(ctx, 300 + i * 120, 1640, 1.1, { col: '#0e0c24' });
+  for (let i = 0; i < 5; i++) person2(ctx, 300 + i * 120, 1640, 143, { seed: 19 + i, t: u });
   ctx.restore();
   scrim(ctx, 600, 0.55); say(ctx, u, ['Jupiter would', 'fill the sky'], 330, 0.05, { size: 110, out: OUT('sky') });
   stampJ(ctx, u, 1.2, OUT('sky'), ['~24× WIDER', 'than the Moon looks'], 1280, '#ffd25a', 120);

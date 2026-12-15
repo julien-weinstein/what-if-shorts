@@ -3317,6 +3317,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Billions of years ago, volcanoes may have given the Moon a thin atmosphere for millions of years 🌋 Would you fly on the Moon?
 
+### #152 — What if Earth left the solar system?
+**Title:** What if Earth LEFT the solar system? 🌍🥶 #shorts
+
+**Description:**
+What if Earth got flung out of the solar system and became a rogue planet? 🌌
+The Sun would shrink to just a star: 1% of the sunlight at 10 AU, 0.01% at 100 AU. Endless night, endless winter: ~ −70 °C and still falling. The seas would freeze over the top, but the ice would act as a blanket, keeping liquid water below.
+With no sunlight there'd be no crops, putting ~8 billion people at risk. Eventually even the air would freeze and snow down at −210 °C. Life could still survive at deep-sea vents, powered by Earth's own heat.
+Hypothetical scenario; numbers are rough estimates.
+#space #earth #rogueplanet #physics #whatif #science #shorts
+
+**Pinned comment:** Astronomers think billions of rogue planets drift through our galaxy with no star at all 🌌 Would you rather freeze out here or boil near Venus?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.

@@ -112,7 +112,7 @@ function vFarmM(ctx, u) {
   ctx.save(); zoomB(ctx, z, 540, 1300); for (let i = 0; i < 9; i++) { const y0 = 900 + i * i * 14 + i * 40, h = 30 + i * 22; ctx.fillStyle = mixHex(i % 2 ? '#7ab84a' : '#c8b04a', '#e8eef6', Math.min(1, k * 1.3 - i * 0.04)); ctx.fillRect(0, y0, W, h + 2);
     ctx.strokeStyle = 'rgba(40,60,30,0.25)'; ctx.lineWidth = 2; for (let x = 0; x < W; x += 30 + i * 6) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x + i * 3, y0 + h); ctx.stroke(); } }
   ctx.fillStyle = '#5a4a3a'; ctx.fillRect(760, 1060, 90, 70); ctx.fillStyle = '#e8eef6'; ctx.beginPath(); ctx.moveTo(745, 1062); ctx.lineTo(805, 1015); ctx.lineTo(865, 1062); ctx.fill(); ctx.restore();
-  for (let i = 0; i < 3; i++) person2(ctx, 300 + i * 150, 1640, 1.4, { col: '#2a2a48' });
+  for (let i = 0; i < 3; i++) person2(ctx, 300 + i * 150, 1640, 182, { seed: 2 + i, t: u });
   scrim(ctx, 600, 0.55); say(ctx, u, ['Frost would kill', 'the crops'], 330, 0.05, { size: 110, out: OUT('farm') });
   stampM(ctx, u, 1.4, OUT('farm'), ['FAMINE', 'for billions of people'], 1240, '#ffd25a', 140);
 }
