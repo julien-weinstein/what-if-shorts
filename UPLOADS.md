@@ -3257,6 +3257,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Mars is only ~1.5× farther from the Sun than we are. That's enough to freeze a whole planet 🧊 Should we try Venus next?
 
+### #148 — What if Jupiter's Great Red Spot hit Earth?
+**Title:** What if Jupiter's RED SPOT hit Earth? 🌪️🪐 #shorts
+
+**Description:**
+What if Jupiter's Great Red Spot, a storm wider than Earth itself, landed on our planet? 🌪️
+It's ~16,000 km across, with winds up to ~640 km/h. That's ~2× the worst hurricane ever measured and ~4× the force of an EF5 tornado. Cars, roofs and trees would all go airborne, and the oceans would be whipped into monster waves.
+It's ~500 km deep, taller than the ISS flies, and it would cover ~1/3 of Earth at once. On Jupiter, it has lasted for centuries.
+Hypothetical scenario; numbers are rough estimates.
+#jupiter #storm #space #weather #whatif #science #shorts
+
+**Pinned comment:** The Great Red Spot has been shrinking for decades, but it's still wider than our whole planet 🌍 Which storm should we drop on Earth next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
