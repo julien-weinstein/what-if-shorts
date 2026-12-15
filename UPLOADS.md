@@ -3245,6 +3245,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Jupiter's moon Io is the most volcanic place in the solar system, heated by exactly these tides 🌋 Which planet should Earth orbit next?
 
+### #146 — What if Earth was where Mars is?
+**Title:** What if Earth was where MARS is? 🔴🥶 #shorts
+
+**Description:**
+What if Earth swapped orbits and moved out to where Mars is? 🥶
+The Sun would look 2/3 the size and give only 43% of the sunlight. Earth's average temperature could fall from +15 °C to ~ −35 °C. Summer would feel like deep winter, frost would kill the crops, and as ice reflected more sunlight it could spread almost pole to pole: a snowball Earth with frozen seas.
+A year would last 687 days.
+Hypothetical scenario; numbers are rough estimates.
+#mars #earth #space #climate #whatif #science #shorts
+
+**Pinned comment:** Mars is only ~1.5× farther from the Sun than we are. That's enough to freeze a whole planet 🧊 Should we try Venus next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
