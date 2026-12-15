@@ -3257,6 +3257,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Mars is only ~1.5× farther from the Sun than we are. That's enough to freeze a whole planet 🧊 Should we try Venus next?
 
+### #147 — What if Earth was where Venus is?
+**Title:** What if Earth was where VENUS is? 🔥🌍 #shorts
+
+**Description:**
+What if Earth moved in to Venus's orbit, ~40 million km closer to the Sun? ☀️
+The Sun would look 40% bigger and pour down ~2× the sunlight. The average temperature could jump to ~60 °C, and that's only the start: steam traps heat, which makes more steam. It's a runaway greenhouse.
+The oceans would boil into a crushing sky ~270× today's air pressure, hot enough to melt lead. Then the water would leak into space and leave a dry, second Venus.
+Hypothetical scenario; numbers are rough estimates.
+#venus #earth #space #climate #whatif #science #shorts
+
+**Pinned comment:** Many scientists think Venus once had oceans too, before its runaway greenhouse 🌋 Earth or Venus: which one got lucky?
+
 ### #148 — What if Jupiter's Great Red Spot hit Earth?
 **Title:** What if Jupiter's RED SPOT hit Earth? 🌪️🪐 #shorts
 
@@ -3268,6 +3280,18 @@ Hypothetical scenario; numbers are rough estimates.
 #jupiter #storm #space #weather #whatif #science #shorts
 
 **Pinned comment:** The Great Red Spot has been shrinking for decades, but it's still wider than our whole planet 🌍 Which storm should we drop on Earth next?
+
+### #149 — What if Olympus Mons was on Earth?
+**Title:** What if OLYMPUS MONS was on Earth? 🌋🏔️ #shorts
+
+**Description:**
+What if Mars's giant volcano, Olympus Mons, stood on Earth? 🌋
+It's ~22 km tall, 2.5× Everest, and ~600 km wide, as big as Arizona. Cruising jets would hit it halfway up. At the top there's only ~4% of the air and it's ~ −56 °C, so you'd need a pressure suit.
+On Earth it would be too heavy: ~6,400 atmospheres of pressure at its base, more than rock can take. It could sag, collapse on itself and trigger megaquakes and landslides for hundreds of km.
+Hypothetical scenario; numbers are rough estimates.
+#mars #volcano #space #geology #whatif #science #shorts
+
+**Pinned comment:** Mountains on Mars can grow this tall because its gravity is only 38% of ours 🏔️ What should we bring back from Mars next?
 
 ## Posting rhythm
 
