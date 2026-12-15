@@ -3233,6 +3233,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Any object becomes a black hole if you squeeze it enough. For the Sun, that's a ball just ~6 km across 🕳️ What should we squeeze next?
 
+### #145 — What if Earth orbited Jupiter?
+**Title:** What if Earth orbited JUPITER? 🪐🌍 #shorts
+
+**Description:**
+What if Earth became one of Jupiter's moons, in Europa's orbit? 🪐
+Jupiter would fill the sky, ~24× wider than the Moon looks. Its gravity would steal our Moon, and its tides would be ~5,000× stronger: kilometres-high tides sweeping the coasts, plus the rock itself squeezed until volcanoes could erupt like on Io.
+Out at Jupiter, sunlight is 27× weaker, so the oceans would freeze over. Every 3.5 days Jupiter would eclipse the Sun for ~3 hours.
+Hypothetical scenario; numbers are rough estimates.
+#jupiter #earth #space #physics #whatif #science #shorts
+
+**Pinned comment:** Jupiter's moon Io is the most volcanic place in the solar system, heated by exactly these tides 🌋 Which planet should Earth orbit next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
