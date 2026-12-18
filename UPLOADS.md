@@ -3363,6 +3363,29 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** On Mars this canyon is long enough to stretch across the whole USA 🔴 Which Martian landmark should we drop on Earth next?
 
+### #156 — What if Earth was as big as Jupiter?
+**Title:** What if Earth was as big as JUPITER? 🌍🪐 #shorts
+
+**Description:**
+What if Earth were 11× wider and still made of solid rock? 🪨
+It would weigh ~4× more than Jupiter itself, and gravity would be ~11× stronger. A 70 kg person would weigh ~770 kg, enough to black out just standing up. Buildings would crush under 11 g, mountains would slump into hills (max ~800 m), planes would need 3.3× the speed to lift off, and the Moon would race around us in ~18 hours.
+Hypothetical scenario; numbers are rough estimates.
+#jupiter #gravity #space #planets #whatif #science #shorts
+
+**Pinned comment:** In reality a rocky world this big would probably crush itself and pull in gas, ending up as a giant planet anyway 🪐 How much would YOU weigh?
+
+### #157 — What if the Sun was a red dwarf?
+**Title:** What if our Sun was a RED DWARF? 🔴☀️ #shorts
+
+**Description:**
+What if we swapped the Sun for a small, cool red dwarf like Proxima Centauri? 🔴
+To stay warm, Earth would have to hug it ~24× closer, and a year would last ~9 days. The red sun would look ~4× wider. One side could face it forever, leaving the far side in endless frozen night with a permanent storm under the star. Plants might turn dark to drink the red light. Then come the superflares: ~68× brighter in minutes, strong enough to strip our ozone.
+The upside: it burns for trillions of years.
+Hypothetical scenario; numbers are rough estimates.
+#sun #reddwarf #space #stars #whatif #science #shorts
+
+**Pinned comment:** Most stars in the galaxy are red dwarfs, so this might be what "normal" looks like 🔴 Would you live on the day side or the night side?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
