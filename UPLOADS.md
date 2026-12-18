@@ -3352,6 +3352,17 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Venus is hotter than Mercury even though it's almost twice as far from the Sun 🟡 All thanks to that air. Which planet's air should we try next?
 
+### #155 — What if Mars's giant canyon was on Earth?
+**Title:** What if MARS'S canyon split Earth? 🏜️🔴 #shorts
+
+**Description:**
+What if Valles Marineris, the solar system's biggest canyon, cut across Earth? 🌎
+It would run ~4,000 km, coast to coast across the USA. It's ~7 km deep, about 4× deeper and ~9× longer than the Grand Canyon. At ~200 km wide, no bridge could cross it; that's ~100× the longest span ever built. Then the ocean pours in, and sea levels everywhere could drop by ~8 m.
+Hypothetical scenario; numbers are rough estimates.
+#mars #canyon #space #planets #whatif #science #shorts
+
+**Pinned comment:** On Mars this canyon is long enough to stretch across the whole USA 🔴 Which Martian landmark should we drop on Earth next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
