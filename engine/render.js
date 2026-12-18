@@ -10,10 +10,15 @@ const [, , scenePath, outBase, ...rest] = process.argv;
 const stillsArg = rest.indexOf('--stills') >= 0 ? rest[rest.indexOf('--stills') + 1] : null;
 const ENGINE = ['vendor/three.iife.js', 'lib.js', 'style2.js', 'style3.js', 'style4.js', 'data/land.js', 'data/elev.js', 'fx.js', 'city3d.js'];
 
+// A scene may declare its canvas size with a comment such as `// @canvas 1920x1080` (default 1080x1920).
+function canvasSize(scene) { const m = scene.match(/@canvas\s+(\d+)x(\d+)/); return m ? [+m[1], +m[2]] : [1080, 1920]; }
+
 async function openPage(browser, lib, scene) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const [CW, CH] = canvasSize(scene);
+  lib = lib.replace('const W = 1080, H = 1920;', `const W = ${CW}, H = ${CH};`);
+  const page = await browser.newPage({ viewport: { width: CW, height: CH } });
   await page.setContent(`<html><body style="margin:0;background:#000">
-    <canvas id="c" width="1080" height="1920"></canvas><canvas id="acc" width="1080" height="1920" style="display:none"></canvas>
+    <canvas id="c" width="${CW}" height="${CH}"></canvas><canvas id="acc" width="${CW}" height="${CH}" style="display:none"></canvas>
     <script>${lib}\n${scene}
     window.SHORT = SHORT;
     window.renderAt = t => render(document.getElementById('c').getContext('2d'), t);

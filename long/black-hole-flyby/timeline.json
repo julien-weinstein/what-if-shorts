@@ -1,0 +1,475 @@
+{
+ "total": 525.424,
+ "scenes": [
+  {
+   "name": "orbit",
+   "chapter": "cold",
+   "start": 0.0,
+   "dur": 9.574,
+   "first": true
+  },
+  {
+   "name": "title",
+   "chapter": "cold",
+   "start": 9.574,
+   "dur": 16.694,
+   "first": false
+  },
+  {
+   "name": "void",
+   "chapter": "visitor",
+   "start": 26.267,
+   "dur": 12.44,
+   "first": true
+  },
+  {
+   "name": "size",
+   "chapter": "visitor",
+   "start": 38.707,
+   "dur": 15.934,
+   "first": false
+  },
+  {
+   "name": "birth",
+   "chapter": "visitor",
+   "start": 54.641,
+   "dur": 15.096,
+   "first": false
+  },
+  {
+   "name": "galaxy",
+   "chapter": "visitor",
+   "start": 69.737,
+   "dur": 17.579,
+   "first": false
+  },
+  {
+   "name": "far",
+   "chapter": "detect",
+   "start": 87.316,
+   "dur": 8.64,
+   "first": true
+  },
+  {
+   "name": "lens",
+   "chapter": "detect",
+   "start": 95.956,
+   "dur": 13.504,
+   "first": false
+  },
+  {
+   "name": "drift",
+   "chapter": "detect",
+   "start": 109.46,
+   "dur": 19.429,
+   "first": false
+  },
+  {
+   "name": "helpless",
+   "chapter": "detect",
+   "start": 128.89,
+   "dur": 15.227,
+   "first": false
+  },
+  {
+   "name": "ready",
+   "chapter": "detect",
+   "start": 144.116,
+   "dur": 14.658,
+   "first": false
+  },
+  {
+   "name": "neptune",
+   "chapter": "approach",
+   "start": 158.774,
+   "dur": 6.68,
+   "first": true
+  },
+  {
+   "name": "saturn",
+   "chapter": "approach",
+   "start": 165.454,
+   "dur": 10.02,
+   "first": false
+  },
+  {
+   "name": "jupiter",
+   "chapter": "approach",
+   "start": 175.474,
+   "dur": 11.83,
+   "first": false
+  },
+  {
+   "name": "normal",
+   "chapter": "approach",
+   "start": 187.304,
+   "dur": 19.458,
+   "first": false
+  },
+  {
+   "name": "inward",
+   "chapter": "flyby",
+   "start": 206.762,
+   "dur": 14.42,
+   "first": true
+  },
+  {
+   "name": "heat",
+   "chapter": "flyby",
+   "start": 221.182,
+   "dur": 10.84,
+   "first": false
+  },
+  {
+   "name": "pass",
+   "chapter": "flyby",
+   "start": 232.022,
+   "dur": 17.01,
+   "first": false
+  },
+  {
+   "name": "unravel",
+   "chapter": "flyby",
+   "start": 249.032,
+   "dur": 25.99,
+   "first": false
+  },
+  {
+   "name": "runs",
+   "chapter": "flyby",
+   "start": 275.022,
+   "dur": 30.548,
+   "first": false
+  },
+  {
+   "name": "taken",
+   "chapter": "flyby",
+   "start": 305.57,
+   "dur": 12.203,
+   "first": false
+  },
+  {
+   "name": "fade",
+   "chapter": "stolen",
+   "start": 317.773,
+   "dur": 6.556,
+   "first": true
+  },
+  {
+   "name": "plunge",
+   "chapter": "stolen",
+   "start": 324.329,
+   "dur": 12.271,
+   "first": false
+  },
+  {
+   "name": "ring",
+   "chapter": "stolen",
+   "start": 336.599,
+   "dur": 11.985,
+   "first": false
+  },
+  {
+   "name": "tides",
+   "chapter": "stolen",
+   "start": 348.584,
+   "dur": 14.582,
+   "first": false
+  },
+  {
+   "name": "quake",
+   "chapter": "stolen",
+   "start": 363.166,
+   "dur": 8.978,
+   "first": false
+  },
+  {
+   "name": "moon",
+   "chapter": "stolen",
+   "start": 372.144,
+   "dur": 19.188,
+   "first": false
+  },
+  {
+   "name": "loop",
+   "chapter": "dark",
+   "start": 391.332,
+   "dur": 17.28,
+   "first": true
+  },
+  {
+   "name": "star",
+   "chapter": "dark",
+   "start": 408.612,
+   "dur": 15.238,
+   "first": false
+  },
+  {
+   "name": "freeze",
+   "chapter": "dark",
+   "start": 423.849,
+   "dur": 11.092,
+   "first": false
+  },
+  {
+   "name": "ice",
+   "chapter": "dark",
+   "start": 434.942,
+   "dur": 13.362,
+   "first": false
+  },
+  {
+   "name": "toll",
+   "chapter": "dark",
+   "start": 448.303,
+   "dur": 10.529,
+   "first": false
+  },
+  {
+   "name": "shelter",
+   "chapter": "dark",
+   "start": 458.832,
+   "dur": 17.814,
+   "first": false
+  },
+  {
+   "name": "air",
+   "chapter": "end",
+   "start": 476.646,
+   "dur": 8.89,
+   "first": true
+  },
+  {
+   "name": "family",
+   "chapter": "end",
+   "start": 485.536,
+   "dur": 18.97,
+   "first": false
+  },
+  {
+   "name": "last",
+   "chapter": "end",
+   "start": 504.506,
+   "dur": 20.918,
+   "first": false
+  }
+ ],
+ "voice": [
+  {
+   "file": "vo/cold.mp3",
+   "from": 0,
+   "to": 8.1735,
+   "at": 0.5
+  },
+  {
+   "file": "vo/cold.mp3",
+   "from": 8.1735,
+   "to": 20.767347,
+   "at": 9.573500000000001
+  },
+  {
+   "file": "vo/visitor.mp3",
+   "from": 0,
+   "to": 11.54,
+   "at": 26.267347
+  },
+  {
+   "file": "vo/visitor.mp3",
+   "from": 11.54,
+   "to": 26.573500000000003,
+   "at": 38.707347
+  },
+  {
+   "file": "vo/visitor.mp3",
+   "from": 26.573500000000003,
+   "to": 40.769999999999996,
+   "at": 54.640847
+  },
+  {
+   "file": "vo/visitor.mp3",
+   "from": 40.769999999999996,
+   "to": 55.24898,
+   "at": 69.737347
+  },
+  {
+   "file": "vo/detect.mp3",
+   "from": 0,
+   "to": 7.74,
+   "at": 87.316327
+  },
+  {
+   "file": "vo/detect.mp3",
+   "from": 7.74,
+   "to": 20.344,
+   "at": 95.956327
+  },
+  {
+   "file": "vo/detect.mp3",
+   "from": 20.344,
+   "to": 38.8735,
+   "at": 109.460327
+  },
+  {
+   "file": "vo/detect.mp3",
+   "from": 38.8735,
+   "to": 53.2,
+   "at": 128.889827
+  },
+  {
+   "file": "vo/detect.mp3",
+   "from": 53.2,
+   "to": 64.757551,
+   "at": 144.116327
+  },
+  {
+   "file": "vo/approach.mp3",
+   "from": 0,
+   "to": 5.779999999999999,
+   "at": 158.77387800000002
+  },
+  {
+   "file": "vo/approach.mp3",
+   "from": 5.779999999999999,
+   "to": 14.9,
+   "at": 165.45387800000003
+  },
+  {
+   "file": "vo/approach.mp3",
+   "from": 14.9,
+   "to": 25.83,
+   "at": 175.47387800000004
+  },
+  {
+   "file": "vo/approach.mp3",
+   "from": 25.83,
+   "to": 42.187755,
+   "at": 187.30387800000005
+  },
+  {
+   "file": "vo/flyby.mp3",
+   "from": 0,
+   "to": 13.52,
+   "at": 206.76163300000005
+  },
+  {
+   "file": "vo/flyby.mp3",
+   "from": 13.52,
+   "to": 23.46,
+   "at": 221.18163300000003
+  },
+  {
+   "file": "vo/flyby.mp3",
+   "from": 23.46,
+   "to": 39.57,
+   "at": 232.02163300000004
+  },
+  {
+   "file": "vo/flyby.mp3",
+   "from": 39.57,
+   "to": 63.66,
+   "at": 249.03163300000003
+  },
+  {
+   "file": "vo/flyby.mp3",
+   "from": 63.66,
+   "to": 91.808,
+   "at": 275.021633
+  },
+  {
+   "file": "vo/flyby.mp3",
+   "from": 91.808,
+   "to": 100.91102,
+   "at": 305.569633
+  },
+  {
+   "file": "vo/stolen.mp3",
+   "from": 0,
+   "to": 5.656,
+   "at": 317.772653
+  },
+  {
+   "file": "vo/stolen.mp3",
+   "from": 5.656,
+   "to": 17.0265,
+   "at": 324.328653
+  },
+  {
+   "file": "vo/stolen.mp3",
+   "from": 17.0265,
+   "to": 28.111,
+   "at": 336.599153
+  },
+  {
+   "file": "vo/stolen.mp3",
+   "from": 28.111,
+   "to": 41.793,
+   "at": 348.583653
+  },
+  {
+   "file": "vo/stolen.mp3",
+   "from": 41.793,
+   "to": 49.871,
+   "at": 363.165653
+  },
+  {
+   "file": "vo/stolen.mp3",
+   "from": 49.871,
+   "to": 65.959184,
+   "at": 372.14365300000003
+  },
+  {
+   "file": "vo/dark.mp3",
+   "from": 0,
+   "to": 16.38,
+   "at": 391.331837
+  },
+  {
+   "file": "vo/dark.mp3",
+   "from": 16.38,
+   "to": 30.7175,
+   "at": 408.611837
+  },
+  {
+   "file": "vo/dark.mp3",
+   "from": 30.7175,
+   "to": 40.91,
+   "at": 423.849337
+  },
+  {
+   "file": "vo/dark.mp3",
+   "from": 40.91,
+   "to": 53.3715,
+   "at": 434.94183699999996
+  },
+  {
+   "file": "vo/dark.mp3",
+   "from": 53.3715,
+   "to": 63.0,
+   "at": 448.30333699999994
+  },
+  {
+   "file": "vo/dark.mp3",
+   "from": 63.0,
+   "to": 77.714286,
+   "at": 458.83183699999995
+  },
+  {
+   "file": "vo/end.mp3",
+   "from": 0,
+   "to": 7.99,
+   "at": 476.64612299999993
+  },
+  {
+   "file": "vo/end.mp3",
+   "from": 7.99,
+   "to": 26.060000000000002,
+   "at": 485.5361229999999
+  },
+  {
+   "file": "vo/end.mp3",
+   "from": 26.060000000000002,
+   "to": 37.877551,
+   "at": 504.5061229999999
+  }
+ ]
+}

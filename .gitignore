@@ -3,3 +3,4 @@ out/
 videos/
 __pycache__/
 *.f32
+long/*/video.js

@@ -1,0 +1,47 @@
+Sun-BH closest 0.918 AU at t=11.881y, rel speed 65.3 km/s
+Earth-BH first-pass closest: 
+  t=12.192y d=0.0351 AU = 5.25 M km, speed 220 km/s, tide×Sun 23104, Earth-Sun 2.94 AU
+  t=12.504y d=0.0348 AU = 5.20 M km, speed 222 km/s, tide×Sun 23820, Earth-Sun 5.09 AU
+  t=12.812y d=0.0351 AU = 5.25 M km, speed 220 km/s, tide×Sun 23089, Earth-Sun 7.03 AU
+  t=13.120y d=0.0354 AU = 5.29 M km, speed 220 km/s, tide×Sun 22568, Earth-Sun 8.86 AU
+  t=13.427y d=0.0355 AU = 5.31 M km, speed 219 km/s, tide×Sun 22399, Earth-Sun 10.60 AU
+  t=13.734y d=0.0357 AU = 5.34 M km, speed 218 km/s, tide×Sun 21957, Earth-Sun 12.29 AU
+  t=14.042y d=0.0358 AU = 5.36 M km, speed 218 km/s, tide×Sun 21750, Earth-Sun 13.95 AU
+  t=14.349y d=0.0359 AU = 5.37 M km, speed 218 km/s, tide×Sun 21679, Earth-Sun 15.56 AU
+  t=14.656y d=0.0358 AU = 5.36 M km, speed 218 km/s, tide×Sun 21723, Earth-Sun 17.15 AU
+  t=14.963y d=0.0358 AU = 5.36 M km, speed 218 km/s, tide×Sun 21794, Earth-Sun 18.72 AU
+  t=15.270y d=0.0358 AU = 5.35 M km, speed 218 km/s, tide×Sun 21845, Earth-Sun 20.27 AU
+  t=15.578y d=0.0358 AU = 5.35 M km, speed 218 km/s, tide×Sun 21844, Earth-Sun 21.81 AU
+BH within 50 AU of Sun at t=2.20 (that's 9.68 y before Sun closest)
+BH within 30 AU of Sun at t=6.50 (that's 5.38 y before Sun closest)
+BH within 10 AU of Sun at t=10.44 (that's 1.44 y before Sun closest)
+BH within 5.2 AU of Sun at t=11.24 (that's 0.64 y before Sun closest)
+BH within 2 AU of Sun at t=11.69 (that's 0.19 y before Sun closest)
+Moon > 0.02 AU from Earth at t= 12.22660188834907 Earth-BH then 0.48168706974074477
+Sun dv km/s 17.546705453758072 BH final speed rel Sun 20.955662028703685
+  t-tS=-1.00y Earth-Sun 1.00 AU (sunlight 99.5%), Earth-BH 6.663
+  t-tS=-0.50y Earth-Sun 1.00 AU (sunlight 99.1%), Earth-BH 5.141
+  t-tS=-0.10y Earth-Sun 0.87 AU (sunlight 130.8%), Earth-BH 1.260
+  t-tS=+0.00y Earth-Sun 0.68 AU (sunlight 216.4%), Earth-BH 0.916
+  t-tS=+0.10y Earth-Sun 0.69 AU (sunlight 209.8%), Earth-BH 0.928
+  t-tS=+0.25y Earth-Sun 1.92 AU (sunlight 27.0%), Earth-BH 0.651
+  t-tS=+0.50y Earth-Sun 3.45 AU (sunlight 8.4%), Earth-BH 0.855
+  t-tS=+1.00y Earth-Sun 6.84 AU (sunlight 2.1%), Earth-BH 0.691
+  t-tS=+2.00y Earth-Sun 12.33 AU (sunlight 0.7%), Earth-BH 0.874
+  t-tS=+5.00y Earth-Sun 27.63 AU (sunlight 0.1%), Earth-BH 0.715
+  t-tS=+10.00y Earth-Sun 50.76 AU (sunlight 0.0%), Earth-BH 0.874
+Mercury Sun (np.float64(0.37396477460089034), np.float64(0.7696179264784414)) BH None dist Sun 0.3
+Venus Sun None BH None dist Sun 132.9
+Earth Sun None BH (np.float64(0.4552734967693257), np.float64(0.9211413905491477)) dist Sun 87.5
+Mars Sun None BH None dist Sun 94.1
+Jupiter Sun None BH None dist Sun 123.8
+Saturn Sun None BH None dist Sun 77.8
+Uranus Sun None BH None dist Sun 59.8
+Neptune Sun None BH None dist Sun 44.8
+Moon Sun None BH (np.float64(0.5927209510449449), np.float64(0.9356416445533431)) dist Sun 87.5
+
+real	0m5.377s
+user	0m5.761s
+sys	0m0.136s
+
+[exited with code 0]

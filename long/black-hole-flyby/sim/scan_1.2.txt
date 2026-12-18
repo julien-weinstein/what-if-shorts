@@ -1,0 +1,24 @@
+q=1.2 inc=0.3 node=0.0 ph=0.000 dmin=0.1496 tE=11.86 tS=11.93 sun=None bh=None moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=0.262 dmin=0.0381 tE=29.47 tS=11.93 sun=None bh=(np.float64(2.305), np.float64(0.985)) moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=0.524 dmin=0.0236 tE=24.93 tS=11.93 sun=None bh=(np.float64(1.118), np.float64(0.98)) moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=0.785 dmin=0.0597 tE=13.82 tS=11.93 sun=None bh=(np.float64(1.53), np.float64(0.96)) moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=1.047 dmin=0.1070 tE=11.88 tS=11.93 sun=None bh=None moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=1.309 dmin=0.6497 tE=11.92 tS=11.93 sun=(np.float64(0.355), np.float64(0.967)) bh=None moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=1.571 dmin=1.1631 tE=11.91 tS=11.93 sun=(np.float64(2.053), np.float64(0.897)) bh=None moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=1.833 dmin=1.5323 tE=11.92 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=2.094 dmin=1.8241 tE=11.92 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=2.356 dmin=2.0591 tE=11.92 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=2.618 dmin=2.2419 tE=11.91 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=2.880 dmin=2.3731 tE=11.91 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=3.142 dmin=2.4537 tE=11.91 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=3.403 dmin=2.4844 tE=11.91 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=3.665 dmin=2.4658 tE=11.91 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=3.927 dmin=2.3974 tE=11.91 tS=11.93 sun=(np.float64(1.472), np.float64(0.313)) bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=4.189 dmin=2.2771 tE=11.91 tS=11.93 sun=(np.float64(0.697), np.float64(0.436)) bh=None moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=4.451 dmin=2.0890 tE=12.16 tS=11.93 sun=(np.float64(0.507), np.float64(0.602)) bh=None moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=4.712 dmin=1.5611 tE=12.07 tS=11.93 sun=(np.float64(0.496), np.float64(0.59)) bh=None moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=4.974 dmin=1.2741 tE=12.03 tS=11.93 sun=(np.float64(0.615), np.float64(0.48)) bh=None moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=5.236 dmin=0.0887 tE=12.97 tS=11.93 sun=None bh=(np.float64(0.62), np.float64(0.853)) moonE=NO
+q=1.2 inc=0.3 node=0.0 ph=5.498 dmin=0.5251 tE=12.27 tS=11.93 sun=None bh=(np.float64(0.688), np.float64(0.213)) moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=5.760 dmin=0.6068 tE=11.94 tS=11.93 sun=None bh=None moonE=yes
+q=1.2 inc=0.3 node=0.0 ph=6.021 dmin=0.3562 tE=11.90 tS=11.93 sun=None bh=None moonE=NO
