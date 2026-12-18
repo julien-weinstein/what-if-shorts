@@ -3329,6 +3329,18 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Astronomers think billions of rogue planets drift through our galaxy with no star at all 🌌 Would you rather freeze out here or boil near Venus?
 
+### #153 — What if Neptune's winds hit Earth?
+**Title:** What if NEPTUNE'S winds hit Earth? 🌪️🔵 #shorts
+
+**Description:**
+What if Earth got the fastest winds in the solar system, Neptune's ~2,100 km/h? 💨
+That's faster than sound, Mach 1.7. Every wall would take ~21 tonnes of push per square metre, so skyscrapers would be stripped to the frame. The sea itself would be torn into spray at ~42× an EF5 tornado's force, a jet at full speed would fly backwards, and whole forests would be laid flat.
+The only safe place: underground.
+Hypothetical scenario; numbers are rough estimates.
+#neptune #wind #space #weather #whatif #science #shorts
+
+**Pinned comment:** Nobody fully knows how Neptune's winds get so fast, so far from the Sun's heat 🔵 Which planet's weather should we try next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
