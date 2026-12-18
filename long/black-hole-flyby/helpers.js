@@ -6,12 +6,17 @@ const BI = n => TRAJ.names.indexOf(n);
 // position of body n at sim time ty (years from the Sun pass), linear interpolation
 function tpos(n, ty) { const T = TRAJ.t, i = BI(n); let lo = 0, hi = T.length - 1; if (ty <= T[0]) return TRAJ.p[0][i]; if (ty >= T[hi]) return TRAJ.p[hi][i];
   while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] <= ty) lo = m; else hi = m; } const f = (ty - T[lo]) / (T[hi] - T[lo]), a = TRAJ.p[lo][i], b = TRAJ.p[hi][i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
-function tdist(a, b, ty) { const p = tpos(a, ty), q = tpos(b, ty); return Math.hypot(p[0] - q[0], p[1] - q[1]); }
+// true 3-D distance (exported separately: the black hole's path is tilted ~17° to the planets' plane)
+const _DK = { 'Earth|BH': 'EB', 'BH|Earth': 'EB', 'Earth|Sun': 'ES', 'Sun|Earth': 'ES', 'BH|Sun': 'SB', 'Sun|BH': 'SB' };
+function tdist(a, b, ty) { const key = _DK[a + '|' + b]; if (!key) { const p = tpos(a, ty), q = tpos(b, ty); return Math.hypot(p[0] - q[0], p[1] - q[1]); }
+  const T = TRAJ.t, D = TRAJ.d[key]; let lo = 0, hi = T.length - 1; if (ty <= T[0]) return D[0]; if (ty >= T[hi]) return D[hi];
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] <= ty) lo = m; else hi = m; } const f = (ty - T[lo]) / (T[hi] - T[lo]); return D[lo] + (D[hi] - D[lo]) * f; }
 function lerpN(a, b, k) { return a + (b - a) * k; }
 function starsL(ctx, a = 1, n = 420, seed = 5, par = 0) { const r = rng(seed); for (let i = 0; i < n; i++) { const s = r() < 0.08 ? 3.2 : 1.4 + r() * 1.4; ctx.fillStyle = `rgba(235,240,255,${(0.35 + 0.6 * r()) * a})`; ctx.fillRect(((r() * W - par * (0.3 + r())) % W + W) % W, r() * H, s, s); } }
 function spaceL(ctx, a = 1, par = 0) { bgSky(ctx, ['#050822', '#0b1240', '#121a50']); const g = ctx.createRadialGradient(W * 0.7, H * 0.3, 0, W * 0.7, H * 0.3, W * 0.7); g.addColorStop(0, 'rgba(120,80,200,0.16)'); g.addColorStop(1, 'rgba(120,80,200,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); starsL(ctx, a, 420, 5, par); }
 // stars seen through a point-mass lens at (lx,ly) with Einstein radius RE (px): each star gets its two images (θ± = (β ± √(β²+4θE²))/2)
 function lensStars(ctx, lx, ly, RE, n = 900, seed = 7, par = 0, a = 1) { const r = rng(seed); ctx.save();
+  if (RE > 2) { const g = ctx.createRadialGradient(lx, ly, RE * 0.7, lx, ly, RE * 1.35); g.addColorStop(0, 'rgba(200,190,255,0)'); g.addColorStop(0.45, `rgba(210,200,255,${0.22 * a})`); g.addColorStop(1, 'rgba(200,190,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly, RE * 1.35, 0, 6.283); ctx.fill(); }
   for (let i = 0; i < n; i++) { const sx = ((r() * (W + 400) - par * (0.4 + r())) % (W + 400) + W + 400) % (W + 400) - 200, sy = r() * H, s = r() < 0.06 ? 3.4 : 1.3 + r() * 1.5, al = (0.35 + 0.6 * r()) * a;
     const dx = sx - lx, dy = sy - ly, b = Math.hypot(dx, dy) + 0.01, ux = dx / b, uy = dy / b, q = Math.sqrt(b * b + 4 * RE * RE), tp = (b + q) / 2, tm = (b - q) / 2;
     const mag = u => { const uu = u / RE; return (uu * uu + 2) / (uu * Math.sqrt(uu * uu + 4)); }, m = mag(b);

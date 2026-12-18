@@ -1,8 +1,8 @@
 // ================================================================ scenes. Each: v_<name>(ctx, u, d) with u = local seconds, d = scene length.
 // Simulation-time window per scene (years from the black hole's pass by the Sun): drives the HUD clock and the maps.
-const SIMT = { orbit: [0.296, 0.318], title: [0.318, 0.34], far: [-9.75, -9.45], lens: [-9.4, -8.6], drift: [-8.6, -7.3], helpless: [-7.3, -6.6], ready: [-6.6, -5.6],
+const SIMT = { orbit: [0.302, 0.3114], title: [0.3114, 0.33], far: [-9.75, -9.45], lens: [-9.4, -8.6], drift: [-8.6, -7.3], helpless: [-7.3, -6.6], ready: [-6.6, -5.6],
   neptune: [-5.5, -5.25], saturn: [-1.48, -1.3], jupiter: [-0.68, -0.42], normal: [-0.2, -0.15], inward: [-0.15, -0.01], heat: [-0.01, 0.02], pass: [-0.045, 0.06],
-  unravel: [0.06, 12], taken: [0.05, 0.2], fade: [0.2, 0.26], plunge: [0.26, 0.3105], ring: [0.3108, 0.3112], tides: [0.3112, 0.3118], quake: [0.3118, 0.3124], moon: [0.305, 0.4],
+  unravel: [0.06, 12], taken: [0.05, 0.2], fade: [0.2, 0.26], plunge: [0.26, 0.3105], ring: [0.3112, 0.3115], tides: [0.3115, 0.3122], quake: [0.3122, 0.313], moon: [0.305, 0.4],
   loop: [0.4, 1.3], star: [1, 10] };
 const simT = (n, u, d) => { const w = SIMT[n]; return w ? lerp(w[0], w[1], Math.min(1, u / d)) : null; };
 const CHAPTER = { visitor: 'THE INVISIBLE VISITOR', detect: 'TEN YEARS OF WARNING', approach: 'THE APPROACH', flyby: 'THE FLYBY', stolen: 'STOLEN', dark: 'THE DARK YEAR', end: "WHAT'S LEFT" };

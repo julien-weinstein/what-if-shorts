@@ -14,6 +14,7 @@ grid=set(np.round(np.arange(0,T,0.02),6))|set(np.round(np.arange(9,17,0.002),6))
 close=tc[dEB<0.08]; grid|=set(np.round(close[::1],6))   # every 0.00015 y (~1.3 h) when Earth is within 0.08 AU of the hole
 tg=np.array(sorted(grid)); P=s.sol(tg)[:3*N].T.reshape(-1,N,3)
 dd=np.linalg.norm(P[:,E]-P[:,B],axis=1); print('samples',len(tg),'min Earth-BH in export',dd.min()*149.6,'M km; true',dEB.min()*149.6)
-out={'names':names,'t':[round(float(x-tS),5) for x in tg],'p':[[[round(float(v),4) if abs(v)>=1 else round(float(v),5) for v in P[k,i,:2]] for i in range(N)] for k in range(len(tg))]}
+S0=0; d3=lambda a,b: [round(float(x),5) for x in np.linalg.norm(P[:,a]-P[:,b],axis=1)]
+out={'d':{'EB':d3(E,B),'ES':d3(E,0),'SB':d3(0,B)},'names':names,'t':[round(float(x-tS),5) for x in tg],'p':[[[round(float(v),4) if abs(v)>=1 else round(float(v),5) for v in P[k,i,:2]] for i in range(N)] for k in range(len(tg))]}
 js='// Auto-generated from the N-body simulation (long/black-hole-flyby/sim/export.py). t = years from the black hole\'s closest pass by the Sun; p = [x, y] in AU per body.\nconst TRAJ = '+json.dumps(out,separators=(',',':'))+';\n'
 open('/home/user/what-if-shorts/long/black-hole-flyby/traj.js','w').write(js); print(len(js)//1024,'KB')
