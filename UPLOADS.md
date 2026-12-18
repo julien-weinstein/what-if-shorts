@@ -3386,6 +3386,28 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Most stars in the galaxy are red dwarfs, so this might be what "normal" looks like 🔴 Would you live on the day side or the night side?
 
+### #158 — What if the asteroid belt hit Earth?
+**Title:** What if the ASTEROID BELT hit Earth? ☄️🌍 #shorts
+
+**Description:**
+What if every asteroid between Mars and Jupiter hit Earth at once? ☄️
+That's 1,000,000+ rocks bigger than 1 km, led by Ceres, a 940 km dwarf planet holding ~1/3 of the belt's mass. At ~20 km/s it adds up to ~1 million× the energy of the impact that ended the dinosaurs. That's enough heat to boil every ocean ~100× over and melt the crust into a magma sea.
+Hypothetical scenario; numbers are rough estimates.
+#asteroid #space #impact #planets #whatif #science #shorts
+
+**Pinned comment:** Fun fact: the whole asteroid belt weighs only ~3% of our Moon ☄️ And it would still be game over. What should hit Earth next?
+
+### #159 — What if Earth's core went cold?
+**Title:** What if Earth's CORE went cold? 🧲🌍 #shorts
+
+**Description:**
+What if Earth's molten iron core froze solid? 🧊
+The churning iron that makes our magnetic field would stop, and the shield reaching ~60,000 km into space would vanish. Compasses would point nowhere, and birds, turtles and whales that navigate by the field could get lost. Solar storms (~400 km/s solar wind) would hit the upper air directly, and auroras could glow over the tropics, like on Mars. Over millions of years, our air could slowly bleed into space.
+Hypothetical scenario; numbers are rough estimates.
+#earth #magneticfield #space #science #whatif #planets #shorts
+
+**Pinned comment:** Our atmosphere would still block most radiation, so the danger is slow, not instant 🧲 Mars probably lost its field long ago. Did you know animals could "see" magnetism?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
