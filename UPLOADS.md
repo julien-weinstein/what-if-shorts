@@ -3341,6 +3341,17 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Nobody fully knows how Neptune's winds get so fast, so far from the Sun's heat 🔵 Which planet's weather should we try next?
 
+### #154 — What if Earth had Venus's air?
+**Title:** What if Earth had VENUS'S air? 🌋🟡 #shorts
+
+**Description:**
+What if Earth swapped its sky for Venus's atmosphere? ☁️
+The air would push down with 92× today's pressure, like being ~900 m underwater. It would be ~50× denser and ~465 °C, hot enough to melt lead. The clouds would be made of sulfuric acid, the oceans would boil off, and there'd be no oxygen, so forests wouldn't burn. They'd just bake.
+Hypothetical scenario; numbers are rough estimates.
+#venus #atmosphere #space #planets #whatif #science #shorts
+
+**Pinned comment:** Venus is hotter than Mercury even though it's almost twice as far from the Sun 🟡 All thanks to that air. Which planet's air should we try next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
