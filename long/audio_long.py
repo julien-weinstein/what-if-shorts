@@ -43,7 +43,9 @@ def main():
     music = np.zeros(n); music[: len(mu)] = mu * gain
     fx = np.zeros(n)
     for at, name in cues["sfx"]:
-        x = A.sfx(name); s = int(at * SR)
+        try: x = A.sfx(name)
+        except TypeError: x = A.sfx(name + ":3")   # effects that need a length (drawback, kick, ...) default to 3 s
+        s = int(at * SR)
         if s < n: fx[s:s + len(x)] += x[: n - s]
     fx = fx / (np.max(np.abs(fx)) or 1) * 0.55 * (1 - 0.45 * talk)
     mix = voice + music + fx

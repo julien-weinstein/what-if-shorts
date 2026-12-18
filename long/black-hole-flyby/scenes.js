@@ -9,8 +9,8 @@ const CHAPTER = { visitor: 'THE INVISIBLE VISITOR', detect: 'TEN YEARS OF WARNIN
 const SFX = { orbit: [[0, 'boom'], [0, 'roar:7.5']], title: [[0.1, 'swell:4'], [5, 'rumble:6']], void: [[0.2, 'air:6']], size: [[3.5, 'impact']], birth: [[2.2, 'boom'], [2.4, 'rumble:5']],
   galaxy: [[0.3, 'swell:5']], far: [[0.2, 'air:5']], lens: [[3, 'swell:4']], drift: [[1, 'heart:8']], helpless: [[0.5, 'rumble:6']], ready: [[0.3, 'impact'], [4, 'impact']],
   neptune: [[0.2, 'air:4']], saturn: [[0.4, 'swell:6']], jupiter: [[1.5, 'impact'], [3, 'rumble:6']], normal: [[0.5, 'air:8'], [10, 'heart:5']], inward: [[0.3, 'swell:8']],
-  heat: [[0.5, 'air:8']], pass: [[3, 'roar:6'], [8, 'boom']], unravel: [[0.5, 'swell:10'], [12, 'rumble:8']], runs: [[0.5, 'air:6']], taken: [[1, 'drawback'], [5, 'boom']],
-  fade: [[0.2, 'air:5']], plunge: [[0.3, 'roar:10'], [8, 'impact']], ring: [[0.5, 'swell:6']], tides: [[0.5, 'drawback'], [3, 'roar:8'], [6, 'boom']], quake: [[0.3, 'rumble:7'], [2, 'boom']],
+  heat: [[0.5, 'air:8']], pass: [[3, 'roar:6'], [8, 'boom']], unravel: [[0.5, 'swell:10'], [12, 'rumble:8']], runs: [[0.5, 'air:6']], taken: [[1, 'drawback:3'], [5, 'boom']],
+  fade: [[0.2, 'air:5']], plunge: [[0.3, 'roar:10'], [8, 'impact']], ring: [[0.5, 'swell:6']], tides: [[0.5, 'drawback:3'], [3, 'roar:8'], [6, 'boom']], quake: [[0.3, 'rumble:7'], [2, 'boom']],
   moon: [[2, 'swell:8'], [9, 'boom']], loop: [[0.5, 'air:6'], [9, 'roar:4']], star: [[0.4, 'swell:8']], freeze: [[0.3, 'air:8']], ice: [[0.5, 'rumble:6']], toll: [[0.5, 'heart:8']],
   shelter: [[0.5, 'air:8']], air: [[0.4, 'air:7']], family: [[0.5, 'swell:10']], last: [[0.5, 'swell:8'], [10, 'boom']] };
 
