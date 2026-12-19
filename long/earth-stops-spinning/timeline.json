@@ -1,0 +1,449 @@
+{
+ "total": 475.54,
+ "scenes": [
+  {
+   "name": "jolt",
+   "chapter": "cold",
+   "start": 0.0,
+   "dur": 8.886,
+   "first": true
+  },
+  {
+   "name": "title",
+   "chapter": "cold",
+   "start": 8.886,
+   "dur": 12.731,
+   "first": false
+  },
+  {
+   "name": "speed",
+   "chapter": "spin",
+   "start": 21.618,
+   "dur": 14.76,
+   "first": true
+  },
+  {
+   "name": "latitudes",
+   "chapter": "spin",
+   "start": 36.378,
+   "dur": 15.29,
+   "first": false
+  },
+  {
+   "name": "impossible",
+   "chapter": "spin",
+   "start": 51.668,
+   "dur": 18.24,
+   "first": false
+  },
+  {
+   "name": "bulge0",
+   "chapter": "spin",
+   "start": 69.908,
+   "dur": 16.756,
+   "first": false
+  },
+  {
+   "name": "launch",
+   "chapter": "stop",
+   "start": 86.663,
+   "dur": 11.892,
+   "first": true
+  },
+  {
+   "name": "wind",
+   "chapter": "stop",
+   "start": 98.555,
+   "dur": 14.668,
+   "first": false
+  },
+  {
+   "name": "shock",
+   "chapter": "stop",
+   "start": 113.223,
+   "dur": 15.514,
+   "first": false
+  },
+  {
+   "name": "scour",
+   "chapter": "stop",
+   "start": 128.737,
+   "dur": 8.576,
+   "first": false
+  },
+  {
+   "name": "heat",
+   "chapter": "stop",
+   "start": 137.313,
+   "dur": 10.68,
+   "first": false
+  },
+  {
+   "name": "poles",
+   "chapter": "stop",
+   "start": 147.993,
+   "dur": 15.912,
+   "first": false
+  },
+  {
+   "name": "surge",
+   "chapter": "water",
+   "start": 163.906,
+   "dur": 9.927,
+   "first": true
+  },
+  {
+   "name": "coasts",
+   "chapter": "water",
+   "start": 173.832,
+   "dur": 14.794,
+   "first": false
+  },
+  {
+   "name": "waves",
+   "chapter": "water",
+   "start": 188.626,
+   "dur": 13.69,
+   "first": false
+  },
+  {
+   "name": "warm",
+   "chapter": "water",
+   "start": 202.316,
+   "dur": 13.183,
+   "first": false
+  },
+  {
+   "name": "bulge",
+   "chapter": "drain",
+   "start": 215.498,
+   "dur": 14.22,
+   "first": true
+  },
+  {
+   "name": "flow",
+   "chapter": "drain",
+   "start": 229.718,
+   "dur": 11.554,
+   "first": false
+  },
+  {
+   "name": "map",
+   "chapter": "drain",
+   "start": 241.272,
+   "dur": 15.136,
+   "first": false
+  },
+  {
+   "name": "cities",
+   "chapter": "drain",
+   "start": 256.408,
+   "dur": 17.89,
+   "first": false
+  },
+  {
+   "name": "ice",
+   "chapter": "drain",
+   "start": 274.298,
+   "dur": 14.55,
+   "first": false
+  },
+  {
+   "name": "peaks",
+   "chapter": "drain",
+   "start": 288.848,
+   "dur": 13.322,
+   "first": false
+  },
+  {
+   "name": "newland",
+   "chapter": "drain",
+   "start": 302.17,
+   "dur": 13.108,
+   "first": false
+  },
+  {
+   "name": "thin",
+   "chapter": "drain",
+   "start": 315.278,
+   "dur": 13.901,
+   "first": false
+  },
+  {
+   "name": "year",
+   "chapter": "day",
+   "start": 329.179,
+   "dur": 10.914,
+   "first": true
+  },
+  {
+   "name": "storm",
+   "chapter": "day",
+   "start": 340.093,
+   "dur": 13.877,
+   "first": false
+  },
+  {
+   "name": "loop",
+   "chapter": "day",
+   "start": 353.969,
+   "dur": 16.0,
+   "first": false
+  },
+  {
+   "name": "sky",
+   "chapter": "day",
+   "start": 369.969,
+   "dur": 17.81,
+   "first": false
+  },
+  {
+   "name": "field",
+   "chapter": "day",
+   "start": 387.779,
+   "dur": 11.421,
+   "first": false
+  },
+  {
+   "name": "toll",
+   "chapter": "toll",
+   "start": 399.2,
+   "dur": 10.4,
+   "first": true
+  },
+  {
+   "name": "planes",
+   "chapter": "toll",
+   "start": 409.6,
+   "dur": 14.04,
+   "first": false
+  },
+  {
+   "name": "survive",
+   "chapter": "toll",
+   "start": 423.64,
+   "dur": 9.33,
+   "first": false
+  },
+  {
+   "name": "after",
+   "chapter": "toll",
+   "start": 432.97,
+   "dur": 15.106,
+   "first": false
+  },
+  {
+   "name": "last",
+   "chapter": "end",
+   "start": 448.076,
+   "dur": 27.464,
+   "first": true
+  }
+ ],
+ "voice": [
+  {
+   "file": "vo/cold.mp3",
+   "from": 0,
+   "to": 7.4865,
+   "at": 0.5
+  },
+  {
+   "file": "vo/cold.mp3",
+   "from": 7.4865,
+   "to": 16.117551,
+   "at": 8.8865
+  },
+  {
+   "file": "vo/spin.mp3",
+   "from": 0,
+   "to": 13.86,
+   "at": 21.617551
+  },
+  {
+   "file": "vo/spin.mp3",
+   "from": 13.86,
+   "to": 28.25,
+   "at": 36.377551
+  },
+  {
+   "file": "vo/spin.mp3",
+   "from": 28.25,
+   "to": 45.59,
+   "at": 51.667550999999996
+  },
+  {
+   "file": "vo/spin.mp3",
+   "from": 45.59,
+   "to": 59.245714,
+   "at": 69.907551
+  },
+  {
+   "file": "vo/stop.mp3",
+   "from": 0,
+   "to": 10.992,
+   "at": 86.663265
+  },
+  {
+   "file": "vo/stop.mp3",
+   "from": 10.992,
+   "to": 24.759999999999998,
+   "at": 98.55526499999999
+  },
+  {
+   "file": "vo/stop.mp3",
+   "from": 24.759999999999998,
+   "to": 39.3735,
+   "at": 113.22326499999998
+  },
+  {
+   "file": "vo/stop.mp3",
+   "from": 39.3735,
+   "to": 47.05,
+   "at": 128.736765
+  },
+  {
+   "file": "vo/stop.mp3",
+   "from": 47.05,
+   "to": 56.83,
+   "at": 137.313265
+  },
+  {
+   "file": "vo/stop.mp3",
+   "from": 56.83,
+   "to": 69.642449,
+   "at": 147.993265
+  },
+  {
+   "file": "vo/water.mp3",
+   "from": 0,
+   "to": 9.0265,
+   "at": 163.90571400000002
+  },
+  {
+   "file": "vo/water.mp3",
+   "from": 9.0265,
+   "to": 22.92,
+   "at": 173.83221400000002
+  },
+  {
+   "file": "vo/water.mp3",
+   "from": 22.92,
+   "to": 35.71,
+   "at": 188.62571400000002
+  },
+  {
+   "file": "vo/water.mp3",
+   "from": 35.71,
+   "to": 45.792653,
+   "at": 202.315714
+  },
+  {
+   "file": "vo/drain.mp3",
+   "from": 0,
+   "to": 13.32,
+   "at": 215.49836700000003
+  },
+  {
+   "file": "vo/drain.mp3",
+   "from": 13.32,
+   "to": 23.9735,
+   "at": 229.71836700000003
+  },
+  {
+   "file": "vo/drain.mp3",
+   "from": 23.9735,
+   "to": 38.21,
+   "at": 241.27186700000004
+  },
+  {
+   "file": "vo/drain.mp3",
+   "from": 38.21,
+   "to": 55.2,
+   "at": 256.40836700000006
+  },
+  {
+   "file": "vo/drain.mp3",
+   "from": 55.2,
+   "to": 68.85,
+   "at": 274.29836700000004
+  },
+  {
+   "file": "vo/drain.mp3",
+   "from": 68.85,
+   "to": 81.27199999999999,
+   "at": 288.84836700000005
+  },
+  {
+   "file": "vo/drain.mp3",
+   "from": 81.27199999999999,
+   "to": 93.47999999999999,
+   "at": 302.17036700000006
+  },
+  {
+   "file": "vo/drain.mp3",
+   "from": 93.47999999999999,
+   "to": 104.280816,
+   "at": 315.27836700000006
+  },
+  {
+   "file": "vo/day.mp3",
+   "from": 0,
+   "to": 10.0135,
+   "at": 329.1791830000001
+  },
+  {
+   "file": "vo/day.mp3",
+   "from": 10.0135,
+   "to": 22.990000000000002,
+   "at": 340.0926830000001
+  },
+  {
+   "file": "vo/day.mp3",
+   "from": 22.990000000000002,
+   "to": 38.09,
+   "at": 353.9691830000001
+  },
+  {
+   "file": "vo/day.mp3",
+   "from": 38.09,
+   "to": 55.0,
+   "at": 369.9691830000001
+  },
+  {
+   "file": "vo/day.mp3",
+   "from": 55.0,
+   "to": 63.320816,
+   "at": 387.7791830000001
+  },
+  {
+   "file": "vo/toll.mp3",
+   "from": 0,
+   "to": 9.5,
+   "at": 399.1999990000001
+  },
+  {
+   "file": "vo/toll.mp3",
+   "from": 9.5,
+   "to": 22.64,
+   "at": 409.5999990000001
+  },
+  {
+   "file": "vo/toll.mp3",
+   "from": 22.64,
+   "to": 31.07,
+   "at": 423.6399990000001
+  },
+  {
+   "file": "vo/toll.mp3",
+   "from": 31.07,
+   "to": 43.075918,
+   "at": 432.9699990000001
+  },
+  {
+   "file": "vo/end.mp3",
+   "from": 0,
+   "to": 18.364082,
+   "at": 448.0759170000001
+  }
+ ]
+}

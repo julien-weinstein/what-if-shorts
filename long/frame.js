@@ -1,7 +1,7 @@
 // ================================================================ long-form frame: sequencing, HUD, subtitles, chapter cards
 // Needs from the video: TL (from build.py), SIMT/simT, CHAPTER, SFX, and v_<scene>(ctx, u, d) functions.
 const _sfx = []; for (const s of TL.scenes) for (const [lt, n] of (SFX[s.name] || [])) if (lt < s.dur) _sfx.push([+(s.start + lt).toFixed(2), n]);
-const SHORT = { title: 'What if a black hole passed through our solar system?', duration: TL.total, fps: 30, motionSamples: 1, sfx: _sfx, music: null };
+const SHORT = { title: typeof VTITLE !== 'undefined' ? VTITLE : 'What if a black hole passed through our solar system?', duration: TL.total, fps: 30, motionSamples: 1, sfx: _sfx, music: null };
 const _FN = {}; for (const s of TL.scenes) _FN[s.name] = (typeof window !== 'undefined' && window['v_' + s.name]) || eval('v_' + s.name);
 function sceneAt(t) { let i = 0; while (i + 1 < TL.scenes.length && t >= TL.scenes[i + 1].start) i++; return TL.scenes[i]; }
 function fmtClock(ty) { const s = ty < 0 ? '−' : '+', a = Math.abs(ty); if (a >= 1) { const y = Math.floor(a), m = Math.floor((a - y) * 12); return `T ${s} ${y} YR${y > 1 ? 'S' : ''}${m ? ' ' + m + ' MO' : ''}`; } return `T ${s} ${Math.round(a * 365.25)} DAYS`; }
@@ -23,6 +23,6 @@ function render(ctx, t) {
   xfade(ctx, t, TL.scenes.map(s => [s.start, (c, tt) => _FN[s.name](c, Math.max(0, tt - s.start), s.dur)]), 0.6);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   post(ctx, { bloom: 0.3, contrast: 1.05, saturate: 1.12, vignette: 0.22 });
-  hudL(ctx, t); chapterCard(ctx, t); subsL(ctx, t);
+  (typeof HUD === 'function' ? HUD : hudL)(ctx, t); chapterCard(ctx, t); subsL(ctx, t);
   ctx.font = `800 24px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.textAlign = 'left'; ctx.fillText('WHAT IF, THOUGH?', 60, H - 40);
 }

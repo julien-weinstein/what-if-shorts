@@ -15,6 +15,7 @@ EXTRA = {"title": 1.0, "runs": 1.5, "unravel": 1.0, "last": 2.0}   # extra hold 
 
 def main():
     d = Path(sys.argv[1]).resolve(); T = json.loads((d / "timing.json").read_text())
+    if (d / "extra.json").exists(): EXTRA.update(json.loads((d / "extra.json").read_text()))
     t = LEAD; scenes, voice, subs = [], [], []
     for ci, ch in enumerate(T):
         sc = ch["scenes"]
@@ -44,7 +45,8 @@ def main():
             if "timeout" in l: continue
             runs += "C" if "bh=None" not in l else ("K" if "sun=None" not in l else "E")
     head = (d / "header.js").read_text() if (d / "header.js").exists() else ""
-    js = [head, "// @canvas 1920x1080", (d / "traj.js").read_text(),
+    data = [(d / f).read_text() for f in ("traj.js", "spinstop.js") if (d / f).exists()]
+    js = [head, "// @canvas 1920x1080", *data,
           f"const TL = {json.dumps({'scenes': scenes, 'phrases': phrases, 'total': total})};",
           f"const RUNS_SCAN = {json.dumps(runs)};",
           (d / "helpers.js").read_text(), (d / "scenes.js").read_text().replace("const RUNS = ", "const RUNS_PLACEHOLDER = "),
