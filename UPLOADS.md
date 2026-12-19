@@ -3408,6 +3408,83 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Our atmosphere would still block most radiation, so the danger is slow, not instant 🧲 Mars probably lost its field long ago. Did you know animals could "see" magnetism?
 
+### #160 — What if Earth had Io's volcanoes?
+**Title:** What if Earth had IO'S VOLCANOES? 🌋🌍 #shorts
+
+**Description:**
+What if Earth was as volcanic as Io, Jupiter's moon? 🌋
+Io has ~400 active volcanoes (Earth has ~45 erupting on a typical day), lava up to ~1,600 °C, and a lava lake ~200 km wide. That's ~4× wider than London. About 30× as much heat pours out of its ground. Here, sulfur haze would dim the Sun, lava would boil the sea along whole coastlines, and every city would be buried layer by layer.
+Hypothetical scenario; numbers are rough estimates.
+#io #volcano #jupiter #space #whatif #science #shorts
+
+**Pinned comment:** Io's volcanoes are powered by Jupiter's tides squeezing it like a stress ball 🌋 Which moon should we bring to Earth next?
+
+### #161 — What if Saturn's rings fell on Earth?
+**Title:** What if SATURN'S RINGS fell on Earth? 🪐🌍 #shorts
+
+**Description:**
+What if all of Saturn's rings came crashing down on Earth? 🪐
+They're ~280,000 km wide but only ~10 m thick, and weigh ~15 quadrillion tons, almost all ice. Falling at 11+ km/s, that's ~2,000× the energy of the impact that ended the dinosaurs. It could light the sky like an oven and pack enough heat to boil ~1/4 of the oceans. Then it all rains back: +~40 m of sea level from melted ring ice.
+Hypothetical scenario; numbers are rough estimates.
+#saturn #rings #space #planets #whatif #science #shorts
+
+**Pinned comment:** Saturn's whole ring system weighs only ~40% as much as its small moon Mimas 🪐 And it would still cook Earth's sky. Which planet's feature should fall on us next?
+
+### #162 — What if Earth got Europa's ocean?
+**Title:** What if Earth got EUROPA'S OCEAN? 🌊🌍 #shorts
+
+**Description:**
+What if all the water hidden under Europa's ice was poured onto Earth? 🌊
+Jupiter's moon Europa holds ~2× the water of all Earth's oceans. We spread it over a real elevation map of the planet: sea level rises ~5,500 m. Denver ends up ~3.7 km deep, Mexico City ~3.2 km, and 99.9% of land goes under. Only the highest peaks (Everest, Aconcagua, Kilimanjaro) stay dry.
+Hypothetical scenario; numbers are rough estimates.
+#europa #ocean #jupiter #space #whatif #science #shorts
+
+**Pinned comment:** The flood map uses real land and sea-floor heights 🗺️ Kilimanjaro would be a ~400 m island. Which peak would you live on?
+
+### #163 — What if Pluto hit Earth?
+**Title:** What if PLUTO hit Earth? 🤍🌍 #shorts
+
+**Description:**
+What if Pluto got knocked out of the Kuiper belt and slammed into Earth? 💥
+Pluto is 2,377 km wide, about half as wide as the USA. At ~30 km/s, the impact carries ~14 million× the energy of the asteroid that ended the dinosaurs. A wave of molten rock circles the planet, the oceans boil away 1,000+ times over, and the crust could melt. Earth survives... barely.
+Hypothetical scenario; numbers are rough estimates.
+#pluto #space #impact #planets #whatif #science #shorts
+
+**Pinned comment:** Pluto's "heart" is a giant plain of frozen nitrogen 🤍 Planet or not, it would still end us. What should hit Earth next?
+
+### #164 — What if a giant comet hit Earth?
+**Title:** What if a GIANT COMET hit Earth? ☄️🌍 #shorts
+
+**Description:**
+What if a comet the size of Hale-Bopp was heading straight for Earth? ☄️
+Its icy nucleus is ~60 km wide, ~6× the asteroid that killed the dinosaurs, and it would arrive at ~50 km/s. It crosses the whole sky in ~2 seconds and hits the Pacific with ~200× the dinosaur impact. Falling debris turns the sky red-hot, fires start on every continent, and soot could bring years of winter.
+Hypothetical scenario; numbers are rough estimates.
+#comet #halebopp #space #impact #whatif #science #shorts
+
+**Pinned comment:** Comets are scarier than asteroids because they move so fast ☄️ This one would be visible for weeks before impact. What would you do with 30 days left?
+
+### #165 — What if Mars's moon Phobos hit Earth?
+**Title:** What if Mars's moon PHOBOS hit Earth? 🌑🌍 #shorts
+
+**Description:**
+What if Phobos, Mars's doomed little moon, hit Earth instead? 🔴
+Phobos is 27 km long (longer than Manhattan) and already spiralling into Mars ~2 m per century. At ~20 km/s it would hit with ~5× the energy of the dinosaur-killing impact and leave a ~300 km crater. Then debris rains back around the planet, fires spread, and an impact winter makes crops fail.
+Hypothetical scenario; numbers are rough estimates.
+#phobos #mars #moon #space #impact #whatif #shorts
+
+**Pinned comment:** Phobos circles Mars 3 times a day, and in ~30–50 million years it will break apart or crash 🌑 Should Mars keep its moons?
+
+### #166 — What if Venus hit Earth?
+**Title:** What if VENUS hit Earth? 🟡🌍 #shorts
+
+**Description:**
+What if Earth's "twin" planet Venus crashed into us? 🪐
+Venus is 95% as wide as Earth. Even the slowest possible crash is ~11 km/s, carrying ~400 million× the energy of the impact that ended the dinosaurs. Tides grow to 10,000×+ the Moon's pull, Venus's air (90× more than ours, at 465 °C) rolls over the land, and the two planets would likely merge into one molten world.
+Hypothetical scenario; numbers are rough estimates.
+#venus #planets #space #impact #whatif #science #shorts
+
+**Pinned comment:** A crash like this probably made our Moon, when a Mars-sized planet hit the young Earth 🌕 Which planet should hit Earth next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
