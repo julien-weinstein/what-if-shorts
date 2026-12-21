@@ -1,0 +1,28 @@
+fall time to contact: 4.817 days = 115.6 h; impact speed 9.87 km/s
+Roche limit: fluid 18365 km, rigid 9484 km (centre to centre)
+   dist km  t (days)         left speed km/s size× today   ang°      tide×
+    384400     0.000       4.82 d      0.000         1.0   0.53          1
+    300000     2.769       2.05 d      0.768         1.3   0.68          2
+    200000     3.884      22.41 h      1.391         2.0   1.03          7
+    150000     4.250      13.62 h      1.811         2.6   1.39         17
+    100000     4.527       6.96 h      2.443         4.0   2.13         57
+     75000     4.635       4.36 h      2.943         5.5   2.90        135
+     50000     4.723       2.25 h      3.747         8.7   4.56        454
+     42164     4.747       1.70 h      4.128        10.6   5.56        758
+     30000     4.778     56.8 min      4.980        16.0   8.41       2104
+     20000     4.799     26.5 min      6.184        27.6  14.53       7100
+     18365     4.802     22.1 min      6.468        31.3  16.48       9170
+     15000     4.808     13.9 min      7.190        43.2  22.77      16830
+     12000     4.812      7.3 min      8.071        65.1  34.31      32871
+      9484     4.815      2.4 min      9.110       110.8  58.34      66591
+      9000     4.816      1.5 min      9.357       127.1  66.92      77915
+      8108     4.817      0.0 min      9.870       170.9  90.00     106548
+after 1 days: 374,117 km, speed 240 m/s, looks 1.0× wider
+after 2 days: 342,068 km, speed 510 m/s, looks 1.1× wider
+after 3 days: 283,710 km, speed 863 m/s, looks 1.4× wider
+after 4 days: 185,461 km, speed 1501 m/s, looks 2.1× wider
+after 4.5 days: 105,610 km, speed 2354 m/s, looks 3.8× wider
+collision energy 3.53e+30 J = 8.41e+06 × Chicxulub; boil oceans (3.6e27 J) ×981; Earth binding 2.24e32 J -> 1.6%
+melting: rock latent+sensible ≈ 1.5e6 J/kg -> 2.36e+24 kg of rock = 9860% of the crust's mass (crust ≈ 0.4% of Earth)
+orbital speed today 1025 m/s; Moon mass = 1.23% of Earth; Earth after merge +1.2% mass
+Moon volume: 2.20e+10 km³; USA width 4500 km vs Moon 3475 km

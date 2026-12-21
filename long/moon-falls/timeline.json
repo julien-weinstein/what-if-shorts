@@ -1,0 +1,501 @@
+{
+ "total": 448.983,
+ "scenes": [
+  {
+   "name": "impact",
+   "chapter": "cold",
+   "start": 0.0,
+   "dur": 7.0,
+   "first": true
+  },
+  {
+   "name": "title",
+   "chapter": "cold",
+   "start": 7.0,
+   "dur": 17.256,
+   "first": false
+  },
+  {
+   "name": "today",
+   "chapter": "moon",
+   "start": 24.256,
+   "dur": 12.5,
+   "first": true
+  },
+  {
+   "name": "size",
+   "chapter": "moon",
+   "start": 36.756,
+   "dur": 11.972,
+   "first": false
+  },
+  {
+   "name": "pull",
+   "chapter": "moon",
+   "start": 48.728,
+   "dur": 10.633,
+   "first": false
+  },
+  {
+   "name": "stop",
+   "chapter": "moon",
+   "start": 59.361,
+   "dur": 14.816,
+   "first": false
+  },
+  {
+   "name": "day1",
+   "chapter": "fall",
+   "start": 74.177,
+   "dur": 9.266,
+   "first": true
+  },
+  {
+   "name": "day2",
+   "chapter": "fall",
+   "start": 83.443,
+   "dur": 13.154,
+   "first": false
+  },
+  {
+   "name": "day3",
+   "chapter": "fall",
+   "start": 96.597,
+   "dur": 11.45,
+   "first": false
+  },
+  {
+   "name": "accelerate",
+   "chapter": "fall",
+   "start": 108.047,
+   "dur": 15.14,
+   "first": false
+  },
+  {
+   "name": "day4",
+   "chapter": "fall",
+   "start": 123.187,
+   "dur": 8.402,
+   "first": false
+  },
+  {
+   "name": "panic",
+   "chapter": "fall",
+   "start": 131.589,
+   "dur": 13.117,
+   "first": false
+  },
+  {
+   "name": "tide1",
+   "chapter": "tides",
+   "start": 144.706,
+   "dur": 8.604,
+   "first": true
+  },
+  {
+   "name": "tide2",
+   "chapter": "tides",
+   "start": 153.31,
+   "dur": 9.426,
+   "first": false
+  },
+  {
+   "name": "ships",
+   "chapter": "tides",
+   "start": 162.736,
+   "dur": 12.604,
+   "first": false
+  },
+  {
+   "name": "tide3",
+   "chapter": "tides",
+   "start": 175.339,
+   "dur": 16.456,
+   "first": false
+  },
+  {
+   "name": "ground",
+   "chapter": "tides",
+   "start": 191.796,
+   "dur": 11.07,
+   "first": false
+  },
+  {
+   "name": "night",
+   "chapter": "tides",
+   "start": 202.866,
+   "dur": 11.716,
+   "first": false
+  },
+  {
+   "name": "geo",
+   "chapter": "final",
+   "start": 214.582,
+   "dur": 16.246,
+   "first": true
+  },
+  {
+   "name": "eclipse",
+   "chapter": "final",
+   "start": 230.828,
+   "dur": 9.594,
+   "first": false
+  },
+  {
+   "name": "sky",
+   "chapter": "final",
+   "start": 240.422,
+   "dur": 11.008,
+   "first": false
+  },
+  {
+   "name": "roche",
+   "chapter": "final",
+   "start": 251.43,
+   "dur": 10.832,
+   "first": false
+  },
+  {
+   "name": "cracks",
+   "chapter": "final",
+   "start": 262.262,
+   "dur": 8.88,
+   "first": false
+  },
+  {
+   "name": "wind",
+   "chapter": "final",
+   "start": 271.142,
+   "dur": 12.846,
+   "first": false
+  },
+  {
+   "name": "flash",
+   "chapter": "impact",
+   "start": 283.987,
+   "dur": 12.64,
+   "first": true
+  },
+  {
+   "name": "contact",
+   "chapter": "impact",
+   "start": 296.627,
+   "dur": 9.166,
+   "first": false
+  },
+  {
+   "name": "peel",
+   "chapter": "impact",
+   "start": 305.794,
+   "dur": 11.344,
+   "first": false
+  },
+  {
+   "name": "quake",
+   "chapter": "impact",
+   "start": 317.137,
+   "dur": 9.07,
+   "first": false
+  },
+  {
+   "name": "boil",
+   "chapter": "impact",
+   "start": 326.207,
+   "dur": 10.09,
+   "first": false
+  },
+  {
+   "name": "magma",
+   "chapter": "impact",
+   "start": 336.297,
+   "dur": 9.054,
+   "first": false
+  },
+  {
+   "name": "orbit",
+   "chapter": "impact",
+   "start": 345.351,
+   "dur": 8.636,
+   "first": false
+  },
+  {
+   "name": "sky2",
+   "chapter": "impact",
+   "start": 353.987,
+   "dur": 11.901,
+   "first": false
+  },
+  {
+   "name": "life",
+   "chapter": "after",
+   "start": 365.888,
+   "dur": 13.37,
+   "first": true
+  },
+  {
+   "name": "merge",
+   "chapter": "after",
+   "start": 379.258,
+   "dur": 11.686,
+   "first": false
+  },
+  {
+   "name": "cool",
+   "chapter": "after",
+   "start": 390.944,
+   "dur": 10.91,
+   "first": false
+  },
+  {
+   "name": "notides",
+   "chapter": "after",
+   "start": 401.855,
+   "dur": 9.842,
+   "first": false
+  },
+  {
+   "name": "tilt",
+   "chapter": "after",
+   "start": 411.696,
+   "dur": 11.099,
+   "first": false
+  },
+  {
+   "name": "last",
+   "chapter": "end",
+   "start": 422.796,
+   "dur": 26.188,
+   "first": true
+  }
+ ],
+ "voice": [
+  {
+   "file": "vo/cold.mp3",
+   "from": 0,
+   "to": 5.6,
+   "at": 0.5
+  },
+  {
+   "file": "vo/cold.mp3",
+   "from": 5.6,
+   "to": 18.755918,
+   "at": 7.0
+  },
+  {
+   "file": "vo/moon.mp3",
+   "from": 0,
+   "to": 11.6,
+   "at": 24.255918
+  },
+  {
+   "file": "vo/moon.mp3",
+   "from": 11.6,
+   "to": 22.671999999999997,
+   "at": 36.755918
+  },
+  {
+   "file": "vo/moon.mp3",
+   "from": 22.671999999999997,
+   "to": 32.405,
+   "at": 48.727918
+  },
+  {
+   "file": "vo/moon.mp3",
+   "from": 32.405,
+   "to": 44.120816,
+   "at": 59.360918000000005
+  },
+  {
+   "file": "vo/fall.mp3",
+   "from": 0,
+   "to": 8.366499999999998,
+   "at": 74.17673400000001
+  },
+  {
+   "file": "vo/fall.mp3",
+   "from": 8.366499999999998,
+   "to": 20.62,
+   "at": 83.443234
+  },
+  {
+   "file": "vo/fall.mp3",
+   "from": 20.62,
+   "to": 31.17,
+   "at": 96.59673400000001
+  },
+  {
+   "file": "vo/fall.mp3",
+   "from": 31.17,
+   "to": 45.41,
+   "at": 108.04673400000001
+  },
+  {
+   "file": "vo/fall.mp3",
+   "from": 45.41,
+   "to": 52.912,
+   "at": 123.18673400000002
+  },
+  {
+   "file": "vo/fall.mp3",
+   "from": 52.912,
+   "to": 62.92898,
+   "at": 131.58873400000002
+  },
+  {
+   "file": "vo/tides.mp3",
+   "from": 0,
+   "to": 7.704,
+   "at": 144.70571400000003
+  },
+  {
+   "file": "vo/tides.mp3",
+   "from": 7.704,
+   "to": 16.229999999999997,
+   "at": 153.30971400000004
+  },
+  {
+   "file": "vo/tides.mp3",
+   "from": 16.229999999999997,
+   "to": 27.933500000000002,
+   "at": 162.73571400000003
+  },
+  {
+   "file": "vo/tides.mp3",
+   "from": 27.933500000000002,
+   "to": 43.489999999999995,
+   "at": 175.33921400000003
+  },
+  {
+   "file": "vo/tides.mp3",
+   "from": 43.489999999999995,
+   "to": 53.66,
+   "at": 191.79571400000003
+  },
+  {
+   "file": "vo/tides.mp3",
+   "from": 53.66,
+   "to": 62.275918,
+   "at": 202.86571400000003
+  },
+  {
+   "file": "vo/final.mp3",
+   "from": 0,
+   "to": 15.346499999999999,
+   "at": 214.581632
+  },
+  {
+   "file": "vo/final.mp3",
+   "from": 15.346499999999999,
+   "to": 24.04,
+   "at": 230.828132
+  },
+  {
+   "file": "vo/final.mp3",
+   "from": 24.04,
+   "to": 34.1485,
+   "at": 240.42163200000002
+  },
+  {
+   "file": "vo/final.mp3",
+   "from": 34.1485,
+   "to": 44.08,
+   "at": 251.43013200000001
+  },
+  {
+   "file": "vo/final.mp3",
+   "from": 44.08,
+   "to": 52.06,
+   "at": 262.261632
+  },
+  {
+   "file": "vo/final.mp3",
+   "from": 52.06,
+   "to": 61.805714,
+   "at": 271.141632
+  },
+  {
+   "file": "vo/impact.mp3",
+   "from": 0,
+   "to": 11.74,
+   "at": 283.987346
+  },
+  {
+   "file": "vo/impact.mp3",
+   "from": 11.74,
+   "to": 18.5065,
+   "at": 296.627346
+  },
+  {
+   "file": "vo/impact.mp3",
+   "from": 18.5065,
+   "to": 28.950000000000003,
+   "at": 305.793846
+  },
+  {
+   "file": "vo/impact.mp3",
+   "from": 28.950000000000003,
+   "to": 37.120000000000005,
+   "at": 317.137346
+  },
+  {
+   "file": "vo/impact.mp3",
+   "from": 37.120000000000005,
+   "to": 46.31,
+   "at": 326.207346
+  },
+  {
+   "file": "vo/impact.mp3",
+   "from": 46.31,
+   "to": 54.464,
+   "at": 336.29734599999995
+  },
+  {
+   "file": "vo/impact.mp3",
+   "from": 54.464,
+   "to": 62.2,
+   "at": 345.3513459999999
+  },
+  {
+   "file": "vo/impact.mp3",
+   "from": 62.2,
+   "to": 71.000816,
+   "at": 353.98734599999995
+  },
+  {
+   "file": "vo/after.mp3",
+   "from": 0,
+   "to": 12.469999999999999,
+   "at": 365.88816199999997
+  },
+  {
+   "file": "vo/after.mp3",
+   "from": 12.469999999999999,
+   "to": 23.256,
+   "at": 379.25816199999997
+  },
+  {
+   "file": "vo/after.mp3",
+   "from": 23.256,
+   "to": 33.26649999999999,
+   "at": 390.94416199999995
+  },
+  {
+   "file": "vo/after.mp3",
+   "from": 33.26649999999999,
+   "to": 42.208,
+   "at": 401.85466199999996
+  },
+  {
+   "file": "vo/after.mp3",
+   "from": 42.208,
+   "to": 50.207347,
+   "at": 411.69616199999996
+  },
+  {
+   "file": "vo/end.mp3",
+   "from": 0,
+   "to": 16.587755,
+   "at": 422.795509
+  }
+ ]
+}
