@@ -4,7 +4,8 @@ TON 618: quasar, ~40 billion solar masses (Ge et al. 2019; older estimate 66 bil
   1 ly = 63,241 AU: shadow = 3.7 deg = ~7 Moons wide. Flux = 1.4e14 / 63,241^2 = ~35,000x sunlight ("~30,000x") -> ~3,700 K blackbody = ~3,400 C.
   Free fall from rest at 1 ly: (pi/2) sqrt(r^3/2GM) = 4.4e8 s = ~14 years.
   Tides at the horizon scale as 1/M^2: gentle. Horizon to centre (fall from rest far away): 2/3 rs/c = ~3 days.
-Black hole frames are traced along Schwarzschild null geodesics."""
+Black hole frames are traced along Schwarzschild null geodesics. The fall uses a free-falling camera: at the horizon the hole is 84 deg wide, and near the centre
+  the sky is squeezed into a ring around you. (v1 wrongly showed the hovering view, where the sky shrinks to a dot.)"""
 from kit3d import *
 def bh(s, r, el, az=0, look=(0, 0, 0), fov=60, roll=-12, **k): s.set(ground=2, starI=.5, **{**dict(bhOut=15, bhBright=.8, bhSpin=1.6), **k}); s.cam([r * math.sin(az) * math.cos(el), r * math.sin(el), -r * math.cos(az) * math.cos(el)], look, fov, roll)
 def v_hook(s, u, d): bh(s, 21 - 2.0 * u, .11 + .008 * u, .05 * u, (0, 2.6, 0), 50, -17 + u); s.exp = .85; hook(s, None, 'TON 618', 'moved in next door?', ORA, y=350, size=190)
@@ -22,12 +23,12 @@ def v_melt(s, u, d):
     g = np.random.default_rng(3); n = 1600; e = g.normal(0, 1, (n, 3)); e /= np.linalg.norm(e, axis=1)[:, None]; e = e + b * .25; t = (g.random(n) + u * .35) % 1; s.rocks.append((e * 1.0 + v3(0, -.25, 0) - np.outer(t * 2.6, b), .005 * np.minimum(6, .4 + .5 * g.pareto(2, n)), 1.1 * (1 - t), 1.)); s.cam([-.6 + .1 * u, .55, 4.1 - .16 * u], [.12, .12, 0], 46, roll=-4)
     def sky(z): bh(z, 34, .14, -.6, (0, -7.0, 0), 46, 12); r = z.C; z.C = (r[0], r[1], r[2], nrm(r[3] - r[1] * .16), r[4])
     s.over = behind(sky, .85); s.exp = .95; cap(s, '3,400 °C', 'hotter than any lava', ORA, y=330)
-def v_fall(s, u, d):
-    bh(s, 13.5 - 2.1 * u, .10 + .01 * u, .9 + .05 * u, (0, .7, 0), 78, -22 + 3 * u, bhOut=17); s.exp = .75; sh = shake(u, .02)
-    s.cam(s.C[0] + sh, s.C[0] + s.C[3] + sh * .3, 78, roll=-22 + 3 * u); cap(s, '14 YEARS', 'to fall all the way in', CYA, y=330)
-def v_edge(s, u, d): r = 5.4 - 2.5 * u / d; bh(s, r, .23, 1.4 + .16 * u, (0, .15, 0), 100, 10 + 5 * u, bhOut=17); s.exp = .8; cap(s, 'NO SPAGHETTI', "it's so big, you cross in one piece", WHT, y=330, size=116)
-def v_inside(s, u, d):
-    k = u / d; r = 1.0 + .16 * (1 - k) ** 1.6 + .006; o = nrm([.35, .30, -.9]) * r; s.set(ground=2, starI=2.2, bhOut=17, bhBright=.9, bhSpin=1.6); s.cam(o, o * 2, 104, roll=20 + 14 * u); s.exp = 1.0; cap(s, '3 DAYS LEFT', 'your whole sky shrinks to a dot', ORA, y=330, size=124); s.fade = ss(d - .3, d, u)
+def drop(s, r, look, side, fov, roll, el=.14, az=0, **k):
+    """free-falling camera (same view as long/ton-618): look = degrees from straight up, side = 0 above the disc"""
+    q = ss(1/4, 1/1.6, 1/r); s.set(ground=2, starI=1.4 + .8*q, **{**dict(bhOut=15, bhBright=.13 + .3*ss(4, 14, r), bhSpin=1.4, bhRain=1, bhGlow=.026*q), **k}); er = v3(math.sin(az)*math.cos(el), math.sin(el), -math.cos(az)*math.cos(el)); t1 = nrm(v3(0, 1, 0) - er * er[1]); t2 = np.cross(er, t1); a, b = math.radians(look), math.radians(side); d = er*math.cos(a) + (t1*math.cos(b) + t2*math.sin(b))*math.sin(a); s.cam(er*r, er*r + d, fov, roll, up=t1 if abs(math.cos(a)) > .75 else er); s.bloom = .6 - .25*q
+def v_fall(s, u, d): k = u / d; drop(s, 13 * (6.5/13)**k, 178, 0, 56, -22 + 3*u, .12, .9 + .05*u); s.exp = .85; cap(s, '14 YEARS', 'to fall all the way in', CYA, y=330)
+def v_edge(s, u, d): k = u / d; drop(s, 2.6 * (.97/2.6)**k, 176, 0, 84, 10 + 5*u, .16, 1.4 + .1*u); s.exp = .85; cap(s, 'NO SPAGHETTI', "it's so big, you cross in one piece", WHT, y=330, size=116)
+def v_inside(s, u, d): k = u / d; drop(s, .8 * (.02/.8)**k, 128 - 34*ss(0, .75, k), 250 - 70*k, 92, 8 - 8*k, .16, 1.4); s.exp = 1.05; cap(s, '3 DAYS LEFT', 'the universe becomes a ring of light', ORA, y=330, size=124); s.fade = ss(d - .3, d, u)
 SHOTS = [('hook', 3.0, v_hook, [(0, 'boom', 1.2), (0, 'rumble', .7, 3)]), ('scale', 3.6, v_scale, [(0, 'hit', .7), (.9, 'whoosh', .35)]), ('sky', 3.3, v_sky, [(0, 'whoosh', .6), (.1, 'wind', .6, 3.2)]), ('burn', 3.0, v_burn, [(0, 'boom', 1.2), (0, 'roar', 1., 3.2)]), ('melt', 3.4, v_melt, [(0, 'hit', .8), (0, 'rumble', .9, 3.4), (.2, 'debris', .4, 3)]),
   ('fall', 3.4, v_fall, [(0, 'whoosh', .7), (0, 'heart', .7, 3.4)]), ('edge', 3.4, v_edge, [(0, 'hit', .6), (3.4, 'riser', 1., 3.0)]), ('inside', 3.6, v_inside, [(0, 'boom', 1.3), (0, 'heart', .9, 3.4)])]
 MUSIC = dict(root=31, bpm=92, silence=[(25.95, 26.4)])

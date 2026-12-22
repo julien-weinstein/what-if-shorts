@@ -4,7 +4,7 @@
 import ctypes as C, numpy as np, cv2, os, sys, math, subprocess, importlib.util, json
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); W, H, FPS = 1080, 1920, 30
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); (W, H), FPS = map(int, os.environ.get('WH', '1080x1920').split('x')), 30   # WH=1920x1080 for long-form
 F, I = C.c_float, C.c_int
 def st(name, f): return type(name, (C.Structure,), {'_fields_': f})
 Cam = st('Cam', [('o', F*3), ('r', F*3), ('u', F*3), ('f', F*3), ('fov', F)])
@@ -13,7 +13,7 @@ Heat = st('Heat', [('p', F*3)] + [(k, F) for k in 'r w ring ringw temp'.split()]
 Vol = st('Vol', [('c', F*3), ('a', F*3), ('kind', I)] + [(k, F) for k in 'r0 len ang thick dens temp t seed'.split()])
 Light = st('Light', [('p', F*3), ('col', F*3)])
 Scene = st('Scene', [('W', I), ('H', I), ('spp', I), ('frame', I), ('c0', Cam), ('c1', Cam), ('sun', F*3), ('sunI', F), ('sunDisc', F), ('nb', I), ('nh', I), ('nv', I), ('nl', I), ('sdf', I), ('smk', F), ('disp', F), ('starI', F), ('time', F),
-  ('b', Body*4), ('h', Heat*8), ('v', Vol*6), ('l', Light*4), ('ground', I)] + [(k, F) for k in 'hazeKm seaAmp tsuZ tsuH tsuW cityH cityLit frontZ frontH frontT cloudCov terrAmp skyGain red bhOut bhBright bhTilt bhSpin'.split()])
+  ('b', Body*4), ('h', Heat*8), ('v', Vol*6), ('l', Light*4), ('ground', I)] + [(k, F) for k in 'hazeKm seaAmp tsuZ tsuH tsuW cityH cityLit frontZ frontH frontT cloudCov terrAmp skyGain red bhOut bhBright bhTilt bhSpin bhRain bhGlow'.split()])
 v3 = lambda *a: np.array(a, float)
 def nrm(a): a = np.asarray(a, float); return a / max(1e-12, np.linalg.norm(a))
 def ss(a, b, x): t = min(1, max(0, (x - a) / (b - a))); return t*t*(3-2*t)
@@ -39,7 +39,7 @@ class Shot:
     def vol(s, c, a, kind=0, r0=0, len=1, ang=.6, thick=.1, dens=5, temp=1.2, t=0, seed=0): s.vols.append((c, nrm(a), kind, r0, len, ang, thick, dens, temp, t, seed))
     def light(s, p, col): s.lights.append((p, col))
     def set(s, **k): s.k.update(k)
-    def text(s, lines, y=430, size=120, col='#ffffff', at=0.0, out=99, x=540, align='c'): s.txt.append((tuple(lines) if isinstance(lines, (list, tuple)) else (lines,), y, size, col, at, out, x, align))
+    def text(s, lines, y=430, size=120, col='#ffffff', at=0.0, out=99, x=None, align='c'): s.txt.append((tuple(lines) if isinstance(lines, (list, tuple)) else (lines,), y, size, col, at, out, W / 2 if x is None else x, align))
     def pack(s, s1, frame, spp, t, w, h):
         q = Scene(W=w, H=h, spp=spp, frame=frame, nb=len(s.bodies), nh=len(s.heats), nv=len(s.vols), nl=len(s.lights))
         for nm, z in (('c0', s), ('c1', s1)):
@@ -78,7 +78,7 @@ def trace(s, s1, frame, spp, t, w, h, pool=None):
 def aces(x): return np.clip((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0, 1)
 _vig = {}
 def finish(img, s, frame, u):
-    h, w = img.shape[:2]; img = img * s.exp * (1 + s.flash * 4); sc = w / 1080
+    h, w = img.shape[:2]; img = img * s.exp * (1 + s.flash * 4); sc = min(w, h) / 1080
     b = cv2.resize(img, (w // 4, h // 4), interpolation=cv2.INTER_AREA); br = np.maximum(b - .75, 0); acc = np.zeros_like(b)
     for k, (sg, g) in enumerate(((3, .34), (9, .22), (26, .15), (60, .09))): 
         f = 1 if sg < 10 else 4; z = cv2.resize(br, (b.shape[1] // f, b.shape[0] // f), interpolation=cv2.INTER_AREA) if f > 1 else br; z = cv2.GaussianBlur(z, (0, 0), sg * sc / f); acc += (cv2.resize(z, (b.shape[1], b.shape[0]), interpolation=cv2.INTER_LINEAR) if f > 1 else z) * g
@@ -112,7 +112,7 @@ def put(img, T, cx, cy, sc=1., op=1.):
 def captions(img, s, u, d):
     for lines, y, size, col, at, out, x, al in s.txt:
         if u < at or u > out: continue
-        k = u - at; pop = 1 + .22 * math.exp(-k * 11) * (1 if at > 0 else 0) + .012 * k; op = min(1, k * 14) if at > 0 else 1; op *= min(1, (out - u) * 10) if out < 90 else 1; T = textimg(lines, size, col); mx = min(1, 1040 / (T.shape[1] - 2 * (60 + size * .3))); put(img, T, x, y, pop * mx, op)
+        k = u - at; pop = 1 + .22 * math.exp(-k * 11) * (1 if at > 0 else 0) + .012 * k; op = min(1, k * 14) if at > 0 else 1; op *= min(1, (out - u) * 10) if out < 90 else 1; T = textimg(lines, size, col); mx = min(1, (W - 40) / (T.shape[1] - 2 * (60 + size * .3))); put(img, T, x, y, pop * mx, op)
 
 def load(p): sp = importlib.util.spec_from_file_location('short', p); m = importlib.util.module_from_spec(sp); sys.path.insert(0, HERE); sp.loader.exec_module(m); return m
 def at(m, t):
@@ -146,7 +146,7 @@ def main():
         ts = ts or [float(x) for x in a.split(',')]; im = []
         with ThreadPoolExecutor(4) as pool:
             for t in ts: t0 = time.time(); im.append(frame(m, t, int(t * FPS), int(os.environ.get('SPP', 2)), sc, pool)); print(f'{t:.2f}s {at(m, t)[2][0]} {time.time() - t0:.2f}s', flush=True)
-        n = min(len(im), int(os.environ.get('COLS', 5))); tw = int(os.environ.get('TW', 432)); th = tw * 16 // 9; S = Image.new('RGB', (tw * n, th * ((len(im) + n - 1) // n)))
+        n = min(len(im), int(os.environ.get('COLS', 5))); tw = int(os.environ.get('TW', 432)); th = tw * H // W; S = Image.new('RGB', (tw * n, th * ((len(im) + n - 1) // n)))
         for k, x in enumerate(im): S.paste(Image.fromarray(x).resize((tw, th), Image.LANCZOS), (k % n * tw, k // n * th))
         S.save(f'{ROOT}/out/preview/{name}-sheet.jpg', quality=92); return
     N = round(D * FPS); nw = int(os.environ.get('NW', 4)); lib(); parts = []; base = f'{ROOT}/out/{name}'
@@ -168,6 +168,6 @@ def main():
         pids.append(pid)
     if any([os.waitpid(p, 0)[1] for p in pids]): sys.exit('FAILED')
     open(base + '.txt', 'w').write('\n'.join(f"file '{base}.d/{j:04d}.mp4'" for j in range(len(jobs))))
-    sys.path.insert(0, HERE); import score; score.build(cues(m), D, base + '.wav', getattr(m, 'MUSIC', {}), [sum(x[1] for x in m.SHOTS[:i]) for i in range(len(m.SHOTS))])
+    sys.path.insert(0, HERE); import score; (m.AUDIO(cues(m), base + '.wav') if hasattr(m, 'AUDIO') else score.build(cues(m), D, base + '.wav', getattr(m, 'MUSIC', {}), [sum(x[1] for x in m.SHOTS[:i]) for i in range(len(m.SHOTS))]))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', base + '.txt', '-i', base + '.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-maxrate', '22M', '-bufsize', '30M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', f'{ROOT}/videos/{name}.mp4'], check=True); print('DONE', flush=True)
 if __name__ == '__main__': main()

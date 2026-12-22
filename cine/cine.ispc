@@ -14,7 +14,7 @@ struct Scene {
   // ground mode
   int ground; float hazeKm, seaAmp, tsuZ, tsuH, tsuW, cityH, cityLit, frontZ, frontH, frontT, cloudCov, terrAmp, skyGain, red;
   // black hole mode
-  float bhOut, bhBright, bhTilt, bhSpin;
+  float bhOut, bhBright, bhTilt, bhSpin, bhRain, bhGlow;
 };
 struct Tex { int w, h; uniform int32 * uniform d; };
 static uniform Tex TX[4];   // 0: day rgb + water, 1: night, cloud, topo, 0   2: moon rgb + bump   3: stars rgb
@@ -221,26 +221,37 @@ static vec3 traceSpace(uniform Scene * uniform S, vec3 ro, vec3 rd, float jit, f
 }
 
 // ================================================================ black hole: Schwarzschild geodesics, rs = 1
-static vec3 discCol(uniform Scene * uniform S, vec3 p, vec3 v, float &al) {
+static vec3 discCol(uniform Scene * uniform S, vec3 p, vec3 v, float &al, float gs) {
   float r = len(p); al = 0; uniform float ri = 3.0f, ro = S->bhOut; if (r < ri || r > ro) return S3(0);
   float w = 0.7071f / (r * sqrt(r)); float t = S->time * S->bhSpin; vec3 res = S3(0); float dens = 0;
   // two overlapping advected phases avoid winding the pattern up forever
   for (uniform int k = 0; k < 2; k++) { uniform float ph = S->time * 0.12f + 0.5f * k; uniform float fr = ph - floor(ph); uniform float wt = 1 - abs(2 * fr - 1); float a = atan2(p.z, p.x) + w * S->bhSpin * 18 * (fr - 0.5f) + 40 * w; 
     vec3 q = V3(cos(a) * r * 0.35f, r * 2.3f, sin(a) * r * 0.35f) + 13.7f * (k + 1) + floor(ph) * 5.0f; float n = fbm(q, 5) * 0.65f + 0.35f * fbm(V3(cos(a) * r, r * 7, sin(a) * r) * 0.9f, 3); dens += wt * ss(0.25f, 0.8f, n); }
   float x = ri / r; float T = pw(x, 0.75f) * pw(max(0.0f, 1 - sqrt(x * 0.985f)), 0.25f) * 2.05f;
-  vec3 orb = norm(V3(-p.z, 0, p.x)); float beta = sqrt(0.5f / max(0.6f, r - 1)); float g = sqrt(max(0.02f, 1 - 1.5f / r)) / (1 + beta * dot(orb, v) * 0.85f);
+  vec3 orb = norm(V3(-p.z, 0, p.x)); float beta = sqrt(0.5f / max(0.6f, r - 1)); float g = sqrt(max(0.02f, 1 - 1.5f / r)) / (1 + beta * dot(orb, v) * 0.85f) * min(gs, 2.6f);
   float Tg = T * pw(g, 0.9f); vec3 c = fireCol(Tg * 1.28f + 0.12f) * pw(g, 1.4f); float ed = ss(ri, ri * 1.08f, r) * (1 - ss(ro * 0.45f, ro, r)); al = sat(ed * (0.25f + dens * 1.0f)) ; return c * ((0.28f + 1.5f * dens) * S->bhBright * ed);
 }
+// bhRain = 1: the camera is falling freely from far away. In Painleve-Gullstrand coordinates the backward ray that arrives from view direction d
+// starts with coordinate velocity d + beta*er (beta = 1/sqrt(r)) and energy at infinity E = 1 + beta*(d.er) in units of the seen energy. Valid outside AND inside the horizon.
 static vec3 traceBH(uniform Scene * uniform S, vec3 ro, vec3 rd, float jit) {
-  vec3 p = ro, v = rd; { float r1 = len(ro); if (r1 < 60) { vec3 er = ro / r1; float vr = dot(rd, er); v = rd - er * (vr * (1 - sqrt(max(0.0f, 1 - 1 / r1)))); } } vec3 hv = cross(p, v); float h2 = dot(hv, hv); vec3 col = S3(0); float Tr = 1; bool dead = false, out = false;
-  float r0 = len(ro); if (r0 > 60) { float b = dot(ro, rd); if (b < 0) { p = p + v * (r0 - 55 > -b ? -b - 20 : r0 - 55) ; } hv = cross(p, v); h2 = dot(hv, hv); }
-  for (uniform int i = 0; i < 260; i++) { if (!dead && !out) { float r2 = dot(p, p), r = sqrt(r2);
-      if (r < 1.004f) dead = true; else if (r > 70 && dot(p, v) > 0) out = true; else {
-        float dt = clamp(0.10f * r * (r < 4 ? 0.6f : 1.0f), 0.03f, 4.0f); if (r < 1.5f) dt = max(0.004f, 0.35f * (r - 1)) / max(0.05f, len(v)); if (abs(p.y) < 1.5f && r < S->bhOut + 2) dt = min(dt, 0.35f + abs(p.y)*0.6f); if (i == 0) dt *= jit;
+  uniform bool rain = S->bhRain > 0.5f; vec3 p = ro, v = rd; float r0 = len(ro); float E = 1; bool dead = false, out = false; vec3 er0 = ro / r0;
+  if (rain) { float be = rcp(sqrt(r0)); E = 1 + be * dot(rd, er0); v = rd + er0 * be; if (E <= 0.002f) dead = true; }
+  else if (r0 < 60) { float vr = dot(rd, er0); v = rd - er0 * (vr * (1 - sqrt(max(0.0f, 1 - 1 / r0)))); }
+  vec3 hv = cross(p, v); float h2 = dot(hv, hv); vec3 col = S3(0); float Tr = 1;
+  float gs = rain ? rcp(max(0.02f, E)) : 1.0f;   // seen frequency / frequency at infinity
+  if (!rain && r0 > 60) { float b = dot(ro, rd); if (b < 0) { p = p + v * (r0 - 55 > -b ? -b - 20 : r0 - 55) ; } hv = cross(p, v); h2 = dot(hv, hv); }
+  uniform int NS = rain ? 420 : 260;
+  for (uniform int i = 0; i < NS; i++) { if (!dead && !out) { float r2 = dot(p, p), r = sqrt(r2); float pv = dot(p, v);
+      if (rain ? (r < 1.0f && pv < 0) : (r < 1.004f)) dead = true; else if (r > 70 && pv > 0) out = true; else {
+        float lv = max(0.05f, len(v)); float dt = clamp(0.10f * r * (r < 4 ? 0.6f : 1.0f), 0.03f, 4.0f); if (!rain) { if (r < 1.5f) dt = max(0.004f, 0.35f * (r - 1)) / lv; } else dt = min(dt, 0.07f * r / lv);
+        if (abs(p.y) < 1.5f && r > 2.5f && r < S->bhOut + 2) dt = min(dt, 0.35f + abs(p.y)*0.6f); if (i == 0) dt *= jit;
         vec3 a = p * (-1.5f * h2 / (r2 * r2 * r)); vec3 vm = v + a * (0.5f * dt), pn = p + vm * dt; float rn2 = dot(pn, pn); vec3 an = pn * (-1.5f * h2 / (rn2 * rn2 * sqrt(rn2))); vec3 vn_ = vm + an * (0.5f * dt);
-        if (p.y * pn.y < 0) { float f = p.y / (p.y - pn.y); vec3 c = p + (pn - p) * f; float al; vec3 e = discCol(S, c, norm(vm), al); col = col + e * Tr; Tr *= 1 - al * 0.85f; }
-        p = pn; v = vn_; } } }
-  if (!dead) col = col + stars(norm(v), S->starI) * Tr; return col;
+        if (p.y * pn.y < 0) { float f = p.y / (p.y - pn.y); vec3 c = p + (pn - p) * f; float al; vec3 e = discCol(S, c, norm(vm), al, gs); col = col + e * Tr; Tr *= 1 - al * 0.85f; }
+        p = pn; v = vn_;
+        if (rain && rn2 < 1.0f && dot(pn, vn_) > 0) { float rn = sqrt(rn2); vec3 er = p / rn; vec3 vt = v - er * dot(v, er); float lt = max(1e-9f, len(vt)); v = er * sqrt(max(0.0f, E * E + (1 / rn - 1) * h2 / rn2)) + vt * (sqrt(h2) / rn / lt); }   // exact energy and angular momentum inside
+      } } }
+  if (!dead) { vec3 st = stars(norm(v), S->starI) * Tr; if (rain) { float q = clamp(gs, 0.05f, 6.0f); float lum = (st.x + st.y + st.z) * 0.333f; float k = sat(1 - q); st = mix3(st, V3(lum * 1.5f, lum * 0.75f, lum * 0.35f), k * 0.9f); st = mix3(st, V3(lum * 0.8f, lum * 0.95f, lum * 1.3f), sat((q - 1) * 0.6f)); st = st * pw(q, 2.2f); if (S->bhGlow > 0) { vec3 nv = norm(v); float mw = 0.35f + 1.5f * fbm(nv * 5.0f + 3.0f, 4) * ex(-sq(nv.y * 1.6f + 0.5f * nv.x) * 5.0f); st = st + mix3(V3(1.0f, 0.42f, 0.16f), V3(0.55f, 0.75f, 1.15f), ss(0.45f, 1.5f, q)) * (S->bhGlow * mw * pw(q, 2.6f) * Tr); } } col = col + st; }
+  return col;
 }
 
 // ================================================================ ground mode (metres; +z forward, y up)

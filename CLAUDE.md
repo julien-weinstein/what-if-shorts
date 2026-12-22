@@ -8,6 +8,8 @@ Read this first. It records what the channel owner has asked for across many rou
 - Stills: `python3 cine/cine.py shorts3d/NAME.py stills f.12/.8` -> `out/preview/NAME-sheet.jpg` (`SC=1 SPP=3` for full quality). Full: `python3 cine/cine.py shorts3d/NAME.py render` -> `videos/NAME.mp4` (run in the background).
 - Sound is `cine/score.py` (stereo, synthesised). `riser` and `suck` END on their cue time.
 - ISPC notes: `ex()`/`pw()` are the overflow-safe exp/pow (raw `exp` breaks under fast-math); `build.sh` splits `float a = .., b = ..;` declarations.
+- **Narrated long-form (16:9):** `long/NAME/script.md` -> `python3 long/tts_long.py long/NAME` (Brad's voice, costs ElevenLabs credits) -> a scene file such as `long/ton-618/fell-into-ton-618.py` using `cine/narrated.py` (timeline, subtitles, ducked stereo mix). Prefix commands with `WH=1920x1080`.
+- **Black holes:** when "you" are falling, use the free-falling camera (`bhRain=1`). A falling observer sees the hole ~84 deg wide at the horizon and the sky squeezed into a ring near the centre; the "sky shrinks to a dot" view is only for someone hovering. Nothing may visibly change at the horizon.
 - The older canvas engine below still works for cartoon-style or map-heavy shorts.
 
 ## Workflow (older canvas engine)
