@@ -3,7 +3,7 @@ from cine import *
 YEL, ORA, CYA, RED, WHT = '#ffd84a', '#ff8a3c', '#7fe0ff', '#ff5b46', '#ffffff'
 def hook(s, a, key, b, col=YEL, y=330, size=150):
     """What-if title: visible in full on frame 1, clears before the shot ends"""
-    k = 86 / size; s.text([('What if', k, WHT)] + ([(a, k, WHT)] if a else []) + [(key, 1, col), (b, k, WHT)], y + 70, size, col)
+    k = 86 / size; s.text([('What if' + (' ' + a if a in ('a', 'an') else ''), k, WHT)] + ([(a, k, WHT)] if a and a not in ('a', 'an') else []) + [(key, 1, col)] + ([(b, k, WHT)] if b else []), y + 70, size, col)
 def cap(s, big, small=None, col=YEL, at=.12, y=400, size=128, out=99): s.text([(big, 1, col)] + ([(small, .42, WHT)] if small else []), y, size, col, at, out)
 def cap2(s, small, big, col=YEL, at=.12, y=400, size=128, out=99): s.text([(small, .42, WHT), (big, 1, col)], y, size, col, at, out)
 def ejecta(s, t, n, seed, c, ax, r0=.1, v=(.3, 1.2), ang=(.2, 1.1), size=.012, heat=1.2, cool=.5, grav=.0, sym=False, gain=1.):
@@ -55,3 +55,34 @@ def dot_label(items, at=.4):
         for x, y, r, t, tx, ty, sz in items: put(out, textimg((t,), sz, WHT), tx, ty + (sz * .8 if ty > y else -sz * .8), 1, k)
         return out
     return f
+
+def chain(*fs):
+    """run several over hooks in order"""
+    def f(img, dep, fr, u, pool):
+        for g in fs: img = g(img, dep, fr, u, pool)
+        return img
+    return f
+def tint(c):
+    """over hook: multiply the HDR picture by a colour"""
+    return lambda img, dep, fr, u, pool: img * np.float32(c)
+def needle(a, b, wd, bright=1., streak=0., glow=0.):
+    """over hook: a polished steel sewing needle; a = eye end, b = point (1080x1920 px), wd = width px"""
+    def f(img, dep, fr, u, pool):
+        h, w = img.shape[:2]; k = w / W; A, B = np.float32(a) * k, np.float32(b) * k; L = float(np.linalg.norm(B - A)); d = (B - A) / L; y, x = np.mgrid[0:h, 0:w].astype(np.float32); px, py = x - A[0], y - A[1]; s = (px * d[0] + py * d[1]) / L; q = (-px * d[1] + py * d[0]) / (wd * k / 2)
+        r = np.where(s < .16, .80 + .55 * np.maximum(0, np.sin(np.clip((s + .02) / .18, 0, 1) * np.pi)) ** .8, np.where(s < .45, 1., 1 - np.clip((s - .45) / .55, 0, 1) ** 1.7)); r = np.where((s < 0) | (s > 1), 0, r) * np.sqrt(np.clip(s / .012, 0, 1)); aa = 2.2 / (wd * k); m = np.clip((r - np.abs(q)) / aa + .5, 0, 1) * (r > 0)
+        e = np.clip(1 - ((s - .085) / .058) ** 2, 0, 1) ** .5 * .55; hole = np.clip((e - np.abs(q)) / aa + .5, 0, 1) * (e > 0); m = m * (1 - hole); n = np.clip(q / np.maximum(r, .02), -1, 1)
+        c = .10 + .9 * np.exp(-((n + .45) / .16) ** 2) * 3.4 + .35 * np.exp(-((n - .55) / .22) ** 2) + .22 * np.clip(-n, 0, 1); c = c * (.8 + .2 * np.sin(s * 40 + n * 2)); C = np.dstack([c * .95, c * 1.0, c * 1.12]).astype(np.float32) * bright; rim = np.exp(-((np.abs(q) - e - .10) / .10) ** 2) * (e > .02); C += (rim * 1.1 * bright)[..., None].astype(np.float32)
+        out = img * (1 - m[..., None]) + C * m[..., None]
+        if glow: g = np.exp(-np.maximum(np.abs(q) - r, 0) * .5) * np.exp(-np.abs(s - .95) * 5) * glow; out = out + np.dstack([g * .7, g * .85, g * 1.2]).astype(np.float32)
+        return out.astype(np.float32)
+    return f
+def beam(p0, p1, wd, col=(1.6, 2.0, 3.0), head=0.):
+    """over hook: a line of light between two pixel positions (1080x1920)"""
+    def f(img, dep, fr, u, pool):
+        h, w = img.shape[:2]; k = w / W; A, B = np.float32(p0) * k, np.float32(p1) * k; d = B - A; L2 = float(d @ d); y, x = np.mgrid[0:h, 0:w].astype(np.float32); t = np.clip(((x - A[0]) * d[0] + (y - A[1]) * d[1]) / L2, 0, 1); r = np.hypot(x - A[0] - t * d[0], y - A[1] - t * d[1]) / (wd * k); g = (np.exp(-r * r) * 3 + .22 / (1 + (r * .35) ** 2.4)) * (.15 + .85 * t); 
+        if head: rr = np.hypot(x - B[0], y - B[1]) / (head * k); g = g + 4 * np.exp(-rr * rr) + .7 / (1 + rr ** 2.6)
+        return img + g[..., None].astype(np.float32) * np.float32(col)
+    return f
+def boomline(s, c, a, t, R=1., dens=8, temp=1.6, grow=1.):
+    """a standard big impact at point c (outward axis a): fireball, two ejecta curtains, heat ring; t = 0..2, R = size"""
+    r = R * (.12 + .5 * t * grow); s.heat(c, r + .1 * R, .22 * R, ring=r + R * (.25 + .8 * t * grow), ringw=.07 * R, temp=1.6); s.vol(c, a, 0, r0=r * .8, len=R * (.35 + 1.5 * t * grow), ang=.62, thick=R * (.05 + .05 * t), dens=dens / R * math.exp(-t * .5), temp=temp, t=t * 2); s.vol(c, a, 1, len=R * (.3 + .8 * t * grow), dens=dens * .5 / R, temp=temp * 1.08, t=t)

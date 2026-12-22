@@ -3529,6 +3529,50 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** Neptune has the fastest winds in the solar system, up to ~2,100 km/h 🌬️ Which planet should be next?
 
+### #171 — What if a needle hit Earth at light speed?
+**Title:** What if a NEEDLE hit Earth at LIGHT SPEED? 🪡💥 #shorts
+
+**Description:**
+One sewing needle. 1 gram. Just keep adding 9s. 🪡
+At 99% of light speed it hits like ~9 Hiroshima bombs. At 99.9999% it's ~15 megatons. With 20 nines it beats the impact that ended the dinosaurs, with 30 it could boil every ocean, and with 38 nines, one needle carries ~2.8× the energy that holds Earth together.
+Hypothetical scenario; numbers are rough estimates. Reaching 100% would take infinite energy.
+#space #physics #lightspeed #einstein #whatif #science #shorts
+
+**Pinned comment:** In 1991 a single proton hit our atmosphere at about 23 nines of light speed. Scientists named it the "Oh-My-God particle" 😳 What should we throw at light speed next?
+
+### #172 — What if every planet hit Earth?
+**Title:** What if EVERY PLANET hit Earth at once? 🪐💥 #shorts
+
+**Description:**
+Seven planets. One Earth. 🪐
+All of them would fit between us and the Moon at its farthest. Then they hit: Mercury alone brings ~35 million× the dinosaur-killing impact, and Jupiter arrives with ~50× the energy needed to destroy Earth. What's left is one giant world of ~1.4 Jupiters. Still not a star: that takes about 57 times more.
+Hypothetical scenario; numbers are rough estimates. Planet maps are based on NASA imagery and maps by Björn Jónsson and James Hastings-Trew.
+#planets #jupiter #saturn #space #solarsystem #whatif #science #shorts
+
+**Pinned comment:** Which planet does the most damage? Wrong answers only 👇🪐
+
+### #173 — What if Betelgeuse replaced the Sun?
+**Title:** What if BETELGEUSE replaced the Sun? 🔴 #shorts
+
+**Description:**
+Betelgeuse is ~764× wider than the Sun. Put it in the Sun's place and Mercury, Venus, Earth and Mars end up INSIDE it. 🔴
+Earth sinks through 100,000+ °C gas toward the core. From Jupiter's moons the star fills half the sky. Saturn's icy rings boil away and even Pluto reaches ~500 °C. Then, some time in the next ~100,000 years, it explodes.
+Hypothetical scenario; numbers are rough estimates. Planet maps are based on NASA imagery and maps by Björn Jónsson and James Hastings-Trew.
+#betelgeuse #stars #space #sun #whatif #science #shorts
+
+**Pinned comment:** You can see the real Betelgeuse without a telescope: it's the orange-red star on Orion's shoulder ✨ Did you know it was that big?
+
+### #174 — What if the Moon was antimatter?
+**Title:** What if the Moon was ANTIMATTER? 🌕💥 #shorts
+
+**Description:**
+It would look exactly the same. Until it fell. 🌕
+A single gram of antimatter releases as much energy as ~3 Hiroshima bombs. A piece of the Moon just 9 km wide would be enough to destroy Earth, and the Moon is 3,474 km wide. If all of it went off: about a million years of sunlight, in one flash.
+Hypothetical scenario; numbers are rough estimates. In reality the first contact would blow both worlds apart before all of it could react.
+#moon #antimatter #physics #space #whatif #science #shorts
+
+**Pinned comment:** All the antimatter humans have ever made adds up to roughly 20 billionths of a gram 🔬 Would you want to stand on an antimatter Moon?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.

@@ -10,14 +10,14 @@ struct Light { float p[3]; float col[3]; };
 struct Scene {
   int W, H, spp, frame; Cam c0, c1; float sun[3]; float sunI; float sunDisc;
   int nb, nh, nv, nl; int sdf; float smk, disp; float starI, time;
-  Body b[4]; Heat h[8]; Vol v[6]; Light l[4];
+  Body b[10]; Heat h[8]; Vol v[6]; Light l[4];
   // ground mode
   int ground; float hazeKm, seaAmp, tsuZ, tsuH, tsuW, cityH, cityLit, frontZ, frontH, frontT, cloudCov, terrAmp, skyGain, red;
   // black hole mode
-  float bhOut, bhBright, bhTilt, bhSpin, bhRain, bhGlow;
+  float bhOut, bhBright, bhTilt, bhSpin, bhRain, bhGlow; float ice;
 };
 struct Tex { int w, h; uniform int32 * uniform d; };
-static uniform Tex TX[4];   // 0: day rgb + water, 1: night, cloud, topo, 0   2: moon rgb + bump   3: stars rgb
+static uniform Tex TX[5];   // 0: day rgb + water, 1: night, cloud, topo, 0   2: moon rgb + bump   3: stars rgb
 export void setTex(uniform int i, uniform int w, uniform int h, uniform int32 d[]) { TX[i].w = w; TX[i].h = h; TX[i].d = d; }
 
 static inline float ex(float x) { return exp(clamp(x, -80.0f, 80.0f)); }
@@ -72,6 +72,7 @@ static float<4> tex(uniform int i, float u, float v) {
 static inline float gx(float<4> a) { return a.x; }
 static inline float gy(float<4> a) { return a.y; }
 static inline float gz(float<4> a) { return a.z; }
+static inline float gw(float<4> a) { return a.w; }
 static inline void uvOf(vec3 n, float &u, float &v) { u = atan2(n.x, n.z) * (0.5f / PI) + 0.5f; v = acos(clamp(n.y, -1.0f, 1.0f)) / PI; }
 
 // incandescence: T ~ 0.3 dull red .. 1 orange .. 2+ white-hot
@@ -121,6 +122,16 @@ static vec3 lava(vec3 n, float h, float f, float t, uniform float seed) {   // h
   float T = h * (0.45f + 0.75f * b) + (r - 0.42f) * 1.5f * sat(h * 1.6f); T = T * ss(0.02f, 0.45f, h); return fireCol(max(0.0f, T) * 1.05f);
 }
 
+// ---- the other planets: spacecraft maps (tex 4, 1024 rows each) with procedural fine detail
+static inline float<4> ptex(uniform int k, float u, float v) { return tex(4, u, (k * 1024.0f + 2 + sat(v) * 1020.0f) / TX[4].h); }
+static inline vec3 toL(uniform Body * uniform B, vec3 w) { uniform float * uniform R = B->rot; return V3(R[0]*w.x + R[1]*w.y + R[2]*w.z, R[3]*w.x + R[4]*w.y + R[5]*w.z, R[6]*w.x + R[7]*w.y + R[8]*w.z); }
+static inline vec3 toW(uniform Body * uniform B, vec3 l) { uniform float * uniform R = B->rot; return V3(R[0]*l.x + R[3]*l.y + R[6]*l.z, R[1]*l.x + R[4]*l.y + R[7]*l.z, R[2]*l.x + R[5]*l.y + R[8]*l.z); }
+// Saturn's rings: 1.24 to 2.27 planet radii in the equator plane
+static inline vec3 ringTex(float r, float &al) { float x = (r - 1.24f) / 1.03f; if (x < 0 || x > 1) { al = 0; return S3(0); } float<4> t = tex(4, 0.002f + 0.996f * x, (5128.0f) / TX[4].h); float f = 0.82f + 0.36f * vn2(r * 260, 1) * vn2(r * 90, 5) * 1.6f; al = sat(t.w * 1.15f) * ss(0.0f, 0.02f, x) * ss(1.0f, 0.99f, x); return V3(t.x*t.x, t.y*t.y, t.z*t.z) * V3(2.1f, 1.95f, 1.75f) * f; }
+static vec3 rings(uniform Scene * uniform S, uniform Body * uniform B, vec3 ro, vec3 rd, vec3 sun, float tb, float &al, float &t) {
+  al = 0; vec3 o = toL(B, ro - L3(B->c)) / B->r, d = toL(B, rd), s = toL(B, sun); t = abs(d.y) < 1e-6f ? -1 : -o.y / d.y * B->r; if (t <= 0 || t > tb) return S3(0);
+  vec3 q = o + d * (t / B->r); vec3 c = ringTex(sqrt(q.x*q.x + q.z*q.z), al); float b = dot(q, s); float sh = b < 0 ? ss(0.96f, 1.03f, len(q - s * b)) : 1.0f; float lit = s.y * o.y > 0 ? 1.0f : 0.35f; al *= 1 - B->burn; return c * (S->sunI * (0.03f + sh * lit * (0.35f + 0.65f * sqrt(abs(s.y))))); }
+
 static vec3 bodyShade(uniform Scene * uniform S, uniform Body * uniform B, vec3 p, vec3 nG, vec3 rd, vec3 sun) {
   vec3 nw = norm(p - L3(B->c)); uniform float * uniform R = B->rot;
   vec3 n = V3(R[0]*nw.x + R[1]*nw.y + R[2]*nw.z, R[3]*nw.x + R[4]*nw.y + R[5]*nw.z, R[6]*nw.x + R[7]*nw.y + R[8]*nw.z);
@@ -162,6 +173,22 @@ static vec3 bodyShade(uniform Scene * uniform S, uniform Body * uniform B, vec3 
     if (B->burn > 0) emi = fireCol(B->burn * ss(0.35f, 0.8f, str)) ;
   } else if (B->type == 3) {  // Titan-like haze world
     float b = fbm(V3(n.x*2, n.y*7, n.z*2), 4); alb = V3(0.62f,0.36f,0.10f) * (0.8f + 0.4f*b); col = alb * sunC * ss(-0.12f, 1.0f, ndl);
+  } else if (B->type >= 5 && B->type <= 9) {   // 5 Jupiter 6 Saturn 7 Mars 8 Mercury 9 Uranus
+    uniform bool gas = B->type != 7 && B->type != 8; uniform int k = B->type - 5;
+    if (gas) { vec3 q = V3(n.x * 5, n.y * 30, n.z * 5); vec3 w = V3(fbm(q + 5 + S->time * 0.02f, 4), fbm(q * 1.7f + 11, 4), fbm(V3(n.x * 16, n.y * 60, n.z * 16) + 2, 4)) - 0.5f; uniform float am = B->type == 5 ? 1.0f : 0.45f;
+      float<4> d = ptex(k, u + (w.x * 0.012f + w.z * 0.005f) * am, v + (w.y * 0.009f + w.z * 0.003f) * am); float fn = fbm(V3(n.x * 22 + w.x * 14, n.y * 170 + w.y * 16, n.z * 22 + w.z * 14), 5) - 0.5f; float sw = ridge(V3(n.x * 14 + w.y * 9, n.y * 55 + w.x * 9, n.z * 14), 4) - 0.45f; alb = V3(d.x*d.x, d.y*d.y, d.z*d.z) * (1 + (fn * 0.75f + sw * 0.35f) * am); if (B->type == 5) alb = V3(pw(alb.x, 1.35f), pw(alb.y, 1.35f), pw(alb.z, 1.35f)) * V3(0.72f, 0.58f, 0.46f); if (B->type == 6) alb = V3(pw(alb.x, 1.5f), pw(alb.y, 1.5f), pw(alb.z, 1.5f)) * V3(0.58f, 0.50f, 0.42f);  if (B->type == 9) alb = alb * V3(0.42f, 0.52f, 0.60f);
+      float sh = 1; if (B->type == 6 && ndl > 0) { vec3 s = toL(B, sun); float t = -n.y / (abs(s.y) < 0.02f ? 0.02f : s.y); if (t > 0) { vec3 z = n + s * t; float a; ringTex(sqrt(z.x*z.x + z.z*z.z), a); sh = 1 - a * 0.8f * (1 - B->burn); } }
+      col = alb * sunC * (ss(-0.04f, 1.0f, ndl) * pw(sat(dot(nG, V)), 0.35f) * 1.15f * sh); if (ring > 0) col = col + V3(0.35f, 0.26f, 0.20f) * (ring * (0.15f + dl) * ss(0.3f, 0.72f, fbm(n * 14 + w * 2, 5)) * S->sunI);
+      if (B->burn > 0) emi = fireCol(B->burn * ss(0.30f, 0.8f, fbm(V3(n.x * 6, n.y * 16, n.z * 6) + w * 3, 5))); }
+    else { float<4> d = ptex(k, u, v); uniform float eps = 1.0f / 1024; vec3 east = norm(V3(n.z, 0, -n.x)), north = cross(n, east); uniform float bs = B->type == 7 ? 1.2f : 2.2f; float hx = (gw(ptex(k, u + eps, v)) - gw(ptex(k, u - eps, v))) * bs, hy = (gw(ptex(k, u, v - eps*2)) - gw(ptex(k, u, v + eps*2))) * bs;
+      vec3 p1 = n * (B->type == 7 ? 34.0f : 22.0f); float e2 = 0.04f; float f0 = ridge(p1, 5), fx = ridge(p1 + east * e2, 5) - f0, fy = ridge(p1 + north * e2, 5) - f0; if (B->type == 8) { float<4> a = tex(2, u * 1.0f + 0.37f, v), b = tex(2, u + 0.37f + 1.0f / 4096, v), c = tex(2, u + 0.37f, v - 1.0f / 2048); hx += (gx(b) - gx(a)) * 1.6f; hy += (gx(c) - gx(a)) * 1.6f; }
+      vec3 nl = norm(n - (east * hx + north * hy) - (east * fx + north * fy) * (B->type == 7 ? 1.7f : 1.1f)); vec3 bn = norm(toW(B, nl) + (nG - nw)); alb = V3(d.x*d.x, d.y*d.y, d.z*d.z) * (0.75f + 0.5f * fbm(n * 60, 5)) * (B->type == 7 ? 1.05f : 0.8f); if (B->type == 7) alb = alb * V3(1.05f, 1.0f, 0.95f);
+      col = alb * sunC * (sat(dot(bn, sun)) * ss(-0.03f, 0.08f, ndl)); if (B->burn > 0) { col = col * (1 - 0.6f * B->burn); emi = fireCol(ss(0.5f, 0.95f, ridge(n * 14 + 4, 5) * (0.6f + 0.8f * fbm(n * 5, 4))) * B->burn * 1.3f); } if (ring > 0) emi = emi + fireCol(0.7f) * ring * edge; }
+  } else if (B->type == 10) {   // Venus: thick sulphuric cloud with the Y-shaped flow
+    float la = abs(n.y); vec3 q = V3(n.x * 2.0f, n.y * 5 + la * 2.2f, n.z * 2.0f); vec3 w = V3(fbm(q + 3, 4), fbm(q + 8, 4), fbm(q + 1, 4)) - 0.5f; float f = fbm(V3((n.x + n.z * la) * 3, n.y * 11, (n.z - n.x * la) * 3) + w * 2.6f, 6); alb = mix3(V3(0.20f, 0.105f, 0.034f), V3(0.52f, 0.38f, 0.19f), ss(0.22f, 0.72f, f)); col = alb * sunC * (ss(-0.10f, 1.0f, ndl) * 0.8f); if (ring > 0) col = col + alb * (ring * (0.1f + dl) * 2.0f); if (B->burn > 0) emi = fireCol(B->burn * ss(0.3f, 0.8f, f));
+  } else if (B->type == 11) {   // red supergiant: a few continent-sized boiling cells, fine granulation, dark limb
+    float tm = S->time * 0.05f; vec3 q = n * 2.1f + B->seed; vec3 w = V3(fbm(q + V3(3.1f, tm, 0), 4), fbm(q + V3(7.7f, 0, tm), 4), fbm(q + V3(1.3f, tm, tm), 4)) - 0.5f; float big = fbm(q + w * 1.9f, 5), ce = 1 - ridge(n * 5.0f + w * 3.0f + B->seed + tm, 5), gr = 1 - ridge(n * 26 + w * 8 + tm * 2, 4), fi = fbm(n * 90 + w * 20, 4); float mu = sat(dot(nG, V));
+    float T = 0.30f + 1.05f * ss(0.30f, 0.72f, big) + 0.55f * (ce - 0.5f) + 0.30f * (gr - 0.5f) + 0.22f * (fi - 0.5f); T = T * (0.42f + 0.62f * pw(mu, 0.55f)); col = S3(0); emi = fireCol(max(0.10f, T) * 0.80f) * V3(1.05f, 0.80f, 0.55f);
   } else { col = S3(0); float g = fbm(n * 12 + S->time * 0.3f, 5); emi = fireCol(1.2f + g); }
   for (uniform int i = 0; i < S->nl; i++) { vec3 d = L3(S->l[i].p) - p; float d2 = dot(d, d); col = col + (B->type == 2 ? alb : alb + 0.02f) * L3(S->l[i].col) * (sat(dot(nG, d * rsqrt(d2)) * 0.8f + 0.2f) / (d2 + 0.02f)); }
   if (h > 0.01f) { vec3 la = lava(n, h, 11.0f, S->time * 0.02f, B->seed); float k = ss(0.05f, 0.4f, h); col = mix3(col, col * 0.15f + V3(0.02f,0.012f,0.01f) * dl, k); emi = emi * (1 - k) + la; }
@@ -198,7 +225,7 @@ static void volumes(uniform Scene * uniform S, vec3 ro, vec3 rd, float tmax, flo
 // ---- merged-planet SDF
 static float mapS(uniform Scene * uniform S, vec3 p) {
   float d = len(p - L3(S->b[0].c)) - S->b[0].r;
-  for (uniform int i = 1; i < S->nb; i++) { if (S->b[i].type >= 9) continue; float e = len(p - L3(S->b[i].c)) - S->b[i].r; uniform float k = S->smk; float h = sat(0.5f + 0.5f * (e - d) / k); d = mixf(e, d, h) - k * h * (1 - h); }
+  for (uniform int i = 1; i < S->nb; i++) { if (S->b[i].type >= 90) continue; float e = len(p - L3(S->b[i].c)) - S->b[i].r; uniform float k = S->smk; float h = sat(0.5f + 0.5f * (e - d) / k); d = mixf(e, d, h) - k * h * (1 - h); }
   float r; float h = heatAt(S, p, r); if (S->disp > 0) d -= S->disp * (h * (fbm(p * 5 + 3, 5) - 0.42f) * 1.6f + r * 0.35f); return d;
 }
 
@@ -213,10 +240,11 @@ static vec3 traceSpace(uniform Scene * uniform S, vec3 ro, vec3 rd, float jit, f
       vec3 on = bodyShade(S, &S->b[i], p, nG, rd, sun); if (sh < 0.999f) { vec3 dark = bodyShade(S, &S->b[i], p, nG, rd, S3(0) - nG); on = mix3(dark * 0.9f, on, sh); } col = on; } }
   else { col = stars(rd, S->starI); float m = dot(rd, sun); if (S->sunDisc > 0 && m > 0) { float an = acos(min(1.0f, m)); col = col + V3(1.0f,0.95f,0.86f) * (S->sunDisc * (60 * ss(0.012f, 0.009f, an) + 0.5f * ex(-an * 26) + 0.05f * ex(-an * 6))); } }
   // atmospheres
-  for (uniform int i = 0; i < S->nb; i++) { uniform Body * uniform B = &S->b[i]; if (B->atmo <= 0) continue; float a, b; vec3 o = (ro - L3(B->c)) / B->r; uniform float H = B->type == 2 ? 0.007f : (B->type == 3 ? 0.012f : 0.0042f); uniform float top = 1 + H * 7;
-    if (isect(o, rd, top, a, b)) { a = max(a, 0.0f); b = min(b, tb / B->r); if (b > a) { uniform float tau[3]; if (B->type == 2) { tau[0]=0.03f; tau[1]=0.09f; tau[2]=0.24f; } else if (B->type == 3) { tau[0]=0.5f; tau[1]=0.3f; tau[2]=0.12f; } else { tau[0]=0.055f*B->atmo; tau[1]=0.13f*B->atmo; tau[2]=0.30f*B->atmo; }
+  for (uniform int i = 0; i < S->nb; i++) { uniform Body * uniform B = &S->b[i]; if (B->atmo <= 0) continue; float a, b; vec3 o = (ro - L3(B->c)) / B->r; uniform float H = B->type == 2 || B->type == 9 ? 0.007f : (B->type == 3 || B->type == 10 ? 0.012f : (B->type == 5 || B->type == 6 ? 0.004f : 0.0042f)); uniform float top = 1 + H * 7;
+    if (isect(o, rd, top, a, b)) { a = max(a, 0.0f); b = min(b, tb / B->r); if (b > a) { uniform float tau[3]; if (B->type == 2) { tau[0]=0.03f; tau[1]=0.09f; tau[2]=0.24f; } else if (B->type == 3) { tau[0]=0.5f; tau[1]=0.3f; tau[2]=0.12f; } else if (B->type == 10) { tau[0]=0.30f; tau[1]=0.22f; tau[2]=0.11f; } else if (B->type == 5 || B->type == 6) { tau[0]=0.10f; tau[1]=0.08f; tau[2]=0.05f; } else if (B->type == 7) { tau[0]=0.030f; tau[1]=0.018f; tau[2]=0.012f; } else if (B->type == 9) { tau[0]=0.04f; tau[1]=0.12f; tau[2]=0.16f; } else { tau[0]=0.055f*B->atmo; tau[1]=0.13f*B->atmo; tau[2]=0.30f*B->atmo; }
         Atm A = atmos(o, rd, a, b, sun, H, H * 0.35f, tau, 0.02f, 12, false); vec3 tint = mix3(S3(1), V3(1.6f, 0.6f, 0.25f), B->burn * 0.8f); col = col * A.T + A.L * tint * (S->sunI * 2.7f);
         float ring; if (S->nh > 0) { vec3 pm = ro + rd * (0.5f * (a + b) * B->r); float hh = heatAt(S, pm, ring); col = col + fireCol(0.75f) * ((1 - A.T.z) * hh * 0.9f); } } } }
+  if (!S->sdf) for (uniform int i = 0; i < S->nb; i++) if (S->b[i].type == 6) { float al, t; vec3 c = rings(S, &S->b[i], ro, rd, sun, tb, al, t); col = mix3(col, c, al); if (al > 0.6f) tb = t; }
   vec3 L; float Tr; volumes(S, ro, rd, tb, jit, sun, L, Tr); col = col * Tr + L; depth = Tr > 0.35f ? tb : min(tb, 1e8f); return col;
 }
 
@@ -271,6 +299,7 @@ static vec3 skyCol(uniform Scene * uniform S, vec3 rd, uniform bool full, float 
   Atm A = atmos(o, rd, 0, b, sun, 0.00126f, 0.0003f, TAUG, 0.06f + 0.5f * S->red, N, true); vec3 col = S3(0);
   if (full) { col = stars(rd, S->starI * ss(0.06f, -0.12f, sun.y)); float m = acos(min(1.0f, dot(rd, sun))); col = col + V3(1, 0.93f, 0.82f) * (S->sunDisc * (S->sunI * 40 * ss(0.0065f, 0.0045f, m)));
     float tb = 1e9f; for (uniform int i = 0; i < S->nb; i++) { uniform Body * uniform B = &S->b[i]; float a0, b0; if (isect(S3(0) - L3(B->c), rd, B->r, a0, b0) && a0 < tb) { tb = a0; vec3 p = rd * a0; vec3 n = norm(p - L3(B->c)); col = bodyShade(S, B, p, n, rd, sun); }
+      if (B->type == 6) { float al, t; vec3 c = rings(S, B, S3(0), rd, sun, tb, al, t); col = mix3(col, c, al); }
       if (B->atmo > 0) { vec3 q = (S3(0) - L3(B->c)) / B->r; uniform float H = B->type == 2 ? 0.007f : 0.0042f; if (isect(q, rd, 1 + H*7, a0, b0)) { b0 = min(b0, tb / B->r); uniform float tau[3] = { 0.055f, 0.13f, 0.30f }; Atm Q = atmos(q, rd, a0, b0, sun, H, H * 0.35f, tau, 0.02f, 8, false); col = col * Q.T + Q.L * (S->sunI * 3.4f); } } } }
   vec3 amb = V3(0.30f, 0.52f, 1.0f) * (0.020f * S->sunI * sat(sun.y * 3 + 0.15f)); col = col * A.T + (A.L * (S->sunI * 4.0f) + amb * (1 - A.T.z)) * S->skyGain;
   if (S->red > 0) { float e = ex(-rd.y * 3.5f); col = mix3(col, fireCol(0.45f + 0.55f * e + 0.25f * (fbm(V3(rd.x*3, rd.y*7, rd.z*3) + S->time * 0.05f, 4) - 0.5f)), S->red * 0.85f); }
@@ -291,6 +320,7 @@ static vec3 traceGround(uniform Scene * uniform S, vec3 ro, vec3 rd, float jit, 
   if (S->terrAmp > 0) { float a = 5; bool hit = false; for (uniform int i = 0; i < 170; i++) { if (!hit && a < 60000) { vec3 p = ro + rd * a; float d = p.y - terrH(S, p.x, p.z, 7); if (d < 0.0012f * a) hit = true; else a += max(d * 0.42f, 0.0016f * a); } }
     if (hit) { t = a; vec3 p = ro + rd * a; float e = max(0.6f, a * 0.0009f); float h0 = terrH(S, p.x, p.z, 11); vec3 n = norm(V3(h0 - terrH(S, p.x + e, p.z, 11), e, h0 - terrH(S, p.x, p.z + e, 11))); float sh = 1; float s = 40; for (uniform int k = 0; k < 24; k++) { vec3 q = p + sun * s; float d = q.y - terrH(S, q.x, q.z, 5); sh = min(sh, sat(0.5f + 9 * d / s)); s *= 1.28f; }
       float sn = fbm(p * 0.004f, 4); vec3 rock = mix3(V3(0.085f,0.075f,0.068f), V3(0.19f,0.165f,0.14f), fbm(p * V3(0.004f,0.03f,0.004f), 4)); vec3 gr = V3(0.030f,0.050f,0.016f) * (0.6f + 0.9f * fbm(p * 0.05f, 3)); vec3 al = mix3(rock, gr, ss(0.66f, 0.84f, n.y) * (1 - ss(0.28f, 0.42f, p.y / S->terrAmp + (sn-0.5f)*0.3f))); al = mix3(al, V3(0.75f,0.80f,0.88f), ss(0.5f, 0.72f, n.y) * ss(0.33f, 0.47f, p.y / S->terrAmp + (sn - 0.5f) * 0.35f));
+      if (S->ice > 0) al = mix3(al, V3(0.62f, 0.68f, 0.74f) * (0.55f + 0.6f * ridge(p * V3(0.0016f, 0.004f, 0.0016f), 5)), S->ice);
       col = al * (st * (sat(dot(n, sun)) * sh) + skyup * (0.5f + 0.5f*n.y) * 0.9f + key * sat(dot(n, kd))); } }
   if (S->seaAmp > 0) { float top = S->seaAmp * 1.5f + (S->tsuH > 0 ? S->tsuH * 1.15f : 0); float a = ro.y > top && rd.y < 0 ? (ro.y - top) / -rd.y : 0.5f; bool hit = false; if (rd.y < 0 || ro.y < top) { for (uniform int i = 0; i < 130; i++) { if (!hit && a < min(t, 30000.0f)) { vec3 p = ro + rd * a; float d = p.y - seaH(S, p.x, p.z, 4); if (d < 0.0009f * a + 0.01f) hit = true; else a += max(d * (S->tsuH > 0 ? 0.42f : 0.6f), 0.0012f * a + 0.02f); } }
       if (!hit && rd.y < -0.0005f) { float af = -ro.y / rd.y; if (af < t && af > 0) { a = af; hit = true; } } }

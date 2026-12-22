@@ -13,7 +13,7 @@ Heat = st('Heat', [('p', F*3)] + [(k, F) for k in 'r w ring ringw temp'.split()]
 Vol = st('Vol', [('c', F*3), ('a', F*3), ('kind', I)] + [(k, F) for k in 'r0 len ang thick dens temp t seed'.split()])
 Light = st('Light', [('p', F*3), ('col', F*3)])
 Scene = st('Scene', [('W', I), ('H', I), ('spp', I), ('frame', I), ('c0', Cam), ('c1', Cam), ('sun', F*3), ('sunI', F), ('sunDisc', F), ('nb', I), ('nh', I), ('nv', I), ('nl', I), ('sdf', I), ('smk', F), ('disp', F), ('starI', F), ('time', F),
-  ('b', Body*4), ('h', Heat*8), ('v', Vol*6), ('l', Light*4), ('ground', I)] + [(k, F) for k in 'hazeKm seaAmp tsuZ tsuH tsuW cityH cityLit frontZ frontH frontT cloudCov terrAmp skyGain red bhOut bhBright bhTilt bhSpin bhRain bhGlow'.split()])
+  ('b', Body*10), ('h', Heat*8), ('v', Vol*6), ('l', Light*4), ('ground', I)] + [(k, F) for k in 'hazeKm seaAmp tsuZ tsuH tsuW cityH cityLit frontZ frontH frontT cloudCov terrAmp skyGain red bhOut bhBright bhTilt bhSpin bhRain bhGlow ice'.split()])
 v3 = lambda *a: np.array(a, float)
 def nrm(a): a = np.asarray(a, float); return a / max(1e-12, np.linalg.norm(a))
 def ss(a, b, x): t = min(1, max(0, (x - a) / (b - a))); return t*t*(3-2*t)
@@ -34,7 +34,7 @@ class Shot:
         s.sun = nrm([-.6, .3, .7]); s.exp = 1.0; s.bloom = 1.0; s.fade = 0.0; s.flash = 0.0; s.sil = None; s.over = None; s.post = None
     def cam(s, o, look, fov=40, roll=0, up=(0, 1, 0)):
         o = np.asarray(o, float); f = nrm(np.asarray(look, float) - o); r = nrm(np.cross(f, up)); u = np.cross(r, f); a = math.radians(roll); s.C = (o, r*math.cos(a) + u*math.sin(a), u*math.cos(a) - r*math.sin(a), f, math.tan(math.radians(fov / 2)))
-    def body(s, c, r, type=0, rot=None, burn=0, cloud=1, night=1, melt=0, crack=0, atmo=None, spin=0, seed=0): s.bodies.append((c, r, rot if rot is not None else np.eye(3), type, burn, cloud, night, melt, crack, (1 if type in (0, 2, 3) else 0) if atmo is None else atmo, spin, seed))
+    def body(s, c, r, type=0, rot=None, burn=0, cloud=1, night=1, melt=0, crack=0, atmo=None, spin=0, seed=0): s.bodies.append((c, r, rot if rot is not None else np.eye(3), type, burn, cloud, night, melt, crack, (1 if type in (0, 2, 3, 5, 6, 7, 9, 10) else 0) if atmo is None else atmo, spin, seed))
     def heat(s, p, r, w=.1, ring=0, ringw=.02, temp=1.3): s.heats.append((p, r, w, ring, ringw, temp))
     def vol(s, c, a, kind=0, r0=0, len=1, ang=.6, thick=.1, dens=5, temp=1.2, t=0, seed=0): s.vols.append((c, nrm(a), kind, r0, len, ang, thick, dens, temp, t, seed))
     def light(s, p, col): s.lights.append((p, col))
@@ -59,7 +59,7 @@ def lib():
     global LIB
     if LIB: return LIB
     L = C.CDLL(HERE + '/build/cine.so'); LIB = L; L.keep = []
-    for i, (n, w, h) in enumerate((('earth', 4096, 2048), ('earth2', 4096, 2048), ('moon', 8192, 4096), ('stars', 4096, 2048))):
+    for i, (n, w, h) in enumerate((('earth', 4096, 2048), ('earth2', 4096, 2048), ('moon', 8192, 4096), ('stars', 4096, 2048), ('planets', 2048, 5136))):
         a = np.memmap(f'{HERE}/tex/{n}.raw', np.int32, 'r'); L.keep.append(a); L.setTex(i, w, h, a.ctypes.data_as(C.POINTER(C.c_int32)))
     return L
 FP = C.POINTER(F)
