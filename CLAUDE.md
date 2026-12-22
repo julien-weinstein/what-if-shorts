@@ -2,7 +2,15 @@
 
 Read this first. It records what the channel owner has asked for across many rounds of feedback.
 
-## Workflow
+## Current engine: `cine/` (photoreal, from #167 on)
+- New shorts are Python files in `shorts3d/NAME.py`, rendered by a native ray tracer (`cine/cine.ispc`, ISPC) with real NASA-derived Earth/Moon maps, scattering atmospheres, volumetric ejecta and fire, displaced rocks, ray-marched cities/oceans/mountains, and a black hole traced along real light paths. Fresh container: `bash cine/setup.sh` first.
+- A short is `SHOTS = [(name, seconds, fn, [[time, 'sfx', gain, seconds], ...])]` with `fn(s, u, d)` filling a `Shot` (camera, bodies, heat, vols, rocks, text). Helpers are in `cine/kit3d.py`. Copy the pattern of `shorts3d/twin-earth.py`.
+- Stills: `python3 cine/cine.py shorts3d/NAME.py stills f.12/.8` -> `out/preview/NAME-sheet.jpg` (`SC=1 SPP=3` for full quality). Full: `python3 cine/cine.py shorts3d/NAME.py render` -> `videos/NAME.mp4` (run in the background).
+- Sound is `cine/score.py` (stereo, synthesised). `riser` and `suck` END on their cue time.
+- ISPC notes: `ex()`/`pw()` are the overflow-safe exp/pow (raw `exp` breaks under fast-math); `build.sh` splits `float a = .., b = ..;` declarations.
+- The older canvas engine below still works for cartoon-style or map-heavy shorts.
+
+## Workflow (older canvas engine)
 - One short = one file in `shorts/NAME.js`: a `SCENES` list of `[name, seconds, [[localTime, 'sfx'], ...]]`, one `vScene(ctx, u)` function per scene (u = local time), then the shared kit appended at the end (people/scrim/mixHex helpers plus crowds, skylines, globe projection, CITIES, bigNum, bgSky). Copy the kit from an existing short such as `shorts/pennies.js`.
 - Preview stills: `node engine/render.js shorts/NAME.js out/preview/X --stills 2,6,10` (make a contact sheet with PIL and look at it).
 - Full render: `node engine/render.js shorts/NAME.js out/NAME && python3 engine/audio.py out/NAME && ffmpeg -i out/NAME.mp4 -c:v libx264 -crf 20 -preset slow -c:a copy -movflags +faststart videos/NAME.mp4` (run in the background).

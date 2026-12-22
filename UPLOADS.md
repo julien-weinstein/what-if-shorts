@@ -3485,6 +3485,50 @@ Hypothetical scenario; numbers are rough estimates.
 
 **Pinned comment:** A crash like this probably made our Moon, when a Mars-sized planet hit the young Earth 🌕 Which planet should hit Earth next?
 
+### #167 — What if another Earth hit Earth?
+**Title:** What if ANOTHER EARTH hit Earth? 🌍💥🌍 #shorts
+
+**Description:**
+What if a second Earth fell out of the sky? 🌍
+Five hours before impact it looks 14× wider than the Moon and pulls the tides ~4,600× harder. The two planets meet at ~11 km/s with ~450 million× the energy of the dinosaur-killing impact. Neither one survives: they merge into a single molten world with 2× the mass and ~1.4× the gravity, circled by debris that could form a new Moon.
+Hypothetical scenario; numbers are rough estimates. Planet maps are based on NASA imagery.
+#earth #space #planets #impact #whatif #science #shorts
+
+**Pinned comment:** A crash like this (with a Mars-sized planet) is probably how we got our Moon 🌕 What should hit Earth next?
+
+### #168 — What if TON 618 was next door?
+**Title:** What if TON 618 moved in NEXT DOOR? 🕳️🌍 #shorts
+
+**Description:**
+TON 618 is one of the biggest black holes ever found: about 40 billion Suns. What if it was just 1 light-year away? 🕳️
+Our whole solar system would be a dot against it. Its glowing disc would hit us with ~30,000× the light of the Sun, heating Earth to ~3,400 °C. Then everything falls in, in about 14 years. It's so big that you could cross the edge in one piece, with ~3 days left before the centre.
+Hypothetical scenario; numbers are rough estimates. The light-bending is simulated with real black hole physics.
+#ton618 #blackhole #space #physics #whatif #science #shorts
+
+**Pinned comment:** Don't worry, the real TON 618 is over 10 billion light-years away 🕳️ Would you look back on the way in?
+
+### #169 — What if the Sun exploded?
+**Title:** What if THE SUN exploded? ☀️💥 #shorts
+
+**Description:**
+What if the Sun blew up as a supernova? ☀️
+For 8 minutes and 20 seconds, nobody would know. Then come neutrinos (a lethal dose, straight through the planet) and light ~500 million× brighter than sunlight. On the night side, even the Moon would outshine today's Sun ~1,000×. About 4 hours later the star itself arrives at ~10,000 km/s, with ~200× the energy needed to destroy Earth.
+Hypothetical scenario; numbers are rough estimates. The real Sun is about 8× too light to explode.
+#sun #supernova #space #physics #whatif #science #shorts
+
+**Pinned comment:** The real Sun will swell into a red giant in ~5 billion years instead ☀️ What would you do with your last 8 minutes?
+
+### #170 — What if Neptune hit Earth?
+**Title:** What if NEPTUNE hit Earth? 🔵🌍 #shorts
+
+**Description:**
+What if Neptune left its orbit and came for Earth? 🔵
+It's ~4× wider than Earth and 17× heavier. From the Moon's distance it looks 14× wider than the Moon, with tides ~1,400× stronger. About 15,000 km out, its gravity starts tearing Earth apart. Then comes the hit: ~3 billion× the dinosaur-killing impact. Neptune survives, just ~6% heavier.
+Hypothetical scenario; numbers are rough estimates.
+#neptune #planets #space #impact #whatif #science #shorts
+
+**Pinned comment:** Neptune has the fastest winds in the solar system, up to ~2,100 km/h 🌬️ Which planet should be next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.

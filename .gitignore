@@ -5,3 +5,5 @@ __pycache__/
 *.f32
 long/*/video.js
 long/*/thumb.js
+cine/tex/
+cine/build/
