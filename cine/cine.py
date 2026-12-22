@@ -152,7 +152,7 @@ def main():
     N = round(D * FPS); nw = int(os.environ.get('NW', 4)); lib(); parts = []; base = f'{ROOT}/out/{name}'
     chunk = 30; jobs = [(k, min(N, k + chunk)) for k in range(0, N, chunk)]; os.makedirs(base + '.d', exist_ok=True)
     pids = []
-    import multiprocessing as mp; nxt = mp.Value('i', 0)   # shared queue: a free worker takes the next chunk
+    import multiprocessing as mp; nxt = mp.Value('i', int(os.environ.get('FROM', 0)))   # shared queue: a free worker takes the next chunk; FROM=25 re-renders only from second 25 on
     for w in range(nw):
         pid = os.fork()
         if pid == 0:
