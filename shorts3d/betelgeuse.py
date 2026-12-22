@@ -52,3 +52,4 @@ def v_nova(s, u, d):
 SHOTS = [('hook', 2.9, v_hook, [(0, 'boom', 1.3), (0, 'roar', .7, 3)]), ('scale', 3.8, v_scale, [(0, 'hit', .7), (0, 'rumble', .6, 3.6), (.25, 'whoosh', .4)]), ('inside', 3.1, v_inside, [(0, 'hit', .9), (0, 'roar', 1., 3.2)]), ('city', 2.7, v_city, [(0, 'roar', 1.2, 2.9), (0, 'rumble', .8, 2.8)]), ('core', 3.2, v_core, [(0, 'whoosh', .8), (0, 'debris', .7, 3), (0, 'heart', .6, 3)]),
   ('jup', 3.3, v_jup, [(0, 'hit', .8), (0, 'wind', .5, 3.3)]), ('sat', 3.2, v_sat, [(0, 'whoosh', .7), (0, 'debris', .5, 3)]), ('pluto', 2.8, v_pluto, [(0, 'wind', .5, 2.8), (2.8, 'riser', 1.1, 2.7)]), ('nova', 4.0, v_nova, [(0, 'boom', 1.7), (.1, 'debris', .8, 3.8)])]
 MUSIC = dict(root=30, bpm=94, silence=[(24.7, 25.05)])
+RES = dict(core=.75, inside=.75, nova=.8)   # soft fire shots: render smaller, upscale

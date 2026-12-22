@@ -49,3 +49,4 @@ def v_end(s, u, d):
 SHOTS = [('hook', 2.9, v_hook, [(0, 'boom', 1.5), (0, 'debris', .5, 2.8)]), ('same', 2.8, v_same, [(0, 'wind', .6, 2.8)]), ('glow', 2.8, v_glow, [(0, 'whoosh', .6), (0, 'heart', .8, 2.7)]), ('gram', 3.1, v_gram, [(0, 'whoosh', .7, .9), (.55, 'boom', 1.5), (.7, 'roar', .9, 2.5)]), ('fall', 3.0, v_fall, [(0, 'hit', .8), (0, 'roar', 1.1, 3.1)]),
   ('air', 3.1, v_air, [(0, 'boom', 1.3), (0, 'debris', .8, 3)]), ('nine', 2.7, v_nine, [(0, 'whoosh', .5), (.4, 'hit', .5), (2.7, 'riser', 1.1, 2.5)]), ('gone', 3.5, v_gone, [(0, 'boom', 1.8), (0, 'debris', .9, 3.5)]), ('mars', 3.0, v_mars, [(.3, 'hit', 1.), (.3, 'roar', 1., 2.8)]), ('end', 3.0, v_end, [(0, 'whoosh', .4), (3.0, 'riser', .7, 1.8)])]
 MUSIC = dict(root=32, bpm=104, silence=[(20.0, 20.4)])
+RES = dict(gone=.75, end=.8)   # soft fire shots: render smaller, upscale

@@ -152,13 +152,16 @@ def main():
     N = round(D * FPS); nw = int(os.environ.get('NW', 4)); lib(); parts = []; base = f'{ROOT}/out/{name}'
     chunk = 30; jobs = [(k, min(N, k + chunk)) for k in range(0, N, chunk)]; os.makedirs(base + '.d', exist_ok=True)
     pids = []
-    for w in range(nw):   # each worker takes every nw-th chunk so slow shots are spread out
+    import multiprocessing as mp; nxt = mp.Value('i', 0)   # shared queue: a free worker takes the next chunk
+    for w in range(nw):
         pid = os.fork()
         if pid == 0:
             cv2.setNumThreads(1); ok = 1
             try:
-                for j, (a, b) in enumerate(jobs):
-                    if j % nw != w: continue
+                while True:
+                    with nxt.get_lock(): j = nxt.value; nxt.value += 1
+                    if j >= len(jobs): break
+                    a, b = jobs[j]
                     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', f'{base}.d/{j:04d}.mp4'], stdin=subprocess.PIPE)
                     for f in range(a, b): ff.stdin.write(frame(m, f / FPS, f).tobytes())
                     ff.stdin.close(); ff.wait(); print(f'chunk {j + 1}/{len(jobs)}', flush=True)
