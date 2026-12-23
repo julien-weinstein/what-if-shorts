@@ -125,7 +125,7 @@ def frame(i):
         q = t - DT; ok = q > 0; p = np.stack([PLANE_X + DX, DY, DZ], 1) + DV * q[:, None]; p[:, 2] = np.maximum(p[:, 2] - 4.9 * q ** 2, .5); p, s, an, ax = p[ok], DS[ok], (DW * q)[ok], DA[ok]; K = np.zeros((len(p), 3, 3)); K[:, 0, 1], K[:, 0, 2], K[:, 1, 0], K[:, 1, 2], K[:, 2, 0], K[:, 2, 1] = -ax[:, 2], ax[:, 1], ax[:, 2], -ax[:, 0], -ax[:, 1], ax[:, 0]; R = np.eye(3) + np.sin(an)[:, None, None] * K + (1 - np.cos(an))[:, None, None] * (K @ K); c = CUBE[None] * (s[:, None] * np.array([1, .75, .35]))[:, None]; v = np.einsum('nij,nkj->nki', R, c) + p[:, None]; fc = (FACES[None] + (np.arange(len(p)) * 8)[:, None, None]).reshape(-1, 4); drop(DB); DB = mesh('deb', v.reshape(-1, 3), fc, bpy.data.materials['conc']); attr(DB, 'tone', np.repeat(DS[ok] % 1, 8))
 # ---- finishing
 HAZE = (6500., (.95, 1.12, 1.30), 'horizon'); EXPO = .50; SAT = .28
-LAB = {8: 'a coffee mug', 10: 'a soccer ball', 15: 'a person', 18: 'a truck', 20: 'a house', 25: 'a 25-story building', 27: 'the Washington Monument', 28: 'the Eiffel Tower', 29: 'the Empire State Building'}
+LAB = {9: 'taller than a coffee mug', 11: 'taller than a soccer ball', 16: 'taller than a person', 18: 'taller than a truck', 20: 'taller than a house', 25: 'as tall as a 25-story building', 27: 'taller than the Washington Monument', 28: 'almost as tall as the Eiffel Tower', 29: 'as tall as the Empire State Building'}   # 9.6 cm, 22 cm, ~1.7 m, ~4 m, ~9 m, ~84 m, 169 m, 330 m, 381 m roof / 443 m tip
 def size(h): return f'{h * 1000:.0f} mm' if h < .02 else f'{h * 100:.0f} cm' if h < 1 else f'{h:.1f} m' if h < 10 else f'{h:.0f} m'
 def hud(i):
     t = i / FPS; L = []; n = int(np.clip(np.searchsorted(HIT[:ND], t - .02, 'right'), 1, ND)); a0 = min(1, max(0, (3.3 - t) * 5))
@@ -135,7 +135,7 @@ def hud(i):
         for q in LAB:
             if n >= q and (n < q + (2 if q < 25 else 1) or n == ND): pass
         q = max([q for q in LAB if q <= n], default=None)
-        if q and (n == q or (n == q + 1 and n not in LAB and q < 20)): L.append((f'as tall as {LAB[q]}', 540, 480, 52, '#a9e4ff', k * min(1, (t - HIT[q - 1]) * 8), 1))
+        if q and (n == q or (n == q + 1 and n not in LAB and q < 20)): L.append((LAB[q], 540, 480, 52, '#a9e4ff', k * min(1, (t - HIT[q - 1]) * 8), 1))
     if t > HIT[ND] + .25: k = min(1, (t - HIT[ND] - .25) * 6); L += [('29 DOMINOES', 540, 270, 132, '#ffd23c', k, 1 + .2 * math.exp(-(t - HIT[ND] - .25) * 11)), ('to flatten a downtown', 540, 385, 74, '#ffffff', k, 1)]
     return L
 cg = np.random.default_rng(4); CN = 520; CX = cg.uniform(0, 1.02, CN) * H[28]; CY = cg.uniform(-.62, .62, CN) * WD * H[28]; edge = cg.random(CN) < .5; CS = cg.random(CN); CJ = cg.integers(0, 12, CN)
