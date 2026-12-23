@@ -112,7 +112,7 @@ def put(img, T, cx, cy, sc=1., op=1.):
 def captions(img, s, u, d):
     for lines, y, size, col, at, out, x, al in s.txt:
         if u < at or u > out: continue
-        k = u - at; pop = 1 + .22 * math.exp(-k * 11) * (1 if at > 0 else 0) + .012 * k; op = min(1, k * 14) if at > 0 else 1; op *= min(1, (out - u) * 10) if out < 90 else 1; T = textimg(lines, size, col); mx = min(1, (W - 40) / (T.shape[1] - 2 * (60 + size * .3))); put(img, T, x, y, pop * mx, op)
+        k = u - at; pop = 1 + .22 * math.exp(-k * 11) * (1 if at > 0 else 0) + .012 * k; op = min(1, k * 14) if at > 0 else 1; op *= min(1, (out - u) * 10) if out < 90 else 1; T = textimg(lines, size, col); tw = T.shape[1] - 2 * (60 + size * .3); mx = min(1, (W - 40) / tw); put(img, T, x, y, min(pop * mx, (W - 16) / tw), op)
 
 def load(p): sp = importlib.util.spec_from_file_location('short', p); m = importlib.util.module_from_spec(sp); sys.path.insert(0, HERE); sp.loader.exec_module(m); return m
 def at(m, t):
