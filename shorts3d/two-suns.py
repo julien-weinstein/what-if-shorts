@@ -1,0 +1,48 @@
+"""What if another Sun hit the Sun?  (numbers: shorts3d/calc/batch175.py)
+  Two Sun-like stars falling together meet at sqrt(2G*2M/2R) = 618 km/s. Energy G M^2 / 2R = 1.9e41 J = ~16 million years of sunlight.
+  From Earth's distance to contact: 19 days. Stellar mergers are real: V1309 Scorpii (2008) flared to ~10,000+ Suns, V838 Mon to ~1,000,000. "10,000x" is the low end.
+  A few percent of the gas is thrown out at hundreds of km/s and reaches 1 AU in days; Earth's share is ~1e30 J, hundreds of times what boils every ocean (3.6e27 J).
+  Doubling the central mass turns Earth's circle into an ellipse whose closest point is 1/3 of today's distance, reached after ~10 weeks.
+  Result: a star of just under 2 Suns, ~10x brighter, blue-white (a "blue straggler")."""
+from kit3d import *
+SC = '#ffd27a'
+def sun_(s, c, r=1., u=0., sd=0., halo=1.):
+    s.body(c, r, 4, rotY(.05 * u + sd), atmo=0, seed=sd)
+    if halo: s.vol(c, [0, 1, 0], 1, len=1.22 * r, dens=.5 * halo / r, temp=1.25, t=u * .4 + sd, seed=2 + int(sd))
+def crash_(s, u, t, ax, sep, R=1.):
+    """two suns meeting at the origin along ax; the splash is a sheet across the contact plane"""
+    ax = nrm(ax); sun_(s, -ax * sep, R, u, 0, 0); sun_(s, ax * sep, R, u, 3, 0); s.set(sunDisc=0); s.vol([0, 0, 0], ax, 0, r0=R * (.30 + .7 * t), len=R * (.6 + 2.6 * t), ang=-.02, thick=R * (.07 + .09 * t), dens=6 / R * math.exp(-t * .45), temp=1.95, t=t * 2.2)
+    s.vol([0, 0, 0], ax, 0, r0=R * (.3 + .5 * t), len=R * (.5 + 1.7 * t), ang=.38, thick=R * (.06 + .07 * t), dens=3.4 / R * math.exp(-t * .5), temp=1.6, t=t * 2, seed=5); s.vol([0, 0, 0], -ax, 0, r0=R * (.3 + .5 * t), len=R * (.5 + 1.6 * t), ang=.40, thick=R * (.06 + .07 * t), dens=3.4 / R * math.exp(-t * .5), temp=1.6, t=t * 2, seed=9); ejecta(s, t + .1, 3600, 4, [0, 0, 0], ax, R * .8, v=(.6, 3.2), ang=(-.22, .22), size=.011 * R, heat=2.0, cool=.3)
+def v_hook(s, u, d):
+    t = .30 + .34 * u; crash_(s, u, t, [1, .42, .15], 1.0 - .07 * u); e = v3(.78 - .10 * u, -1.32, 5.2); s.body(e, .34, 0, facing(-80 + 4 * u, 15, [.1, .2, 1]), night=2., burn=.05 + .08 * u); s.sun = nrm(v3(0, .2, 0) - e); s.set(sunI=5); sh = shake(u, .05 * math.exp(-u)); s.cam(v3(0, .35, 8.7 - .35 * u) + sh, v3(0, .55, 0) + sh, 46, roll=-3 + u); s.exp = .30; s.bloom = 1.3; s.flash = .4 * math.exp(-u * 5); hook(s, None, 'ANOTHER SUN', 'hit the Sun?', SC, y=310, size=142)
+def v_sky(s, u, d):
+    s.sun = nrm([-.02, .24, 1]); s.set(ground=1, seaAmp=1.3, cloudCov=.22, hazeKm=45, sunI=1.2, sunDisc=0, skyGain=.45); s.exp = .75; s.cam([0, 10, 0], [0, 16, 60], 40); C0 = s.C
+    def sky(z):
+        z.C = (v3(0, 0, 0),) + C0[1:]; z.set(starI=0, sunDisc=0)
+        for v, r, sd in (([-.12, .15, 1], .24, 0), ([.10, .23 + .004 * u, 1], .24 + .02 * u, 3)): z.body(nrm(v) * 10, r, 4, rotY(sd), atmo=0, seed=sd); z.vol(nrm(v) * 10, [0, 1, 0], 1, len=r * 1.9, dens=1.2, temp=1.4, t=u * .3 + sd)
+    s.over = behind(sky, 2.2); s.post = crowd([(420, 1640, 250, 0), (530, 1642, 235, 0), (612, 1645, 145, 0)], [(0, 1690), (400, 1645), (700, 1660), (1080, 1720)]); cap(s, '19 DAYS LEFT', 'two Suns in one sky', SC, y=310, size=124)
+def v_near(s, u, d):
+    k = u / d; ax = nrm([.55, 1, -.35]); p = 2.05 - .72 * k; sun_(s, -ax * p, 1.25, u, 0); sun_(s, ax * p, 1.25, u, 3); s.set(sunDisc=0)
+    for q, sd in ((-1, 2), (1, 7)): s.vol(ax * q * (p - .95), -ax * q, 0, r0=.42, len=.3 + 1.1 * k, ang=1.25, thick=.12, dens=3.6, temp=1.5, t=u * 1.6, seed=sd)
+    g = np.random.default_rng(4); n = 2200; t = (g.random(n) + u * .5) % 1; q = np.where(g.random(n) < .5, -1, 1); P = np.outer(q * (p - 1.1) * (1 - t), ax) + g.normal(0, .20, (n, 3)) * (1.2 - .5 * t)[:, None]; s.rocks.append((P, .010, 1.8, 1.)); sh = shake(u, .015 + .02 * k); s.cam(v3(.4, .1, 8.6 - .4 * u) + sh, v3(0, .1, 0) + sh, 50, roll=5 - u); s.exp = .27; s.bloom = 1.3; s.text([('gravity slams them together at', .40, WHT), ('618 KM/S', 1, YEL)], 1500, 150, YEL, .12)
+def v_hit(s, u, d):
+    t = .06 + .42 * u; crash_(s, u, t, [.10, 1, .30], .98 - .16 * u, 1.35); sh = shake(u, .08 * math.exp(-u * .6)); s.cam(v3(.8, 1.6, 8.8 + .2 * u) + sh, v3(0, .35, 0) + sh, 54, roll=-9 + 2 * u); s.exp = .30; s.bloom = 1.2; s.flash = 2.2 * math.exp(-u * 4); s.text([('16 MILLION YEARS', 1, YEL), ('of sunlight, in one crash', .48, WHT)], 300, 108, YEL, .4)
+def v_merc(s, u, d):
+    k = u / d; c = v3(1.6, 1.9, -12); s.set(sunDisc=0, sunI=7, starI=.2); e = v3(-.25, -.62, 1.0); b = nrm(c - e); s.sun = b; s.vol(c, [.3, 1, .2], 1, len=4.2 + 3.4 * k, dens=.75, temp=1.7, t=u, seed=4); s.vol(c, [.3, 1, .2], 0, r0=3.0 + 2.5 * k, len=2.4 + 4.6 * k, ang=.02, thick=.7, dens=.8, temp=1.6, t=u * 1.4, seed=2); s.body(e, .74 - .10 * k, 8, facing(20 + 8 * u, 10, [0, 0, 1]), burn=.45 + .5 * k, melt=.10 + .55 * k, seed=3); s.heat(e + b * .72, .7 + .3 * k, .35, temp=1.5)
+    for j in range(3): s.vol(e - b * .1, -b, 0, r0=.60 + .05 * j, len=1.0 + 1.5 * k, ang=1.28 - .13 * j, thick=.08, dens=3.8 * k + .5, temp=1.2, t=u * 3 + j, seed=j * 3)
+    ejecta(s, .3 + u * .7, 2400, 9, c, [0, 1, 0], 3, v=(2., 8.), ang=(-1.5, 1.5), size=.026, heat=1.8, cool=.1); g = np.random.default_rng(3); n = 1600; q = (g.random(n) + u * .7) % 1; P = e + g.normal(0, .36, (n, 3)) - np.outer(q * 3, b); s.rocks.append((P, .008 * np.minimum(6, .4 + .5 * g.pareto(2, n)), 1.5 * (1 - q), 1.)); sh = shake(u, .02); s.cam(v3(-.3, .1, 5.2 - .2 * u) + sh, v3(.05, .32, 0) + sh, 54, roll=6); s.exp = .66; cap(s, 'BYE, MERCURY', 'swallowed within hours', ORA, y=320, size=124)
+def v_flash(s, u, d):
+    k = ss(.10, 1.6, u); s.sun = nrm([.10, .46, 1]); s.set(ground=1, cityH=440, cloudCov=.34 * (1 - k), hazeKm=15, sunI=3 + 8 * k, red=.6 * k, frontZ=2900 - 620 * u, frontH=900, frontT=1.5 * k + .2, sunDisc=2.0); s.light([0, 900, 2000], [3 * k, 1.6 * k, .7 * k]); sh = shake(u, 1.8 * k); s.cam(v3(0, 290, 0) + sh, v3(20, 385 + 8 * u, 800) + sh, 62); s.exp = .95; s.flash = 1.1 * math.exp(-abs(u - .30) * 5); s.text([('Earth, 8 minutes later', .40, WHT), ('10,000×', 1, YEL), ('brighter than today', .40, WHT)], 310, 170, YEL, .25)
+def v_wave(s, u, d):
+    k = u / d; b = nrm([-.72, .34, .48]); s.sun = b; s.set(sunI=6, sunDisc=0, starI=.1); c = v3(.1, -.25, 0); s.body(c, 1, 0, facing(-120 + 5 * u, 5, [0, 0, 1]), burn=.45 + .5 * k, cloud=1 - .6 * k, night=0, melt=.12 * k, seed=2); s.heat(c + b, .8 + .7 * k, .55, temp=1.25)
+    for j in range(3): s.vol(c - b * .15, -b, 0, r0=.86 + .07 * j, len=1.3 + 1.6 * k, ang=1.32 - .13 * j, thick=.10, dens=2.2, temp=.62 + .2 * j, t=u * 2.6 + j, seed=j * 3)
+    g = np.random.default_rng(3); n = 3000; P = g.uniform(-3, 3, (n, 3)); L = 6.; q = (P @ -b + u * 5 * g.uniform(.7, 1.3, n)) % L - 3; P = P - np.outer(P @ -b, -b) + np.outer(q, -b); im = np.linalg.norm((P - c) - np.outer((P - c) @ b, b), axis=1); ok = (np.linalg.norm(P - c, axis=1) > 1.06) & ~((im < 1) & (((P - c) @ b) < 0)); s.rocks.append((P, np.where(ok, .007, 0), 1.5, 1.)); sh = shake(u, .02); s.cam(v3(.5, .35, 4.7 - .2 * u) + sh, v3(.15, .15, 0) + sh, 47, roll=-6); s.exp = .75; cap(s, 'THE OCEANS BOIL', 'days later, the gas arrives', ORA, y=320, size=110)
+def v_fall(s, u, d):
+    k = u / d; c = v3(2.6 - .7 * k, 2.5 - .3 * k, -9 + 1.6 * k); sun_(s, c, 1.7, u, 5, 1.2); e = v3(-.42, -.72, .8); b = nrm(c - e); s.sun = b; s.set(sunDisc=0, sunI=6, starI=.7); s.body(e, .80, 0, facing(60 + 7 * u, 10, [0, 0, 1]), burn=1, cloud=0, night=0, melt=.18 + .10 * k, crack=.6, seed=5); s.heat(e + b * .8, .6 + .2 * k, .5, temp=1.1)
+    for j in range(2): s.vol(e - b * .1, -b, 0, r0=.68 + .05 * j, len=1.1 + .4 * u, ang=1.28 - .13 * j, thick=.07, dens=1.2, temp=.55, t=u * 2 + j, seed=j * 3)
+    s.cam([-.2, .1, 5.6 - .15 * u], [.10, .35, 0], 50, roll=7 - u); s.exp = .40; s.bloom = 1.5; s.light(v3(-1.5, .5, 4), [40., 20., 8.]); s.over = chain(tint((.24, .52, 1.35)), starglow(s, c, 1.7, (.9, 1.9, 5.), 1.6)); s.text([('twice the gravity', .42, WHT), ('EARTH FALLS IN', 1, CYA), ('to 1/3 of its distance', .42, WHT)], 300, 122, CYA, .12)
+def v_end(s, u, d):
+    c = v3(0, .1, 0); sun_(s, c, 1.75, u, 5, 1.0); s.set(sunDisc=0, starI=.9); a = nrm([.25, 1, .35]); s.vol(c, a, 2, r0=2.5, len=6.0 + .2 * u, thick=.03, dens=.45, temp=.9, t=u * .5); g = np.random.default_rng(6); n = 3800; r = 2.6 + 3.6 * g.random(n); an = g.uniform(0, 6.283, n) + 1.4 / r ** 1.5 * u * 2; e1 = nrm(np.cross(a, [0, 0, 1])); e2 = np.cross(a, e1); s.rocks.append((c + (np.cos(an) * r)[:, None] * e1 + (np.sin(an) * r)[:, None] * e2 + a * g.normal(0, .05, n)[:, None], .010, g.uniform(.2, 1.4, n), 1.)); s.cam([0, 1.5, 11.5 - .55 * u], [0, .55, 0], 46, roll=-5 + 1.5 * u); e = c + v3(1.25 - .75 * u / d, -1.55 - .1 * u / d, 4.2); s.sun = nrm(c - e); s.body(e, .34, 0, facing(60 + 6 * u, 10, [0, 0, 1]), burn=1, cloud=0, night=0, melt=.12, crack=.7, seed=5); s.heat(e + s.sun * .34, .3, .2, temp=1.2); s.light(e + v3(-1, .3, 2), [34, 18, 8]); s.exp = .32; s.bloom = 1.7; s.over = chain(tint((.20, .50, 1.55)), starglow(s, c, 1.75, (1.1, 2.3, 6.), 1.8, 1.3)); cap(s, 'ONE BIGGER SUN', '~10× brighter, and blue-white', '#bfe0ff', y=310, size=114)
+SHOTS = [('hook', 2.9, v_hook, [(0, 'boom', 1.5), (0, 'debris', .5, 2.8)]), ('sky', 2.9, v_sky, [(0, 'whoosh', .5), (0, 'wind', .6, 2.9), (0, 'heart', .6, 2.8)]), ('near', 3.0, v_near, [(0, 'rumble', 1., 3), (3.0, 'riser', 1.1, 2.8)]), ('hit', 3.4, v_hit, [(0, 'boom', 1.8), (0, 'debris', .8, 3.4)]), ('merc', 2.9, v_merc, [(0, 'hit', .8), (0, 'roar', 1.1, 3)]),
+  ('flash', 3.1, v_flash, [(.3, 'boom', 1.4), (.4, 'roar', 1., 2.9)]), ('wave', 3.1, v_wave, [(0, 'hit', .9), (0, 'roar', 1.1, 3.2)]), ('fall', 3.2, v_fall, [(0, 'whoosh', .8), (0, 'heart', .8, 3)]), ('end', 3.8, v_end, [(0, 'hit', .7), (3.8, 'riser', .7, 1.8)])]
+MUSIC = dict(root=34, bpm=108, silence=[(8.45, 8.8)])

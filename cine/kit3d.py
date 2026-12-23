@@ -86,3 +86,9 @@ def beam(p0, p1, wd, col=(1.6, 2.0, 3.0), head=0.):
 def boomline(s, c, a, t, R=1., dens=8, temp=1.6, grow=1.):
     """a standard big impact at point c (outward axis a): fireball, two ejecta curtains, heat ring; t = 0..2, R = size"""
     r = R * (.12 + .5 * t * grow); s.heat(c, r + .1 * R, .22 * R, ring=r + R * (.25 + .8 * t * grow), ringw=.07 * R, temp=1.6); s.vol(c, a, 0, r0=r * .8, len=R * (.35 + 1.5 * t * grow), ang=.62, thick=R * (.05 + .05 * t), dens=dens / R * math.exp(-t * .5), temp=temp, t=t * 2); s.vol(c, a, 1, len=R * (.3 + .8 * t * grow), dens=dens * .5 / R, temp=temp * 1.08, t=t)
+def starglow(s, c, r, col=(.35, .75, 2.2), core=2.2, halo=1.):
+    """over hook: make a star read as blinding: white-hot centre, coloured limb, wide coloured halo. c, r in world units; call after s.cam"""
+    x, y, _, p = s.proj(np.asarray(c, float)[None], W, H); X, Y, R = x[0], y[0], p[0] * r
+    def f(img, dep, fr, u, pool):
+        h, w = img.shape[:2]; k = w / W; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); q = np.hypot(xx - X * k, yy - Y * k) / (R * k); vis = (dep >= (dep[min(h - 1, max(0, int(Y * k))), min(w - 1, max(0, int(X * k)))] - r * .5)).astype(np.float32); z = np.sqrt(np.clip(1 - q * q, 0, 1)); o = np.maximum(q - 1, 0); g = np.where(q < 1, .55 + core * z, halo * (.55 * np.exp(-o * 5) + .16 * np.exp(-o * 1.3))) * np.where(q < 1, vis, .35 + .65 * vis); return img + g[..., None].astype(np.float32) * np.float32(col)
+    return f

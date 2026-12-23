@@ -3573,6 +3573,50 @@ Hypothetical scenario; numbers are rough estimates. In reality the first contact
 
 **Pinned comment:** All the antimatter humans have ever made adds up to roughly 20 billionths of a gram 🔬 Would you want to stand on an antimatter Moon?
 
+### #175 — What if another Sun hit the Sun?
+**Title:** What if ANOTHER SUN hit the Sun? ☀️💥 #shorts
+
+**Description:**
+Two Suns. One solar system. ☀️☀️
+Gravity slams them together at 618 km/s, and the crash releases as much energy as ~16 million years of sunlight. Mercury is swallowed, Earth's oceans boil, and twice the gravity pulls our planet in to a third of its distance. What's left is one bigger, blue-white star, ~10× brighter.
+Hypothetical scenario; numbers are rough estimates. Planet maps are based on NASA imagery and maps by Björn Jónsson and James Hastings-Trew.
+#sun #stars #space #astronomy #whatif #science #shorts
+
+**Pinned comment:** Stars really do this: in 2008 astronomers watched two of them merge into one, called V1309 Scorpii 🔭 Would you want two Suns in the sky, if they behaved?
+
+### #176 — What if a teaspoon of neutron star hit Earth?
+**Title:** What if a TEASPOON of neutron star hit Earth? 🥄💥 #shorts
+
+**Description:**
+One teaspoon. 2 billion tons. 🥄
+A neutron star is ~24 km wide and heavier than the Sun. Only its own gravity keeps it squeezed. Bring a teaspoon of it to Earth and nothing holds it together anymore: it bursts with ~1 trillion megatons, ~10,000× the impact that ended the dinosaurs.
+Hypothetical scenario; numbers are rough estimates. Planet maps are based on NASA imagery and maps by Björn Jónsson and James Hastings-Trew.
+#neutronstar #space #physics #astronomy #whatif #science #shorts
+
+**Pinned comment:** That one teaspoon weighs about 5× as much as every human on Earth combined 🤯 What should we take a teaspoon of next?
+
+### #177 — What if Jupiter became a star?
+**Title:** What if JUPITER became a STAR? 🪐🔥 #shorts
+
+**Description:**
+Jupiter would need ~80× more mass to light up. So we gave it that. 🔥
+It stays about the same size, but its gravity goes wild: Io falls in after 51 minutes and all 4 big moons are gone within 8 hours. Most of the asteroid belt loses its stable orbits, Saturn does too, and Earth gets a new red star you can see in daylight.
+Hypothetical scenario; numbers are rough estimates. Planet maps are based on NASA imagery and maps by Björn Jónsson and James Hastings-Trew.
+#jupiter #stars #space #solarsystem #whatif #science #shorts
+
+**Pinned comment:** The smallest stars really are about the size of Jupiter 🪐 Should we name the new star, or keep calling it Jupiter?
+
+### #178 — What if Saturn hit Jupiter?
+**Title:** What if SATURN hit JUPITER? 🪐💥 #shorts
+
+**Description:**
+The two biggest planets in the solar system, head on. 🪐💥
+Saturn's rings (21 Earths wide) get ripped away first. Then the planets meet at 51 km/s with ~2,500× the energy it would take to destroy Earth. At midnight on Earth, the flash could shine like ~1,000 full Moons. One giant is left, glowing for thousands of years.
+Hypothetical scenario; numbers are rough estimates. Planet maps are based on NASA imagery and maps by Björn Jónsson and James Hastings-Trew.
+#saturn #jupiter #planets #space #whatif #science #shorts
+
+**Pinned comment:** Between them, Jupiter and Saturn have more than 350 known moons 🌕 Which planets should collide next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
