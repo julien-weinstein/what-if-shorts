@@ -3617,6 +3617,46 @@ Hypothetical scenario; numbers are rough estimates. Planet maps are based on NAS
 
 **Pinned comment:** Between them, Jupiter and Saturn have more than 350 known moons 🌕 Which planets should collide next?
 
+### #179 — What if every domino was 1.5× bigger? (One-Shot)
+**Title:** What if every domino was 1.5× BIGGER? (watch #29) 🁫🏙️ #shorts
+
+**Description:**
+It starts with a domino shorter than a fingernail. By #29 it is as tall as the Empire State Building. 🤯
+A domino can knock over one about 1.5× its own size, so the push keeps growing. Based on work by Lorne Whitehead (1983) and Stephen Morris. In real life the big ones would fall much more slowly than shown.
+#dominoes #physics #satisfying #whatif #science #simulation #shorts
+
+**Pinned comment:** Domino #40 would be about 37 km tall 😳 What should #30 land on?
+
+### #180 — What if all the corn on Earth popped at once? (One-Shot)
+**Title:** What if ALL the corn on Earth POPPED at once? 🍿🗽 #shorts
+
+**Description:**
+One year of the world's corn is about 1.28 billion tons. Popped, it would bury Manhattan ~870 m deep, about twice the height of the Empire State Building. 🍿
+A year of the world's butter is a cube 236 m tall, and it still isn't enough. (In real life only the popcorn variety pops well, and that much popcorn would squash itself.) Sources: USDA corn and butter production; popped volume ~40 cm³ per gram.
+#popcorn #satisfying #newyork #whatif #science #simulation #shorts
+
+**Pinned comment:** Butter or caramel? The whole city is waiting 🍿
+
+### #181 — What if friction disappeared? (One-Shot)
+**Title:** What if FRICTION disappeared? 🚋💨 (wait for the cable car) #shorts
+
+**Description:**
+No grip, no brakes, no stopping. 🚋 On one of San Francisco's steepest streets, everything would slide away together: with no friction, a bus and an orange speed up at the same rate.
+Physics simulation with friction set to zero (air drag ignored).
+#physics #sanfrancisco #simulation #whatif #science #funny #shorts
+
+**Pinned comment:** What's the first thing you'd grab? (It won't help.) 😅
+
+### #182 — What if you piled up all 8 billion of us? (One-Shot)
+**Title:** What if you piled up ALL 8 BILLION people? 🌎 (the end surprised me) #shorts
+
+**Description:**
+Everyone alive, in one pile: about 730 m tall. It would fill just 0.02% of the Grand Canyon. 🏜️
+Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 trillion m³ (National Park Service).
+#humanity #grandcanyon #scale #whatif #science #simulation #shorts
+
+**Pinned comment:** We feel like so many. We're one small hill. 🌎 Where should we pile up next?
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.

@@ -2,6 +2,15 @@
 
 Read this first. It records what the channel owner has asked for across many rounds of feedback.
 
+## Creative direction (owner, Dec 2026): read before choosing any topic
+- **The owner is tired of "planets exploding and the same thing happening to Earth over and over".** #108-#178 were nearly all that. Don't default to it. At most one space short per batch, and only with a new idea.
+- **Lead. Don't ask to be steered.** Research what is currently going viral, take the *mechanism* (never the content), and bring a new idea or format each batch without being told. Stay in the lane: crazy what-ifs with real numbers.
+- **What the research showed (Dec 2026):** short physics simulations with a payoff you must wait for; everyday, human-sized subjects; big comparisons; smooth loops.
+- **The One-Shot format** (`blender/`, from #179): one unbroken camera move, one number climbing on screen, a question that is only answered at the end, everyday objects, 16-19 s. Title over frame 1. Never cut. Finish on a surprise (a true number people don't expect), not on destruction by habit.
+- Vary the *feeling* across a batch (satisfying, funny, tasty, awe), not just the topic. Drop or change the format when it starts to feel like a formula.
+- **How to make one:** copy `blender/popcorn.py` or `dominoes.py`. A module defines `N`, `build()`, `frame(i)`, `camera(i)`, `hud(i)`, and `audio(out)` or `cues()`; shared code is `blender/bkit.py` (scene, people, buildings, instancing) and `blender/bpost.py` (haze, dust, grade, captions). Blender is `bpy` from PyPI in its own Python 3.13 environment (`/home/user/blender-env`; also needs `pip install OpenEXR` in the main Python). `friction.py sim` must run before rendering it.
+- Test frames: `TH=2 OUT=out/bl/x /home/user/blender-env/bin/python blender/bkit.py NAME 0,120,300 36 6`, then `python3 blender/bpost.py NAME out/bl/x out/bl/x.jpg 0,120,300`. Full: `bash blender/run.sh NAME` (resumable; about 1.5-2 h each on 4 cores).
+
 ## Current engine: `cine/` (photoreal, from #167 on)
 - New shorts are Python files in `shorts3d/NAME.py`, rendered by a native ray tracer (`cine/cine.ispc`, ISPC) with real NASA-derived Earth/Moon maps, scattering atmospheres, volumetric ejecta and fire, displaced rocks, ray-marched cities/oceans/mountains, and a black hole traced along real light paths. Fresh container: `bash cine/setup.sh` first.
 - A short is `SHOTS = [(name, seconds, fn, [[time, 'sfx', gain, seconds], ...])]` with `fn(s, u, d)` filling a `Shot` (camera, bodies, heat, vols, rocks, text). Helpers are in `cine/kit3d.py`. Copy the pattern of `shorts3d/twin-earth.py`.
