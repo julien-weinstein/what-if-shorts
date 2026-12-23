@@ -3,6 +3,14 @@ import numpy as np, cv2, OpenEXR, sys, os, math, subprocess, importlib
 from PIL import Image, ImageDraw, ImageFont
 sys.path[:0] = ['blender', 'cine']; W, H = 1080, 1920; FB = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
 if not os.path.exists(FB): FB = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
+def fit(f, top=-2.):     # AAC can overshoot the limiter: turn the finished file down if it peaks above `top` dB
+    import re
+    pk = lambda x: float(re.search(r'Peak level dB: (\S+)', subprocess.run(['ffmpeg', '-i', x, '-af', 'astats=measure_perchannel=none', '-f', 'null', '-'], capture_output=True, text=True).stderr)[1])
+    p = pk(f)
+    if p > top:
+        g = f + '.fit.mp4'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-c:v', 'copy', '-af', f'volume={top - .3 - p:.2f}dB', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', g], check=True); os.replace(g, f)
+
+
 def load(fn):
     f = OpenEXR.File(fn); rgb = z = None; cc = {}
     for p in f.parts:
@@ -55,4 +63,4 @@ if __name__ == '__main__':
         cv2.setNumThreads(1); (M.audio(out + '.wav') if hasattr(M, 'audio') else score.build(M.cues(), D, out + '.wav', getattr(M, 'MUSIC', {}), [0])); P = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r 30 -i - -i {out}.wav -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart {out}'.split(), stdin=subprocess.PIPE)
         with mp.get_context('fork').Pool(4) as p:
             for b in p.imap(job, fr, chunksize=2): P.stdin.write(b)
-        P.stdin.close(); P.wait(); os.unlink(out + '.wav')
+        P.stdin.close(); P.wait(); os.unlink(out + '.wav'); fit(out)
