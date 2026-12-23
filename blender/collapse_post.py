@@ -25,7 +25,7 @@ def cards(t):
 def finish(fn, i):
     im, z = load(fn); H, W = im.shape[:2]; u = i / FPS; t = u * SPEED; e, tg = camera(u); f = tg - e; f /= np.linalg.norm(f); rt = np.cross(f, [0, 0, 1]); rt /= np.linalg.norm(rt); up = np.cross(rt, f); F = H / 2 / math.tan(math.radians(28)); im = np.minimum(im, 12); z = np.minimum(z, 4000); sky = z > 3000
     yy = (np.arange(H) - H / 2) / F; el = (f[2] - yy * up[2])[:, None]; hz = np.array([.40, .42, .43]); hw = e[2] + el * np.minimum(z, 900); den = .0008 * np.exp(-np.clip(hw, 0, 300) / 90); fog = (1 - np.exp(-den * z))[..., None] * np.where(sky, .8, 1)[..., None]; im = im * (1 - fog) + hz * fog
-    p, r, al, col, ids = cards(t); q = p - e; d = q @ f; o = np.argsort(-d)
+    z = cv2.GaussianBlur(cv2.medianBlur(z, 5), (0, 0), 2.2 * H / 1920); p, r, al, col, ids = cards(t); q = p - e; d = q @ f; o = np.argsort(-d)
     for j in o:
         if d[j] < 12: continue
         cx, cy, R = W / 2 + (q[j] @ rt) / d[j] * F, H / 2 - (q[j] @ up) / d[j] * F, r[j] / d[j] * F; x0, x1, y0, y1 = [int(v) for v in (cx - R, cx + R, cy - R, cy + R)]; a0, a1, b0, b1 = max(0, x0), min(W, x1), max(0, y0), min(H, y1)
