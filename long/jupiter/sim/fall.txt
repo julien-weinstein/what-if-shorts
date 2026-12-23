@@ -1,0 +1,42 @@
+transfer time 2.73 yr, v_inf 8.79 km/s, contact speed 57.8 km/s
+Earth orbit 120 d before: r = 0.9482701981037728 AU
+days  dist(Mkm) diam(deg) xMoon elong(deg) lit%  tide xMoon  equil.tide(m)
+100.000  111.294     0.07     0.1    150    98         0.00         0.00
+ 60.000   50.582     0.16     0.3    160    98         0.01         0.00
+ 30.000   26.047     0.31     0.6    120    81         0.08         0.03
+ 20.000   18.523     0.44     0.9    109    72         0.23         0.08
+ 14.000   13.761     0.60     1.1    103    65         0.56         0.20
+ 10.000   10.428     0.79     1.5     99    61         1.29         0.46
+  7.000    7.808     1.05     2.0     96    58         3.08         1.10
+  5.000    5.975     1.37     2.6     94    56         6.88         2.45
+  4.000    5.019     1.63     3.2     93    54        11.60         4.14
+  3.000    4.023     2.04     3.9     92    53        22.52         8.04
+  2.000    2.965     2.76     5.3     91    52        56.26        20.08
+  1.500    2.399     3.42     6.6     91    52       106.28        37.94
+  1.000    1.789     4.58     8.8     91    51       256.04        91.40
+  0.750    1.459     5.62    10.8     90    51       472.37       168.63
+  0.500    1.100     7.45    14.4     90    51      1102.87       393.70
+  0.250    0.688    11.93    23.0     90    50      4508.90      1609.60
+  0.125    0.439    18.75    36.2     90    50     17355.56      6195.64
+  0.042    0.229    36.32    70.1     90    50    121487.03     43368.83
+  0.021    0.163    52.17   100.7     90    50    341199.46    121802.49
+--- events
+bigger_than_moon        15815 thousand km  16.5 d
+tide_eq_moon            11362 thousand km  11.1 d
+tide_10x                 5274 thousand km  4.3 d
+tide_100x                2448 thousand km  37.0 h
+tide_1000x               1136 thousand km  12.6 h
+moon_unbound             3305 thousand km  2.3 d
+callisto                 1883 thousand km  25.8 h
+ganymede                 1070 thousand km  11.5 h
+europa                    671 thousand km  5.8 h
+io                        422 thousand km  2.8 h
+moon_dist                 384 thousand km  2.4 h
+roche                     108 thousand km  9.6 min
+contact                    78 thousand km  0.0 min
+near-side weight at contact: 0.60 g, far side 0.69 g  lift-off distance needed 54.778450075714545 thousand km vs Jupiter radius 71
+weight change near side at 78k km: 39.65%
+weight change near side at 150k km: 5.20%
+weight change near side at 384k km: 0.30%
+energy 9.95e+33 J = 40x Earth binding, 301 days of sunlight, 0.47% of Jupiter binding; Earth sinks its own diameter in 220 s; mass 317.8 -> 318.8 Earths
+Moon, 72 phases: {'flung away': 53, 'hits Jupiter': 19}

@@ -11,9 +11,9 @@ def timeline(d, pad=.8, ch_pad=1.6, lead=.5, tail=3.0, extra={}):
             t = at + (a1 - a0) + pad + extra.get(s['scene'], 0) + (ch_pad if i == len(S) - 1 else 0); sc.append([s['scene'], st, t - st])
     sc[-1][2] += tail; f = lambda x: round(x * 30) / 30; e = [f(x[1]) for x in sc] + [f(sc[-1][1] + sc[-1][2])]
     ph, cur = [], []
-    for w in words:
-        cur.append(w)
-        if re.search(r'[.?!,]$', w[2]) and len(cur) >= 3 or re.search(r'[.?!]$', w[2]) or len(cur) >= 8: ph.append((cur[0][0], cur[-1][1], ' '.join(x[2] for x in cur))); cur = []
+    for i, w in enumerate(words):   # subtitle breaks; a sentence's last one or two words are never left alone
+        cur.append(w); near = any(re.search(r'[.?!,]$', q[2]) for q in words[i+1:i+3])
+        if re.search(r'[.?!,]$', w[2]) and len(cur) >= 3 or re.search(r'[.?!]$', w[2]) or len(cur) >= 8 and not near: ph.append((cur[0][0], cur[-1][1], ' '.join(x[2] for x in cur))); cur = []
     if cur: ph.append((cur[0][0], cur[-1][1], ' '.join(x[2] for x in cur)))
     ph = [(a, max(b + .25, min(b + .9, ph[i+1][0] - .02)) if i + 1 < len(ph) else b + 1, x) for i, (a, b, x) in enumerate(ph)]; ph = [(a, min(b, ph[i+1][0]) if i + 1 < len(ph) else b, x) for i, (a, b, x) in enumerate(ph)]
     return dict(scenes=[(x[0], a, b - a) for x, a, b in zip(sc, e, e[1:])], voice=vo, phrases=ph, total=e[-1], chapters=ch_at)

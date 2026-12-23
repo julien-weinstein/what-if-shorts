@@ -1,0 +1,5 @@
+Callisto  fall 14.6 km/s, orbit 8.2 km/s, chance 0.20%
+Ganymede  fall 17.7 km/s, orbit 10.9 km/s, chance 0.34%
+Europa    fall 21.4 km/s, orbit 13.7 km/s, chance 0.48%
+Io        fall 26.1 km/s, orbit 17.3 km/s, chance 0.78%
+any of the four: 1.8%
