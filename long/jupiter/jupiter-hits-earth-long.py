@@ -81,10 +81,12 @@ def moonsrun(s, u, d, k):
     for i, (nm, t, r, x, y, sp) in enumerate((('Callisto', 8, .38, -2.6, .9, 0.), ('Ganymede', 1, .41, 3.1, -.9, .22), ('Europa', 1, .245, -2.3, -.95, .44), ('Io', 10, .286, 2.5, 1.0, .64))):
         z = -34 + 62 * (k - sp) / .42; z = z if -36 < z < 5.0 else None
         p = v3(x, y, z) if z is not None else v3(0, 0, 60); s.body(p, r, t, rotY(i + .1 * u))
-        if z is not None: X, Y, zz, pr = s.proj(p[None], W, H); L.append((nm, X[0], Y[0], pr[0] * r, zz[0]))
+        if z is not None:
+            X, Y, zz, pr = s.proj(p[None], W, H); q = s.proj(v3(0, -.35, 0)[None], W, H); clear = (math.hypot(X[0] - q[0][0], Y[0] - q[1][0]) - q[3][0]) / 60 if zz[0] > q[2][0] else 1   # no label while the moon is hidden behind Earth
+            L.append((nm, X[0], Y[0], pr[0] * r, zz[0], clamp(clear)))
     def f(img, uu, dd):
-        for nm, X, Y, R, z in L:
-            if 60 < X < W - 60 and 1.5 < z < 30: put(img, textimg((nm,), 44, WHT), X, Y - R - 40, 1, clamp((30 - z) / 6))
+        for nm, X, Y, R, z, cl in L:
+            if cl > .02 and 60 < X < W - 60 and 1.5 < z < 30: put(img, textimg((nm,), 44, WHT), X, Y - R - 40, 1, cl * clamp((30 - z) / 6))
         return img
     s.post = f
 def pick(s, u, d):

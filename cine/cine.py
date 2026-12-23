@@ -152,7 +152,7 @@ def main():
     N = round(D * FPS); nw = int(os.environ.get('NW', 4)); lib(); parts = []; base = f'{ROOT}/out/{name}'
     chunk = 30; jobs = [(k, min(N, k + chunk)) for k in range(0, N, chunk)]; os.makedirs(base + '.d', exist_ok=True)
     pids = []
-    import multiprocessing as mp; nxt = mp.Value('i', int(os.environ.get('FROM', 0)))   # shared queue: a free worker takes the next chunk; FROM=25 re-renders only from second 25 on
+    import multiprocessing as mp; nxt = mp.Value('i', int(os.environ.get('FROM', 0)))   # shared queue: a free worker takes the next chunk; FROM=25 re-renders only from second 25 on, TO=30 stops before second 30
     for w in range(nw):
         pid = os.fork()
         if pid == 0:
@@ -160,7 +160,7 @@ def main():
             try:
                 while True:
                     with nxt.get_lock(): j = nxt.value; nxt.value += 1
-                    if j >= len(jobs): break
+                    if j >= min(len(jobs), int(os.environ.get('TO', 10**9))): break
                     a, b = jobs[j]
                     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', f'{base}.d/{j:04d}.mp4'], stdin=subprocess.PIPE)
                     for f in range(a, b): ff.stdin.write(frame(m, f / FPS, f).tobytes())
