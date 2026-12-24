@@ -1,9 +1,9 @@
 # What If You Could Jump ANY Height... But Still Had to Land?  (long-form #6, 16:9, narrated in second person; falls are simulated)
 
-DRAFT 1: not narrated yet. Do not run tts_long.py until the owner approves the script, thumbnail and opening (it costs credits).
+FINAL: narrated. Do not rerun tts_long.py (the tower chapter is spliced with patch_vo.py, and it would spend credits).
 Rules of the power: 1) you reach exactly the height you pick  2) your legs survive takeoff; anything you carry does not get that protection  3) landing is ordinary physics.
 Running device on screen: HEIGHT / LANDING SPEED / STOPPING DISTANCE. Average landing force = height / stopping distance + 1 (in g).
-Numbers (75 kg, air drag, CdA .35 m2 upright, .7 flat; own integration): land at 1 m 16 km/h, 3 m 27, 8 m 45, 16 m 62, 30 m 84, 100 m 140, 300 m 192, 828 m 212 upright / ~150 flat.
+Numbers (75 kg simulated body; drag area ~.20 m2 upright, ~.42 belly-down, terminal ~195 km/h belly-down). Simulated landings: 1 m 16 km/h, 2 m 23, 3 m 27, 8 m 45, Gary from 300 m 175. From the belly-down formula: 300 m 181, 800 m 195.
 3 m over .5 m of knee bend = 7 g; over .05 m (stiff) = 61 g. 100 m over 3 m = 34 g. Takeoff push .4 m: 50 m = 126 g. 236 m: leaves at ~310 km/h (simulated body), ~6 s up, ~15 m of drift in a 22 km/h wind (fast vertical motion multiplies the sideways push).
 300 m up and down in a 22 km/h wind: ~16 s in the air, ~16 m of drift. 828 m needs ~600 m/s at takeoff with subsonic drag (real drag needs more): faster than sound (340 m/s).
 Half of patients falling ~15 m died: Smith et al. 2017, Trauma (LD50 48 ft at 10 ft per storey; hospital patients only). Air bag record 104.5 m, Stig Gunther 1997 (Guinness).
