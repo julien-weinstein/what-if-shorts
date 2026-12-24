@@ -63,7 +63,7 @@ def hud(i):
     t = i / FPS; L = []; a = min(1, max(0, (2.9 - t) * 6)); L += [('What if you piled up', 540, 240, 66, '#ffffff', a, 1), ('ALL 8 BILLION', 540, 345, 146, '#ffd23c', a, 1), ('of us?', 540, 450, 80, '#ffffff', a, 1)]; n = NP(t)
     if 2.9 < t < 13.2:
         k = min(1, (t - 2.9) * 6); L += [(cnt(n), 540, 265, 128, '#ffd23c', k, 1), ('people', 540, 370, 66, '#ffffff', k, 1)]
-        for n0, tx in ((1.0e4, 'a small town'), (1.0e6, 'a whole city'), (3.4e8, 'the entire United States'), (4.2e9, 'half of everyone alive')):
+        for n0, tx in ((1.0e4, 'a small town'), (1.0e6, 'a whole city'), (3.4e8, 'more than the entire United States'), (4.2e9, 'more than half of everyone alive')):
             tt = next(u for u in np.arange(2, 13, .02) if NP(u) > n0); q = t - tt
             if 0 < q < .85: L.append((tx, 540, 465, 60, '#a9e4ff', min(1, q * 8) * min(1, (.85 - q) * 8), 1))
     if 13.2 <= t: k = min(1, (t - 13.2) * 5); L += [('EVERYONE ALIVE', 540, 255, 124, '#ffd23c', k, 1 + .14 * math.exp(-(t - 13.2) * 9)), ('fills just 0.02%', 540, 368, 84, '#ffffff', k, 1), ('of the Grand Canyon', 540, 455, 66, '#ffffff', k, 1)]
