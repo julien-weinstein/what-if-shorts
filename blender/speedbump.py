@@ -119,7 +119,7 @@ def hud(i):
     t = i / FPS; L = []; f = lambda a, b, v=7: min(1, max(0, (t - a) * v)) * min(1, max(0, (b - t) * v)); a = min(1, max(0, (2.6 - t) * 6)); L += [('What if you hit a', 540, 215, 78, '#ffffff', a, 1), ('SPEED BUMP', 540, 325, 170, '#ffd23c', a, 1), ('at 1,000 km/h?', 540, 440, 96, '#ffffff', a, 1)]
     if 2.6 < t < T_BANG + 1.1: v = vk(t); v = round(v) if v < 100 else round(v / 5) * 5; L.append((f'{v:,} km/h', 540, 255, 176, '#ffd23c', f(2.6, T_BANG + 1.1), 1))
     for k, (tb, l) in enumerate(zip(TB, LIFT)):
-        if k: L.append((f'car lifts {l} cm', 540, 390, 78, '#ffffff', f(tb + .15, TB[k + 1] - .75 if k < 4 else T_BANG - .05), 1)); L.append((f'slow motion', 540, 480, 46, '#ffffff', .85 * f(tb - .6, tb + .9), 1))
+        if k: L.append((f'car lifts {l} cm', 540, 390, 78, '#ffffff', f(tb + .15, tb + 1.15 if k < 4 else T_BANG - .05), 1)); L.append((f'slow motion', 540, 480, 46, '#ffffff', .85 * f(tb - .6, tb + .9), 1))
     L.append(('faster = smoother?!', 540, 1440, 78, '#ffffff', f(9.4, 11.0), 1)); L.append(('the bump? fine.', 540, 1440, 84, '#ffffff', f(12.05, T_BANG - .02, 12), 1)); L.append(('the TYRES? not fine.', 540, 1440, 90, '#ffd23c', f(T_BANG + .12, T_BANG + 2.0), 1)); L.append(('spinning at 24,600 g', 540, 390, 74, '#ffffff', f(T_BANG + .25, T_BANG + 1.1), 1))
     if t > T_BANG + 1.1: d = np.interp(tau(t), SL[:, 0], SL[:, 1]); L += [('still sliding' if t < T_END else 'stopped after', 540, 165, 66, '#ffffff', f(T_BANG + 1.1, 99), 1), (f'{round(float(d)):,} m', 540, 290, 184, '#ffd23c', f(T_BANG + 1.1, 99), 1), (f'{vk(t):,.0f} km/h', 540, 420, 66, '#ffffff', f(T_BANG + 1.1, T_END), 1)]
     return L
