@@ -33,3 +33,41 @@ The numbers:
 • Highest dive into water: 58.8 m, Laso Schaller, 2015, into aerated water (Guinness World Records).
 • No parachute, into a net from 25,000 ft: Luke Aikins, July 30, 2016.
 • Landing speed belly-down tops out near ~195 km/h, so 300 m and 800 m land almost the same.
+
+---
+
+# Vertical Shorts cut from this film
+
+In YouTube Studio, set **Related video** on each Short to the full video. Post one a day, in this order.
+
+### 1. `jump-short-bag.mp4` (25 s)
+**Title:** What if you fell 300 m onto an air bag? (watch the wind) 🎯 #shorts
+
+**Description:** Nine seconds of falling, and a breeze you'd barely notice. Simulated with gravity, air drag and a 15 km/h wind. The full story is in the linked video. Hypothetical: please don't try this.
+#whatif #physics #simulation #science #shorts
+
+**Pinned comment:** How big would the bag have to be before YOU'D jump? 👇 (Full video linked above the title.)
+
+### 2. `jump-short-gary.mp4` (32 s)
+**Title:** What if you jumped 50 m with a passenger? (sorry Gary) 🟡 #shorts
+
+**Description:** 0 to over 100 km/h in less than half a meter is about 126 times your own weight. Gary is a crash test dummy. Gary is fine. The full story is in the linked video.
+#whatif #physics #superpowers #simulation #shorts
+
+**Pinned comment:** RIP Gary. Which superpower would be the worst for your passengers? 👇
+
+### 3. `jump-short-land.mp4` (33 s)
+**Title:** What if you jumped 3 m and landed with STRAIGHT legs? 🦵 #shorts
+
+**Description:** Same height, same speed, very different landing. Average landing force ≈ height ÷ stopping distance (+1): about 60× your weight over 5 cm, about 7× over 50 cm. The full story is in the linked video.
+#whatif #physics #science #simulation #shorts
+
+**Pinned comment:** What's the highest thing you've ever jumped off? 👇
+
+### 4. `jump-short-tower.mp4` (49 s)
+**Title:** What if you could jump onto a SKYSCRAPER? 🏙️ (3 meters decide it) #shorts
+
+**Description:** The roof is at 233 m. You pick 236. Too low and you stop in empty air; three meters over, and your knees can take the landing. See if Leo makes it in the linked video. Hypothetical: please don't jump off things.
+#whatif #physics #superpowers #simulation #shorts
+
+**Pinned comment:** Does Leo make it? The full story is linked above the title. 👇
