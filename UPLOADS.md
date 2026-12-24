@@ -3660,6 +3660,8 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 **#183-#186 (cut from long-form #6) were scrapped by the owner. Don't post them.**
 
 ### #187 — What if you hit a speed bump at 1,000 km/h? (One-Shot)
+**REJECTED by the owner (Dec 24, 2026): don't post.** The bump was a 3.7 m road hump that looked flat, and the action shrank with each hit.
+
 **File:** `speedbump.mp4` (19.6 s). Thumbnail: `187-speedbump.png`
 
 **Title:** What if you hit a SPEED BUMP at 1,000 km/h? 🚗💨 #shorts
