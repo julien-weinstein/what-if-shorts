@@ -6,7 +6,7 @@ def main():
     for env in envs:
         todo = [(s, n) for s in F.S if s['env'] == env for n in range(s['a'], s['b']) if (want is None or n in want) and not os.path.exists(f'{out}/{n:05d}.jpg')]
         if not todo: continue
-        t0 = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); MATS.clear(); sc, co = wide(pct, spp, bounces=3, blur=.5); sc.render.image_settings.media_type = 'IMAGE'; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 97; sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = float(os.environ.get('EV', -.55)); sc.view_layers[0].use_pass_z = False; E = ENV[env](env); print(env, 'built', round(time.time() - t0, 1), flush=True)
+        t0 = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); MATS.clear(); sc, co = wide(pct, spp, bounces=3, blur=.5); sc.render.image_settings.media_type = 'IMAGE'; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 97; sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = float(os.environ.get('EV', -.55)); sc.view_layers[0].use_pass_z = False; sc.cycles.denoising_quality = 'FAST'; sc.cycles.denoising_input_passes = 'RGB_ALBEDO'; E = ENV[env](env); print(env, 'built', round(time.time() - t0, 1), flush=True)
         for s, n in todo:
             fn = f'{out}/{n:05d}.jpg'
             if want is None:

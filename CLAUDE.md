@@ -5,6 +5,8 @@ Read this first. It records what the channel owner has asked for across many rou
 ## Creative direction (owner, Dec 2026): read before choosing any topic
 - **The owner is tired of "planets exploding and the same thing happening to Earth over and over".** #108-#178 were nearly all that. Don't default to it. At most one space short per batch, and only with a new idea.
 - **Lead. Don't ask to be steered.** Research what is currently going viral, take the *mechanism* (never the content), and bring a new idea or format each batch without being told. Stay in the lane: crazy what-ifs with real numbers.
+- **Pitch long-form topics before building.** Two lines on the topic and why, then wait for a yes. The owner didn't know #6 (no friction) was being made ("I didn't say stop because I didn't know you were doing it").
+- **No faked physics.** The owner on #182 (scripted motion): "The physics looks stupid". Motion must come from a real simulation or a worked-out formula (`long/no-friction/` uses MuJoCo + Blender).
 - **What the research showed (Dec 2026):** short physics simulations with a payoff you must wait for; everyday, human-sized subjects; big comparisons; smooth loops.
 - **The One-Shot format** (`blender/`, from #179): one unbroken camera move, one number climbing on screen, a question that is only answered at the end, everyday objects, 16-19 s. Title over frame 1. Never cut. Finish on a surprise (a true number people don't expect), not on destruction by habit.
 - Vary the *feeling* across a batch (satisfying, funny, tasty, awe), not just the topic. Drop or change the format when it starts to feel like a formula.

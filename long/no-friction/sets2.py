@@ -34,6 +34,7 @@ class Street:
         for y in np.arange(-128, 132, 17.):
             if g.random() < .75: [tree((sx * 10.0, y + g.uniform(-2, 2), float(val(y))), g.uniform(4.5, 6.5), g) for sx in (-1, 1)]
         for sg in (-1, 1): ground(f'hl{sg}', (.06, .13, .03), (.13, .19, .05), .05, (900, 300), z=float(val(150)) - .3).location = (0, sg * 301, 0)
+        [road('side', *sorted((sx * 10.9, sx * 500)), -.12, M_('sidegr', (.09, .16, .04), .95)) for sx in (-1, 1)]
         v, f = _ico(); hm = M_('hills', (.08, .13, .09), 1.)
         for i in range(12): a = i * .55; R_ = 480; mesh('hill', v * [120, 120, g.uniform(45, 80)] + [R_ * math.cos(a), R_ * math.sin(a), 5], f, hm, True)
         sky(40, 64, .11)
@@ -110,7 +111,7 @@ class Fault:   # two sides of the crust as elastic waves: held by friction (stra
                 h = g.uniform(6, 10); q = v[::1]; o = mesh('t', q * [h * .30, h * .30, h * .42] * (1 + .15 * np.sin(q[:, :1] * 5 + x)), f, M_('tleaf', (.05, .15, .035), .8), True); k = lathe('tk', [(0, -h * .6), (h * .035, -h * .6), (h * .025, 0), (0, 0)], M_('bark', (.12, .075, .045), .9), 8); s.tr.append((o, k, x, y, h))
         s.cars = [(model('car'), x, y, a) for x, y, a in ((-34, -2.7, -90), (46, 2.7, 90), (-92, 2.7, 90), (110, -2.7, -90))]; HM = [M_(f'fh{i}', c, .9) for i, c in enumerate(((.70, .64, .52), (.60, .26, .16), (.42, .52, .54)))]
         for i, (x, y) in enumerate(((-58, 22 + 26), (70, -48), (-120, -46), (130, 56), (38, 84), (-30, 124), (90, 130))): many([(x, y, 3.2)], [(13, 9, 6.4)], HM[i % 3]); rv = np.array([(x - 7.5, y - 5.4, 6.4), (x + 7.5, y - 5.4, 6.4), (x + 7.5, y + 5.4, 6.4), (x - 7.5, y + 5.4, 6.4), (x - 7.5, y, 11), (x + 7.5, y, 11)]); add(rv, np.array([(0, 1, 5, 4), (2, 3, 4, 5)]), M_('roof', (.20, .08, .055), .9)); add(rv, np.array([(0, 4, 3), (1, 2, 5)]), HM[i % 3]); many([(x + q, y - 4.55, 3.6) for q in (-4, 0, 4)], [(1.8, .2, 2.2)] * 3, M_('dkglass', (.012, .018, .025), .06, spec=1.))
-        hm = M_('hills', (.09, .14, .10), 1.); [mesh('hill', v * [160, 90, g.uniform(40, 85)] + [q, 330 + g.uniform(0, 60), -8], f, hm, True) for q in range(-420, 421, 105)]; sky(40, 215, .11)
+        hm = M_('hills', (.09, .14, .10), 1.); [mesh('hill', v * [160, 90, g.uniform(40, 85)] + [q, 330 + g.uniform(0, 60), -8], f, hm, True) for q in range(-420, 421, 105)]; ground('far', (.10, .17, .04), (.22, .24, .07), .02, (3000, 1200), z=-1.).location = (0, 859, 0); sky(40, 215, .11)
     def u(s, x, t):   # sideways shift of the ground at distance x from the fault
         k = float(np.clip(t / s.dt, 0, len(s.U) - 1.01)); i = int(k); U = s.U[i] * (1 - k + i) + s.U[i + 1] * (k - i); return np.sign(x) * np.interp(np.abs(x), s.xs, U)
     def key(s, t, fr):
