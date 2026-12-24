@@ -36,10 +36,10 @@ def text(im, items):   # items: (text, x, y, size, colour, alpha, scale)
         if X1 <= X0 or Y1 <= Y0: continue
         sl = np.s_[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]; R = im[Y0:Y1, X0:X1].astype('f4'); c = np.array([int(col[i:i + 2], 16) for i in (1, 3, 5)], 'f4'); oa = (np.maximum(o, sh)[sl] * .92 * al)[..., None]; ma = (m[sl] * al)[..., None]; R = R * (1 - oa) + np.array([12, 14, 22], 'f4') * oa; im[Y0:Y1, X0:X1] = (R * (1 - ma) + c * ma).astype('u1')
     return im
-def smear(M, fn, i, im, z):   # module SMEAR(i) -> (sigma in frames, depth): blends far pixels over neighbouring frames so scenery racing past streaks instead of flickering
-    sg, dep = M.SMEAR(i) if hasattr(M, 'SMEAR') else (0, 0)
+def smear(M, fn, i, im, z):   # module SMEAR(i) -> (sigma in frames, depth, top): blends pixels beyond that depth, and all above the fraction `top` of the picture, over neighbouring frames so scenery racing past streaks instead of flickering
+    sg, dep, top = M.SMEAR(i) if hasattr(M, 'SMEAR') else (0, 0, 0)
     if sg < .3: return im
-    mk = lambda q: cv2.erode(cv2.medianBlur((q > dep).astype('u1'), 9), np.ones((3, 3), 'u1')).astype('f4'); far = cv2.GaussianBlur(mk(z), (0, 0), 2.); acc = im * 1.; wt = np.ones_like(z)
+    rows = np.arange(z.shape[0])[:, None] < top * z.shape[0]; mk = lambda q: cv2.erode(cv2.medianBlur(((q > dep) | rows).astype('u1'), 9), np.ones((3, 3), 'u1')).astype('f4'); far = cv2.GaussianBlur(mk(z), (0, 0), 2.); acc = im * 1.; wt = np.ones_like(z)
     for k in range(-int(2 * sg + 1), int(2 * sg + 2)):
         f2 = os.path.join(os.path.dirname(fn), f'{i + k:04d}.exr')
         if k == 0 or not os.path.exists(f2): continue
