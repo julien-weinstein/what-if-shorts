@@ -78,6 +78,7 @@ def cradle(name, T, rope=False, t_snap=2.0, t_clip=None, t_snap2=None, hero=Fals
         if t >= t_snap and not st['s1']: st['s1'] = True; m.tendon_range[0, 1] = 1e3
         if hero: ctl(m, d, 'm_', dict(READY, hip_xL=-50, hip_xR=-50, knL=60, knR=60, bend=38, neck=15, sh_xL=-60, sh_xR=-50)); S.upright('m_', 1.5, lean=.5); S.hold('m_', (X - .35, -17.72))
         if rope:
+            if st['s2'] and t > t_snap2 + 4: q_ = m.tendon('life').id; m.tendon_range[q_, 1] = max(1.0, m.tendon_range[q_, 1] - 1.15 * m.opt.timestep)
             if t < 1.2: 
                 for i in range(N):
                     b = m.body(f'r{i}').id; q = m.jnt_dofadr[m.body_jntadr[b]]; d.qvel[q:q + 3] = 0; d.xfrc_applied[b, 2] = m.body_mass[b] * 9.81
@@ -86,7 +87,7 @@ def cradle(name, T, rope=False, t_snap=2.0, t_clip=None, t_snap2=None, hero=Fals
             if t_snap2 and t > t_snap2 and not st['s2']: st['s2'] = True; m.tendon_range[1, 1] = 1e3; d.eq_active[m.equality('hL').id] = 0; d.eq_active[m.equality('hR').id] = 0; m.tendon_range[m.tendon('life').id, 1] = np.linalg.norm(d.site('leo').xpos - d.site('ra').xpos) + .5; d.eq_active[:] = 0
     S.run(T, step); C = np.array(S.C['l_']); print(name, 'leo z', C[::120, 2].round(1), 'leo x', C[::120, 0].round(1), 'cradle z', np.array(S.r.X)[::120, cb, 2].round(1)); S.save(name, N=N, t_snap=t_snap, t_clip=t_clip or -1, t_snap2=t_snap2 or -1)
 def s_cr1(): cradle('j_cr1', 11., t_snap=3.0)
-def s_cr2(): cradle('j_cr2', 17., rope=True, t_snap=.5, t_clip=7.5, t_snap2=11.0, hero=True)
+def s_cr2(): cradle('j_cr2', 36., rope=True, t_snap=.5, t_clip=7.5, t_snap2=11.0, hero=True)
 def s_sit():
     S = Sim({'m_': ((-.42, -17.95, 232.62), 180), 'l_': ((.42, -17.95, 232.62), 180)}, geoms=box((0, 0, 116.5), (36, 36, 233))); m, d = S.m, S.d
     pose = lambda p, t: dict(STAND, hip_xL=-86, hip_xR=-86, knL=84 + 7 * math.sin(1.7 * t + (p == 'l_')), knR=84 + 7 * math.sin(1.7 * t + 2 + (p == 'l_')), bend=8, sh_yL=-16, sh_yR=-16, sh_xL=22, sh_xR=22, elL=-6, elR=-6, neck=(24 * min(1, max(0, (t - 5) / 1.2)) if p == 'l_' else 6), turn=(0 if t < 3 else (-46 if p == 'm_' else (46 if t > 7.2 else 0))))

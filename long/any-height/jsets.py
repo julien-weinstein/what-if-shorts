@@ -1,6 +1,7 @@
 # Sets for "jump any height". Coordinates match the collision shapes in sims1.py / sims2.py.
 import sys; sys.path[:0] = ['/home/user/what-if-shorts/long/any-height', '/home/user/what-if-shorts/long/no-friction']
 from sets import *; from sets import _ico
+def ground(name, a, b_, sc, size, rough=.95, z=0., b2=None): m, t, b = mat(name, rough=rough); t.links.new(ramp(t, noise(t, sc * .25, 3., .5), [(.3, a), (.7, b_)]), b.inputs['Base Color']); return boxes(name, [(0, 0, z - .5)], [(*size, 1)], m)   # big plain grounds: no fine bumps, they shimmer from far away
 SKINS = [(.62, .36, .22), (.30, .16, .09), (.74, .50, .36), (.44, .25, .15)]; LIME = (.42, .66, .03); YEL = (.86, .42, .02)
 def link_(t, a, b): t.links.new(a, b)
 def mth(t, op, a, b=None, c=None):
@@ -43,6 +44,7 @@ def who(k, pre):
     if k == 'aikins': return Man(pre, pmat('aik', (.12, .30, .10), (.10, .22, .09), SKINS[2], (.03, .03, .03))), helmet((.10, .30, .12))
     if k == 'jet': return Man(pre, pmat('jet', (.62, .62, .64), (.05, .05, .06), SKINS[1])), helmet((.7, .08, .04))
     return Man(pre, pmat('hero', RED, NAVY)), []
+def solid(o): me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); q = link(bpy.data.objects.new(o.name + 'm', me)); q.matrix_basis = o.matrix_basis.copy(); bpy.data.objects.remove(o); return q   # flat lettering -> mesh, so it can be turned with the thing it is printed on
 class Cast:   # people (skins) and rigid things from one or more takes
     def __init__(s, items, T0=None):   # items: (take, prefix, kind, offset)
         s.M = []; s.O = []
@@ -51,7 +53,7 @@ class Cast:   # people (skins) and rigid things from one or more takes
             for body, obs in ex:
                 for o in obs: o.rotation_mode = 'QUATERNION'
                 s.O.append((T, T.ix[pre + body], obs, np.array(off, float)))
-    def rigid(s, T, body, obs, off=(0, 0, 0)): [setattr(o, 'rotation_mode', 'QUATERNION') for o in obs]; s.O.append((T, T.ix[body], obs, np.array(off, float)))
+    def rigid(s, T, body, obs, off=(0, 0, 0)): bpy.context.view_layer.update(); obs = [solid(o) if o.type == 'FONT' else o for o in obs]; [(o.data.transform(o.matrix_basis.copy()), setattr(o, 'matrix_basis', Matrix.Identity(4))) for o in obs]; [setattr(o, 'rotation_mode', 'QUATERNION') for o in obs]; s.O.append((T, T.ix[body], obs, np.array(off, float)))
     def key(s, t, fr):
         for T, i, obs, off in s.O:
             x, q = T.at(t, [i])
@@ -109,11 +111,16 @@ class Yard(Base):   # patio with a garden fence: the 1, 2 and 3 metre jumps
     def __init__(s, take):
         g = np.random.default_rng(2); s.two = take == 'two'
         if s.two: A, B = Take('j_t3s'), Take('j_t3b'); s.T = B; s.cast = Cast([(A, 'm_', 'hero', (-1.35, 0, 0)), (B, 'm_', 'hero', (1.35, 0, 0))])
+        elif take == 'j_g8':
+            s.T = T = Take(take); s.cast = Cast([(T, 'g_', 'gary', (0, 0, 0))]); s.hero = 'g_pelvis'; o = M_('crane', (.85, .50, .03), .4, coat=.4); [bx('cr', p, q, o) for p, q in (((-2.6, 2.6, 5.4), (.3, .3, 10.8)), ((-1.2, 1.2, 10.7), (.2, .2, .2)))]; a = bx('arm', (0, 0, 0), (4.4, .22, .22), o); a.location = (-1.2, 1.2, 10.7); a.rotation_euler = (0, 0, -math.pi / 4); s.sl = bx('sl', (0, 0, 9.9), (.04, .04, 1.7), M_('hk', (.10, .10, .11), .5))
+        elif take == 'j_talk': s.T = T = Take(take); s.cast = Cast([(T, 'm_', 'hero', (0, 0, 0)), (T, 'l_', 'leo', (0, 0, 0))])
         else: s.T = T = Take(take); s.cast = Cast([(T, 'm_', 'hero', (0, 0, 0))])
         grass(); con = mat('conc', rough=.85); t, b = con[1:]; t.links.new(ramp(t, noise(t, 1.5, 9.), [(.3, (.34, .33, .31)), (.7, (.48, .47, .44))]), b.inputs['Base Color']); bx('pt', (0, 0, -.25), (9, 7, .5), con[0], .01); jn = M_('jn', (.16, .16, .15), .9); [bx('j', (x, 0, .001), (.02, 7, .002), jn) for x in (-3, 0, 3)]; fw = wood('fence', (.34, .20, .11), (.52, .34, .20), 6., ax=2); C, S_ = [], []
         for x in np.arange(-14, 14, .24): C.append((x, 6.2, .9)); S_.append((.21, .03, 1.8))
         boxes('fc', C, S_, fw); bx('r1', (0, 6.24, .5), (28, .05, .1), fw); bx('r2', (0, 6.24, 1.4), (28, .05, .1), fw); [tree((x, y, 0), h, g) for x, y, h in ((-6, 9, 6.5), (3.5, 9.5, 7.5), (8.5, 8.6, 6), (-11, 11, 8), (13, 12, 8))]; bx('hs', (-1, 20, 4), (9, 7, 8), M_('hsm', PAL[1], .9)); mesh('rf', np.array([(-5.8, 16, 8), (3.8, 16, 8), (3.8, 24, 8), (-5.8, 24, 8), (-5.8, 20, 11.5), (3.8, 20, 11.5)]), np.array([(0, 1, 5, 4), (2, 3, 4, 5)]), M_('roof', (.28, .10, .06), .9)); [bx('w', (x, 16.45, 5.6), (1.1, .1, 1.3), M_('dkglass', (.012, .018, .025), .06, spec=1.)) for x in (-3.6, -1, 1.6)]
         pm = M_('meas', (.80, .78, .72), .5); bx('ms', (-3.6, 1.6, 2.1), (.14, .06, 4.2), pm); [bx('mk', (-3.6, 1.56, z), (.14 if z % 1 else .30, .03, .02 if z % 1 else .04), M_('mred', (.75, .06, .03), .5)) for z in np.arange(.5, 4.2, .5)]; [text3(f'{n} m', .20, (-3.22, 1.56, n), (math.pi / 2, 0, 0), M_('ink2', (.75, .06, .03), .6)) for n in (1, 2, 3, 4)]; v, f = _ico(); hm = M_('hills', (.08, .13, .09), 1.); [mesh('hill', v * [90, 90, g.uniform(16, 32)] + [320 * math.cos(a), 320 * math.sin(a), 0], f, hm, True) for a in np.arange(0, 6.28, .5)]; sky(42, 205, .11)
+    def key2(s, t, fr):
+        if hasattr(s, 'sl'): s.sl.hide_render = t > 1.2
 class Town(Base):
     def __init__(s, take):
         s.T = T = Take(take); s.cast = Cast([(T, 'm_', 'hero', (0, 0, 0))]); g = np.random.default_rng(8); k = take[2:]
