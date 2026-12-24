@@ -89,6 +89,11 @@ def far(g, r0=60, r1=300, n=90, hs=(12, 60), lo=0., name='far', clear=None):   #
         if math.hypot(x, y) < r0 or (clear and clear(x, y)): continue
         h = g.uniform(*hs) * (1.4 if g.random() < .15 else 1); i = g.integers(5); C[i].append((x + g.uniform(-2, 2), y + g.uniform(-2, 2), h / 2 + lo)); S_[i].append((g.uniform(16, 26), g.uniform(16, 26), h))
     [boxes(name, c, s_, m) for c, s_, m in zip(C, S_, P_) if c]
+def cityground(z=0., w=5.):   # streets on the 34 m grid the buildings stand on, a few parks, fields beyond the city
+    m, t, b = mat('cityg', rough=.92); p = nd(t, 'ShaderNodeSeparateXYZ'); link_(t, nd(t, 'ShaderNodeNewGeometry').outputs['Position'], p.inputs[0]); C = []; road = None; dash = None
+    for i, j in ((0, 1), (1, 0)):
+        d = mth(t, 'MULTIPLY', mth(t, 'ABSOLUTE', mth(t, 'SUBTRACT', mth(t, 'FRACT', mth(t, 'DIVIDE', p.outputs[i], 34.)), .5)), 34.); r = mth(t, 'LESS_THAN', d, w); q = mth(t, 'MULTIPLY', mth(t, 'LESS_THAN', d, .13), mth(t, 'LESS_THAN', mth(t, 'FRACT', mth(t, 'DIVIDE', p.outputs[j], 5.)), .45)); road = r if road is None else mth(t, 'MAXIMUM', road, r); dash = q if dash is None else mth(t, 'MAXIMUM', dash, q); C.append(mth(t, 'ROUND', mth(t, 'DIVIDE', p.outputs[i], 34.)))
+    cb = nd(t, 'ShaderNodeCombineXYZ'); link_(t, C[0], cb.inputs[0]); link_(t, C[1], cb.inputs[1]); wn = nd(t, 'ShaderNodeTexWhiteNoise'); link_(t, cb.outputs[0], wn.inputs[0]); park = mth(t, 'GREATER_THAN', wn.outputs['Value'], .80); blk = mixc(t, park, mixc(t, wn.outputs['Value'], (.36, .33, .29), (.50, .46, .40)), (.10, .20, .045)); c = mixc(t, dash, mixc(t, road, blk, (.075, .078, .085)), (.70, .69, .64)); R_ = mth(t, 'SQRT', mth(t, 'ADD', mth(t, 'MULTIPLY', p.outputs[0], p.outputs[0]), mth(t, 'MULTIPLY', p.outputs[1], p.outputs[1]))); out = mth(t, 'GREATER_THAN', R_, 935.); fl = ramp(t, noise(t, .004, 3.), [(.35, (.10, .19, .05)), (.5, (.20, .24, .08)), (.65, (.12, .22, .06))]); t.links.new(mixc(t, out, c, fl), b.inputs['Base Color']); return boxes('cityg', [(0, 0, z - .5)], [(5600, 5600, 1)], m)
 def hills(): v, f = _ico(); hm = M_('hills', (.09, .15, .12), 1.); [mesh('hill', v * [380, 380, 110 + 60 * math.sin(a * 5)] + [2300 * math.cos(a), 2300 * math.sin(a), -20], f, hm, True) for a in np.arange(0, 6.28, .19)]
 class Base:
     T = None; cast = None; hero = 'm_pelvis'
