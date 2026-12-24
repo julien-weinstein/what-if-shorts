@@ -3657,6 +3657,40 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 
 **Pinned comment:** We feel like so many. We're one small hill. 🌎 Where should we pile up next?
 
+**#183-#186 are cut from long-form #6.** Set "Related video" on each to the full film.
+
+### #183 — jump film cut: bag (25 s), file `jump-short-bag.mp4`
+**Title:** What if you fell 300 m onto an air bag? (watch the wind) 🎯 #shorts
+
+**Description:** Nine seconds of falling, and a breeze you'd barely notice. Simulated with gravity, air drag and a 15 km/h wind. The full story is in the linked video. Hypothetical: please don't try this.
+#whatif #physics #simulation #science #shorts
+
+**Pinned comment:** How big would the bag have to be before YOU'D jump? 👇 (Full video linked above the title.)
+
+### #184 — jump film cut: gary (32 s), file `jump-short-gary.mp4`
+**Title:** What if you jumped 50 m with a passenger? (sorry Gary) 🟡 #shorts
+
+**Description:** 0 to over 100 km/h in less than half a meter is about 126 times your own weight. Gary is a crash test dummy. Gary is fine. The full story is in the linked video.
+#whatif #physics #superpowers #simulation #shorts
+
+**Pinned comment:** RIP Gary. Which superpower would be the worst for your passengers? 👇
+
+### #185 — jump film cut: land (33 s), file `jump-short-land.mp4`
+**Title:** What if you jumped 3 m and landed with STRAIGHT legs? 🦵 #shorts
+
+**Description:** Same height, same speed, very different landing. Average landing force ≈ height ÷ stopping distance (+1): about 60× your weight over 5 cm, about 7× over 50 cm. The full story is in the linked video.
+#whatif #physics #science #simulation #shorts
+
+**Pinned comment:** What's the highest thing you've ever jumped off? 👇
+
+### #186 — jump film cut: tower (49 s), file `jump-short-tower.mp4`
+**Title:** What if you could jump onto a SKYSCRAPER? 🏙️ (3 meters decide it) #shorts
+
+**Description:** The roof is at 233 m. You pick 236. Too low and you stop in empty air; three meters over, and your knees can take the landing. See if Leo makes it in the linked video. Hypothetical: please don't jump off things.
+#whatif #physics #superpowers #simulation #shorts
+
+**Pinned comment:** Does Leo make it? The full story is linked above the title. 👇
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
