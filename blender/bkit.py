@@ -106,5 +106,5 @@ def main():
             except FileExistsError: continue
         t0 = time.time(); co.animation_data_clear(); M.frame(i)
         for g, o in ((0, -.5), (1, 0), (2, .5)): aim(co, M.camera(i + o), i * 2 + g)
-        aim(co, M.camera(i), i * 2 + 1); sc.frame_set(i * 2 + 1); sc.render.filepath = fn + '.tmp.exr'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.exr', fn); print('FRAME', i, round(time.time() - t0, 1), flush=True)
+        aim(co, M.camera(i), i * 2 + 1); [setattr(kp, 'interpolation', 'LINEAR') for fc in co.animation_data.action.layers[0].strips[0].channelbags[0].fcurves for kp in fc.keyframe_points]; sc.frame_set(i * 2 + 1); sc.render.filepath = fn + '.tmp.exr'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.exr', fn); print('FRAME', i, round(time.time() - t0, 1), flush=True)
 if __name__ == '__main__': main()
