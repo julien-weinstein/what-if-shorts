@@ -66,7 +66,7 @@ Water: Laso Schaller 58.8 m, 2015, water aerated, still hurt his leg and hip (Gu
 
 ## top
 [rise] Three hundred kilometers an hour. Windows turn into a blur. Leo goes past. He says something. You'll find out later that it was your name, and a word we can't use.
-[slow] And then it slows down. Fifty meters left. Twenty. Ten. The edge of the roof comes level with your eyes. Your feet. And for one single moment, you're perfectly still.
+[slow] And then it slows down. Twenty. Ten. The edge of the roof comes level with your eyes. Your feet. And for one single moment, you're perfectly still.
 [land] Three meters. Fold.
 [throw] You throw the line. Leo clips on. Eleven seconds later, the second cable goes, and the platform falls without him.
 [sit] You pull him over the edge. For a while, neither of you says anything. Then Leo looks over the side. And he asks you the same thing he asked on day one. How do we get down?
