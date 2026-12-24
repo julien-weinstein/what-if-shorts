@@ -4,7 +4,7 @@ DRAFT 1: not narrated yet. Do not run tts_long.py until the owner approves the s
 Rules of the power: 1) you reach exactly the height you pick  2) your legs survive takeoff; anything you carry does not get that protection  3) landing is ordinary physics.
 Running device on screen: HEIGHT / LANDING SPEED / STOPPING DISTANCE. Average landing force = height / stopping distance + 1 (in g).
 Numbers (75 kg, air drag, CdA .35 m2 upright, .7 flat; own integration): land at 1 m 16 km/h, 3 m 27, 8 m 45, 16 m 62, 30 m 84, 100 m 140, 300 m 192, 828 m 212 upright / ~150 flat.
-3 m over .5 m of knee bend = 7 g; over .05 m (stiff) = 61 g. 100 m over 3 m = 34 g. Takeoff push .4 m: 50 m = 126 g. 236 m: leaves at ~350 km/h, ~6 s up, ~3 m of drift in a 22 km/h wind.
+3 m over .5 m of knee bend = 7 g; over .05 m (stiff) = 61 g. 100 m over 3 m = 34 g. Takeoff push .4 m: 50 m = 126 g. 236 m: leaves at ~310 km/h (simulated body), ~6 s up, ~15 m of drift in a 22 km/h wind (fast vertical motion multiplies the sideways push).
 300 m up and down in a 22 km/h wind: ~16 s in the air, ~16 m of drift. 828 m needs ~600 m/s at takeoff with subsonic drag (real drag needs more): faster than sound (340 m/s).
 Half of patients falling ~15 m died: Smith et al. 2017, Trauma (LD50 48 ft at 10 ft per storey; hospital patients only). Air bag record 104.5 m, Stig Gunther 1997 (Guinness).
 Water: Laso Schaller 58.8 m, 2015, water aerated, still hurt his leg and hip (Guinness). Luke Aikins 2016: 25,000 ft, no parachute, 100 x 100 ft net (NBC, CBS).
@@ -61,11 +61,11 @@ Water: Laso Schaller 58.8 m, 2015, water aerated, still hurt his leg and hip (Gu
 [line] There's a rescue line on the roof. It's bolted down. It's ready. There's just nobody up there to throw it.
 [grab] Everything in you says, jump to him. Grab him. Go. But you remember Gary. You'd survive that takeoff. Leo wouldn't.
 [number] So you don't look at Leo. You look at the roof. Two hundred and thirty-three meters. Pick too low, and you'll stop in empty air, with nothing under you but the street. Pick too high, and you fall onto the roof instead. How much can you take? You already know. Three meters. Knees bent.
-[wind] Two hundred and thirty-six. You check the wind. Six seconds going up. It'll push you about three meters. So you take three steps to the left.
+[wind] Two hundred and thirty-six. You check the wind. Six seconds going up. It'll push you fifteen meters. So you take twenty steps to the left.
 [go] And you jump.
 
 ## top
-[rise] Three hundred and fifty kilometers an hour. Windows turn into a blur. Leo goes past. He says something. You'll find out later that it was your name, and a word we can't use.
+[rise] Three hundred kilometers an hour. Windows turn into a blur. Leo goes past. He says something. You'll find out later that it was your name, and a word we can't use.
 [slow] And then it slows down. Fifty meters left. Twenty. Ten. The edge of the roof comes level with your eyes. Your feet. And for one single moment, you're perfectly still.
 [land] Three meters. Fold.
 [throw] You throw the line. Leo clips on. Eleven seconds later, the second cable goes, and the platform falls without him.
