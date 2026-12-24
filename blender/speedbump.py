@@ -106,6 +106,7 @@ def frame(i):
     else: setco(SPK, np.tile(far_, (260 * 8, 1)))
 # ---- finishing
 EXPO = .60; SAT = .24
+def SMEAR(i): u = min(np.clip((i - 402) / 10, 0, 1), np.clip((528 - i) / 26, 0, 1)); return 2.6 * float(u), 15.   # long exposure on the houses during the slide
 def cards(i):    # tyre smoke at the bang, dust while sliding
     t = i / FPS; K = shift(yy(t)); KF[0] = None; P, R, A, C, I = [], [], [], [], []
     if t > T_BANG:

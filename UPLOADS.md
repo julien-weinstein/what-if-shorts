@@ -3657,39 +3657,17 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 
 **Pinned comment:** We feel like so many. We're one small hill. 🌎 Where should we pile up next?
 
-**#183-#186 are cut from long-form #6.** Set "Related video" on each to the full film.
+**#183-#186 (cut from long-form #6) were scrapped by the owner. Don't post them.**
 
-### #183 — jump film cut: bag (25 s), file `jump-short-bag.mp4`
-**Title:** What if you fell 300 m onto an air bag? (watch the wind) 🎯 #shorts
+### #187 — What if you hit a speed bump at 1,000 km/h? (One-Shot)
+**File:** `speedbump.mp4` (19.6 s). Thumbnail: `187-speedbump.png`
 
-**Description:** Nine seconds of falling, and a breeze you'd barely notice. Simulated with gravity, air drag and a 15 km/h wind. The full story is in the linked video. Hypothetical: please don't try this.
-#whatif #physics #simulation #science #shorts
+**Title:** What if you hit a SPEED BUMP at 1,000 km/h? 🚗💨 #shorts
 
-**Pinned comment:** How big would the bag have to be before YOU'D jump? 👇 (Full video linked above the title.)
+**Description:** The faster you go, the less the car lifts. The bump isn't the problem... the tyres are. Simulated with a real suspension model: a 10 cm bump, 30 to 1,000 km/h. After the tyres go, the car slides 2,785 m on bare metal. Hypothetical: assumes the car itself stays in one piece. Please don't try this.
+#whatif #physics #cars #simulation #shorts
 
-### #184 — jump film cut: gary (32 s), file `jump-short-gary.mp4`
-**Title:** What if you jumped 50 m with a passenger? (sorry Gary) 🟡 #shorts
-
-**Description:** 0 to over 100 km/h in less than half a meter is about 126 times your own weight. Gary is a crash test dummy. Gary is fine. The full story is in the linked video.
-#whatif #physics #superpowers #simulation #shorts
-
-**Pinned comment:** RIP Gary. Which superpower would be the worst for your passengers? 👇
-
-### #185 — jump film cut: land (33 s), file `jump-short-land.mp4`
-**Title:** What if you jumped 3 m and landed with STRAIGHT legs? 🦵 #shorts
-
-**Description:** Same height, same speed, very different landing. Average landing force ≈ height ÷ stopping distance (+1): about 60× your weight over 5 cm, about 7× over 50 cm. The full story is in the linked video.
-#whatif #physics #science #simulation #shorts
-
-**Pinned comment:** What's the highest thing you've ever jumped off? 👇
-
-### #186 — jump film cut: tower (49 s), file `jump-short-tower.mp4`
-**Title:** What if you could jump onto a SKYSCRAPER? 🏙️ (3 meters decide it) #shorts
-
-**Description:** The roof is at 233 m. You pick 236. Too low and you stop in empty air; three meters over, and your knees can take the landing. See if Leo makes it in the linked video. Hypothetical: please don't jump off things.
-#whatif #physics #superpowers #simulation #shorts
-
-**Pinned comment:** Does Leo make it? The full story is linked above the title. 👇
+**Pinned comment:** Be honest: how fast do YOU take speed bumps? 👇
 
 ## Posting rhythm
 

@@ -36,8 +36,17 @@ def text(im, items):   # items: (text, x, y, size, colour, alpha, scale)
         if X1 <= X0 or Y1 <= Y0: continue
         sl = np.s_[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]; R = im[Y0:Y1, X0:X1].astype('f4'); c = np.array([int(col[i:i + 2], 16) for i in (1, 3, 5)], 'f4'); oa = (np.maximum(o, sh)[sl] * .92 * al)[..., None]; ma = (m[sl] * al)[..., None]; R = R * (1 - oa) + np.array([12, 14, 22], 'f4') * oa; im[Y0:Y1, X0:X1] = (R * (1 - ma) + c * ma).astype('u1')
     return im
+def smear(M, fn, i, im, z):   # module SMEAR(i) -> (sigma in frames, depth): blends far pixels over neighbouring frames so scenery racing past streaks instead of flickering
+    sg, dep = M.SMEAR(i) if hasattr(M, 'SMEAR') else (0, 0)
+    if sg < .3: return im
+    mk = lambda q: cv2.erode(cv2.medianBlur((q > dep).astype('u1'), 9), np.ones((3, 3), 'u1')).astype('f4'); far = cv2.GaussianBlur(mk(z), (0, 0), 2.); acc = im * 1.; wt = np.ones_like(z)
+    for k in range(-int(2 * sg + 1), int(2 * sg + 2)):
+        f2 = os.path.join(os.path.dirname(fn), f'{i + k:04d}.exr')
+        if k == 0 or not os.path.exists(f2): continue
+        a, b = load(f2); w = math.exp(-.5 * (k / sg) ** 2) * mk(b); acc += np.nan_to_num(np.clip(a, 0, 30)) * w[..., None]; wt += w
+    return im + (acc / wt[..., None] - im) * far[..., None]
 def finish(M, fn, i):
-    im, z = load(fn); im = np.nan_to_num(np.clip(im, 0, 30)); h, w = im.shape[:2]; cam = M.camera(i); d0 = float(np.linalg.norm(np.array(cam['tgt'], float) - cam['eye'])); hz = getattr(M, 'HAZE', None); sky = z > 1e6
+    im, z = load(fn); im = np.nan_to_num(np.clip(im, 0, 30)); im = smear(M, fn, i, im, z); h, w = im.shape[:2]; cam = M.camera(i); d0 = float(np.linalg.norm(np.array(cam['tgt'], float) - cam['eye'])); hz = getattr(M, 'HAZE', None); sky = z > 1e6
     if hz:
         e_, t_ = np.array(cam['eye'], float), np.array(cam['tgt'], float); f_ = (t_ - e_) / d0; r_ = np.cross(f_, [0, 0, 1]); r_ /= np.linalg.norm(r_); u_ = np.cross(r_, f_); F_ = h / 2 / math.tan(math.radians(cam.get('fov', 50) / 2)); el = np.maximum(0, (f_[2] - (np.arange(h) - h / 2) / F_ * u_[2]))[:, None]; k = 1 - np.exp(-np.minimum(z, 1e5) / hz[0]); k = np.where(sky, np.exp(-el * 9) * np.ones_like(z) if hz[2] == 'horizon' else hz[2], k * (1 if hz[2] == 'horizon' else .9)); k = cv2.GaussianBlur(k.astype('f4'), (0, 0), .9)[..., None]; im = im * (1 - k) + np.array(hz[1], 'f4') * k
     C = M.cards(i) if hasattr(M, 'cards') else None
