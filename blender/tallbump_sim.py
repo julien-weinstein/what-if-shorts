@@ -23,11 +23,12 @@ def near(px, pz, h, L):    # nearest point on the bump's curve: coarse search, t
 @nb.njit
 def run(h, L, v0, T, dt, every, pts, ft):
     M, I = 1200., 1900.; mu, Iw = 45., 2.2; k, c = 56e3, 5.2e3; kt, ct = 440e3, 1500.; s0 = M * 9.81 / 2 / k; t0 = (M / 2 + mu) * 9.81 / kt
-    q = np.array([-L / 2 - 8., CG, 0.]); u = np.array([v0, 0., 0.]); S = (A, -A); n = int(T / dt); O = np.zeros(((n - 1) // every + 1, 16)); w = np.zeros((2, 6)); on = np.ones(2); pl = np.zeros(len(pts)); pk = np.zeros(2); tear = np.full(2, -1.)
+    q = np.array([-L / 2 - 8., CG, 0.]); u = np.array([v0, 0., 0.]); S = (A, -A); n = int(T / dt); O = np.zeros(((n - 1) // every + 1, 16)); w = np.zeros((2, 6)); on = np.ones(2); pl = np.zeros(len(pts)); pk = np.zeros(2); tear = np.full(2, -1.); H = np.zeros(((n - 1) // (every * 10) + 1, len(pts)))
     for j in range(2): w[j] = (q[0] + S[j], WR - t0, v0, 0., v0 / WR, 0.)
     for i in range(n):
         if i % every == 0:
             r = i // every; O[r, :6] = (i * dt, q[0], q[1], q[2], u[0], u[1]); O[r, 6:10] = (w[0, 0], w[0, 1], w[1, 0], w[1, 1]); O[r, 10:12] = (w[0, 5], w[1, 5]); O[r, 12:14] = pk; O[r, 14:] = tear
+            if r % 10 == 0: H[r // 10] = pl
         cs, sn = math.cos(q[2]), math.sin(q[2]); F0, F1, Tq = -.39 * u[0] * abs(u[0]), -M * 9.81, 0.
         for j in range(2):
             G0, G1, Gt = 0., -mu * 9.81, 0.
@@ -67,12 +68,13 @@ def run(h, L, v0, T, dt, every, pts, ft):
                 if N > fy: pl[m] = d - fy / 2.5e6; N = fy
                 vn = vx * nx + vz * nz; N = N if vn < 0 else N * .5; vt = vx * nz - vz * nx; f = -.45 * N * math.tanh(vt / .3); fx, fz = N * nx + f * nz, N * nz - f * nx; F0 += fx; F1 += fz; Tq += rx * fz - rz * fx
         u[0] += F0 / M * dt; u[1] += F1 / M * dt; u[2] += Tq / I * dt; q += u * dt
-    return O, pl
+    return O, pl, H
+RUNS = [('a15', .15, 100, 4.), ('b30', .3, 100, 5.), ('c100', 1., 100, 5.), ('d300', 3., 100, 5.), ('e12', 12., 100, 8.), ('f12', 12., 300, 13.)]
 if __name__ == '__main__':
-    p = outline(); dt = 1e-5; V = 100 / 3.6
-    def show(tag, O, pl):
-        g = np.degrees(O[:, 3]); i = len(O) - 1; print(f'{tag}: rises {100 * (O[:, 2].max() - CG):.0f} cm, wheel {100 * (O[:, [7, 9]].max() - WR):.0f} cm, pitch {g.min():.0f}..{g.max():.0f}, end x {O[i, 1]:.1f} at {O[i, 4] * 3.6:.0f} km/h pitch {g[i]:.0f}, axle kN {(O[i, 12:14] / 1e3).round()}, torn at {O[i, 14:].round(2)}, dent {pl.max():.2f} m')
-    show('flat', *run(.0001, .5, V, 2., dt, 100, p, FT))
-    for v in (10, 30, 50, 100): show(f'0.15 m {v} km/h', *run(.15, .6, v / 3.6, 13 / (v / 3.6) + 1, dt, 100, p, FT))
-    for h in (.15, .3, .5, .75, 1, 1.5, 2): show(f'{h} m 100 km/h', *run(h, 4 * h, V, 5., dt, 100, p, FT))
-    for h in (.5, 1): show(f'{h} m half dt', *run(h, 4 * h, V, 5., dt / 2, 200, p, FT))
+    p = outline(); out = dict(pts=p)
+    def lowest(O): c, s = np.cos(O[:, 3]), np.sin(O[:, 3]); return np.min([O[:, 2] + a * s + b * c for a, b in p], 0)
+    for n, h, kmh, T in RUNS:
+        O, pl, H = run(h, 4 * h, kmh / 3.6, T, 1e-5, 50, p, FT); out[n] = O.astype('f4'); out[n + 'p'] = H.astype('f4'); z = O[:, 2] - CG; i = z.argmax(); g = np.degrees(O[:, 3]); q = H.sum(1); dq = np.diff(q); ev = [k * .005 for k in range(1, len(dq)) if dq[k] > .03 and dq[max(0, k - 20):k].max() <= .03]
+        print(f'{n}: {h} m {kmh} km/h peak {z.max():.1f} m t={O[i, 0]:.2f} x={O[i, 1]:.0f} torn {O[-1, 14:].round(2)} hits {np.round(ev, 2)}')
+        print('    ', ' '.join(f'{t:.1f}:{O[k, 1]:.0f},{O[k, 2]:.1f},{g[k]:.0f}' for t in np.arange(0, T, .4) for k in [int(t * 2000)]))
+    np.savez_compressed('out/bl/tallbump.npz', **out)

@@ -23,7 +23,7 @@ def txt(im, s, y, k, col):
     for c, t in (((25, 25, 25), 16), (col, 4)): cv2.putText(im, s, ((W - w) // 2, y), cv2.FONT_HERSHEY_DUPLEX, k, c, t, cv2.LINE_AA)
 P_ = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart out/rough/tallbump.mp4'.split(), stdin=subprocess.PIPE); film = 0.
 for h, k, sec, _ in RUN:
-    O, _p = run(h, 4 * h, V, 8., 1e-5, 100, p, FT); n = int(sec * FPS); print(h, 'final', O[-1, 1:4].round(2))
+    O, _p, _h = run(h, 4 * h, V, 8., 1e-5, 100, p, FT); n = int(sec * FPS); print(h, 'final', O[-1, 1:4].round(2))
     for i in range(n):
         t = i / FPS * k - (.35 if h < 5 else .6); zz = float(np.interp(max(t, 0), O[:, 0], O[:, 2])); vw = 9. if h < .2 else 13. if h < 5 else 26.
         im = fr(O, 4 * h, h, t, vw); txt(im, 'What if speed bumps' if film < 1.7 else f'{h * 100:.0f} cm' if h < 1 else f'{h:.0f} m', 150, 1.6 if film < 1.7 else 3.2, (255, 255, 255) if film < 1.7 else (60, 210, 255))
