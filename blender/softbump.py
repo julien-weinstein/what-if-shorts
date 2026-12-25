@@ -96,7 +96,7 @@ def build():
     BODY.hide_render = True
     BM = CAR['I'][CAR['typ'] == 0]
     # flying bits: paint, trim and glass
-    r = np.random.default_rng(3); n = NB * 4; BITS = [boxes(f'bits{j}', np.zeros((n, 3)), np.ones((n, 3)), m) for j, m in enumerate((paint, M_('glassbit', (.55, .75, .80), .08, spec=1.), blk))]
+    r = np.random.default_rng(3); n = NB * 8; BITS = [boxes(f'bits{j}', np.zeros((n, 3)), np.ones((n, 3)), m) for j, m in enumerate((paint, M_('glassbit', (.55, .75, .80), .08, spec=1.), blk))]
     # three judges and their cards, two bystanders
     JD = []; tb = [J.bx('tab', (0, 0, .74), (.7, 3.5, .06), wt, .01), J.bx('tabf', (.33, 0, .38), (.03, 3.4, .7), M_('cloth', (.05, .25, .55), .8))]; cols = [(.05, .30, .55), (.75, .45, .04), (.45, .10, .40)]
     for j in range(3): JD.append([person(f'jd{j}{s}', M_(f'jm{j}', cols[j], .7), yaw=-90, arm=a) for s, a in ((0, (22, 22)), (1, (168, 168)))])
@@ -112,7 +112,7 @@ def frame(i):
     from mathutils import Matrix, Vector; t = i / FPS; k, u = seg(t); CUR[0] = k; q = tau(k, u); n_, h, kmh, qa, qe, cs, tc = ATT[k]; CURQ[0] = q; far_ = np.array([0, 0, -500.]); R = RUN(k)
     X = at(k, q, 'X'); X2 = at(k, q + .004, 'X'); X1 = at(k, q - .004, 'X'); vel = (X2 - X1) / .008 * .5      # half: a film frame is two scene frames
     L = np.linalg.norm(X[BM[:, 0]] - X[BM[:, 1]], axis=1); L0 = CAR['L'][CAR['typ'] == 0]; e = np.abs(L / L0 - 1); sn = np.zeros(NN); cn = np.zeros(NN); np.add.at(sn, BM[:, 0], e); np.add.at(sn, BM[:, 1], e); np.add.at(cn, BM[:, 0], 1); np.add.at(cn, BM[:, 1], 1); sn = np.clip(sn / cn - .015, 0, .5)    # how crumpled the metal is around each point
-    for o, ID, W, cr in DV: p = (X[ID] * W[..., None]).sum(1) + cr * np.minimum((sn[ID] * np.abs(W)).sum(1), .35)[:, None] * .16; setco(o, p); attr(o, 'velocity', (vel[ID] * W[..., None]).sum(1).astype('f4'), 'FLOAT_VECTOR')
+    for o, ID, W, cr in DV: p = (X[ID] * W[..., None]).sum(1) + cr * np.minimum((sn[ID] * np.abs(W)).sum(1), .35)[:, None] * .16; p[:, 2] = np.where(np.abs(p[:, 1]) > 2 * h, np.maximum(p[:, 2], .006), p[:, 2]); setco(o, p); attr(o, 'velocity', (vel[ID] * W[..., None]).sum(1).astype('f4'), 'FLOAT_VECTOR')
     for e, *_ in WH: e.animation_data_clear()
     for d, fr in ((-.5, i * 2), (.5, i * 2 + 2)):
         XX, A, Wx = at(k, q + d / FPS, 'X'), at(k, q + d / FPS, 'A'), at(k, q + d / FPS, 'W')
@@ -134,8 +134,8 @@ def frame(i):
     for j in range(2):
         for s in (0, 1): o = FOLK[j][s]; o.location = (-5.3 - .5 * j, -2 * h - 1.2 - 1.1 * j, .12); o.hide_render = s != int(q > .12 and k > 0)
     for m, o in enumerate(BITS):   # ballistic bits thrown out at each crunch
-        P = np.tile(far_, (NB * 4 * 8, 1)).reshape(-1, 8, 3)
-        for ei, ev in enumerate(EV[k][:4]):
+        P = np.tile(far_, (NB * 8 * 8, 1)).reshape(-1, 8, 3)
+        for ei, ev in enumerate(EV[k][:4] + [e for e in EV[k][1:2] * 4 if k == 5]):   # the 50 m fall throws five times as much
             p = q - ev[0]
             if not 0 < p < 6: continue
             g = np.random.default_rng(100 * k + 10 * ei + m); n = int(NB * ev[1]); c = at(k, ev[0], 'cm'); c2 = at(k, ev[0] + .05, 'cm'); vx, vy = (c2 - c)[:2] / .05; v0 = np.stack([vx * .8 + g.normal(0, 3.2, n), vy * g.uniform(.3, 1.05, n) + g.normal(0, 2, n), g.uniform(1, 8, n)], 1); x0 = ev[2] + np.stack([g.uniform(-.8, .8, n), g.uniform(-.5, .5, n), .1 + g.uniform(0, .5, n)], 1)
@@ -147,10 +147,10 @@ EXPO = .54; SAT = .24
 def cards(i):
     k, u = seg(i / FPS); q = tau(k, u); P, R, A, C, I = [], [], [], [], []
     for ei, ev in enumerate(EV[k]):
-        p = q - ev[0]
+        p = q - ev[0]; big = k == 5 and ei == 1; a_, b_ = at(k, ev[0], 'cm'), at(k, ev[0] + .05, 'cm'); dr = (b_ - a_)[1] / .05 * .25 * (1 - math.exp(-2.5 * max(0, p))) / 2.5   # dust is dragged along a little
         if 0 < p < 1.6:
             g = np.random.default_rng(ei + 7 * k)
-            for n in range(int(8 + 14 * ev[1])): a, b = g.uniform(-1, 1), g.uniform(-1, 1); P.append([ev[2][0] + a * (1 + p * 1.6), ev[2][1] + b * (1 + p * 2.2), .25 + ev[2][2] * .8 + g.uniform(0, 1.2) * p]); R.append(.35 + p * g.uniform(.6, 1.3)); A.append(.50 * ev[1] * max(0, 1 - p / 1.6) * min(1, p * 12)); C.append((.74, .71, .66)); I.append(n)
+            for n in range(64 if big else int(8 + 14 * ev[1])): a, b = g.uniform(-1, 1), g.uniform(-1, 1); P.append([ev[2][0] + a * (1 + p * 1.6), ev[2][1] + dr + b * (1 + p * (5 if big else 2.2)), .25 + ev[2][2] * .8 + g.uniform(0, 2.4 if big else 1.2) * p]); R.append(.35 + .25 * big + p * g.uniform(.6, 1.3)); A.append((.62 if big else .50) * ev[1] * max(0, 1 - p / 1.6) * min(1, p * 12)); C.append((.74, .71, .66)); I.append(n)
     return (np.array(P), np.array(R), np.array(A), np.array(C), np.array(I)) if P else None
 def hud(i):
     t = i / FPS; k, u = seg(t); q = tau(k, u); L = []; pop = 1 + .25 * max(0, 1 - u * 7); f = lambda a, b, v=9: min(1, max(0, (u - a) * v)) * min(1, max(0, (b - u) * v)); Y, Wt = '#ffd23c', '#ffffff'
