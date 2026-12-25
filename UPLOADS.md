@@ -3714,7 +3714,7 @@ Sources: Sandia National Laboratories, F-4 Phantom impact test (1988); NASA, Par
 
 #whatif #physics #simulation
 
-**Pinned comment:** Which crash number did YOU think the wall would give up at? Mine was 4. 👇
+**Pinned comment:** Which crash number did YOU think the wall would give up at? 👇
 
 ## Posting rhythm
 
