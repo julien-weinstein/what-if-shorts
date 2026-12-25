@@ -93,7 +93,7 @@ def setup(pct, spp, thr=.05, bounces=4, exposure=0., blur=.5):
     if os.environ.get('TH'): r.threads_mode = 'FIXED'; r.threads = int(os.environ['TH'])
     sc.view_layers[0].use_pass_z = True; r.image_settings.media_type = 'MULTI_LAYER_IMAGE'; r.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; r.image_settings.color_depth = '16'; r.image_settings.exr_codec = 'ZIP'; return sc, co
 def aim(co, c, fr):
-    e, tg = Vector(c['eye']), Vector(c['tgt']); cam = co.data; cam.angle = math.radians(c.get('fov', 50)); d = (tg - e).length; cam.clip_start = d * .004; cam.clip_end = max(20000, d * 100); q = (tg - e).to_track_quat('-Z', 'Y').to_euler(); q.rotate_axis('Z', math.radians(c.get('roll', 0))); co.location = e; co.rotation_euler = q; co.keyframe_insert('location', frame=fr); co.keyframe_insert('rotation_euler', frame=fr); ap = c.get('ap', 0); cam.dof.use_dof = ap > 0
+    e, tg = Vector(c['eye']), Vector(c['tgt']); cam = co.data; cam.angle = math.radians(c.get('fov', 50)); d = (tg - e).length; cam.clip_start = d * .004; cam.clip_end = max(20000, d * 100); q = (tg - e).to_track_quat('-Z', 'Y').to_euler(); q.rotate_axis('Z', math.radians(c.get('roll', 0))); q.make_compatible(co.rotation_euler); co.location = e; co.rotation_euler = q; co.keyframe_insert('location', frame=fr); co.keyframe_insert('rotation_euler', frame=fr); ap = c.get('ap', 0); cam.dof.use_dof = ap > 0
     if ap > 0: cam.dof.focus_distance = c.get('foc', d); cam.dof.aperture_fstop = cam.lens * 1e-3 / (2 * ap)
 def main():
     name, which = sys.argv[1:3]; pct = int(sys.argv[3]) if len(sys.argv) > 3 else 67; spp = int(sys.argv[4]) if len(sys.argv) > 4 else 16

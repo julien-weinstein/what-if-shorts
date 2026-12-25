@@ -2,13 +2,18 @@
 # kmh = speed when leaving the ramp. Things are solid blocks (a real tail fin or roof would give way more). Air drag: pressure on each panel facing the wind.
 import sys; sys.path.insert(0, 'blender'); from softcar import *
 def fin(): t = math.radians(-38); return [block(67.5, 76, 8, 9.5, .35), [71.5, 13.8, 5.6, 2.2, math.sin(math.radians(35)), math.cos(math.radians(35)), 0., .3, 0.]]
+def tailplane():   # both rear wings, swept back and slightly up, as strips 2 m wide
+    L = []
+    for s in (-1, 1):
+        for k in range(5): u = (2 * k + 1) / 10; L.append(block(66 + 9 * u, 74 + 4 * u, 7.25 + u, 7.6 + u, 1., s * (2 + 2 * k)))
+    return L
 THINGS = {
  'bus': [block(3.2, 15.2, .35, 3.2, 1.28)],
  'house': [block(4.5, 14.5, 0, 5., 6.), [9.5, 5., 5 / math.sqrt(2) * .82, 5 / math.sqrt(2) * .82, math.sqrt(.5), math.sqrt(.5), 0., 6.2, 0.]],     # ridge ~7.9 m
- 'jumbo': [block(6, 74, 2.3, 8.3, 3.2), block(9, 26, 8.3, 10., 2.6)] + fin(),       # 747: 70 m long, tail 19.4 m
+ 'jumbo': [block(6, 74, 2.3, 8.3, 3.2), block(9, 26, 8.3, 10., 2.6)] + fin() + tailplane(),       # 747: 70 m long, tail 19.4 m
  'stadium': [block(25, 60, 0, 40, 90.), block(190, 225, 0, 40, 90.)],
  'tower': [block(-45, 45, 0, 150, 45.), block(-32, 32, 150, 320, 32.), block(-22, 22, 320, 470, 22.), block(-13, 13, 470, 585, 13.), block(-6, 6, 585, 690, 6.), block(-1.5, 1.5, 690, 828, 1.5)]}   # Burj Khalifa: 828 m
-RUNS = [('bus', 50, 5., 0), ('house', 66, 6., 0), ('jumbo', 108, 9., 0), ('stadium', 205, 11., 0), ('tower', 920, 33., 1150)]
+RUNS = [('bus', 50, 5., 0), ('house', 66, 6., 0), ('jumbo', 108, 9., 0), ('stadium', 222, 11., 22), ('tower', 910, 33., 1137)]   # tower also needs y-shift 113: python softjump_sim.py 4 910 1137 '' 113
 def things(n, sh): B = [list(b) for b in THINGS[n]]; [b.__setitem__(0, b[0] + sh) for b in B]; return B
 if __name__ == '__main__':
     n, v, T, sh = RUNS[int(sys.argv[1])]; a = sys.argv[2:]; v = float(a[0]) if a else v; sh = float(a[1]) if len(a) > 1 else sh; sy = float(a[3]) if len(a) > 3 else 0.; tag = a[2] if len(a) > 2 else ''
