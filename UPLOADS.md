@@ -3691,6 +3691,31 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 
 **Pinned comment:** What should it jump over next? 👇
 
+### Long-form #7 — What if a car crashed twice as fast... 24 times?
+**File:** `double-crash.mp4` (6:18, 1920x1080). Thumbnail: `double-crash.png` ("839 MILLION KM/H")
+
+**Title:** What If a Car Crashed Twice as Fast... 24 Times?
+
+**Description:**
+One family car. One wall. Every crash is twice as fast as the last one, from 50 km/h to 78 % of the speed of light. Somewhere around crash 4, it stops being a car.
+
+0:00 839 million km/h
+0:11 Crash 1: a normal street
+1:07 Crash 4: cars stop being cars
+2:11 Crash 7: the wall gives up
+3:02 Crash 10: almost in orbit
+3:46 Crash 16: two Hiroshimas
+4:43 Crash 25: the last one
+5:38 Why there is no crash 26
+
+How it was made: crashes 1 to 8 are 3D physics simulations (bending metal up to 200 km/h, flowing metal and breaking concrete above that; crashes 7 and 8 continue as free flight). The collapsing houses are a simulation too. From crash 9 on, the energy, orbits, crater size and distances are calculated and the explosions are drawn to match. Dust and judges added for fun. Car: 1,350 kg, nobody inside.
+
+Sources: Sandia National Laboratories, F-4 Phantom impact test (1988); NASA, Parker Solar Probe; Collins, Melosh & Marcus (2005), Earth Impact Effects.
+
+#whatif #physics #simulation
+
+**Pinned comment:** Which crash number did YOU think the wall would give up at? Mine was 4. 👇
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
