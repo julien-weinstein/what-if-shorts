@@ -3672,6 +3672,8 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 **Pinned comment:** Be honest: how fast do YOU take speed bumps? 👇
 
 ### #188 — What if speed bumps kept getting taller?
+**v1 REJECTED by the owner (Dec 25, 2026): don't post `tallbump.mp4`.** "The physics look completely wrong and fake looking". Being rebuilt with `blender/softcar.py`.
+
 **File:** `tallbump.mp4` (28.7 s). Thumbnail: `188-tallbump.png`
 
 **Title:** What if speed bumps kept getting TALLER? 🚗💥 (wait for 300 km/h) #shorts
