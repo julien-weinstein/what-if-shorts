@@ -3681,6 +3681,16 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 
 **Pinned comment:** Were the judges fair? Give your own score for each landing 🏆👇
 
+### #189 — What if a car tried to jump over bigger and bigger things?
+**File:** `softjump.mp4` (39 s). Thumbnail: `189-car-jump.png`
+
+**Title:** What if a car tried to jump the TALLEST building on Earth? 🚗🏙️ #shorts
+
+**Description:** A bus. A house. A jumbo jet. A stadium. Then 828 metres of skyscraper at 910 km/h. The jumps and the crash damage come from a 3D simulation of a car made of thousands of bending metal pieces, with real gravity and air drag, shown at real speed. Flying bits, dust and judges added for fun. Please don't try this.
+#whatif #physics #cars #simulation #shorts
+
+**Pinned comment:** What should it jump over next? 👇
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.

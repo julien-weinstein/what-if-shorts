@@ -50,7 +50,7 @@ SC = dict([('class', (classroom, class_frame, class_cam, .4)), ('rock', (asteroi
 if __name__ == '__main__':
     nm, which = sys.argv[1:3]; pct = int(sys.argv[3]); spp = int(sys.argv[4]); bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(pct, spp, bounces=4, exposure=0, blur=.5); r = sc.render; r.resolution_x, r.resolution_y = 1920, 1080; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; sc.view_layers[0].use_pass_z = False
     bf, ff, cf, ev = SC[nm]; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = ev; bf(); out = f'out/a67/{nm}{"" if which == "all" else "_t"}'; os.makedirs(out, exist_ok=True)
-    for i in (range(N[nm]) if which == 'all' else map(int, which.split(','))):
+    for i in (sorted(range(N[nm]), key=eval('lambda i: ' + os.environ.get('ORDER', 'i'))) if which == 'all' else map(int, which.split(','))):
         fn = f'{out}/{i:04d}.jpg'
         if which == 'all' and os.path.exists(fn): continue
         t0 = time.time(); co.animation_data_clear(); ff(i); [aim(co, cf(i + o), i * 2 + g) for g, o in ((0, -.5), (1, 0), (2, .5))]; sc.frame_set(i * 2 + 1); r.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print(nm, i, round(time.time() - t0, 1), flush=True)
