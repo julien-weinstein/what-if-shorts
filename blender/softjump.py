@@ -42,11 +42,12 @@ def cam_tip(q): c = cen('tower', q); return TIP + [34, 40, -11.], c * .5 + (TIP 
 def cam_down(q): c = cen('tower', q); return c + [5, -7, 8.], c + [-1.2, 2, -4.], 62
 def cam_end(q):
     c = cen('tower', q); u = q - LAND; k = 1 - sm((u + 3.3) / .6) * (1 - sm((u + 1.95) / .45)); e = PL + np.array([11.8, 10.2, 1.7]) * (1 - .22 * sm((u - 1.2) / 2.4)); near = PL + [-1.6, 1.4, 3.1]
-    return e, (c * (1 - k) + near * k) if u < 0 else near * (1 - sm((u - .3) / 1.)) + (c * [1, 1, 0] + [0, 1.1, 1.9]) * sm((u - .3) / 1.), 56 - 36 * (1 - k)
+    return e, (c * (1 - k) + near * k) if u < 0 else near * (1 - sm((u - .3) / 1.)) + (c * [1, 1, 0] + [0, 1.1, 1.9]) * sm((u - .3) / 1.), 56 - 42 * (1 - k)
 # name, set, start, end, camera, scorecards, cards go up at, desk (x, y, z)
 SHOTS = [('bus', 'sub', .2, 3.8, follow('bus', 16, 3., up=1.5), '555', 3.2, (-5.9, 28.5, .12)), ('house', 'sub', -.1, 4.8, follow('house', 24, 4.5, .3, 15, 3.4), '777', 4.1, (-5.9, 48.5, .12)),
-         ('jumbo', 'air', .15, 7.9, follow('jumbo', 50, 10., .15, 21, 5.4), '222', 7.2, (7.4, 53.2, 0)), ('stadium', 'sta', -.15, 2.5, follow('stadium', 95, 28., .12, k=.74), None, 99, None), ('stadium', 'sta', 3.0, 5.2, cam_inside, None, 99, None), ('stadium', 'sta', 7.2, 10.7, follow('stadium', 34, 9., .1, 21, 9.3, .9, 1.6), '999', 10.0, (-17.5, 360.5, 0)),
-         ('tower', 'cty', -.2, 1.3, follow('tower', 34, 5., .1, k=1.), None, 99, None), ('tower', 'cty', 4.3, 6.4, cam_wide, None, 99, None), ('tower', 'cty', 10.3, 12.1, cam_tip, None, 99, None), ('tower', 'cty', 15.5, 17.1, cam_down, None, 99, None), ('tower', 'cty', LAND - 3.6, LAND + 3.9, cam_end, None, 99, None)]
+         ('jumbo', 'air', .15, 7.9, follow('jumbo', 50, 10., .15, 21, 5.4), '222', 7.2, (7.4, 55.1, 0)), ('stadium', 'sta', -.15, 2.5, follow('stadium', 95, 28., .12, k=.74), None, 99, None), ('stadium', 'sta', 3.0, 5.2, cam_inside, None, 99, None), ('stadium', 'sta', 7.2, 10.7, follow('stadium', 34, 9., .1, 21, 9.3, .9, 1.6), '999', 10.0, (-17.5, 360.5, 0)),
+         ('tower', 'cty', .0, 1.45, follow('tower', 34, 5., .1, k=1.), None, 99, None), ('tower', 'cty', 4.3, 6.4, cam_wide, None, 99, None), ('tower', 'cty', 10.2, 11.9, cam_tip, None, 99, None), ('tower', 'cty', 15.5, 17.1, cam_down, None, 99, None), ('tower', 'cty', LAND - 3.6, LAND + 3.9, cam_end, None, 99, None)]
+_e, _g, _ = cam_end(LAND + 3.9); _f = (_g - _e) * [1, 1, 0]; _f /= np.linalg.norm(_f); CARDAT = _e + _f * 6.2 + np.array([_f[1], -_f[0], 0]) * .80      # where the last scorecard lands: right of the wreck
 T0 = np.cumsum([0] + [s[3] - s[2] for s in SHOTS]); DUR = float(T0[-1]); N = int(round(DUR * FPS)); CUR = [None]
 def seg(i): t = i / FPS; k = int(np.clip(np.searchsorted(T0, t + 1e-6, 'right') - 1, 0, len(SHOTS) - 1)); return k, float(SHOTS[k][2] + t - T0[k])
 def camera(i):
@@ -137,7 +138,7 @@ def build():
         for i in range(-60, 45):
             for j in range(-30, 105):
                 x, y = 17 + 34 * i, 34 * j; dt = math.hypot(x - TIP[0], y - TIP[1]); dl = math.hypot(x - PL[0], y - PL[1])
-                if dt < 95 or dl < 62 or g.random() < .10 or (0 < x < 60 and -40 < y < 190) or (dl < 130 and x > PL[0] and y > PL[1] - 20): continue
+                if dt < 95 or dl < 62 or g.random() < .10 or (-95 < x < 60 and -60 < y < 190) or (dl < 130 and x > PL[0] and y > PL[1] - 20): continue
                 h = g.uniform(9, 26) + 95 * math.exp(-(dt / 420) ** 2) * g.uniform(.2, 1.5) + (g.uniform(20, 50) if g.random() < .08 else 0); h = min(h, 26) if abs(x) < 60 and y < 350 else h; k = g.integers(5); C[k].append((x, y, h / 2)); S[k].append((g.uniform(16, 23), g.uniform(16, 23), h))
         [boxes('cb', c, s, m) for c, s, m in zip(C, S, P_)]; print('buildings', sum(len(c) for c in C), flush=True)
         slabs('park', am, .02, -4.2, 4.2, -400, 60, .1); pk = lathe('pk', [(0, .03), (52, .03), (52, -.2)], lawn, 72, (PL[0], PL[1], 0)); pz = lathe('pz', [(0, .04), (88, .04), (88, -.2)], M_('plz', (.50, .48, .43), .85), 72, (TIP[0], TIP[1], 0))
@@ -186,7 +187,7 @@ def frame(i):
     w = SHOTS[k][4] is cam_wide; TRAIL.hide_render = not w      # the red line behind the car, so it can be seen from 1.5 km away
     if w: TRAIL.data.attributes['radius'].data.foreach_set('value', np.where(TRT < q, 3.4, 0.).astype('f4') + np.where(np.abs(TRT - q) <= .006, 10., 0.).astype('f4')); TRAIL.data.update_tag()
     # one scorecard flutters down and sticks in the grass
-    f = max(0, u - 1.0); T_ = 1.75; on = end and u > 1.0; eg = PL + np.array([11.8, 10.2, 1.7]) * .78; dr = PL + [4.0, 4.3, 0] ; w = min(f, T_); z = max(.52, 7.2 - 6.68 * (w / T_)); sw = (1 - sm((f - T_ + .35) / .35)); side = np.array([-.66, .75, 0]); pos = np.array([dr[0], dr[1], z]) + side * (.95 * math.sin(w * 4.4) * sw); yaw = math.atan2(eg[1] - pos[1], eg[0] - pos[0]) + math.pi / 2; ro = .55 * math.cos(w * 4.4) * sw + .10 * (1 - sw); ti = .5 * math.sin(w * 6.1) * sw - .12 * (1 - sw); R = Matrix.Rotation(yaw, 3, 'Z') @ Matrix.Rotation(ro, 3, 'Y') @ Matrix.Rotation(ti, 3, 'X')
+    f = max(0, u - 1.0); T_ = 1.75; on = end and u > 1.0; eg = PL + np.array([11.8, 10.2, 1.7]) * .78; dr = CARDAT; w = min(f, T_); z = max(.52, 7.2 - 6.68 * (w / T_)); sw = (1 - sm((f - T_ + .35) / .35)); side = np.array([-.66, .75, 0]); pos = np.array([dr[0], dr[1], z]) + side * (.95 * math.sin(w * 4.4) * sw); yaw = math.atan2(eg[1] - pos[1], eg[0] - pos[0]) + math.pi / 2; ro = .55 * math.cos(w * 4.4) * sw + .10 * (1 - sw); ti = .5 * math.sin(w * 6.1) * sw - .12 * (1 - sw); R = Matrix.Rotation(yaw, 3, 'Z') @ Matrix.Rotation(ro, 3, 'Y') @ Matrix.Rotation(ti, 3, 'X')
     for m, o in enumerate(CARD10): o.hide_render = not on; o.rotation_euler = (R @ (Matrix.Identity(3) if m == 0 else Matrix.Rotation(math.pi / 2, 3, 'X') if m == 1 else Matrix.Rotation(math.pi, 3, 'Z') @ Matrix.Rotation(math.pi / 2, 3, 'X'))).to_euler(); o.location = Vector(pos) + (R @ Vector((0, [0, -.021, .021][m], 0)))
 def ball_(x0, v0, p):   # thrown, falls, slides a little -> position, time in the air, landed
     tl = (v0[:, 2] + np.sqrt(v0[:, 2] ** 2 + 19.62 * np.maximum(x0[:, 2], .02))) / 9.81; tt = np.minimum(p, tl); sl = np.clip(p - tl, 0, .5); x = x0 + v0 * tt[:, None]; x[:, 2] = np.maximum(.03, x0[:, 2] + v0[:, 2] * tt - 4.905 * tt ** 2 + .02); x[:, :2] += v0[:, :2] * (sl - sl ** 2)[:, None] * .5; return x, tt, p >= tl
@@ -202,8 +203,8 @@ def cards(i):
         p = q - ev[0]; big = end and abs(ev[0] - LAND) < .1; T = 4.2 if big else 1.6
         if 0 < p < T and (ev[2][2] < 1.5):
             g = np.random.default_rng(ei + 7 * k); v1 = (at(n, ev[0] + .06, 'cm') - at(n, ev[0] + .01, 'cm')) / .05; dr = v1[:2] * .25 * (1 - math.exp(-2.5 * p)) / 2.5
-            for j in range(190 if big else int(8 + 14 * ev[1])):
-                a, b = g.uniform(-1, 1), g.uniform(-1, 1); s = (1 - math.exp(-p * 2.6)) * 5.5 if big else p * 2; puff([ev[2][0] + dr[0] + a * (1 + s), ev[2][1] + dr[1] + b * (1 + s), .25 + g.uniform(0, 5.5 if big else 1.2) * min(p, 1.2) * (1 - .5 * math.hypot(a, b) * big)], .35 + .8 * big + min(p, 1.5) * g.uniform(.6, 1.3), (.80 * math.exp(-p * .95) if big else .5 * ev[1]) * max(0, 1 - p / T) * min(1, p * 14), (.50, .40, .28) if big else (.74, .71, .66), j)
+            for j in range(150 if big else int(8 + 14 * ev[1])):
+                a, b = g.uniform(-1, 1), g.uniform(-1, 1); s = (1 - math.exp(-p * 2.6)) * 5.5 if big else p * 2; puff([ev[2][0] + dr[0] + a * (1 + s), ev[2][1] + dr[1] + b * (1 + s), .25 + g.uniform(0, 5.5 if big else 1.2) * (1 - math.exp(-p * 5) if big else min(p, 1.2)) * (1 - .5 * math.hypot(a, b) * big)], .35 + .8 * big + min(p, 1.5) * g.uniform(.6, 1.3), (.58 * math.exp(-p * .9) if big else .5 * ev[1]) * max(0, 1 - p / T) * min(1, p * 14), (.56, .47, .35) if big else (.74, .71, .66), j)
     return (np.array(P), np.array(R), np.array(A), np.array(C), np.array(I)) if P else None
 NAME = dict(house=('A HOUSE', '8 m tall', 66), jumbo=('A JUMBO JET', '19 m tall', 108), stadium=('A STADIUM', '40 m tall', 222), tower=('THE TALLEST BUILDING', 'ON EARTH   828 m', 910))
 def hud(i):
@@ -213,7 +214,7 @@ def hud(i):
     if k == 0: cap('easy.', 2.75, 9)
     if k == 1: cap('still easy.', 3.3, 9)
     if k == 2: cap('so close...', 4.0, 6.2); cap('that counts, right?', 7.2, 99)
-    if k == 5: cap('stuck the landing', 9.4, 99)
+    if k == 5: cap('stuck the landing', 9.9, 99)
     if k == 8: cap('no way.', 11.35, 99)
     if k == 9: cap('ok, now what?', 15.6, 99)
     if k == 10: cap('uh oh', LAND - 2.9, LAND - 1.9, 120); cap('RUN', LAND - 1.5, LAND - .02, 210, Y); cap('perfect 10', LAND + 2.6, 99, 120, Y)
