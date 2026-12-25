@@ -3672,16 +3672,14 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 **Pinned comment:** Be honest: how fast do YOU take speed bumps? 👇
 
 ### #188 — What if speed bumps kept getting taller?
-**v1 REJECTED by the owner (Dec 25, 2026): don't post `tallbump.mp4`.** "The physics look completely wrong and fake looking". Being rebuilt with `blender/softcar.py`.
-
-**File:** `tallbump.mp4` (28.7 s). Thumbnail: `188-tallbump.png`
+**File:** `softbump.mp4` (v2, 34.6 s; sent as `188-speed-bumps-v2.mp4`). Thumbnail: `188-speed-bumps-v2.png`. Don't post v1 (`tallbump.mp4`): rejected Dec 25, 2026, "The physics look completely wrong and fake looking".
 
 **Title:** What if speed bumps kept getting TALLER? 🚗💥 (wait for 300 km/h) #shorts
 
-**Description:** Same car, same shape of bump, 100 km/h. 15 cm is fine. 30 cm is not. And then it gets silly. The car's motion and damage come from a crash simulation with real weights, springs and tyres (one run per bump; the car is assumed to stay in one crumpled piece). Hypothetical. Please don't try this, and please pay the judges.
+**Description:** Same car, same 100 km/h, and a speed bump that keeps growing. 15 cm is fine. 1 metre is not. 12 metres is... a hill. So we tried it at 300 km/h. The car's motion and damage come from a 3D crash simulation made of about 6,500 bending metal pieces, shown at real speed. Flying bits, dust and judges added for fun. Please don't try this.
 #whatif #physics #cars #simulation #shorts
 
-**Pinned comment:** Which landing deserved a better score? 🏆👇
+**Pinned comment:** Were the judges fair? Give your own score for each landing 🏆👇
 
 ## Posting rhythm
 
