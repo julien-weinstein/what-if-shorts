@@ -77,14 +77,14 @@ def frame_(X, V, W, w):
     c = cen(X, W, w); cv = cen(V, W, w); fr = w if w < 2 else w - 2; fw = cen(X, W, fr) - cen(X, W, fr + 2); fw /= math.sqrt((fw ** 2).sum()) + 1e-9; le = cen(X, W, w & 2) - cen(X, W, (w & 2) + 1); le -= (le * fw).sum() * fw; le /= math.sqrt((le ** 2).sum()) + 1e-9; return fw, le, np.cross(fw, le), c, cv
 @nb.njit
 def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0):
-    N = len(P); X = P.copy(); V = np.zeros((N, 3)); V[:, 0] = v0; V[:, 1] = vy0; LR = L0.copy(); K = F[:, 0] / (F[:, 1] * L0); al = np.ones(len(I)); om = np.full(4, v0 / WR); an = np.zeros(4); steps = int(T / dt); nf = (steps - 1) // every + 1; OX = np.zeros((nf, N, 3), np.float32); OA = np.zeros((nf, 4), np.float32); EN = np.zeros((nf, 3)); f = np.zeros((N, 3)); C = np.zeros(len(I)); work = 0.
+    N = len(P); X = P.copy(); V = np.zeros((N, 3)); V[:, 0] = v0; V[:, 1] = vy0; LR = L0.copy(); K = F[:, 0] / (F[:, 1] * L0); al = np.ones(len(I)); om = np.full(4, v0 / WR); an = np.zeros(4); steps = int(T / dt); nf = (steps - 1) // every + 1; OX = np.zeros((nf, N, 3), np.float32); OA = np.zeros((nf, 4), np.float32); OW = np.zeros((nf, 4, 4), np.float32); EN = np.zeros((nf, 3)); f = np.zeros((N, 3)); C = np.zeros(len(I)); work = 0.
     for b in range(len(I)): C[b] = .5 * math.sqrt(K[b] * 2 * M[I[b, 0]] * M[I[b, 1]] / (M[I[b, 0]] + M[I[b, 1]]))
     R0 = np.zeros((4, 3)); off = np.zeros((4, 2)); on = np.ones(4); AX = np.zeros((4, 3))
     for w in range(4): fw, le, up, c, cv = frame_(X, V, W, w); d = X[W[w, 0]] - c; R0[w, 0] = (d * fw).sum(); R0[w, 1] = (d * le).sum(); R0[w, 2] = (d * up).sum()
     driver = 1.
     for s in range(steps):
         if s % every == 0:
-            r = s // every; OX[r] = X.astype(np.float32); OA[r] = an.astype(np.float32); ke = 0.; pe = 0.
+            r = s // every; OX[r] = X.astype(np.float32); OA[r] = an.astype(np.float32); OW[r, :, :3] = AX.astype(np.float32); OW[r, :, 3] = on.astype(np.float32); ke = 0.; pe = 0.
             for a in range(N): ke += .5 * M[a] * (V[a, 0] ** 2 + V[a, 1] ** 2 + V[a, 2] ** 2); pe += M[a] * 9.81 * X[a, 2]
             EN[r, 0] = ke; EN[r, 1] = pe; EN[r, 2] = al.sum()
         for a in range(N): f[a, 0] = 0.; f[a, 1] = 0.; f[a, 2] = -9.81 * M[a]
@@ -131,6 +131,8 @@ def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0):
                         for j in range(3): J[i, j] -= e[i] * e[j]
                 wv = np.linalg.solve(J, tq)
                 for q in range(1, 13): e = X[W[w, q]] - c; f[W[w, q]] += F3 / 12 + np.cross(wv, e)
+            else:                # a torn-off wheel slowly settles back upright
+                AX[w] += 1.5 * dt * (np.array([0., 1., 0.]) - AX[w]); AX[w] /= math.sqrt((AX[w] ** 2).sum()) + 1e-9
             ax = AX[w]
             for side in range(2):
                 if side == 0:
@@ -148,12 +150,12 @@ def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0):
             an[w] += om[w] * dt
         for a in range(N):
             q = dt / M[a]; V[a, 0] += f[a, 0] * q; V[a, 1] += f[a, 1] * q; V[a, 2] += f[a, 2] * q; X[a, 0] += V[a, 0] * dt; X[a, 1] += V[a, 1] * dt; X[a, 2] += V[a, 2] * dt
-    return OX, OA, EN
+    return OX, OA, EN, OW
 def go(h, kmh, T, dt=2.5e-5, fps=240, wall=1e9, x0=None, yaw=0., vy=0., FY=4500., flip=0.):
     c = build(FY, yaw); P = c['P'].copy()
     if flip: P[:, 1:] *= -1; P[:, 2] += flip - P[:, 2].min()
     L = 4 * h; P[:, 0] += (-L / 2 - 6.) if x0 is None else x0; v = kmh / 3.6
-    ev = max(1, round(1 / fps / dt)); X, A, E = run(P, c['M'], c['I'], c['F'], c['L'], c['typ'], c['W'], c['n'], h, L, wall, v * math.cos(yaw), T, dt, ev, v * math.sin(yaw) + vy); return c, X, A, E, ev * dt
+    ev = max(1, round(1 / fps / dt)); X, A, E, AW = run(P, c['M'], c['I'], c['F'], c['L'], c['typ'], c['W'], c['n'], h, L, wall, v * math.cos(yaw), T, dt, ev, v * math.sin(yaw) + vy); global LAST; LAST = AW; return c, X, A, E, ev * dt
 def pose(c, X):   # centre of mass, forward/left/up of the cabin
     m = c['M'][:, None]; cm = (X * m).sum(1) / m.sum(); G = c['G']; n = c['n']; cab = abs(XS[G[:, 0]]) < .9; low = cab & (G[:, 2] < 4); S = X[:, :n]; fwd = S[:, low & (G[:, 0] > 12)].mean(1) - S[:, low & (G[:, 0] < 8)].mean(1); lef = S[:, low & (G[:, 1] > 3)].mean(1) - S[:, low & (G[:, 1] < 3)].mean(1); fwd /= np.linalg.norm(fwd, axis=1)[:, None]; up = np.cross(fwd, lef); up /= np.linalg.norm(up, axis=1)[:, None]; return cm, fwd, up
 if __name__ == '__main__':
