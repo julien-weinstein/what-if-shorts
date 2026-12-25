@@ -24,8 +24,9 @@ CACHE = {}; e3 = lambda x: (lambda u: u * u * (3 - 2 * u))(float(np.clip(x, 0, 1
 def _cen(k):   # camera follows a smoothed car
     g = np.arange(-.6, ATT[k][3][-1][0] + .6, 1 / 60.); P = np.array([car_(k, tau(k, u))[:2] for u in g]); w = np.exp(-(np.arange(-24, 25) / (9. if k < 5 else 5.)) ** 2); return g, *[np.convolve(np.pad(P[:, c], 24, 'edge'), w / w.sum(), 'valid') for c in (0, 1)]
 CEN = [_cen(k) for k in range(len(ATT))]
+CUR = [None]   # attempt being rendered, so motion blur never reaches across a cut
 def camera(i):
-    k, u = seg(i / FPS); g, cy, cz = CEN[k]; y, z = float(np.interp(u, g, cy)), float(np.interp(u, g, cz)) - CG; q = tau(k, u); end = e3((u - (ATT[k][3][-1][0] - 1.5)) / 1.1); D = 20.; off = 0.; h = 2.2; tz = .9 + .55 * z; ly = 0.
+    k, u = seg(i / FPS) if CUR[0] is None else (CUR[0], i / FPS - T0[CUR[0]]); g, cy, cz = CEN[k]; y, z = float(np.interp(u, g, cy)), float(np.interp(u, g, cz)) - CG; q = tau(k, u); end = e3((u - (ATT[k][3][-1][0] - 1.5)) / 1.1); D = 20.; off = 0.; h = 2.2; tz = .9 + .55 * z; ly = 0.
     if k == 0: D = 10.2; off = 4.5 - 3.5 * u / 2; h = 1.1 + .5 * u; tz = .9
     if k == 1: D = 15.5 - 1.5 * end; off = 6. - 5 * u / 4; h = 1.5 + 3. * end; tz = 1.6 + .5 * z
     if k == 2: D = 18.; off = -7 + 7 * u / 4; h = 1.8 + 3.2 * end; tz = 1.8 + .55 * z
@@ -106,7 +107,7 @@ def build():
         for j in range(3): s_ = '10' if ch == 'X' else ch; b = J.bx('cd', (0, 0, 0), (.04, .86, .86), wt, .02); t_ = J.text3(s_, .74 if len(s_) == 1 else .60, (0, 0, 0), (math.pi / 2, 0, math.pi / 2), M_('ink', (.02, .02, .03), .6)); CARD[ch, j] = (b, t_)
     FOLK = [[person(f'fk{j}{s}', M_(f'fm{j}', [(.10, .40, .30), (.65, .15, .12)][j], .7), yaw=-90, arm=a) for s, a in ((0, (15, 15)), (1, (150, 160)))] for j in range(2)]
 def frame(i):
-    t = i / FPS; k, u = seg(t); q = tau(k, u); n_, h, kmh, mp, jy, cs, tc = ATT[k]; far_ = np.array([0, 0, -500.])
+    t = i / FPS; k, u = seg(t); CUR[0] = k; q = tau(k, u); n_, h, kmh, mp, jy, cs, tc = ATT[k]; far_ = np.array([0, 0, -500.])
     for o in [BODY] + [e for e, *_ in WH]: o.animation_data_clear()
     for d, fr in ((-.5, i * 2), (.5, i * 2 + 2)):
         y, z, th, W = car_(k, tau(k, u + d / FPS)); BODY.location = (0, y + CG * math.sin(th), z - CG * math.cos(th)); BODY.rotation_euler = (th, 0, 0); BODY.keyframe_insert('location', frame=fr); BODY.keyframe_insert('rotation_euler', frame=fr)
