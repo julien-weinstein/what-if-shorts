@@ -75,13 +75,38 @@ def cen(X, W, w):
 @nb.njit
 def frame_(X, V, W, w):
     c = cen(X, W, w); cv = cen(V, W, w); fr = w if w < 2 else w - 2; fw = cen(X, W, fr) - cen(X, W, fr + 2); fw /= math.sqrt((fw ** 2).sum()) + 1e-9; le = cen(X, W, w & 2) - cen(X, W, (w & 2) + 1); le -= (le * fw).sum() * fw; le /= math.sqrt((le ** 2).sum()) + 1e-9; return fw, le, np.cross(fw, le), c, cv
+def skin(c):   # outer faces of the lattice (4 points each), wound so that the normal points outwards
+    G = c['G']; ID = {tuple(g): i for i, g in enumerate(G)}; F = {}
+    for i in range(NX - 1):
+        for j in range(NY - 1):
+            for k in range(5):
+                q = [ID.get((i + a, j + b, k + d)) for a in (0, 1) for b in (0, 1) for d in (0, 1)]
+                if None in q: continue
+                for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)): t = [q[a] for a in f]; F.setdefault(tuple(sorted(t)), []).append((t, f, np.mean([c['P'][a] for a in q], 0)))
+    out = []
+    for v in F.values():
+        if len(v) > 1: continue
+        t, f, m = v[0]; p = c['P'][t]; N = np.cross(p[2] - p[0], p[3] - p[1]); out.append(t if N @ (p.mean(0) - m) > 0 else t[::-1])
+    return np.array(out)
 @nb.njit
-def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0):
-    N = len(P); X = P.copy(); V = np.zeros((N, 3)); V[:, 0] = v0; V[:, 1] = vy0; LR = L0.copy(); K = F[:, 0] / (F[:, 1] * L0); al = np.ones(len(I)); om = np.full(4, v0 / WR); an = np.zeros(4); steps = int(T / dt); nf = (steps - 1) // every + 1; OX = np.zeros((nf, N, 3), np.float32); OA = np.zeros((nf, 4), np.float32); OW = np.zeros((nf, 4, 4), np.float32); EN = np.zeros((nf, 3)); f = np.zeros((N, 3)); C = np.zeros(len(I)); work = 0.
+def boxd(x, y, z, S):   # signed distance from a point to a solid block (tilted in the x-z plane); normal nx, ny, nz
+    dx, dz = x - S[0], z - S[1]; lx, lz = dx * S[4] + dz * S[5], -dx * S[5] + dz * S[4]; ly = y - S[6]; qx, qz, qy = abs(lx) - S[2], abs(lz) - S[3], abs(ly) - S[7]
+    if S[8] > 0: d = lz - S[3]; return (d if qx < 0 and qy < 0 and d > -1. else 9.), -S[5], 0., S[4]          # ramp: only its top surface counts
+    if qx <= 0 and qz <= 0 and qy <= 0:
+        if qx >= qz and qx >= qy: a = math.copysign(1., lx); return qx, a * S[4], 0., a * S[5]
+        if qz >= qy: a = math.copysign(1., lz); return qz, -a * S[5], 0., a * S[4]
+        return qy, 0., math.copysign(1., ly), 0.
+    ex, ez, ey = max(qx, 0.) * math.copysign(1., lx), max(qz, 0.) * math.copysign(1., lz), max(qy, 0.) * math.copysign(1., ly); d = math.sqrt(ex * ex + ey * ey + ez * ez); return d, (ex * S[4] - ez * S[5]) / d, ey / d, (ex * S[5] + ez * S[4]) / d
+@nb.njit
+def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0, vz0, BX, SK, gx):
+    N = len(P); X = P.copy(); V = np.zeros((N, 3)); V[:, 0] = v0; V[:, 1] = vy0; V[:, 2] = vz0; LR = L0.copy(); K = F[:, 0] / (F[:, 1] * L0); al = np.ones(len(I)); om = np.full(4, math.sqrt(v0 * v0 + vz0 * vz0) / WR); an = np.zeros(4); steps = int(T / dt); nf = (steps - 1) // every + 1; OX = np.zeros((nf, N, 3), np.float32); OA = np.zeros((nf, 4), np.float32); OW = np.zeros((nf, 4, 4), np.float32); EN = np.zeros((nf, 3)); f = np.zeros((N, 3)); C = np.zeros(len(I)); work = 0.
     for b in range(len(I)): C[b] = .5 * math.sqrt(K[b] * 2 * M[I[b, 0]] * M[I[b, 1]] / (M[I[b, 0]] + M[I[b, 1]]))
     R0 = np.zeros((4, 3)); off = np.zeros((4, 2)); on = np.ones(4); AX = np.zeros((4, 3))
     for w in range(4): fw, le, up, c, cv = frame_(X, V, W, w); d = X[W[w, 0]] - c; R0[w, 0] = (d * fw).sum(); R0[w, 1] = (d * le).sum(); R0[w, 2] = (d * up).sum()
-    driver = 1.
+    driver = 1.; SKF = np.ones(len(SK))
+    for q in range(len(SK)):
+        e = np.cross(P[SK[q, 2]] - P[SK[q, 0]], P[SK[q, 3]] - P[SK[q, 1]]); fw, le, up, c, cv = frame_(X, V, W, 0)
+        if abs((e * fw).sum()) > .6 * math.sqrt((e * e).sum()): SKF[q] = .35
     for s in range(steps):
         if s % every == 0:
             r = s // every; OX[r] = X.astype(np.float32); OA[r] = an.astype(np.float32); OW[r, :, :3] = AX.astype(np.float32); OW[r, :, 3] = on.astype(np.float32); ke = 0.; pe = 0.
@@ -100,13 +125,27 @@ def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0):
             elif abs(fe) > F[b, 0]:
                 LR[b] = l - math.copysign(F[b, 0] / K[b], fe); fe = math.copysign(F[b, 0], fe)
                 if abs(LR[b] / L0[b] - 1) > .30: al[b] = 0; continue
+            if st < .5 and fe < 0 and vr > 0: fe *= .12     # crushed-flat metal does not spring back
             fd = C[b] * vr; lim = F[b, 0] * .6; fd = max(-lim, min(lim, fd)); t = (fe + fd) / l; f[i, 0] += t * dx; f[i, 1] += t * dy; f[i, 2] += t * dz; f[j, 0] -= t * dx; f[j, 1] -= t * dy; f[j, 2] -= t * dz
+        # air: pressure 1/2 rho v^2 cos^2 on every panel facing the wind (streamlined nose and tail count 0.35)
+        for q in range(len(SK)):
+            a, b, c_, d_ = SK[q, 0], SK[q, 1], SK[q, 2], SK[q, 3]; e0, e1, e2 = X[c_, 0] - X[a, 0], X[c_, 1] - X[a, 1], X[c_, 2] - X[a, 2]; g0, g1, g2 = X[d_, 0] - X[b, 0], X[d_, 1] - X[b, 1], X[d_, 2] - X[b, 2]; n0, n1, n2 = .5 * (e1 * g2 - e2 * g1), .5 * (e2 * g0 - e0 * g2), .5 * (e0 * g1 - e1 * g0); ar = math.sqrt(n0 * n0 + n1 * n1 + n2 * n2) + 1e-12
+            u0, u1, u2 = .25 * (V[a, 0] + V[b, 0] + V[c_, 0] + V[d_, 0]), .25 * (V[a, 1] + V[b, 1] + V[c_, 1] + V[d_, 1]), .25 * (V[a, 2] + V[b, 2] + V[c_, 2] + V[d_, 2]); vn = (u0 * n0 + u1 * n1 + u2 * n2) / ar
+            if vn <= 0: continue
+            p_ = -.6 * 1.1 * SKF[q] * vn * vn / 4 * min(ar, .3) / ar
+            for i in (a, b, c_, d_): f[i, 0] += p_ * n0; f[i, 1] += p_ * n1; f[i, 2] += p_ * n2
+        for m in range(len(BX)):
+            if boxd(X[0, 0], X[0, 1], X[0, 2], BX[m])[0] > 14 and BX[m, 8] == 0: continue
+            for a in range(n):
+                d, nx, ny, nz = boxd(X[a, 0], X[a, 1], X[a, 2], BX[m])
+                if d >= 0: continue
+                vn = V[a, 0] * nx + V[a, 1] * ny + V[a, 2] * nz; Nf = max(0., min(M[a] * 1.2e6 * -d - M[a] * 1500 * vn, M[a] * 4e4) * (1. if vn < 0 else 1 / (1 + 4 * vn * vn))); tx, ty, tz = V[a, 0] - vn * nx, V[a, 1] - vn * ny, V[a, 2] - vn * nz; q_ = -.5 * Nf * math.tanh(math.sqrt(tx * tx + ty * ty + tz * tz) / .2) / (math.sqrt(tx * tx + ty * ty + tz * tz) + 1e-9); f[a, 0] += Nf * nx + q_ * tx; f[a, 1] += Nf * ny + q_ * ty; f[a, 2] += Nf * nz + q_ * tz
         # bodywork against road and wall
         for a in range(n):
-            if X[a, 2] < h + .3 or X[a, 2] < .3:
+            if X[a, 0] > gx and (X[a, 2] < h + .3 or X[a, 2] < .3):
                 d, nx, nz = ground(X[a, 0], X[a, 2], h, L)
                 if d < 0:
-                    vn = V[a, 0] * nx + V[a, 2] * nz; k = M[a] * 1.2e6; Nf = max(0., min(k * -d - M[a] * 1500 * vn, M[a] * 4e4)); tx, tz = V[a, 0] - vn * nx, V[a, 2] - vn * nz; ty = V[a, 1]; vt = math.sqrt(tx * tx + ty * ty + tz * tz) + 1e-9; q = -.5 * Nf * math.tanh(vt / .2) / vt; f[a, 0] += Nf * nx + q * tx; f[a, 1] += q * ty; f[a, 2] += Nf * nz + q * tz
+                    vn = V[a, 0] * nx + V[a, 2] * nz; k = M[a] * 1.2e6; Nf = max(0., min(k * -d - M[a] * 1500 * vn, M[a] * 4e4) * (1. if vn < 0 else 1 / (1 + 4 * vn * vn))); tx, tz = V[a, 0] - vn * nx, V[a, 2] - vn * nz; ty = V[a, 1]; vt = math.sqrt(tx * tx + ty * ty + tz * tz) + 1e-9; q = -.5 * Nf * math.tanh(vt / .2) / vt; f[a, 0] += Nf * nx + q * tx; f[a, 1] += q * ty; f[a, 2] += Nf * nz + q * tz
             if X[a, 0] > wall:
                 d = X[a, 0] - wall; Nf = max(0., M[a] * (1.2e6 * d + 1500 * V[a, 0])); f[a, 0] -= Nf
         for w in range(4):
@@ -134,14 +173,19 @@ def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0):
             else:                # a torn-off wheel slowly settles back upright
                 AX[w] += 1.5 * dt * (np.array([0., 1., 0.]) - AX[w]); AX[w] /= math.sqrt((AX[w] ** 2).sum()) + 1e-9
             ax = AX[w]
-            for side in range(2):
-                if side == 0:
+            for side in range(2 + len(BX)):
+                if side > 1:
+                    d0, nx, ny_, nz = boxd(X[H, 0], X[H, 1], X[H, 2], BX[side - 2])
+                    if d0 > WR or abs(ny_) > .5: continue
+                    nq = math.sqrt(nx * nx + nz * nz); nx /= nq; nz /= nq
+                elif X[H, 0] < gx: continue
+                elif side == 0:
                     if h > 0 and abs(X[H, 0]) < L / 2 - .02: continue
                     d0, nx, nz = X[H, 2], 0., 1.
                 else: d0, nx, nz = bumpface(X[H, 0], X[H, 2], h, L)
                 na = nx * ax[0] + nz * ax[2]; re = WR * math.sqrt(max(0., 1 - na * na)) + .10 * abs(na); p = re - d0
                 if p <= 0: continue
-                vn = V[H, 0] * nx + V[H, 2] * nz; Nf = max(0., 220e3 * p - 700. * vn + (1.5e6 * (p - .09) * (1. if vn < 0 else .12) if p > .09 else 0.)); Nf = min(Nf, 1.6e5)
+                vn = V[H, 0] * nx + V[H, 2] * nz; Nf = max(0., 220e3 * p - 700. * vn + (1.5e6 * (p - .09) * (1. if vn < 0 else .12) if p > .09 else 0.)); Nf = min(Nf, 1.6e5) * (1. if vn < 0 or p < .12 else 1 / (1 + .5 * vn * vn))
                 # rolling direction = axle x normal
                 tx, ty, tz = ax[1] * nz - 0 * ax[2], ax[2] * nx - ax[0] * nz, -ax[1] * nx; lt = math.sqrt(tx * tx + ty * ty + tz * tz) + 1e-9; tx /= lt; ty /= lt; tz /= lt
                 vl = V[H, 0] * tx + V[H, 1] * ty + V[H, 2] * tz - om[w] * WR; sx, sy, sz = ax[0] - na * nx, ax[1], ax[2] - na * nz; ls = math.sqrt(sx * sx + sy * sy + sz * sz) + 1e-9; sx /= ls; sy /= ls; sz /= ls; vs = V[H, 0] * sx + V[H, 1] * sy + V[H, 2] * sz; vv = math.sqrt(vl * vl + vs * vs) + 1e-9; mu = .85 * Nf * math.tanh(vv / .6) / vv; fl, ft = -mu * vl, -mu * vs
@@ -151,11 +195,17 @@ def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0):
         for a in range(N):
             q = dt / M[a]; V[a, 0] += f[a, 0] * q; V[a, 1] += f[a, 1] * q; V[a, 2] += f[a, 2] * q; X[a, 0] += V[a, 0] * dt; X[a, 1] += V[a, 1] * dt; X[a, 2] += V[a, 2] * dt
     return OX, OA, EN, OW
+NOBX = np.zeros((0, 9)); NOSK = np.zeros((0, 4), int)
+def block(x0, x1, z0, z1, wy, y=0., tilt=0.): return [(x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, math.cos(tilt), math.sin(tilt), y, wy, 0.]
+def ramp(th, hr, length=60., wy=2.2): c, s = math.cos(th), math.sin(th); return [-length / 2 * c + s * .5, hr - length / 2 * s - c * .5, length / 2, .5, c, s, 0., wy, 1.]   # straight ramp, lip at x = 0, z = hr, running down below ground
+def jump(th, hr, kmh, T, blocks=(), dt=2.5e-5, fps=120, back=6., yaw=0., roll=0., FY=4500.):   # leave a straight ramp at angle th; the car starts `back` metres down the ramp
+    c = build(FY); sk = skin(c); P = c['P'].copy(); q = math.cos(roll), math.sin(roll); P[:, 1:] = P[:, 1:] @ np.array([[q[0], q[1]], [-q[1], q[0]]]); q = math.cos(yaw), math.sin(yaw); P[:, :2] = P[:, :2] @ np.array([[q[0], q[1]], [-q[1], q[0]]]); s, k = math.sin(th), math.cos(th); P[:, 0] -= back; P = np.stack([P[:, 0] * k - P[:, 2] * s, P[:, 1], hr + P[:, 0] * s + P[:, 2] * k], 1); v = math.sqrt((kmh / 3.6) ** 2 + 19.62 * max(0, back - .5) * s); B = np.array([ramp(th, hr)] + list(blocks)); ev = max(1, round(1 / fps / dt))
+    X, A, E, AW = run(P, c['M'], c['I'], c['F'], c['L'], c['typ'], c['W'], c['n'], 0., 0., 1e9, v * k * q[0], T, dt, ev, v * q[1], v * s, B, sk, -.6 * hr); return c, X, A, E, AW, ev * dt
 def go(h, kmh, T, dt=2.5e-5, fps=240, wall=1e9, x0=None, yaw=0., vy=0., FY=4500., flip=0.):
     c = build(FY, yaw); P = c['P'].copy()
     if flip: P[:, 1:] *= -1; P[:, 2] += flip - P[:, 2].min()
     L = 4 * h; P[:, 0] += (-L / 2 - 6.) if x0 is None else x0; v = kmh / 3.6
-    ev = max(1, round(1 / fps / dt)); X, A, E, AW = run(P, c['M'], c['I'], c['F'], c['L'], c['typ'], c['W'], c['n'], h, L, wall, v * math.cos(yaw), T, dt, ev, v * math.sin(yaw) + vy); global LAST; LAST = AW; return c, X, A, E, ev * dt
+    ev = max(1, round(1 / fps / dt)); X, A, E, AW = run(P, c['M'], c['I'], c['F'], c['L'], c['typ'], c['W'], c['n'], h, L, wall, v * math.cos(yaw), T, dt, ev, v * math.sin(yaw) + vy, 0., NOBX, NOSK, -1e9); global LAST; LAST = AW; return c, X, A, E, ev * dt
 def pose(c, X):   # centre of mass, forward/left/up of the cabin
     m = c['M'][:, None]; cm = (X * m).sum(1) / m.sum(); G = c['G']; n = c['n']; cab = abs(XS[G[:, 0]]) < .9; low = cab & (G[:, 2] < 4); S = X[:, :n]; fwd = S[:, low & (G[:, 0] > 12)].mean(1) - S[:, low & (G[:, 0] < 8)].mean(1); lef = S[:, low & (G[:, 1] > 3)].mean(1) - S[:, low & (G[:, 1] < 3)].mean(1); fwd /= np.linalg.norm(fwd, axis=1)[:, None]; up = np.cross(fwd, lef); up /= np.linalg.norm(up, axis=1)[:, None]; return cm, fwd, up
 if __name__ == '__main__':
