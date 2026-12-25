@@ -1,0 +1,8 @@
+# One car, one solid concrete wall (x = 0), speed doubling each time.  python doublecrash_sim.py KMH T [dt] -> out/bl/dbl/KMH.npz (1000 frames a second)
+import sys; sys.path.insert(0, 'blender'); from softcar import *
+kmh, T = float(sys.argv[1]), float(sys.argv[2]); dt = float(sys.argv[3]) if len(sys.argv) > 3 else 2.5e-5; tag = sys.argv[4] if len(sys.argv) > 4 else ''
+c, X, A, E, d = go(0., kmh, T, dt=dt, fps=1000, wall=0., x0=-2.6, yaw=.01); AW = LAST if 'LAST' in globals() else None; import softcar; AW = softcar.LAST
+np.savez(f'out/bl/dbl/{kmh:.0f}{tag}.npz', X=X, A=A, E=E, AW=AW, dt=d); n = c['n']; G = c['G']; S = X[:, :n]; m = c['M']; cm = (X * m[:, None]).sum(1) / m.sum(); v = np.gradient(cm, d, axis=0); e = E[:, 0] + E[:, 1]
+ln = lambda t: np.percentile(S[t, :, 0], 97) - np.percentile(S[t, :, 0], 3); cab = (abs(XS[G[:, 0]] + .35) < .8) & (G[:, 2] < 5); cl = lambda t: float(np.ptp(np.array([S[t, cab & (G[:, 0] == i), 0].mean() for i in sorted(set(G[cab, 0]))])))
+ts = [int(q * (len(X) - 1)) for q in (.1, .3, 1)]
+print(f'{kmh:.0f} km/h: length {ln(0):.2f} -> shortest {min(ln(t) for t in range(0, len(X), 5)):.2f}, end {ln(-1):.2f} m; cabin {cl(0):.2f} -> {min(cl(t) for t in range(0, len(X), 5)):.2f} end {cl(-1):.2f}; back speed {-v[:, 0].min() * 3.6:.0f} km/h; snapped {int(E[0, 2] - E[-1, 2])}/{len(c["I"])}; energy max/start {e.max() / e[0]:.3f} end {e[-1] / e[0]:.3f}; peak g {np.abs(np.gradient(v[:, 0], d)).max() / 9.81:.0f}; past the wall {S[..., 0].max():.2f} m; highest bit {S[..., 2].max():.1f} m; bits > 6 m away {int((np.linalg.norm(S[-1] - np.median(S[-1], 0), axis=1) > 6).sum())}', flush=True)
