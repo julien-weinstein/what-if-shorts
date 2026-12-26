@@ -202,7 +202,7 @@ static inline float volDens(uniform Vol * uniform q, vec3 p, float &T) {
     float az = q->ang < 0 ? abs(z) : z; uniform float an = abs(q->ang); uniform float ca = cos(an), sa = sin(an);
     float s = (rho - q->r0) * ca + az * sa, e = -(rho - q->r0) * sa + az * ca; if (s < -q->thick * 2 || s > q->len) return 0; vec3 d0 = norm(rv); float stk = fbm(d0 * 5 + q->seed, 4); float sn = s / (q->len * (0.42f + 0.95f * stk)); if (sn > 1) return 0;
     float wd = q->thick * (0.35f + 1.3f * sat(sn)); vec3 dir = norm(rv); vec3 np = V3(dir.x * 9, dir.y * 9, dir.z * 9) + a * (e / wd * 0.7f) + dir * (sn * 3.0f - q->t * 0.6f) + q->seed;
-    float n = fbm(np, 5); float clump = fbm(d * (3.5f / q->len) * 2 + q->seed * 2, 4); float g = ex(-sq(e / wd + (n - 0.5f) * 1.6f)); float fade = (1 - ss(0.25f + 0.9f * (n - 0.15f), 1.0f, sn)) * ss(-2.0f, 0.0f, s / q->thick);
+    float n = fbm(np, 5); float clump = fbm(d * (3.5f / q->len) * 2 + q->seed * 2, 4); float g = ex(-sq(e / wd + (n - 0.5f) * 1.6f)); float fade = (1 - ss(0.25f + 0.9f * (n - 0.15f), 1.0f, sn)) * ss(-2.0f, 0.0f, s / q->thick) * (1 - ss(0.62f, 1.0f, s / q->len));   // fades out before the reach limit: no straight cut edge
     float D = g * fade * ss(0.44f, 0.70f, n * 0.62f + clump * 0.45f) * q->dens; T = q->temp * (1.1f - 0.9f * sat(sn)) * (0.30f + 1.15f * ss(0.25f, 0.75f, n)); return D;
   }
   float R = len(d); if (R > q->len) return 0;

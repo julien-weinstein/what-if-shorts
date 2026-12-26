@@ -63,7 +63,7 @@ def v_rule(s, u, d, q):
             y = 280 + i * 165; a = pop(u, 0 if i == 0 else t0 if i == 1 else t2 + .45 * (i - 2)); p.T(480, y, f'{rows[i]} km/h', 74 * min(1.15, a), WT, a=min(1, a)); m = 4 ** i; ae = a if i != 1 else pop(u, t1); c = min(16, m); sz = {1: 64, 4: 64, 16: 50, 64: 27}[m]; g = sz * .14; rw = 1 if m < 64 else 3
             for j in range(m if m < 64 else 64):
                 cc = 22 if m == 64 else 16; x = 980 + (j % cc) * (sz + g) * (.93 if m == 16 else 1); yy = y - (rw - 1) * (sz + g) / 2 + (j // cc) * (sz + g)
-                if ae > 0: p.R(x, yy - sz / 2, x + sz * (.9 if m == 16 else 1), yy + sz / 2, YL if i else (255, 170, 60), a=min(1, ae) * cl((u - (t1 if i == 1 else t2 + .45 * (i - 2) if i > 1 else 0)) * 60 / m - j / m * 6 + 0 if i > 1 else 1), r=6)
+                if ae > 0: p.R(x, yy - sz / 2, x + sz * (.9 if m == 16 else 1), yy + sz / 2, YL if i else (255, 170, 60), a=min(1, ae) * (cl(((u - t2 - .45 * (i - 2)) / .55 - j / m) * 6) if i > 1 else 1), r=6)
         if u > t1: p.T(960, 905 if n < 4 else 905, '2× the speed = 4× the energy', 58 * min(1.1, pop(u, t1)), YL, a=pop(u, t1))
         return p.done()
     s.post = post

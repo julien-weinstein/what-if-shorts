@@ -62,7 +62,8 @@ SUB = [(r'\bT N T\b', 'TNT'), (r'\bmegatons\b', 'megatons')]
 def phrases(): return [(a, b, re.sub(r'\bT N T\b', 'TNT', x)) for a, b, x in FM.TL['phrases']]
 def dress(im, f, q, s):
     p = Pen(im); w = lambda x, k=0: tw(q['sc'], x, k, q); n = crash_no(q, s)
-    if n and not q.get('hudoff') and q.get('fn') not in OFF:
+    BIG = {'hiro': lambda: tw('sixteenb', 'two', q=q), 'twenty': lambda: w('hydrogen'), 'pair': lambda: tw('twentyfour', 'megatons', q=q) - .9, 'last': lambda: .75}   # the speed card leaves when the big energy label arrives
+    if n and not q.get('hudoff') and q.get('fn') not in OFF and not (q.get('fn') in BIG and s >= BIG[q['fn']]()):
         v = f'{50 * 2 ** (n - 1):,}'; ww = max(300, F(80, 'Black').getlength(v) + 60 + 115); p.R(52, 48, 52 + ww, 206, (14, 18, 30), .74, 20); p.T(80, 80, f'CRASH {n}', 30, (255, 216, 74), an='lm', st=0); p.T(80, 146, v, 80, an='lm', st=0); p.T(80 + F(80, 'Black').getlength(v) + 14, 160, 'km/h', 34, GY, an='lm', st=0)
     if q['kind'] == 'b' and not (q.get('hudoff') and q['sc'] != 'newwall') and q['kmh'] >= 50:
         rate = (q['tf'](s + .05) - q['tf'](s - .05)) / .1
