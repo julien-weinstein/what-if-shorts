@@ -3692,7 +3692,7 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 **Pinned comment:** What should it jump over next? 👇
 
 ### #190 — What if your microwave kept getting bigger? (owner's idea)
-**File:** `190-microwave-v2.mp4` (36.7 s; simulated fireballs). Don't post v1: its explosions were drawn and looked fake. Thumbnail: `190-microwave.png`
+**File:** `190-microwave-v3.mp4` (36.7 s; simulated fireballs, and the rocket oven tears, chars and melts as sheet metal). Don't post v1 (drawn explosions) or v2 (oven broke into squares). Thumbnail: `190-microwave.png`
 
 **Title:** What if your microwave kept getting BIGGER?
 
@@ -3703,7 +3703,7 @@ Each oven is bigger than the last: 50 cm, 1 m, 8.5 m, 150 m and 7,700 km wide.
 
 What's real: two touching grape halves really do make glowing plasma in a microwave. Metal really does spark at its edges. Moon soil really has been melted in an ordinary microwave. The last oven uses the entire power of the Sun, which would melt the whole Moon in about 6 minutes if all of it were absorbed. The real Moon started out molten, and took roughly 150 to 200 million years to set.
 
-The popcorn, the car, the oven doors, the exploding oven and both fireballs are physics simulations. The sparks and grape plasma are effects drawn on top.
+The popcorn, the car, the oven doors, the exploding oven and both fireballs are physics simulations. The rocket explosion is shown at 60 % speed. The sparks and grape plasma are effects drawn on top.
 
 Please don't try any of this at home. Especially the Moon.
 
