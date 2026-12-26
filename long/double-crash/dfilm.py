@@ -46,7 +46,7 @@ b('hundred', None, 100, lambda s: 1.1, cam((6.6, -7.0, 1.0), (5.2, -5.2, 1.1), (
 k = W('twohundred', 'four') - .1; k2 = W('twohundred', 'technically') - .15
 b('twohundred', k, 200, rt(W('twohundred', 'two') + .5), track((7.0, -8.8, .8), (6.8, -9.2, .8), 200, W('twohundred', 'two') + .5, 30, .14, -80), jd=NEAR)
 b('twohundred', k2 - k, 200, slowmo(-.012, .024), cam((3.2, -3.6, 6.2), (2.4, -3.0, 6.6), (0, -2.0, .4), (0, -1.4, .4), 46), slow=42, ruler=1)
-b('twohundred', None, 200, lambda s: 1.1, cam((5.4, -6.4, 1.0), (4.0, -5.6, 1.0), (-.6, -1.4, .9), None, 42), jd=NEAR, up=(.7, '555'))
+b('twohundred', None, 200, lambda s: 1.1, cam((5.6, -6.6, 1.0), (5.1, -6.2, 1.0), (-1.15, -2.05, .95), None, 46), jd=NEAR, up=(.7, '555'))
 # ---------------- pieces
 k = W('four', 'and') - .2; k2 = W('four', 'at') - .1; k3 = W('four', 'so') - .15; h = W('four', 'four', 1) + .6
 b('four', k, 400, rt(h), cam((12.5, -9.6, 1.9), (11.6, -8.6, 1.8), (0, -2.2, 1.6), (0, -1.2, 1.9), 46, sh=(h, .22)), jd=MID)
