@@ -17,10 +17,12 @@ def cam(f, k=1.):      # Blender camera -> cine camera; k = view units per metre
     n, _, s, d, c = FM.FR[f]; q = c(s, d); c3 = lambda P: v3(P[0], P[2], -P[1]) * k; return c3(q['eye']), c3(q['tgt']), math.degrees(2 * math.atan(math.tan(math.radians(float(q['fov']) / 2)) * W / H))
 def proj(f, P): e, t, fv = cam(f); g = nrm(t - e); r = nrm(np.cross(g, [0, 1, 0])); u = np.cross(r, g); d = v3(P[0], P[2], -P[1]) - e; z = d @ g; F_ = W / 2 / math.tan(math.radians(fv / 2)); return W / 2 + F_ * (d @ r) / z, H / 2 - F_ * (d @ u) / z, F_ / z
 YY, XX = np.mgrid[0:H, 0:W].astype('f4')
-def fire(L, f, t, k, P, R, rate, grow, gain, fade, pool, flash):
-    e, tg, fv = cam(f, k)
-    def sky(z): z.cam(e, tg, fv); z.set(starI=0, sunDisc=0); z.sun = nrm([.7, .5, .3]); mush(z, (P[0] * k, P[2] * k, -P[1] * k), R * k * min(1, (max(t, .012) / grow) ** .4), t * rate)
-    a = 1 - sm((t - fade[0]) / (fade[1] - fade[0])); return L if a <= 0 else L * (1 - a) + a * over(L * (1 + .8 * math.exp(-t * 3)), sky, f, t, pool, gain) + flash * math.exp(-t * 9)
+KAP = dict(rocket=.30, car=4.)
+def fire(L, f, t, name):      # the simulated fireball (firesim.py) seen through the shot's camera, at the right depth among the debris
+    import fireview as V, OpenEXR
+    _, _, s, d, c = FM.FR[f]; q = c(s, d); z = next(v.pixels for p in OpenEXR.File(f'out/mw/dep/{f:04d}.exr').parts for k, v in p.channels.items() if 'Depth' in k); z = cv2.resize(np.minimum(z.astype('f4'), 1e6), (W, H), interpolation=cv2.INTER_NEAREST)
+    im, a, cs = V.view(f'out/mw/fire_{name}/{int(t * FPS + .01):04d}.npz', q['eye'], q['tgt'], float(q['fov']), W, H, KAP[name], dep=z); cs = cv2.GaussianBlur(cs, (0, 0), 6); im = cv2.GaussianBlur(im, (0, 0), .7); a = cv2.GaussianBlur(a, (0, 0), .7)[..., None]; hot = np.maximum(im - .5, 0); hot = cv2.resize(hot, (W // 4, H // 4), interpolation=cv2.INTER_AREA); gl = cv2.resize(cv2.GaussianBlur(hot, (0, 0), 5) * .05 + cv2.GaussianBlur(hot, (0, 0), 28) * .045, (W, H))
+    return (L * (.42 + .58 * cs[..., None]) * (1 - a) + V.film(im) * np.clip(a / np.maximum(a, .02), 0, 1)) + gl * np.float32([1, .8, .6]) + .55 * math.exp(-t * 16) * np.float32([1, .92, .78])
 def frame(f, pool=None):
     n, env, s, d, _ = FM.FR[f]; im = cv2.imread(f'{FD}/{f:04d}.jpg')[..., ::-1]; im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); im = np.clip(cv2.addWeighted(im, 1.4, cv2.GaussianBlur(im, (0, 0), 1.4), -.4, 0), 0, 255); L = (im / 255.).astype('f4') ** 2.2
     if n == 'grape':
@@ -31,11 +33,11 @@ def frame(f, pool=None):
             b = over(L * 0, sky, f, s, pool, 1.5); x, y, q = proj(f, c); r = np.hypot(XX - x, (YY - y + q * .012)) / q; g = .7 * np.exp(-(r / .006) ** 2) + .30 * np.exp(-r / .030); L = L + (b * 1.2 + g[..., None] * np.float32([1.25, .72, .30])) * p
     if env == 'car':
         t = s - FM.CAR_T
-        if n == 'car' and t > 0: L = fire(L, f, t, 1., (PX(8.5, .3), -3.6, .9), 2.7, .42, .22, 1.2, (1.0, 2.0), pool, 1.2)
+        if n == 'car' and t > 0: L = fire(L, f, t, 'car')
         else: L = L + cv2.GaussianBlur(np.clip(L - .82, 0, 1), (0, 0), 14) * np.float32([1.2, 1.6, 3.0])
     if n == 'rocket':
         t = s - FM.ROCK_T
-        if t >= 0: L = fire(L, f, t, 1 / 15., (PX(150), -8, 14), 112., .20, 1.3, 1.2, (98, 99), pool, 1.8)
+        if t >= 0: L = fire(L, f, t, 'rocket')
         elif t > -.34: L = L + cv2.GaussianBlur(np.clip(L - .85, 0, 1), (0, 0), 12) * np.float32([1.2, 1.6, 3.0])
     if n == 'moon': L = L + cv2.GaussianBlur(np.clip(L - .55, 0, 1), (0, 0), 38) * np.float32([.9, .6, .4])
     im = np.clip(L, 0, 1) ** (1 / 2.2) * 255; vg = 1 - .20 * np.clip(np.hypot((XX / W - .5), (YY / H - .5)) * 1.5 - .4, 0, 1) ** 1.5; return bpost.text((im * vg[..., None]).astype('u1').copy(), items(n, s))

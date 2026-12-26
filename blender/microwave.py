@@ -137,14 +137,14 @@ if __name__ == '__main__':
     for env, L in todo.items():
         S = None
         for f in L:
-            fn = f'{out}{f:04d}.jpg'
+            fn = f'{out}{f:04d}.' + ('exr' if os.environ.get('DEPTH') else 'jpg')
             if os.path.exists(fn): continue
             try: os.close(os.open(fn + '.lock', os.O_CREAT | os.O_EXCL))
             except FileExistsError: continue
             if S is None:
-                bpy.ops.wm.read_factory_settings(use_empty=True); getattr(J, 'MATS', {}).clear(); sc, co = setup(pct, spp, bounces=4, blur=.5); r = sc.render; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 97; sc.view_layers[0].use_pass_z = False; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = dict(moon=.1).get(env, 0.); sc.cycles.denoising_quality = 'FAST'; sc.cycles.transparent_max_bounces = 12; S = ENV[env.strip('0')]()
+                bpy.ops.wm.read_factory_settings(use_empty=True); getattr(J, 'MATS', {}).clear(); sc, co = setup(pct, spp, bounces=4, blur=.5); r = sc.render; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 97; sc.view_layers[0].use_pass_z = False; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = dict(moon=.1).get(env, 0.); sc.cycles.denoising_quality = 'FAST'; sc.cycles.transparent_max_bounces = 12; DEP = os.environ.get('DEPTH'); DEP and (setattr(sc.view_layers[0], 'use_pass_z', True), setattr(r.image_settings, 'media_type', 'MULTI_LAYER_IMAGE'), setattr(r.image_settings, 'file_format', 'OPEN_EXR_MULTILAYER'), setattr(r, 'use_motion_blur', False), setattr(sc.cycles, 'use_denoising', False), setattr(sc.cycles, 'use_adaptive_sampling', False), setattr(sc.cycles, 'max_bounces', 0)); S = ENV[env.strip('0')]()
             t0 = time.time(); n, _, s, d, cam = FM.FR[f]; [o.animation_data_clear() for o in bpy.data.objects if o.animation_data]; S.put(s, d); i0 = FM.A0[n]
             for q, k in ((-.5, 2), (.5, 4)): aim(co, cam(max(0, s + q / FPS), d), k)
             for ob in bpy.data.objects:
                 if ob.animation_data and ob.animation_data.action: [setattr(kp, 'interpolation', 'LINEAR') for fc in ob.animation_data.action.layers[0].strips[0].channelbags[0].fcurves for kp in fc.keyframe_points]
-            co.data.clip_start = .02 if env in ('grape', 'corn') else .1; co.data.clip_end = 12000; sc.frame_set(3); r.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); os.remove(fn + '.lock'); print(f, n, round(time.time() - t0, 1), flush=True)
+            co.data.clip_start = .02 if env in ('grape', 'corn') else .1; co.data.clip_end = 12000; sc.frame_set(3); DEP and [setattr(o, 'hide_render', True) for o in bpy.data.objects if o.name.startswith('gl') and o.type == 'MESH']; x = fn + '.tmp' + fn[-4:]; r.filepath = x; bpy.ops.render.render(write_still=True); os.replace(x, fn); os.remove(fn + '.lock'); print(f, n, round(time.time() - t0, 1), flush=True)

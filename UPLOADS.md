@@ -3703,7 +3703,7 @@ Each oven is bigger than the last: 50 cm, 1 m, 8.5 m, 150 m and 7,700 km wide.
 
 What's real: two touching grape halves really do make glowing plasma in a microwave. Metal really does spark at its edges. Moon soil really has been melted in an ordinary microwave. The last oven uses the entire power of the Sun, which would melt the whole Moon in about 6 minutes if all of it were absorbed. The real Moon started out molten, and took roughly 150 to 200 million years to set.
 
-The popcorn, the car, the oven doors and the exploding oven are physics simulations. The sparks and fire are effects drawn on top.
+The popcorn, the car, the oven doors, the exploding oven and both fireballs are physics simulations. The sparks and grape plasma are effects drawn on top.
 
 Please don't try any of this at home. Especially the Moon.
 
