@@ -5,7 +5,7 @@ W, H = 1080, 1920; FD = os.environ.get('FD', 'out/mw/f'); WHT_, YEL_ = '#ffffff'
 def bell(s, a, b, r=.12): return sm((s - a) / r) * sm((b - s) / r)
 #        (from, to, text, y, size, colour)
 CAP = dict(hook=[(-1, 9, 'WHAT IF YOUR', 250, 104, WHT_), (-1, 9, 'MICROWAVE', 378, 190, YEL_), (-1, 9, 'KEPT GETTING', 1290, 104, WHT_), (-1, 9, 'BIGGER?', 1430, 220, YEL_)],
-    grape=[(0, 9, '50 CM WIDE', 300, 118, YEL_), (.1, 1.15, 'One grape, cut in half.', 1410, 76, WHT_), (1.35, 3.1, 'That’s real plasma.', 1410, 86, WHT_), (3.25, 9, 'Do not eat.', 1410, 100, WHT_)],
+    grape=[(0, 9, '50 CM WIDE', 300, 118, YEL_), (.1, 1.15, 'One grape, cut in half.', 1500, 76, WHT_), (1.35, 3.1, 'That’s real plasma.', 1500, 86, WHT_), (3.25, 9, 'Do not eat.', 1500, 100, WHT_)],
     corn=[(0, 9, '1 METRE WIDE', 300, 118, YEL_), (.1, 2.5, '20,000 popcorn kernels.', 1410, 80, WHT_), (4.1, 9, 'Butter sold separately.', 1410, 82, WHT_)],
     car=[(0, 9, '8.5 METRES WIDE', 300, 108, YEL_), (.1, 1.35, 'One family car.', 1410, 88, WHT_), (1.5, 2.7, 'You left the spoon in.', 1410, 84, WHT_), (4.1, 9, 'Still cold in the middle.', 1410, 80, WHT_)],
     rocket=[(0, 3.2, '150 METRES WIDE', 300, 108, YEL_), (.1, 1.7, 'One fully fuelled rocket.', 1410, 80, WHT_), (2.0, 3.0, '…', 1410, 170, WHT_), (6.1, 9, 'Warranty void.', 1410, 104, WHT_)],
