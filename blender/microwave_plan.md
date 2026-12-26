@@ -1,5 +1,5 @@
 # Short: "What if you had a microwave that kept getting BIGGER?" (owner's idea, Dec 25, 2026; go-ahead for early work Dec 26; Moon last)
-Status: built. As made: grape .5 m, 20,000 popcorn 1 m (replaced the turkey: 38 minutes of nothing is dull), car 8.5 m, rocket 150 m, Moon 7,700 km; the table below is the first plan. `microwave_sim.py corn|car|rocket` -> `microwave.py` (sets; shots in `microwave_film.py`) via `microwave.sh` (~95 min, resumable) -> `microwave_post.py still|sound|part`.
+Status: finished and sent Dec 26, 2026. As made: grape .5 m, 20,000 popcorn 1 m (replaced the turkey: 38 minutes of nothing is dull), car 8.5 m, rocket 150 m, Moon 7,700 km; the table below is the first plan. `microwave_sim.py corn|car|rocket` -> `microwave.py` (sets; shots in `microwave_film.py`) via `microwave.sh` (~95 min, resumable) -> `microwave_post.py still|sound|part`.
 ~35 s, 1080x1920. Same oven, same plate, same "ding!"; each oven visibly dwarfs the last (last oven sits beside the new one for scale).
 | Round | Oven | What really happens | Joke card |
 |---|---|---|---|
