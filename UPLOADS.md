@@ -3692,7 +3692,7 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 **Pinned comment:** What should it jump over next? 👇
 
 ### #190 — What if your microwave kept getting bigger? (owner's idea)
-**File:** `190-microwave.mp4` (36.7 s). Thumbnail: `190-microwave.png`
+**File:** `190-microwave-v2.mp4` (36.7 s; simulated fireballs). Don't post v1: its explosions were drawn and looked fake. Thumbnail: `190-microwave.png`
 
 **Title:** What if your microwave kept getting BIGGER?
 
