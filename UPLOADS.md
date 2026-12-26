@@ -3691,6 +3691,28 @@ Estimates: 8.3 billion people, ~62 kg each, loosely packed. Canyon volume 4.17 t
 
 **Pinned comment:** What should it jump over next? 👇
 
+### #190 — What if your microwave kept getting bigger? (owner's idea)
+**File:** `190-microwave.mp4` (36.7 s). Thumbnail: `190-microwave.png`
+
+**Title:** What if your microwave kept getting BIGGER?
+
+**Description:**
+A grape. 20,000 popcorn kernels. A car. A rocket. The Moon. Same microwave, just bigger.
+
+Each oven is bigger than the last: 50 cm, 1 m, 8.5 m, 150 m and 7,700 km wide.
+
+What's real: two touching grape halves really do make glowing plasma in a microwave. Metal really does spark at its edges. Moon soil really has been melted in an ordinary microwave. The last oven uses the entire power of the Sun, which would melt the whole Moon in about 6 minutes if all of it were absorbed. The real Moon started out molten, and took roughly 150 to 200 million years to set.
+
+The popcorn, the car, the oven doors and the exploding oven are physics simulations. The sparks and fire are effects drawn on top.
+
+Please don't try any of this at home. Especially the Moon.
+
+Sources: Khattak et al. (2019), PNAS (grape plasma); Taylor & Meek (2005) (microwaved Moon soil); Maurice et al. (2020), Science Advances (the Moon's magma ocean).
+
+#whatif #microwave #simulation
+
+**Pinned comment:** What should go in the microwave next? 👇 (Nothing is too big.)
+
 ### Long-form #7 — What if a car crashed twice as fast... 24 times?
 **File:** `double-crash-send.mp4` (6:18, 1920x1080; sent Dec 26, 2026). Thumbnail: `double-crash.png` ("839 MILLION KM/H")
 

@@ -98,8 +98,8 @@ def boxd(x, y, z, S):   # signed distance from a point to a solid block (tilted 
         return qy, 0., math.copysign(1., ly), 0.
     ex, ez, ey = max(qx, 0.) * math.copysign(1., lx), max(qz, 0.) * math.copysign(1., lz), max(qy, 0.) * math.copysign(1., ly); d = math.sqrt(ex * ex + ey * ey + ez * ez); return d, (ex * S[4] - ez * S[5]) / d, ey / d, (ex * S[5] + ez * S[4]) / d
 @nb.njit
-def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0, vz0, BX, SK, gx):
-    N = len(P); X = P.copy(); V = np.zeros((N, 3)); V[:, 0] = v0; V[:, 1] = vy0; V[:, 2] = vz0; LR = L0.copy(); K = F[:, 0] / (F[:, 1] * L0); al = np.ones(len(I)); om = np.full(4, math.sqrt(v0 * v0 + vz0 * vz0) / WR); an = np.zeros(4); steps = int(T / dt); nf = (steps - 1) // every + 1; OX = np.zeros((nf, N, 3), np.float32); OA = np.zeros((nf, 4), np.float32); OW = np.zeros((nf, 4, 4), np.float32); EN = np.zeros((nf, 3)); f = np.zeros((N, 3)); C = np.zeros(len(I)); work = 0.
+def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0, vz0, BX, SK, gx, V0=np.zeros((0, 3))):
+    N = len(P); X = P.copy(); V = np.zeros((N, 3)); V[:, 0] = v0; V[:, 1] = vy0; V[:, 2] = vz0; V += V0 if len(V0) == N else np.zeros((N, 3)); LR = L0.copy(); K = F[:, 0] / (F[:, 1] * L0); al = np.ones(len(I)); om = np.full(4, math.sqrt(v0 * v0 + vz0 * vz0) / WR); an = np.zeros(4); steps = int(T / dt); nf = (steps - 1) // every + 1; OX = np.zeros((nf, N, 3), np.float32); OA = np.zeros((nf, 4), np.float32); OW = np.zeros((nf, 4, 4), np.float32); EN = np.zeros((nf, 3)); f = np.zeros((N, 3)); C = np.zeros(len(I)); work = 0.
     for b in range(len(I)): C[b] = .5 * math.sqrt(K[b] * 2 * M[I[b, 0]] * M[I[b, 1]] / (M[I[b, 0]] + M[I[b, 1]]))
     R0 = np.zeros((4, 3)); off = np.zeros((4, 2)); on = np.ones(4); AX = np.zeros((4, 3))
     for w in range(4): fw, le, up, c, cv = frame_(X, V, W, w); d = X[W[w, 0]] - c; R0[w, 0] = (d * fw).sum(); R0[w, 1] = (d * le).sum(); R0[w, 2] = (d * up).sum()
