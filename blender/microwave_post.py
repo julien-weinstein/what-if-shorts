@@ -58,7 +58,7 @@ def sound():
 if __name__ == '__main__':
     from concurrent.futures import ThreadPoolExecutor
     if sys.argv[1] == 'still':
-        F = [int(x) for x in sys.argv[2].split(',')]; pool = ThreadPoolExecutor(2); R = [cv2.resize(frame(f, pool), (270, 480), interpolation=cv2.INTER_AREA) for f in F]; c = 8; R += [R[0] * 0] * (-len(R) % c); cv2.imwrite(sys.argv[3], np.vstack([np.hstack(R[i:i + c]) for i in range(0, len(R), c)])[..., ::-1])
+        CW = int(os.environ.get("CW", 270)); F = [int(x) for x in sys.argv[2].split(',')]; pool = ThreadPoolExecutor(2); R = [cv2.resize(frame(f, pool), (CW, CW * 16 // 9), interpolation=cv2.INTER_AREA) for f in F]; c = 8; R += [R[0] * 0] * (-len(R) % c); cv2.imwrite(sys.argv[3], np.vstack([np.hstack(R[i:i + c]) for i in range(0, len(R), c)])[..., ::-1])
     if sys.argv[1] == 'part':        # part k of n -> silent piece
         k, n = int(sys.argv[2]), int(sys.argv[3]); a, b = N * k // n, N * (k + 1) // n; out = f'out/mw/p{k}.mp4'; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE)
         with ThreadPoolExecutor(1) as pool: [p.stdin.write(frame(f, pool).tobytes()) for f in range(a, b)]

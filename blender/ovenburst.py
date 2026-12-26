@@ -35,7 +35,7 @@ def step(X, V, Tn, w, E, L, e0, eb, ps, EF, eo, BP, LB, F, ok, area, t, dt, R, R
     n = len(X); u = np.zeros(3); W = np.zeros(3); Y = X.copy()
     for i in range(n):
         if ta[i] <= t < ta[i] + dt: V[i] += vb[i]
-        V[i, 2] -= 9.81 * dt; r = math.sqrt((X[i, 0] - O0) ** 2 + X[i, 1] ** 2 + (X[i, 2] - 25) ** 2); Tn[i] = heat(Tn[i], r, R, dt, 3.1)
+        V[i, 2] -= 9.81 * dt; r = math.sqrt((X[i, 0] - O0) ** 2 + X[i, 1] ** 2 + (X[i, 2] - 25) ** 2); Tn[i] = heat(Tn[i], r, R * 1.2, dt, 3.1)
     for f in range(len(F) if slow else 0):       # drag on each piece of sheet, along its own normal, so torn sheet flaps and folds
         if not ok[f]: continue
         a, b, c = F[f]; p = X[b] - X[a]; q = X[c] - X[a]; nx, ny, nz = p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]; l = math.sqrt(nx * nx + ny * ny + nz * nz) + 1e-9; nx /= l; ny /= l; nz /= l; g = (X[a] + X[b] + X[c]) / 3; r = wind(g[0], g[1], g[2], t, R, Rd, M, W)
@@ -72,7 +72,7 @@ def step(X, V, Tn, w, E, L, e0, eb, ps, EF, eo, BP, LB, F, ok, area, t, dt, R, R
     dt = dt * SK
     for i in range(ns if slow else 0):          # scraps
         if t < SB[i]: continue
-        r = wind(SX[i, 0], SX[i, 1], SX[i, 2], t, R, Rd, M, W); v0, v1, v2 = W[0] - SV[i, 0], W[1] - SV[i, 1], W[2] - SV[i, 2]; k = min(.5, .5 * (.45 if r < R else 1.2) * 1.1 * math.sqrt(v0 * v0 + v1 * v1 + v2 * v2) / Sm[i] * dt); SV[i, 0] += k * v0; SV[i, 1] += k * v1; SV[i, 2] += k * v2 - 9.81 * dt; SX[i] += SV[i] * dt; ST[i] = heat(ST[i], r, R, dt, 4. + .1 * Sm[i])
+        r = wind(SX[i, 0], SX[i, 1], SX[i, 2], t, R, Rd, M, W); v0, v1, v2 = W[0] - SV[i, 0], W[1] - SV[i, 1], W[2] - SV[i, 2]; k = min(.5, .5 * (.45 if r < R else 1.2) * 1.1 * math.sqrt(v0 * v0 + v1 * v1 + v2 * v2) / Sm[i] * dt); SV[i, 0] += k * v0; SV[i, 1] += k * v1; SV[i, 2] += k * v2 - 9.81 * dt; SX[i] += SV[i] * dt; ST[i] = heat(ST[i], r, R * 1.2, dt, 4. + .1 * Sm[i])
         if SX[i, 2] < .1: SX[i, 2] = .1; SV[i] *= .6; SV[i, 2] = abs(SV[i, 2]) * .3
     return ns
 @njit
