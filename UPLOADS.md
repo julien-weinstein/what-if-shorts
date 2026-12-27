@@ -3738,6 +3738,48 @@ Sources: Sandia National Laboratories, F-4 Phantom impact test (1988); NASA, Par
 
 **Pinned comment:** Which crash number did YOU think the wall would give up at? 👇
 
+### #191 — Water balloon that keeps getting bigger
+**File:** `191-water-balloon.mp4`. Thumbnail: `191-water-balloon.png`
+
+**Title:** What If a Water Balloon Kept Getting BIGGER? 🎈
+
+**Description:**
+10 centimetres. 1 metre. 10 metres. 100 metres. 1 kilometre. Bring a towel.
+
+The water, the rubber, the crushed car and the breaking buildings are physics simulations. Playback speed: the head is shown 12x slower than real life, the car 4x slower, the house at normal speed, the stadium 2x faster and the city 4x faster. No rubber on Earth could really hold a kilometre of water, so that part is pretend.
+
+#whatif #waterballoon #simulation
+
+**Pinned comment:** What should we drop the next one on? 👇
+
+### #192 — Washing machine that never stops speeding up
+**File:** `192-washing-machine.mp4`. Thumbnail: `192-washing-machine.png`
+
+**Title:** What If Your Washing Machine Never Stopped Speeding Up?
+
+**Description:**
+A normal spin is about 1,400 rpm. We put a brick in it, and then we didn't stop.
+
+The shaking, the bolts letting go, the wall, the bins, the tearing steel and the flying drum are physics simulations. We looked for the most dramatic runs, and put the bins where the machine was going to land. The wall is shown at half speed and the machine tearing apart at 1/20 speed. A real motor would give up long before 10,000 rpm. Please don't wash bricks.
+
+#whatif #washingmachine #simulation
+
+**Pinned comment:** What's the worst thing YOU ever left in the washing machine? 👇
+
+### #193 — Jumbo jet on a trampoline
+**File:** `193-trampoline.mp4`. Thumbnail: `193-trampoline.png`
+
+**Title:** What If You Dropped a JUMBO JET on a Trampoline? ✈️
+
+**Description:**
+A bowling ball bounces. A piano doesn't. So we kept building stronger trampolines, until one was 180 metres wide.
+
+The mats, the springs, the rips and every bounce are physics simulations. The jumbo jet weighs 276 tonnes and is dropped from 200 metres. The moment underneath is shown at half speed. We let the wings bend but not break; a real 747 would not enjoy this. No elephants were dropped.
+
+#whatif #trampoline #simulation
+
+**Pinned comment:** What should we drop next? 👇
+
 ## Posting rhythm
 
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
