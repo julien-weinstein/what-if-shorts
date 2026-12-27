@@ -98,7 +98,7 @@ def boxd(x, y, z, S):   # signed distance from a point to a solid block (tilted 
         return qy, 0., math.copysign(1., ly), 0.
     ex, ez, ey = max(qx, 0.) * math.copysign(1., lx), max(qz, 0.) * math.copysign(1., lz), max(qy, 0.) * math.copysign(1., ly); d = math.sqrt(ex * ex + ey * ey + ez * ez); return d, (ex * S[4] - ez * S[5]) / d, ey / d, (ex * S[5] + ez * S[4]) / d
 @nb.njit
-def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0, vz0, BX, SK, gx, V0=np.zeros((0, 3))):
+def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0, vz0, BX, SK, gx, V0=np.zeros((0, 3)), ES=np.zeros((0, 4), np.int64), EP=np.zeros((1, 0)), ED=1., EV=1e9):      # ES, EP, ED: outside pressure (Pa) on panels ES, one row every ED seconds
     N = len(P); X = P.copy(); V = np.zeros((N, 3)); V[:, 0] = v0; V[:, 1] = vy0; V[:, 2] = vz0; V += V0 if len(V0) == N else np.zeros((N, 3)); LR = L0.copy(); K = F[:, 0] / (F[:, 1] * L0); al = np.ones(len(I)); om = np.full(4, math.sqrt(v0 * v0 + vz0 * vz0) / WR); an = np.zeros(4); steps = int(T / dt); nf = (steps - 1) // every + 1; OX = np.zeros((nf, N, 3), np.float32); OA = np.zeros((nf, 4), np.float32); OW = np.zeros((nf, 4, 4), np.float32); EN = np.zeros((nf, 3)); f = np.zeros((N, 3)); C = np.zeros(len(I)); work = 0.
     for b in range(len(I)): C[b] = .5 * math.sqrt(K[b] * 2 * M[I[b, 0]] * M[I[b, 1]] / (M[I[b, 0]] + M[I[b, 1]]))
     R0 = np.zeros((4, 3)); off = np.zeros((4, 2)); on = np.ones(4); AX = np.zeros((4, 3))
@@ -133,6 +133,12 @@ def run(P, M, I, F, L0, typ, W, n, h, L, wall, v0, T, dt, every, vy0, vz0, BX, S
             u0, u1, u2 = .25 * (V[a, 0] + V[b, 0] + V[c_, 0] + V[d_, 0]), .25 * (V[a, 1] + V[b, 1] + V[c_, 1] + V[d_, 1]), .25 * (V[a, 2] + V[b, 2] + V[c_, 2] + V[d_, 2]); vn = (u0 * n0 + u1 * n1 + u2 * n2) / ar
             if vn <= 0: continue
             p_ = -.6 * 1.1 * SKF[q] * vn * vn / 4 * min(ar, .3) / ar
+            for i in (a, b, c_, d_): f[i, 0] += p_ * n0; f[i, 1] += p_ * n1; f[i, 2] += p_ * n2
+        for q in range(len(ES)):
+            a, b, c_, d_ = ES[q, 0], ES[q, 1], ES[q, 2], ES[q, 3]; p_ = -EP[min(int(s * dt / ED), len(EP) - 1), q] * .125
+            if p_ == 0: continue
+            e0, e1, e2 = X[c_, 0] - X[a, 0], X[c_, 1] - X[a, 1], X[c_, 2] - X[a, 2]; g0, g1, g2 = X[d_, 0] - X[b, 0], X[d_, 1] - X[b, 1], X[d_, 2] - X[b, 2]; n0, n1, n2 = e1 * g2 - e2 * g1, e2 * g0 - e0 * g2, e0 * g1 - e1 * g0
+            vi = -((V[a, 0] + V[b, 0] + V[c_, 0] + V[d_, 0]) * n0 + (V[a, 1] + V[b, 1] + V[c_, 1] + V[d_, 1]) * n1 + (V[a, 2] + V[b, 2] + V[c_, 2] + V[d_, 2]) * n2) / 4 / (math.sqrt(n0 * n0 + n1 * n1 + n2 * n2) + 1e-12); p_ *= max(0., 1 - max(0., vi) / EV) ** 2      # a panel running away from the water (speed EV) feels less of it
             for i in (a, b, c_, d_): f[i, 0] += p_ * n0; f[i, 1] += p_ * n1; f[i, 2] += p_ * n2
         for m in range(len(BX)):
             if boxd(X[0, 0], X[0, 1], X[0, 2], BX[m])[0] > 14 and BX[m, 8] == 0: continue
