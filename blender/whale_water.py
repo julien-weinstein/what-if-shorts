@@ -20,22 +20,26 @@ def voxel(X, V, lo, h, solid, SV):      # cells inside the soft whale (17 rings 
                     for c in range(3): SV[c, i, j, k] = (1 - t) * V[a + 4, c] + t * V[b + 4, c]
 def cfg(k):
     R = np.load(f'out/wh/{k}.npz', allow_pickle=True); X = R['X'].astype(float); c = X.mean(1)
-    if k == 'pool': i = int(np.argmax(X[:, 0:9, 0].max(1) > -3.)); return X, i, 170, (-8., -24., -3.2), (84., 24., 20.), .40
-    i = int(np.argmax(X[:, :, 2].min(1) < 3.)); x = c[i, 0]; return X, i, 170, (x - 90., -80., -42.), (x + 130., 80., 80.), 1.6
-def main(k):
-    X, i0, N, lo, hi, h = cfg(k); s = Sim(lo, hi, h, T={'pool': 1.2, 'sea': 3.}[k], drag={'pool': .01, 'sea': .003}[k], tol=4e-3); x, y, z = s.mid(); g = np.broadcast_to
-    if k == 'pool': wall = (z < 0) & ~((x > 1) & (x < 51) & (abs(y) < 12.5) & (z > -3.)); lev = -.3; box = lambda a, b, c: (a > 1) & (a < 51) & (abs(b) < 12.5) & (c < lev) & (c > -3.)
-    else: e = 5 * h; wall = ((x < lo[0] + e) | (x > hi[0] - e) | (y < lo[1] + e) | (y > hi[1] - e)) & (z < 5.); lev = -.6; box = lambda a, b, c: (a > lo[0] + e) & (a < hi[0] - e) & (abs(b) < hi[1] - e) & (c < lev)
-    wall = g(wall, s.n).copy(); s.fill(box, lo, (hi[0], hi[1], 0.)); out = f'out/wh/w_{k}'; os.makedirs(out, exist_ok=True); t0 = time.time(); f1 = 0; ck = out + '.ck'
+    if k == 'pool': i = int(np.argmax(X[:, 0:9, 0].max(1) > -3.)); return X, i, 116, (-8., -24., -3.2), (84., 24., 20.), .40
+    i = int(np.argmax(X[:, :, 2].min(1) < 3.)); x = c[i, 0]; return X, i, 110, (x - 40., -32., -32.), (x + 82., 32., 64.), .8
+def main(k, still=0):
+    X, i0, N, lo, hi, h = cfg(k); dz = -lo[2]; lo = (lo[0], lo[1], 0.); hi = (hi[0], hi[1], hi[2] + dz); X = X + [0, 0, dz]      # the solver's own floor is z = 0, so everything is lifted by dz while it runs
+    s = Sim(lo, hi, h, T={'pool': 1.2, 'sea': 3.}[k], drag={'pool': .01, 'sea': .003}[k], tol=float(os.environ.get('TOL', 4e-3))); s.dg = float(os.environ.get('DG', 1.0006)); x, y, z = s.mid(); z = z - dz; g = np.broadcast_to
+    if k == 'pool': wall = (z < 0) & ~((x > 1) & (x < 51) & (abs(y) < 12.5) ); lev = -.4; box = lambda a, b, c: (a > 1) & (a < 51) & (abs(b) < 12.5) & (c - dz < lev)
+    else: e = 5 * h; wall = ((x < lo[0] + e) | (x > hi[0] - e) | (y < lo[1] + e) | (y > hi[1] - e)) & (z < 5.); lev = -.6; box = lambda a, b, c: (a > lo[0] + e) & (a < hi[0] - e) & (abs(b) < hi[1] - e) & (c - dz < lev)
+    wall = g(wall, s.n).copy(); s.fill(box, lo, (hi[0], hi[1], dz)); out = f'out/wh/w_{k}'; os.makedirs(out, exist_ok=True); t0 = time.time(); f1 = 0; ck = out + '.ck'
     if os.path.exists(ck): s, f1 = pickle.load(open(ck, 'rb')); f1 += 1
     print(k, 'grid', s.n, 'particles', len(s.X), 'whale frame', i0, flush=True); n = len(X)
     def solid(t):      # t in 1/60 s
-        a = min(n - 1, int(t)); b = min(n - 1, a + 1); u = t - int(t); P = X[a] * (1 - u) + X[b] * u; V = (X[b] - X[a]) * 60.; m = wall.astype('u1'); SV = np.zeros((3, *s.n), 'f4'); voxel(P, V, np.array(s.lo), h, m, SV); s.setsolid(m > 0); s.SV = SV
+        a = min(n - 1, int(t)); b = min(n - 1, a + 1); u = t - int(t); P = X[a] * (1 - u) + X[b] * u; V = (X[b] - X[a]) * 60.; m = wall.astype('u1'); SV = np.zeros((3, *s.n), 'f4'); still or voxel(P, V, np.array(s.lo), h, m, SV); s.setsolid(m > 0); s.SV = SV
+    if still:      # known case: undisturbed water must keep its level and stay calm
+        for f in range(still): solid(i0); s.advance(1 / 30); z = s.X[:, 2] - dz; print(f, 'level', np.percentile(z, 99.5).round(2), 'mean', z.mean().round(3), 'speed', np.linalg.norm(s.V, axis=1).mean().round(3), 'it', s.it, round(time.time() - t0, 1), flush=True)
+        return
     for f in range(f1, N):
         if f:
             for q in range(2): solid(i0 + 2 * f - 2 + q + .5); s.advance(1 / 60)
         else: s.U[:] = 0; s.M[:] = 0
-        S = surface(s, spray=50000); np.savez(f'{out}/{f:04d}.npz', **{a: b.astype('f4') if b.dtype == 'f8' else b for a, b in S.items()})
+        S = surface(s, spray=50000); S['P'] = S['P'] - np.float32([0, 0, dz]); S['D'] = S['D'] - np.float32([0, 0, dz]); np.savez(f'{out}/{f:04d}.npz', **{a: b.astype('f4') if b.dtype == 'f8' else b for a, b in S.items()})
         if f % 20 == 19: pickle.dump((s, f), open(ck + 'x', 'wb'), 4); os.replace(ck + 'x', ck)
         if f % 5 == 0: print(f, 'v', np.percentile(np.linalg.norm(s.V, axis=1), [50, 99, 99.9]).round(1), 'top', S['P'][:, 2].max().round(1), 'tris', len(S['F']), 'drops', len(S['D']), 'left', len(s.X), 'it', getattr(s, 'it', 0), round(time.time() - t0), 's', flush=True)
-if __name__ == '__main__': main(sys.argv[1])
+if __name__ == '__main__': main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 0)

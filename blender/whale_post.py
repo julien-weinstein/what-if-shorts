@@ -6,25 +6,34 @@ def bell(s, a, b, r=.10): return sm((s - a) / r) * sm((b - s) / r)
 #        (from, to, text, y, size, colour)
 CAP = dict(hook=[(-1, 9, 'CAN A WATER SLIDE', 230, 96, WHT), (-1, 9, 'LAUNCH A', 345, 96, WHT), (-1, 9, 'WHALE', 1330, 250, YEL), (-1, 9, 'INTO THE OCEAN?', 1500, 104, WHT)],
     small=[(-1, 9, 'NORMAL SLIDE', 300, 118, YEL), (.1, 1.1, '100-tonne whale.', 1450, 96, WHT), (1.9, 9, 'Nope.', 1450, 130, WHT)],
-    pool1=[(-1, 9, 'WHALE-SIZED SLIDE', 300, 100, YEL)], pool2=[(2.1, 9, "That's the pool.", 1560, 104, WHT)],
-    ramp1=[(-1, 9, 'ADD A RAMP', 300, 128, YEL)], ramp3=[(.35, 9, 'Ocean view.', 1500, 120, WHT)],
+    pool1=[(-1, 9, 'WHALE-SIZED SLIDE', 300, 100, YEL)], pool2=[(2.1, 9, "Pool's closed.", 1560, 104, WHT)],
+    ramp1=[(-1, 9, 'ADD A RAMP', 300, 128, YEL)], ramp3=[(.2, 9, 'Ocean view.', 1420, 120, WHT), (.85, 9, 'Wrong end.', 1560, 120, WHT)],
     beach1=[(-1, 9, 'MAKE IT TALLER', 300, 112, YEL), (.2, 9, '350 metres.', 1500, 100, WHT)], beach3=[(.2, 9, 'SO close.', 1500, 128, WHT)],
     sea1=[(-1, 9, '1 KM TALL', 300, 150, YEL)], sea2=[(-1, 9, '485 km/h', 1500, 124, WHT)], sea4=[(2.3, 9, 'Finally.', 1560, 140, WHT)],
     end=[(.25, 9, 'It wants to go again.', 1470, 92, WHT)])
 def items(n, s): return [(t, W / 2, y, z, c, bell(s, a, b) if a >= 0 and b < 9 else (sm((s - a) / .10) if a > 0 else 1.), 1 + .10 * math.exp(-max(0, s - a) * 12) * (a > 0)) for a, b, t, y, z, c in CAP.get(n, [])]
-MIST = dict(pool2=(.5, .03, 3.), sea4=(2.6, .055, 9.))      # radius of a puff (m), strength, slowest drop that counts
+N_W = dict(pool=115, sea=109); MIST = dict(pool2=(.5, .03, 3.), sea4=(2.6, .055, 9.))      # radius of a puff (m), strength, slowest drop that counts
+def splats(L, f, P, R, a, col, top=.62):      # soft round puffs: position (m), radius (m), strength
+    if not len(P): return L
+    R = np.broadcast_to(R, len(P)); a = np.broadcast_to(a, len(P)); c = FM.cam(f); e, t = np.array(c['eye']), np.array(c['tgt']); g = t - e; g /= np.linalg.norm(g); r = np.cross(g, [0, 0, 1]); r /= np.linalg.norm(r); u = np.cross(r, g); D = P - e; z = D @ g; F = H / 2 / math.tan(math.radians(c['fov'] / 2)); ok = z > np.maximum(R * 1.5, 1.); D, z, R, a = D[ok], z[ok], R[ok], a[ok]; q = 4; w, h = W // q, H // q; pad = 60; x, y, rad = (W / 2 + F * (D @ r) / z) / q + pad, (H / 2 - F * (D @ u) / z) / q + pad, F * R / z / q; w2, h2 = w + 2 * pad, h + 2 * pad; A = np.zeros((h2, w2), 'f4')
+    for lo, hi in ((0, 1.5), (1.5, 3), (3, 6), (6, 12), (12, 20), (20, 32), (32, 60)):
+        m = (rad >= lo) & (rad < hi) & (x >= 0) & (x < w2) & (y >= 0) & (y < h2)
+        if m.any(): B = np.bincount(y[m].astype(int) * w2 + x[m].astype(int), a[m], w2 * h2).reshape(h2, w2).astype('f4'); sg = float(np.median(rad[m])) + .6; A += cv2.GaussianBlur(B, (0, 0), sg) * sg ** 2 * 6.28 * .35
+    A = A[pad:-pad, pad:-pad]; A = cv2.resize(1 - np.exp(-A), (W, H), interpolation=cv2.INTER_CUBIC)[..., None] * top; return L * (1 - A) + np.float32(col) * A
+def dust(L, f, t):      # concrete dust: puffs leave every moving broken piece, are dragged to a stop and spread
+    q = FM.R('ramp'); i = slice(*q.meta['hotel']['i']); g = np.random.default_rng(3); X0 = q.X[0, i]; P, R, a = [], [], []
+    for k in range(max(0, int(t * 60) - 200), int(t * 60), 3):
+        X, V = q.X[k, i], (q.X[k + 1, i] - q.X[k, i]) * 60.; v = np.linalg.norm(V, axis=1); m = np.flatnonzero((v > 2.5) & (np.linalg.norm(X - X0, axis=1) > .25))
+        if not len(m): continue
+        rg = np.random.default_rng(k); m = rg.choice(m, min(len(m), 110)); d = t - k / 60.; P.append(X[m] + V[m] * .30 * (1 - math.exp(-d * 3.3)) + rg.normal(0, .5 + .5 * d, (len(m), 3)) + [0, 0, .3 * d]); R.append(rg.uniform(.7, 1.6, len(m)) * (1 + 1.3 * d ** .6)); a.append(.055 * np.minimum(1, d / .08) * math.exp(-d / 1.6) / (1 + 1.3 * d ** .6) ** 1.2 * np.ones(len(m)))
+    return splats(L, f, np.concatenate(P), np.concatenate(R), np.concatenate(a), (.56, .51, .44), .85) if P else L
 def mist(L, f):      # fine spray hangs round the drops as a soft white haze
     i, s_, t = FR[f]; n, k = SHOTS[i][0], SHOTS[i][2]
+    if n in ('ramp2', 'ramp3'): return dust(L, f, t)
     if n not in MIST: return L
     j = int(round((t - FM.TW[k]) * FPS))
     if j < 2: return L
-    Z = np.load(f'{WBD}/w_{k}/{min(j, 169):04d}.npz'); P = Z['D'] + (np.array([0, 0, FM.S0 + .5]) if k == 'sea' else 0.); R, a, vm = MIST[n]; P = P[(P[:, 2] > R * .3) & (np.linalg.norm(Z['Dv'], axis=1) > vm)]
-    if not len(P): return L
-    c = FM.cam(f); e, t = np.array(c['eye']), np.array(c['tgt']); g = t - e; g /= np.linalg.norm(g); r = np.cross(g, [0, 0, 1]); r /= np.linalg.norm(r); u = np.cross(r, g); D = P - e; z = D @ g; F = H / 2 / math.tan(math.radians(c['fov'] / 2)); ok = z > R * 3; D, z = D[ok], z[ok]; q = 4; w, h = W // q, H // q; x, y, rad = (W / 2 + F * (D @ r) / z) / q, (H / 2 - F * (D @ u) / z) / q, F * R / z / q; A = np.zeros((h, w), 'f4')
-    for lo, hi in ((0, 1.5), (1.5, 3), (3, 6), (6, 12), (12, 24), (24, 60)):
-        m = (rad >= lo) & (rad < hi) & (x >= 0) & (x < w) & (y >= 0) & (y < h)
-        if m.any(): B = np.bincount(y[m].astype(int) * w + x[m].astype(int), minlength=w * h).reshape(h, w).astype('f4'); sg = float(np.median(rad[m])) + .6; A += cv2.GaussianBlur(B, (0, 0), sg) * sg ** 2 * 6.28 * a * .35
-    A = cv2.resize(1 - np.exp(-A), (W, H), interpolation=cv2.INTER_CUBIC)[..., None] * .62; return L * (1 - A) + np.float32([.70, .75, .78]) * A
+    Z = np.load(f'{WBD}/w_{k}/{min(j, N_W[k]):04d}.npz'); P = Z['D'] + (np.array([0, 0, FM.S0 + .5]) if k == 'sea' else 0.); R, a, vm = MIST[n]; P = P[(P[:, 2] > R * .3) & (np.linalg.norm(Z['Dv'], axis=1) > vm)]; return splats(L, f, P, R, a, (.70, .75, .78))
 YY, XX = np.mgrid[0:H, 0:W].astype('f4')
 def frame(f):
     i, s, _ = FR[f]; n = SHOTS[i][0]; im = cv2.imread(f'{FD}/{f:04d}.jpg')[..., ::-1]; im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); im = np.clip(cv2.addWeighted(im, 1.4, cv2.GaussianBlur(im, (0, 0), 1.4), -.4, 0), 0, 255); L = mist((im / 255.).astype('f4') ** 2.2, f)

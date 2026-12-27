@@ -246,7 +246,8 @@ def skin(B, BV, F, ok, E, EF, L0, eo, lim, T0, lam0, ms, ar, U, M, S, lo, h, dt,
                         for c in range(3): NC[ii, jj, kk, c] += w * N[v, c] / l; NC[ii, jj, kk, 3 + c] += w * BV[v, c]
                         NC[ii, jj, kk, 6] += w * (N[v, 0] * (B[v, 0] - lo[0]) + N[v, 1] * (B[v, 1] - lo[1]) + N[v, 2] * (B[v, 2] - lo[2])) / l
 class Sim:
-    def __init__(s, lo, hi, h, solid=None, g=9.81, flip=.97, T=None, drag=0., tol=2e-3, open_=False):
+    def __init__(s, lo, hi, h, solid=None, g=9.81, flip=.97, T=None, drag=0., tol=2e-3, open_=False):  # dg = tiny extra stiffness that keeps the pressure solve stable
+        s.dg = 1.0006
         s.lo = np.array(lo, 'f8'); n = np.ceil((np.array(hi) - s.lo) / h).astype(int); s.n = tuple(n); s.hi = s.lo + n * h; s.h = h; s.g = g; s.flip = flip; s.T = T or math.sqrt(1 / g); s.drag = drag; s.tol = tol; s.U = np.zeros((3, *(n + 1)), 'f4'); s.U0 = np.zeros_like(s.U); s.M = np.zeros_like(s.U); s.cnt = np.zeros(s.n, 'i4'); s.ID = np.full(s.n, -1, 'i4'); s.PR = np.zeros(s.n, 'f4'); s.SV = np.zeros((3, 1, 1, 1), 'f4'); s.open = open_; s.SV += 1e9 * open_; s.PA = s.PW = np.zeros((1, 1, 1), 'f4'); s.NC = np.zeros((1, 1, 1, 7), 'f4'); s.X = np.zeros((0, 3), 'f4'); s.V = np.zeros((0, 3), 'f4'); s.W = np.zeros((0, 2), 'f4'); s.t = 0.; s.sh = None; s.shn = 8; s.kc = float(os.environ.get('KC', .6)); s.B = None; s.L = None; s.setsolid(np.zeros(s.n, bool) if solid is None else solid(*s.mid()))
     def mid(s): return np.meshgrid(*[s.lo[a] + (np.arange(s.n[a]) + .5) * s.h for a in range(3)], indexing='ij', sparse=True)
     def setsolid(s, m):
@@ -267,7 +268,7 @@ class Sim:
         if s.L is not None: s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]] = s.x; s.ID[s.L[:, 0], s.L[:, 1], s.L[:, 2]] = -1
         p2g(s.X, s.V, c, s.lo, h, s.U, s.M, s.cnt); norm(s.U, s.M, s.U0, s.g, dt, i0, i1 + 1)
         if s.sh is not None: s.sh.step(s, dt, s.shn)
-        s.L = cells(s.cnt, s.solid, s.ID, i0, i1); N, D, R = system(s.L, s.ID, s.cnt, s.solid, s.SV, s.U, h, dt, s.PA, s.PW); s.x = s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]].copy(); s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]] = 0; D = D * np.float32(1.0006) if s.solid.any() else D; s.it, s.err = cg(N, D, R, s.x, s.tol, 400); project(s.L, s.ID, s.solid, s.U, s.x, s.PA, s.PW, dt / (1000. * h), s.open); s.dt = dt
+        s.L = cells(s.cnt, s.solid, s.ID, i0, i1); N, D, R = system(s.L, s.ID, s.cnt, s.solid, s.SV, s.U, h, dt, s.PA, s.PW); s.x = s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]].copy(); s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]] = 0; D = D * np.float32(s.dg) if s.solid.any() else D; s.it, s.err = cg(N, D, R, s.x, s.tol, 400); project(s.L, s.ID, s.solid, s.U, s.x, s.PA, s.PW, dt / (1000. * h), s.open); s.dt = dt
         if s.B is not None: zero(s.PA); zero(s.PW); zero(s.NC); T0, l0, ms, ar = s.bp; ns = max(2, int(math.ceil(dt * 2.2 * math.sqrt(T0 * 2 / ms) / s.dlen))); skin(s.B, s.BV, s.F, s.bok, s.E, s.EF, s.L0, s.eo, s.lim, T0, l0, ms, ar, s.U, s.M, s.S, s.lo, h, dt, ns, RHO * h ** 3 / 8, s.g, s.t, s.hole, s.sp, s.PA, s.PW, 6, s.NC)
         k = g2p(s.X, s.V, s.W, s.U, s.U0, s.M, s.S, s.lo, s.hi, h, dt, s.flip, s.g, s.T, s.drag, s.PW, s.NC, s.open); s.t += dt
         if not k.all(): s.X, s.V, s.W = s.X[k], s.V[k], s.W[k]
