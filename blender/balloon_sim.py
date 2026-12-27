@@ -74,7 +74,7 @@ def car(nc=48, out='out/wb/car'):
             e = s.t + dt; q = 0
             while f and s.t < e - 1e-9: s.advance(min(dt / 4, e - s.t)); q = q + panels(s, (XC[0][min(int(s.t / XC[3]), len(XC[0]) - 1)] if XC is not None else CAR['P'])) / 4
             P.append(np.zeros(len(SKN)) if f == 0 else q)
-            if it == 2: save(s, out, f); f % 10 or print(f, 'tot', round(time.time() - t0), 's', flush=True)
+            if it == 2: save(s, out, f); f % 10 or print(f, 'tot', round(time.time() - t0), 's', 'it', getattr(s, 'it', 0), 'err', round(float(getattr(s, 'err', 0)), 4), flush=True)
         P = np.array(P); A = .5 * np.linalg.norm(np.cross(CAR['P'][SKN][:, 2] - CAR['P'][SKN][:, 0], CAR['P'][SKN][:, 3] - CAR['P'][SKN][:, 1]), axis=1); up = np.cross(CAR['P'][SKN][:, 2] - CAR['P'][SKN][:, 0], CAR['P'][SKN][:, 3] - CAR['P'][SKN][:, 1])[:, 2] / 2; F = (P * up).sum(1); print('pass', it, 'peak kPa', (P.max() / 1e3).round(), 'peak push kN', (F.max() / 1e3).round(1), 'momentum given', round(F.sum() * dt), 'of', round(524 * c['V']), round(time.time() - t0), 's', flush=True)
         if it < 2: XC = crush(P, dt, T)
     np.savez(out + '_car.npz', X=XC[0], A=XC[1], AW=XC[2], dt=XC[3])

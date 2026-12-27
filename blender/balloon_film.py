@@ -16,7 +16,7 @@ def c_house(s, d): u = sm(s / d); return dict(eye=lerp((9, -25.5, 3.6), (6, -26,
 def c_bowl(s, d): u = sm(s / d); return dict(eye=lerp((170, -400, 150), (90, -430, 190), u), tgt=lerp((0, 0, 52), (0, -10, 10), sm((s - .4) / 2.2)), fov=34)
 def c_city(s, d): u = s / d; return dict(eye=lerp((1450, -3150, 820), (1100, -3350, 1080), u), tgt=lerp((0, 0, 170), (0, -350, 60), sm(s / 4.)), fov=40)
 def c_roof(s, d): u = s / d; return dict(eye=(ROOF[0] + 1.15, ROOF[1] - lerp(6.6, 5.6, u), ROOF[2] + 1.75), tgt=lerp((0, 0, 560), (0, 0, 215), sm((s - .2) / 3.2)), fov=60)
-ROOF = (0., -1302., 34.)      # top of the building the sunbather is on
+ROOF = (0., -1302., 27.)      # top of the building the sunbather is on
 #        (shot, set, simulation, seconds, simulated film-frame at the start (negative = still falling), camera)
 SHOTS = [('hook', 'town', 'city', 1.9, 0, c_hook), ('head', 'street', 'head', 3.9, -14, c_head), ('car', 'street', 'car', 4.9, -15, c_car), ('house', 'street', 'house', 5.0, -20, c_house), ('bowl', 'arena', 'bowl', 6.1, -14, c_bowl), ('roof', 'town', 'city', 4.3, 8, c_roof), ('city', 'town', 'city', 5.0, 110, c_city)]
 A0 = {}; FR = []

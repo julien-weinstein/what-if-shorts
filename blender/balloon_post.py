@@ -12,11 +12,11 @@ CAP = dict(hook=[(-1, 9, 'WHAT IF A', 250, 104, WHT), (-1, 9, 'WATER BALLOON', 3
     roof=[(0, 9, '1 KM WIDE', 210, 124, YEL), (.1, 1.9, 'Half a billion tonnes.', 1560, 84, WHT)],
     city=[(2.2, 9, 'Bring a towel.', 1470, 112, WHT)])
 def items(n, s): return [(t, W / 2, y, z, c, bell(s, a, b) if a >= 0 and b < 9 else (sm((s - a) / .10) if a > 0 else 1.), 1 + .10 * math.exp(-max(0, s - a) * 12) * (a > 0)) for a, b, t, y, z, c in CAP[n]]
-MIST = dict(house=(.55, .10), bowl=(5., .13), roof=(34., .10), city=(38., .11))      # radius of a puff (m), strength
+MIST = dict(house=(.45, .05), bowl=(4., .05), roof=(22., .03), city=(26., .045))      # radius of a puff (m), strength
 def mist(L, f):      # fine spray hangs round the drops as a soft white haze
     n, _, k, s, d, sf, _ = FM.FR[f]
     if n not in MIST or sf < 3: return L
-    Z = np.load(f'{WBD}/{k}/{min(sf, FM.SIM[k]["n"] - 1):04d}.npz'); P = Z['D']; R, a = MIST[n]; P = P[P[:, 2] > R * .3]
+    Z = np.load(f'{WBD}/{k}/{min(sf, FM.SIM[k]["n"] - 1):04d}.npz'); P = Z['D']; R, a = MIST[n]; P = P[(P[:, 2] > R * .3) & (np.linalg.norm(Z['Dv'], axis=1) > dict(house=6., bowl=14., city=45.)[k])]
     if not len(P): return L
     c = FM.cam(f); e, t = np.array(c['eye']), np.array(c['tgt']); g = t - e; g /= np.linalg.norm(g); r = np.cross(g, [0, 0, 1]); r /= np.linalg.norm(r); u = np.cross(r, g); D = FM.W(k, P) - e; z = D @ g; F = H / 2 / math.tan(math.radians(c['fov'] / 2)); ok = z > R * 3; D, z = D[ok], z[ok]; q = 4; w, h = W // q, H // q; x, y, rad = (W / 2 + F * (D @ r) / z) / q, (H / 2 - F * (D @ u) / z) / q, F * R / z / q; A = np.zeros((h, w), 'f4')
     for lo, hi in ((0, 1.5), (1.5, 3), (3, 6), (6, 12), (12, 24), (24, 60)):

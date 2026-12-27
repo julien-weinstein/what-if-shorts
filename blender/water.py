@@ -267,7 +267,7 @@ class Sim:
         if s.L is not None: s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]] = s.x; s.ID[s.L[:, 0], s.L[:, 1], s.L[:, 2]] = -1
         p2g(s.X, s.V, c, s.lo, h, s.U, s.M, s.cnt); norm(s.U, s.M, s.U0, s.g, dt, i0, i1 + 1)
         if s.sh is not None: s.sh.step(s, dt, s.shn)
-        s.L = cells(s.cnt, s.solid, s.ID, i0, i1); N, D, R = system(s.L, s.ID, s.cnt, s.solid, s.SV, s.U, h, dt, s.PA, s.PW); s.x = s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]].copy(); s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]] = 0; s.it, s.err = cg(N, D, R, s.x, s.tol, 400); project(s.L, s.ID, s.solid, s.U, s.x, s.PA, s.PW, dt / (1000. * h), s.open); s.dt = dt
+        s.L = cells(s.cnt, s.solid, s.ID, i0, i1); N, D, R = system(s.L, s.ID, s.cnt, s.solid, s.SV, s.U, h, dt, s.PA, s.PW); s.x = s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]].copy(); s.PR[s.L[:, 0], s.L[:, 1], s.L[:, 2]] = 0; D = D * np.float32(1.0006) if s.solid.any() else D; s.it, s.err = cg(N, D, R, s.x, s.tol, 400); project(s.L, s.ID, s.solid, s.U, s.x, s.PA, s.PW, dt / (1000. * h), s.open); s.dt = dt
         if s.B is not None: zero(s.PA); zero(s.PW); zero(s.NC); T0, l0, ms, ar = s.bp; ns = max(2, int(math.ceil(dt * 2.2 * math.sqrt(T0 * 2 / ms) / s.dlen))); skin(s.B, s.BV, s.F, s.bok, s.E, s.EF, s.L0, s.eo, s.lim, T0, l0, ms, ar, s.U, s.M, s.S, s.lo, h, dt, ns, RHO * h ** 3 / 8, s.g, s.t, s.hole, s.sp, s.PA, s.PW, 6, s.NC)
         k = g2p(s.X, s.V, s.W, s.U, s.U0, s.M, s.S, s.lo, s.hi, h, dt, s.flip, s.g, s.T, s.drag, s.PW, s.NC, s.open); s.t += dt
         if not k.all(): s.X, s.V, s.W = s.X[k], s.V[k], s.W[k]

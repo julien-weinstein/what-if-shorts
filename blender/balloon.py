@@ -8,6 +8,8 @@ def attn(t, name, out='Vector'): return nd(t, 'ShaderNodeAttribute', attribute_n
 def rnoise(t, scale, detail=6., rough=.55, vec='X0'): n = nd(t, 'ShaderNodeTexNoise', i_Scale=scale, i_Detail=detail, i_Roughness=rough); t.links.new(attn(t, vec), n.inputs['Vector']); return n.outputs[0]
 def sep(t, v): p = nd(t, 'ShaderNodeSeparateXYZ'); t.links.new(v, p.inputs[0]); return p.outputs
 def vnorm(X, F): n = np.cross(X[F[:, 1]] - X[F[:, 0]], X[F[:, 2]] - X[F[:, 0]]); N = np.stack([sum(np.bincount(F[:, a], n[:, c], len(X)) for a in range(3)) for c in range(3)], 1); return N / (np.linalg.norm(N, axis=1)[:, None] + 1e-12)
+def person(*a, **k):      # bkit.person with rounder limbs: these are seen close up
+    import inspect, bkit; q = inspect.getsource(bkit.person); assert 'n = 14' in q and '(1.5, 0, 5)' in q and '9 * n).reshape(9' in q; ns = dict(vars(bkit)); exec(q.replace('n = 14', 'n = 56').replace('(1.5, 0, 5)', '(1.5, 0, 12)').replace('(0, 1.5, 5)', '(0, 1.5, 12)').replace('9 * n).reshape(9', '23 * n).reshape(23'), ns); return ns['person'](*a, **k)
 # ---- materials
 def rubber():
     m, t, b = mat('latex', PINK, .16, coat=1.); lw = nd(t, 'ShaderNodeLayerWeight'); lw.inputs[0].default_value = .35; t.links.new(J.mixc(t, lw.outputs[1], (.93, .05, .20), (.55, .005, .05)), b.inputs['Base Color']); return m
@@ -41,7 +43,10 @@ class Balloon:
         if not whole:
             o = mesh('water', W(k, Z['P']), Z['F'], S.mw, True); attr(o, 'velocity', wv(Z['v']), 'FLOAT_VECTOR'); attr(o, 'foam', Z['foam']); S.o.append(o)
             if len(Z['D']):
-                g_ = np.random.default_rng(4); m = {'head': 1, 'car': 2, 'house': 10, 'bowl': 10, 'city': 8}[k]; up_ = Z['D'][:, 2] > (S.h * 1.2 if k != 'head' else 0); P = np.repeat(Z['D'][up_], m, 0); P = P + g_.normal(0, S.h * (.8 if m < 3 else 1.3), P.shape); r = S.h * (.25 if m == 1 else .15 if m == 2 else .065) * np.exp(.55 * g_.normal(0, 1, len(P))); o = points('spray', W(k, P), r, S.md, wv(np.repeat(Z['Dv'][up_], m, 0))); S.o.append(o)
+                g_ = np.random.default_rng(4); m = {'head': 1, 'car': 2, 'house': 10, 'bowl': 10, 'city': 8}[k]; up_ = Z['D'][:, 2] > (S.h * 1.2 if k != 'head' else 0); 
+                if k == 'head':      # drops lying on the body are a wet shine instead (see Street.put)
+                    from mathutils.bvhtree import BVHTree; S.bv = getattr(S, 'bv', None) or BVHTree.FromPolygons(*S.body); up_ &= np.array([S.bv.find_nearest(q_)[3] > .0035 for q_ in Z['D'].tolist()])
+                P = np.repeat(Z['D'][up_], m, 0); P = P + g_.normal(0, S.h * (.8 if m < 3 else 1.3), P.shape); r = S.h * (.25 if m == 1 else .15 if m == 2 else .065) * np.exp(.55 * g_.normal(0, 1, len(P))); o = points('spray', W(k, P), r, S.md, wv(np.repeat(Z['Dv'][up_], m, 0))); S.o.append(o)
         if 'wet' in Z:
             nx, ny = Z['wetn']; w = np.unpackbits(Z['wet'])[:nx * ny].reshape(nx, ny).astype('f4')
             if S.img is None: S.img = bpy.data.images.new('wet_' + k, int(nx), int(ny), float_buffer=True, is_data=True); S.wi.image = S.img
@@ -82,6 +87,7 @@ class Street:      # one street for the head, the car and the house
         for y in np.arange(-65, 220, 17.): J.tree((-38 + g.uniform(-3, 3), y, 0), g.uniform(5, 8), g); J.tree((-75 + g.uniform(-3, 3), y + 6, 0), g.uniform(5, 8), g)
         boxes('hedge', [(-11.9, y, .5) for y in np.arange(-70, 220, 12.)], [(.9, 8.6, 1.0)] * 25, J.M_('hedge', (.05, .14, .03), .9)); boxes('streets', [(x, 60, .01) for x in (-31, -68, -116)], [(7, 300, .03)] * 3, am); J.hills()
         S.guy = person('guy', J.M_('guy', (.10, .42, .62), .6), (0, 0, 0)); S.guy.location = W('head', (0, 0, 0)); S.guy.rotation_euler = (0, 0, math.pi / 2); S.own = person('own', J.M_('own', (.85, .50, .05), .6), (-5.7, 1.55, .10), yaw=-90, arm=(20, 20)); S.b = {k: Balloon(k) for k in ('head', 'car', 'house') if os.path.exists(f'{WB}/{k}/0000.npz')}; S.car = np.load(f'{WB}/car_car.npz') if os.path.exists(f'{WB}/car_car.npz') else None; S.car = {k: S.car[k] for k in S.car.files} if S.car is not None else None; S.h = None
+        if 'head' in S.b: S.b['head'].body = ([v.co.copy() for v in S.guy.data.vertices], [tuple(p.vertices) for p in S.guy.data.polygons])
         if 'house' in S.b: S.house()
     def house(S):
         wall = clad('hwall', (.84, .74, .55), (.52, .60, .52), (.42, .30, .20), .24); gab = clad('hgab', (.84, .74, .55), (.45, .36, .26), (.42, .30, .20), .24); roof = clad('hroof', (.40, .10, .05), (.50, .36, .22), (.35, .22, .12), .30); fl = clad('hfloor', (.45, .30, .17), (.80, .78, .72), (.40, .28, .18), .22, ax=1); inn = clad('hinn', (.70, .55, .42), (.60, .68, .70), (.75, .73, .68))
@@ -90,7 +96,7 @@ class Street:      # one street for the head, the car and the house
         S.h.attach([of(c, .10) for c in Wn], [sz(c, 1.25, 1.35, .05) for c in Wn], gl); S.h.attach([(*of(c, .13)[:2], c[2] + e) for c in Wn for e in (-.74, 0, .74)], [sz(c, 1.55 if e else 1.25, .13 if e else .05, .12) for c in Wn for e in (-1, 0, 1)], tr); S.h.attach([(of(c, .13)[0] + (0 if c[0] > 5.9 else e), of(c, .13)[1] + (e if c[0] > 5.9 else 0), c[2]) for c in Wn for e in (-.68, 0, .68)], [sz(c, .11 if e else .05, 1.45, .12) for c in Wn for e in (-1, 0, 1)], tr); S.h.attach([(1.6, -5.12, 1.1)], [(1.05, .08, 2.15)], J.M_('dr0', (.50, .05, .03), .4, coat=.4)); S.h.attach([(1.6, -5.14, 2.27), (1.02, -5.14, 1.12), (2.18, -5.14, 1.12)], [(1.4, .16, .14), (.13, .16, 2.25), (.13, .16, 2.25)], tr)
         at = W('house', (0, 0, 0)); boxes('path', [(at[0] + 14, at[1] + 1.6, .0)], [(18, 1.5, .05)], J.M_('walk', None)); boxes('slab', [(at[0], at[1], -.1)], [(10.6, 12.6, .24)], J.M_('slab', (.45, .43, .40), .9))
     def put(S, n, k, s, d, f):
-        [b.clear() for q, b in S.b.items() if q != k]; b = S.b[k]; b.wet.hide_render = False; b.put(f); S.guy.hide_render = k != 'head'; S.own.hide_render = k != 'car'; hc = k != 'car'
+        [b.clear() for q, b in S.b.items() if q != k]; b = S.b[k]; b.wet.hide_render = False; b.put(f); S.guy.hide_render = k != 'head'; S.own.hide_render = k != 'car'; gb = [x for x in J.M_('guy', None).node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0]; w_ = FM.sm(f / 25.); gb.inputs['Coat Weight'].default_value = w_; gb.inputs['Coat Roughness'].default_value = .08; gb.inputs['Roughness'].default_value = .6 - .25 * w_; hc = k != 'car'
         for o in [x[0] for x in K.DV] + [c for e, *_ in K.WH for c in e.children]: o.hide_render = hc
         if not hc:
             C = S.car; at = lambda A, t: (lambda q: A[int(q)] * (1 - q % 1) + A[min(int(q) + 1, len(A) - 1)] * (q % 1))(min(max(t / float(C['dt']), 0), len(A) - 1.001)); t = f / FPS * b.sp; e = .5 / FPS * b.sp; R = lambda X: np.stack([-X[..., 1], X[..., 0], X[..., 2]], -1); X = lambda q: R(at(C['X'], q).astype(float))
