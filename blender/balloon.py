@@ -46,6 +46,7 @@ class Balloon:
                 g_ = np.random.default_rng(4); m = {'head': 1, 'car': 2, 'house': 10, 'bowl': 10, 'city': 8}[k]; up_ = Z['D'][:, 2] > (S.h * 1.2 if k != 'head' else 0); 
                 if k == 'head':      # drops lying on the body are a wet shine instead (see Street.put)
                     from mathutils.bvhtree import BVHTree; S.bv = getattr(S, 'bv', None) or BVHTree.FromPolygons(*S.body); up_ &= np.array([S.bv.find_nearest(q_)[3] > .0035 for q_ in Z['D'].tolist()])
+                if getattr(S, 'eye', None) is not None: up_ &= np.linalg.norm(W(k, Z['D']) - S.eye, axis=1) > 420      # no blobs in front of the lens
                 P = np.repeat(Z['D'][up_], m, 0); P = P + g_.normal(0, S.h * (.8 if m < 3 else 1.3), P.shape); r = S.h * (.25 if m == 1 else .15 if m == 2 else .065) * np.exp(.55 * g_.normal(0, 1, len(P))); o = points('spray', W(k, P), r, S.md, wv(np.repeat(Z['Dv'][up_], m, 0))); S.o.append(o)
         if 'wet' in Z:
             nx, ny = Z['wetn']; w = np.unpackbits(Z['wet'])[:nx * ny].reshape(nx, ny).astype('f4')
@@ -136,7 +137,7 @@ class Town:
         R = np.array(FM.ROOF); X = lambda *q: R + q; con = J.M_('deck', (.50, .47, .42), .85); S.roof = [J.bx('rf', X(0, -4, -R[2] / 2 - .1), (26, 22, R[2]), J.facade('ffr', *ar[1])), J.bx('rd', X(0, -4, -.06), (26, 22, .1), con)] + [J.bx('par', X(*c), z, J.M_('par', (.66, .63, .57), .8)) for c, z in (((0, 6.85, .3), (26, .3, .7)), ((-12.85, -4, .3), (.3, 22, .7)), ((12.85, -4, .3), (.3, 22, .7)))]
         S.roof.append(person('fan', J.M_('fan', (.95, .55, .05), .6), X(-.2, 1.2, 0), yaw=0, arm=(14, 62))); tw, t, b = mat('towel', rough=.95); x = sep(t, nd(t, 'ShaderNodeTexCoord').outputs['Object']); t.links.new(J.mixc(t, J.mth(t, 'LESS_THAN', J.mth(t, 'FRACT', J.mth(t, 'MULTIPLY', x[2], 5.)), .5), (.92, .90, .86), (.03, .42, .62)), b.inputs['Base Color'])
         u = np.linspace(0, 1, 40); a = np.linspace(-1, 1, 24); U, A = np.meshgrid(u, a, indexing='ij'); z = np.where(U < .5, 1 - U * 2, U * 2 - 1); V = np.stack([.30 + A * .26 + 0 * U, np.where(U < .5, .06, -.06) * np.minimum(1, (1 - z) * 6) + .012 * np.sin(A * 9) * (1 - z), 1.12 - (1 - z) * .62], -1).reshape(-1, 3) + X(-.2, 1.2, 0); i = np.arange(40 * 24).reshape(40, 24); S.roof.append(mesh('tw', V - X(0, 0, 0), np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4), tw, True)); S.roof[-1].location = X(0, 0, 0)
-    def put(S, n, k, s, d, f): S.b.put(f); S.h.put(S.b.Z); [setattr(o, 'hide_render', n != 'roof') for o in S.roof]
+    def put(S, n, k, s, d, f): S.b.eye = np.array(FM.ROOF) if n == 'roof' else None; S.b.put(f); S.h.put(S.b.Z); [setattr(o, 'hide_render', n != 'roof') for o in S.roof]
 ENV = dict(street=Street, arena=Arena, town=Town)
 if __name__ == '__main__':
     A = sys.argv; pct = int(A[2]) if len(A) > 2 else 60; spp = int(A[3]) if len(A) > 3 else 12; out = os.environ.get('OUT', 'out/wb/f') + '/'; os.makedirs(out, exist_ok=True); fr = range(FM.N) if A[1] == 'all' else [int(x) for x in A[1].split(',')]; todo = {}; DEP = os.environ.get('DEPTH')

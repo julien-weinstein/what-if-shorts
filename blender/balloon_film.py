@@ -15,10 +15,10 @@ def c_car(s, d): u = sm(s / d); return dict(eye=lerp((3.3, -6.6, 3.7), (2.2, -7.
 def c_house(s, d): u = sm(s / d); return dict(eye=lerp((9, -25.5, 3.6), (6, -26, 4.4), u) + shake(s - .7, .12), tgt=lerp((0, 0, 8.6), (0, 0, 5.6), sm((s - .3) / 1.3)), fov=lerp(50, 47, u))
 def c_bowl(s, d): u = sm(s / d); return dict(eye=lerp((170, -400, 150), (90, -430, 190), u), tgt=lerp((0, 0, 52), (0, -10, 10), sm((s - .4) / 2.2)), fov=34)
 def c_city(s, d): u = s / d; return dict(eye=lerp((1450, -3150, 820), (1100, -3350, 1080), u), tgt=lerp((0, 0, 170), (0, -350, 60), sm(s / 4.)), fov=40)
-def c_roof(s, d): u = s / d; return dict(eye=(ROOF[0] + 1.15, ROOF[1] - lerp(6.6, 5.6, u), ROOF[2] + 1.75), tgt=lerp((0, 0, 560), (0, 0, 215), sm((s - .2) / 3.2)), fov=60)
+def c_roof(s, d): u = s / d; return dict(eye=(ROOF[0] + 1.15, ROOF[1] - lerp(6.6, 5.6, u), ROOF[2] + 1.75), tgt=lerp((0, 0, 560), (0, 0, 215), sm((s - .2) / 2.7)), fov=60)
 ROOF = (0., -1302., 27.)      # top of the building the sunbather is on
 #        (shot, set, simulation, seconds, simulated film-frame at the start (negative = still falling), camera)
-SHOTS = [('hook', 'town', 'city', 1.9, 0, c_hook), ('head', 'street', 'head', 3.9, -14, c_head), ('car', 'street', 'car', 4.9, -15, c_car), ('house', 'street', 'house', 5.0, -20, c_house), ('bowl', 'arena', 'bowl', 6.1, -14, c_bowl), ('roof', 'town', 'city', 4.3, 8, c_roof), ('city', 'town', 'city', 5.0, 110, c_city)]
+SHOTS = [('hook', 'town', 'city', 1.9, 0, c_hook), ('head', 'street', 'head', 3.9, -14, c_head), ('car', 'street', 'car', 4.9, -15, c_car), ('house', 'street', 'house', 5.0, -20, c_house), ('bowl', 'arena', 'bowl', 6.1, -14, c_bowl), ('roof', 'town', 'city', 98 / 30, 8, c_roof), ('city', 'town', 'city', 5.2, 104, c_city)]
 A0 = {}; FR = []
 for n_, env, k_, d_, f0, c_ in SHOTS:
     A0[n_] = len(FR) / FPS; m = round(d_ * FPS); FR += [(n_, env, k_, i / FPS, d_, f0 + i, c_) for i in range(m)]

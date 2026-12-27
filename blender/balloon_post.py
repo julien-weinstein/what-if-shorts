@@ -9,10 +9,10 @@ CAP = dict(hook=[(-1, 9, 'WHAT IF A', 250, 104, WHT), (-1, 9, 'WATER BALLOON', 3
     car=[(0, 9, '1 METRE WIDE', 300, 118, YEL), (.1, 1.3, 'Half a tonne.', 1470, 92, WHT), (2.6, 9, 'It needed a wash.', 1470, 92, WHT)],
     house=[(0, 9, '10 METRES WIDE', 300, 108, YEL), (.1, 1.2, '500 tonnes.', 1470, 96, WHT), (3.0, 9, 'Spring cleaning.', 1470, 96, WHT)],
     bowl=[(0, 9, '100 METRES WIDE', 300, 104, YEL), (.1, 1.7, 'Half a million tonnes.', 1470, 84, WHT), (3.9, 9, 'Match postponed.', 1470, 96, WHT)],
-    roof=[(0, 9, '1 KM WIDE', 210, 124, YEL), (.1, 1.9, 'Half a billion tonnes.', 1560, 84, WHT)],
+    roof=[(0, 9, '1 KM WIDE', 210, 124, YEL), (.1, 1.7, 'Half a billion tonnes.', 1560, 84, WHT)],
     city=[(2.2, 9, 'Bring a towel.', 1470, 112, WHT)])
 def items(n, s): return [(t, W / 2, y, z, c, bell(s, a, b) if a >= 0 and b < 9 else (sm((s - a) / .10) if a > 0 else 1.), 1 + .10 * math.exp(-max(0, s - a) * 12) * (a > 0)) for a, b, t, y, z, c in CAP[n]]
-MIST = dict(house=(.45, .05), bowl=(4., .05), roof=(22., .03), city=(26., .045))      # radius of a puff (m), strength
+MIST = dict(house=(.45, .05), bowl=(4., .05), city=(26., .045))      # radius of a puff (m), strength
 def mist(L, f):      # fine spray hangs round the drops as a soft white haze
     n, _, k, s, d, sf, _ = FM.FR[f]
     if n not in MIST or sf < 3: return L
@@ -45,10 +45,10 @@ def sound():
         if n == 'fall': m = int(SR * s); t = np.arange(m) / SR; x = st(lambda: score.bp(g.standard_normal(m), 200, 1500)) * ((t / s) ** 2.2)[:, None]; return x / np.abs(x).max() * .6      # air rushing past something coming down
         return old(n, s)
     score.sfx = sfx; h, c, o, b, r, y = [A[k] for k in ('head', 'car', 'house', 'bowl', 'roof', 'city')]; q = 1 / FPS
-    tr = r + (56 - 8) * q; tw = r + 4.3      # the big one touches the towers; the wave reaches the roof
+    tr = r + (56 - 8) * q; tw = y - .08      # the big one touches the towers; the wave reaches the roof
     cues = [(0, 'hit', .6), (0, 'wind', .5, 1.9), (0, 'rumble', .5, 1.9), (h, 'fall', .4, 14 * q), (h + 14 * q, 'pop', .7), (h + 14 * q, 'splash', .8, 2.4), (c, 'fall', .5, 15 * q), (c + 15 * q, 'pop', .6), (c + 15 * q, 'hit', .75), (c + 15 * q, 'splash', .95, 3.2), (c + 15 * q + .05, 'debris', .35, 1.5),
             (o, 'fall', .6, 20 * q), (o + 20 * q, 'hit', .8), (o + 20 * q, 'debris', .8, 3.0), (o + 26 * q, 'boom', .7), (o + 26 * q, 'gush', .8, 4.0), (o + 26 * q, 'splash', .6, 3.0), (b, 'fall', .7, 14 * q), (b + 14 * q, 'boom', .9), (b + 14 * q, 'gush', .9, 5.6), (b + 26 * q, 'debris', .8, 4.0), (b + 26 * q, 'rumble', .8, 4.2), (b + 28 * q, 'hit', .7),
-            (r, 'wind', .5, 1.7), (tw, 'riser', .6, 3.6), (tr, 'boom', 1.1), (tr, 'rumble', 1.0, 4.0), (tr + .3, 'debris', .7, 2.3), (tr + .8, 'gush', 1.0, 2.2), (tw, 'hit', 1.0), (tw, 'splash', 1.0, 2.5), (y, 'gush', .7, 5.0), (y, 'rumble', .6, 3.6), (y + 2.2, 'hit', .35)]
+            (r, 'wind', .5, 1.7), (tw, 'riser', .6, 3.0), (tr, 'boom', 1.1), (tr, 'rumble', 1.0, 4.0), (tr + .3, 'debris', .7, 1.4), (tr + .5, 'gush', 1.0, 1.4), (tw, 'hit', 1.0), (tw, 'splash', 1.0, 2.5), (y, 'gush', .7, 5.0), (y, 'rumble', .6, 3.6), (y + 2.2, 'hit', .35)]
     score.build(cues, N / FPS, 'out/wb/mix.wav', dict(root=40, bpm=120, gain=.8, silence=[(r, tr), (y + .3, N / FPS)]), [0])
 if __name__ == '__main__':
     if sys.argv[1] == 'still':
