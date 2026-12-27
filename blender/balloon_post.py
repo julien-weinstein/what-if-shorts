@@ -7,7 +7,7 @@ def bell(s, a, b, r=.10): return sm((s - a) / r) * sm((b - s) / r)
 CAP = dict(hook=[(-1, 9, 'WHAT IF A', 250, 104, WHT), (-1, 9, 'WATER BALLOON', 376, 136, YEL), (-1, 9, 'KEPT GETTING', 1290, 104, WHT), (-1, 9, 'BIGGER?', 1430, 220, YEL)],
     head=[(0, 9, '10 CM WIDE', 300, 118, YEL), (.1, 1.0, 'Half a litre.', 1500, 92, WHT), (2.1, 9, 'Refreshing.', 1500, 100, WHT)],
     car=[(0, 9, '1 METRE WIDE', 300, 118, YEL), (.1, 1.3, 'Half a tonne.', 1470, 92, WHT), (2.6, 9, 'It needed a wash.', 1470, 92, WHT)],
-    house=[(0, 9, '10 METRES WIDE', 300, 108, YEL), (.1, 1.2, '500 tonnes.', 1470, 96, WHT), (3.0, 9, 'Spring cleaning.', 1470, 96, WHT)],
+    house=[(0, 9, '10 METRES WIDE', 300, 108, YEL), (.1, 1.2, '500 tonnes.', 1470, 96, WHT), (2.35, 9, 'Spring cleaning.', 1470, 96, WHT)],
     bowl=[(0, 9, '100 METRES WIDE', 300, 104, YEL), (.1, 1.7, 'Half a million tonnes.', 1470, 84, WHT), (3.9, 9, 'Match postponed.', 1470, 96, WHT)],
     roof=[(0, 9, '1 KM WIDE', 210, 124, YEL), (.1, 1.7, 'Half a billion tonnes.', 1560, 84, WHT)],
     city=[(2.2, 9, 'Bring a towel.', 1470, 112, WHT)])
@@ -54,5 +54,5 @@ if __name__ == '__main__':
     if sys.argv[1] == 'still':
         CW = int(os.environ.get("CW", 270)); R = [cv2.resize(frame(int(f)), (CW, CW * 16 // 9), interpolation=cv2.INTER_AREA) for f in sys.argv[2].split(',')]; c = int(os.environ.get('COL', 7)); R += [R[0] * 0] * (-len(R) % c); cv2.imwrite(sys.argv[3], np.vstack([np.hstack(R[i:i + c]) for i in range(0, len(R), c)])[..., ::-1])
     if sys.argv[1] == 'part':        # part k of n -> silent piece
-        k, n = int(sys.argv[2]), int(sys.argv[3]); a, b = N * k // n, N * (k + 1) // n; out = f'out/wb/p{k}.mp4'; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE); [p.stdin.write(frame(f).tobytes()) for f in range(a, b)]; p.stdin.close(); p.wait()
+        k, n = int(sys.argv[2]), int(sys.argv[3]); a, b = N * k // n, N * (k + 1) // n; out = f'out/wb/p{k:02d}.mp4'; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE); [p.stdin.write(frame(f).tobytes()) for f in range(a, b)]; p.stdin.close(); p.wait()
     if sys.argv[1] == 'sound': sound()

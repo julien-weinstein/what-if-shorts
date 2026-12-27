@@ -3,7 +3,7 @@ import math, numpy as np
 FPS = 30; lerp = lambda a, b, u: np.asarray(a, float) * (1 - u) + np.asarray(b, float) * u
 def sm(x): x = min(1., max(0., x)); return x * x * (3 - 2 * x)
 # per size: playback speed, speed of the balloon at simulated frame 0, frames simulated, where it stands in its set (turned 90 degrees on the street)
-SIM = dict(head=dict(sp=1 / 12, V=5.4, n=105, at=(9., 47., 0), rot=1), car=dict(sp=1 / 4., V=24., n=140, at=(0, 0, 0), rot=1), house=dict(sp=1., V=17., n=135, at=(24., 84., 0), rot=1), bowl=dict(sp=2., V=40., n=170, at=(0, 0, 0), rot=0), city=dict(sp=4., V=0., n=260, at=(0, 0, 0), rot=0))
+SIM = dict(head=dict(sp=1 / 12, V=5.4, n=105, at=(9., 47., 0), rot=1), car=dict(sp=1 / 4., V=24., n=140, at=(0, 0, 0), rot=1), house=dict(sp=1., V=17., n=98, at=(24., 84., 0), rot=1), bowl=dict(sp=2., V=40., n=170, at=(0, 0, 0), rot=0), city=dict(sp=4., V=0., n=253, at=(0, 0, 0), rot=0))
 def W(k, P):      # simulation axes -> set axes
     P = np.asarray(P, float); return (np.stack([-P[..., 1], P[..., 0], P[..., 2]], -1) if SIM[k]['rot'] else P) + SIM[k]['at']
 def Wv(k, V): V = np.asarray(V, float); return np.stack([-V[..., 1], V[..., 0], V[..., 2]], -1) if SIM[k]['rot'] else V
@@ -18,7 +18,7 @@ def c_city(s, d): u = s / d; return dict(eye=lerp((1450, -3150, 820), (1100, -33
 def c_roof(s, d): u = s / d; return dict(eye=(ROOF[0] + 1.15, ROOF[1] - lerp(6.6, 5.6, u), ROOF[2] + 1.75), tgt=lerp((0, 0, 560), (0, 0, 215), sm((s - .2) / 2.7)), fov=60)
 ROOF = (0., -1302., 27.)      # top of the building the sunbather is on
 #        (shot, set, simulation, seconds, simulated film-frame at the start (negative = still falling), camera)
-SHOTS = [('hook', 'town', 'city', 1.9, 0, c_hook), ('head', 'street', 'head', 3.9, -14, c_head), ('car', 'street', 'car', 4.9, -15, c_car), ('house', 'street', 'house', 5.0, -20, c_house), ('bowl', 'arena', 'bowl', 6.1, -14, c_bowl), ('roof', 'town', 'city', 98 / 30, 8, c_roof), ('city', 'town', 'city', 5.2, 104, c_city)]
+SHOTS = [('hook', 'town', 'city', 1.9, 0, c_hook), ('head', 'street', 'head', 3.9, -14, c_head), ('car', 'street', 'car', 4.9, -15, c_car), ('house', 'street', 'house', 118 / 30, -20, c_house), ('bowl', 'arena', 'bowl', 6.1, -14, c_bowl), ('roof', 'town', 'city', 98 / 30, 8, c_roof), ('city', 'town', 'city', 149 / 30, 104, c_city)]
 A0 = {}; FR = []
 for n_, env, k_, d_, f0, c_ in SHOTS:
     A0[n_] = len(FR) / FPS; m = round(d_ * FPS); FR += [(n_, env, k_, i / FPS, d_, f0 + i, c_) for i in range(m)]

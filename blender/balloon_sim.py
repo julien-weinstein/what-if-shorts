@@ -68,16 +68,24 @@ def car(nc=48, out='out/wb/car'):
     c = SC['car']; dt = c['sp'] / FPS; T = c['n'] * dt; XC = None
     for it in (0, 2):      # water on a stiff car -> the car gives way -> water on the giving car -> ...
         n_ = nc if it == 2 else 32; s, _ = make('car', n_); P = []; t0 = time.time()
-        if it == 2: os.makedirs(out, exist_ok=True); [os.remove(f'{out}/{f}') for f in os.listdir(out)]
+        if it == 2: os.makedirs(out, exist_ok=True); ck = back(out + '.ck'); f1 = 0
+        else: ck = back(out + '.ck'); f1 = 0; f1 = 999 if ck else 0
+        if ck: s, f1_, P, XC = ck; f1 = f1_ + 1 if it == 2 else 999; print('resumed at', f1, flush=True)
         for f in range(c['n'] if it == 2 else 70):
+            if f < f1: continue
             if XC is not None: s.setsolid(voxcar(s, carX(XC[0][min(int(s.t / XC[3]), len(XC[0]) - 1)])))
             e = s.t + dt; q = 0
             while f and s.t < e - 1e-9: s.advance(min(dt / 4, e - s.t)); q = q + panels(s, (XC[0][min(int(s.t / XC[3]), len(XC[0]) - 1)] if XC is not None else CAR['P'])) / 4
             P.append(np.zeros(len(SKN)) if f == 0 else q)
-            if it == 2: save(s, out, f); f % 10 or print(f, 'tot', round(time.time() - t0), 's', 'it', getattr(s, 'it', 0), 'err', round(float(getattr(s, 'err', 0)), 4), flush=True)
+            if it == 2: save(s, out, f); f % 10 or print(f, 'tot', round(time.time() - t0), 's', 'it', getattr(s, 'it', 0), 'err', round(float(getattr(s, 'err', 0)), 4), flush=True); f % 10 == 5 and keep(out + '.ck', (s, f, P, XC))
+        if it == 0 and ck: continue
         P = np.array(P); A = .5 * np.linalg.norm(np.cross(CAR['P'][SKN][:, 2] - CAR['P'][SKN][:, 0], CAR['P'][SKN][:, 3] - CAR['P'][SKN][:, 1]), axis=1); up = np.cross(CAR['P'][SKN][:, 2] - CAR['P'][SKN][:, 0], CAR['P'][SKN][:, 3] - CAR['P'][SKN][:, 1])[:, 2] / 2; F = (P * up).sum(1); print('pass', it, 'peak kPa', (P.max() / 1e3).round(), 'peak push kN', (F.max() / 1e3).round(1), 'momentum given', round(F.sum() * dt), 'of', round(524 * c['V']), round(time.time() - t0), 's', flush=True)
         if it < 2: XC = crush(P, dt, T)
     np.savez(out + '_car.npz', X=XC[0], A=XC[1], AW=XC[2], dt=XC[3])
+def keep(p, x):      # checkpoint, so a restarted machine does not cost the whole run
+    import pickle; pickle.dump(x, open(p + '.tmp', 'wb'), 4); os.replace(p + '.tmp', p)
+def back(p):
+    import pickle; return pickle.load(open(p, 'rb')) if os.path.exists(p) else None
 def save(s, out, f):
     s.wet = getattr(s, 'wet', False) | (s.cnt[:, :, :2] > 0).any(2); q = surface(s); np.savez(f'{out}/{f:04d}.npz', **{k: v.astype('f4') if v.dtype == 'f8' else v for k, v in q.items()}, B=s.B.astype('f4'), BV=s.BV.astype('f4'), ok=s.bok, wet=np.packbits(s.wet), wetn=np.array(s.wet.shape), **(dict(SX=s.sh.X.astype('f4'), SV=s.sh.V.astype('f4'), sok=s.sh.ok) if s.sh else {}))
     if f == 0 and s.sh: np.savez(out + '_sheet.npz', X0=s.sh.X0, T=s.sh.T, K=s.sh.K)
@@ -85,10 +93,12 @@ def save(s, out, f):
     return q
 def main(name, nc=48, out=None):
     if name == 'car': return car(nc, out or 'out/wb/car')
-    out = out or f'out/wb/{name}'; os.makedirs(out, exist_ok=True); [os.remove(f'{out}/{f}') for f in os.listdir(out)]; s, c = make(name, nc); t0 = time.time(); print(name, 'grid', s.n, 'particles', len(s.X), flush=True)
-    for f in range(c['n']):
+    out = out or f'out/wb/{name}'; os.makedirs(out, exist_ok=True); s, c = make(name, nc); t0 = time.time(); ck = back(out + '.ck'); f1 = 0
+    if ck: s, f1 = ck; f1 += 1; print('resumed at', f1, flush=True)
+    print(name, 'grid', s.n, 'particles', len(s.X), flush=True)
+    for f in range(f1, c['n']):
         n = s.advance(c['sp'] / FPS) if f else 0
         if f == 0: s.U[:] = 0; s.M[:] = 0
-        q = save(s, out, f); on = s.eo.mean()
+        q = save(s, out, f); on = s.eo.mean(); f % 20 == 15 and keep(out + '.ck', (s, f))
         if f % 6 == 0 or f < 3: print(f, 't', round(s.t, 4), 'steps', n, 'it', s.it if f else 0, 'cells', len(s.L) if f else 0, 'skin %', round(on * 100), 'v', np.percentile(np.linalg.norm(s.V, axis=1), [50, 99]).round(1), 'tris', len(q['F']), 'drops', len(q['D']), *(('sheet left %', round(s.sh.jo.mean() * 100), 'v', np.abs(s.sh.V).max().round(1)) if s.sh else ()), 'left %', round(100 * len(s.X) / (np.pi / 6 * nc ** 3 * 8)), round(time.time() - t0), 's', flush=True)
 if __name__ == '__main__': main(sys.argv[1], *map(int, sys.argv[2:3]), *sys.argv[3:4])

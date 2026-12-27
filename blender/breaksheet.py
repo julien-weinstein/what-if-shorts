@@ -3,8 +3,8 @@ import numpy as np, math
 from numba import njit
 from scipy.spatial import Delaunay, cKDTree
 from water import samp, fm
-def panel(o, u, v, h, g):      # rectangle o + a u + b v as irregular triangles
-    o, u, v = map(lambda a: np.array(a, float), (o, u, v)); a, b = np.linalg.norm(u), np.linalg.norm(v); na, nb = max(1, round(a / h)), max(1, round(b / h)); i, j = np.meshgrid(np.arange(na + 1), np.arange(nb + 1), indexing='ij'); q = np.stack([i / na * a, j / nb * b], -1).astype(float); q[1:-1, 1:-1] += g.uniform(-.3, .3, (max(na - 1, 0), max(nb - 1, 0), 2)) * [a / na, b / nb]; q = q.reshape(-1, 2)
+def panel(o, u, v, h, g, jit=(.3, .3)):      # rectangle o + a u + b v as irregular triangles
+    o, u, v = map(lambda a: np.array(a, float), (o, u, v)); a, b = np.linalg.norm(u), np.linalg.norm(v); na, nb = max(1, round(a / h)), max(1, round(b / h)); i, j = np.meshgrid(np.arange(na + 1), np.arange(nb + 1), indexing='ij'); q = np.stack([i / na * a, j / nb * b], -1).astype(float); q[1:-1, 1:-1] += g.uniform(-1, 1, (max(na - 1, 0), max(nb - 1, 0), 2)) * jit * [a / na, b / nb]; q = q.reshape(-1, 2)
     if na == 1 or nb == 1: I = np.arange((na + 1) * (nb + 1)).reshape(na + 1, nb + 1); t = np.concatenate([np.stack([I[:-1, :-1], I[1:, :-1], I[1:, 1:]], -1).reshape(-1, 3), np.stack([I[:-1, :-1], I[1:, 1:], I[:-1, 1:]], -1).reshape(-1, 3)])
     else: t = Delaunay(q + g.normal(0, 1e-7 * h, q.shape)).simplices; e1, e2 = q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]]; t = t[np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) > .04 * a / na * b / nb]
     return o + q[:, :1] * u / a + q[:, 1:] * v / b, t
@@ -28,7 +28,7 @@ class Sheets:
             r = np.flatnonzero(sh < 0)
             if not len(r): break
             hp = [(0., int(r[0]), n)]; n += 1
-        ky, inv = np.unique(np.repeat(sh, 3).astype('i8') * len(P) + T.reshape(-1), return_inverse=True); old = ky % len(P); s.T = inv.reshape(-1, 3); s.K = K; s.sh = sh; T_ = s.T; s.X0 = P[old]; s.X = s.X0.copy(); s.V = np.zeros_like(s.X); N = len(old); s.m = sum(np.bincount(T_[:, a], ar * ma / 3, N) for a in range(3)) + 1e-9
+        ky, inv = np.unique(np.repeat(sh, 3).astype('i8') * len(P) + T.reshape(-1), return_inverse=True); old = ky % len(P); s.T = inv.reshape(-1, 3); s.K = K; s.sh = sh; T_ = s.T; s.old = old; s.X0 = P[old]; s.X = s.X0.copy(); s.V = np.zeros_like(s.X); N = len(old); s.m = sum(np.bincount(T_[:, a], ar * ma / 3, N) for a in range(3)) + 1e-9
         s.nc, co = connected_components(coo_matrix((np.ones(3 * nT), (T[:, [0, 1, 2]].T.reshape(-1), T[:, [1, 2, 0]].T.reshape(-1))), (len(P), len(P))), False); s.co = co[old]; look = {}
         def at(t, v): c = T_[t]; return c[np.arange(len(t)), (T[t] == v[:, None]).argmax(1)]      # the copy of point v that belongs to triangle t
         def opp(t, e): return T_[t][np.arange(len(t)), ((T[t] != e[:, :1]) & (T[t] != e[:, 1:])).argmax(1)]
@@ -73,7 +73,7 @@ def link(X, act, m, a, b, L):      # pull two points to distance L, sharing the 
 @njit(**fm)
 def dist(X, a, b): return math.sqrt((X[a, 0] - X[b, 0]) ** 2 + (X[a, 1] - X[b, 1]) ** 2 + (X[a, 2] - X[b, 2]) ** 2)
 @njit(**fm)
-def move(X, V, X0, act, m, E, L, BP, LB, L0B, BC, J, JL, JF, JB, jo, le, dt, ns, wake):
+def move(X, V, X0, act, m, E, L, BP, LB, L0B, BC, J, JL, JF, JB, jo, le, dt, ns, wake, fold=.82):      # fold = how far a piece may crumple (1 = flat, .3 = sheet metal folded over)
     n = len(X); Y = np.empty_like(X)
     for s in range(ns):
         for i in range(n):
@@ -94,7 +94,7 @@ def move(X, V, X0, act, m, E, L, BP, LB, L0B, BC, J, JL, JF, JB, jo, le, dt, ns,
             a, b = BP[e]
             if not (act[a] or act[b]): continue
             l = dist(X, a, b); cm = 2 * BC[e] * dt * dt / L0B[e]
-            if abs(l - LB[e]) > cm: LB[e] = max(.82 * L0B[e], min(1.02 * L0B[e], l + (cm if LB[e] > l else -cm)))
+            if abs(l - LB[e]) > cm: LB[e] = max(fold * L0B[e], min(1.02 * L0B[e], l + (cm if LB[e] > l else -cm)))
             link(X, act, m, a, b, LB[e])
         for i in range(n):
             if not act[i]: continue
