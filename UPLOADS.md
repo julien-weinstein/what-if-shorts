@@ -3785,3 +3785,48 @@ The mats, the springs, the rips and every bounce are physics simulations. The ju
 - Post one a day at a consistent time. Late afternoon in your main audience's time zone is a good default.
 - Reply to early comments in the first hour. It noticeably helps a Short get pushed further.
 - Post the same files to TikTok and Instagram Reels. There's no voice and the audio is original, so they can be reposted as they are.
+
+---
+
+### Long-form #8: What would it take to stop a runaway train?
+
+**File:** `out/runaway-train.mp4` (16:9, 8:01) · **Thumbnail:** `out/thumbs/runaway-train.png`
+
+**Title:** What Would It Take to Stop a Runaway Train?
+
+**Description:**
+
+```
+A 10,000-ton freight train is doing 100 km/h with no brakes. So we put bigger and bigger things on the tracks until something stops it: a car, a traffic jam, a house, 1,900 mattresses, a jumbo jet, a swimming pool of jelly, the Eiffel Tower, the Titanic, another train, a giant trampoline, a hill... and the Great Pyramid.
+
+The Titanic did worse than the jelly.
+
+0:00 The Titanic is in the way
+0:17 Meet the train
+0:47 Car, traffic jam, house, mattresses
+1:49 Jumbo jet
+2:14 An Olympic pool of jelly
+2:47 The Eiffel Tower (three tries)
+3:47 The Titanic
+4:26 Another train
+5:09 The world's biggest trampoline
+5:53 The thing that really works
+6:24 The Great Pyramid
+7:27 What a real train needs
+
+How it was made: every crash is a computer physics simulation. The train loses exactly as much momentum as it gives away. One cheat: it can't break or leave the rails, and a real one would.
+
+Real trains can take more than a mile to stop. Never try to beat one at a crossing.
+
+Hypothetical scenario. Nobody was on board.
+
+#whatif #physics #simulation #train
+```
+
+**Pinned comment:**
+
+```
+Jelly beat the Titanic. What should we put on the tracks next? 🚂
+```
+
+**Settings:** not made for kids · altered content: No (animation) · Tags: runaway train, what if, train crash simulation, physics simulation, titanic, eiffel tower, great pyramid, unstoppable train
