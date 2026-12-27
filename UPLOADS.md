@@ -3830,3 +3830,29 @@ Jelly beat the Titanic. What should we put on the tracks next? 🚂
 ```
 
 **Settings:** not made for kids · altered content: No (animation) · Tags: runaway train, what if, train crash simulation, physics simulation, titanic, eiffel tower, great pyramid, unstoppable train
+
+---
+
+## #194. Can a water slide launch a whale into the ocean? (Short)
+
+**File:** `videos/194-whale-slide.mp4` (9:16, 0:35) · **Thumbnail:** `out/thumbs/194-whale-slide.png`
+
+**Title:** Can a Water Slide Launch a WHALE Into the Ocean? 🐋
+
+**Description:**
+
+```
+A 100-tonne blue whale. A water slide. The ocean is 700 metres away.
+
+We kept building the slide taller until it worked. At 350 metres it stopped 3 metres short of the water. At 1 km the whale left the ramp at about 450 km/h, flew for 17 seconds and landed almost a kilometre out to sea.
+
+How it was made: computer physics simulations of the whale, the slide, the hotel and the water. We assumed an almost perfectly slippery slide. No whales were harmed. This one asked to go again.
+
+#whatif #physics #simulation #whale #shorts
+```
+
+**Pinned comment:**
+
+```
+It missed the ocean by 3 metres on try four. What should we send down the slide next? 👇
+```
