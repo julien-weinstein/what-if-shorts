@@ -33,19 +33,20 @@ def house(g, h=.33):      # 12 x 10 m, two storeys, gable roof to 7.75 m; kinds:
     for s_ in (-1, 1): ad(0, (-6, 5 * s_, 0), (12, 0, 0), (0, 0, 5)); ad(1, (6 * s_, -5, 0), (0, 10, 0), (0, 0, 5)); ad(3, (-6.4, 5.4 * s_, 4.78), (12.8, 0, 0), (0, -5.4 * s_, 3.0))
     for s_ in (-1, 1): p, t = panel((6 * s_, -5, 5), (0, 10, 0), (0, 0, 2.7), h, g); p[:, 1] *= 1 - (p[:, 2] - 5) / 2.75; A.append((p, t, 2))
     for z in (2.6, 5.0): ad(4, (-6, -5, z), (12, 0, 0), (0, 10, 0))
-    ad(5, (-1.5, -5, 0), (0, 10, 0), (0, 0, 5)); ad(5, (-6, .5, 0), (12, 0, 0), (0, 0, 5)); P, T, K = assemble(A, .02); P, T, K = P, T, K; kn = {0: 45., 1: 45., 2: 45., 3: 60., 4: 45., 5: 25.}; return Sheets(P, T, K, kn, {k: 25e3 / v for k, v in kn.items()}, .05)
+    ad(5, (-1.5, -5, 0), (0, 10, 0), (0, 0, 5)); ad(5, (-6, .5, 0), (12, 0, 0), (0, 0, 5)); P, T, K = assemble(A, .02); P, T, K = P, T, K; kn = {0: 45., 1: 45., 2: 45., 3: 60., 4: 45., 5: 25.}; return Sheets(P, T, K, kn, {k: 25e3 / v for k, v in kn.items()}, {0: .05, 1: .05, 2: .05, 3: .08, 4: .10, 5: .05}, 6.)
 def bowl(g, h=3.):      # softjump's stadium: 40 m high; kinds 0 seats, 1 outside wall, 2 front wall
     n = int(2 * np.pi * 95 / h); th = np.arange(n) * 2 * np.pi / n; A = []
     def strip(dz, k):
         m = len(dz); V = np.array([[((52 + 37 * d) * np.sin(a), (65 + 34 * d) * np.cos(a), z) for d, z in dz] for a in th + 0.]); I = np.arange(n * m).reshape(n, m); J = np.roll(I, -1, 0); q = (np.add.outer(np.arange(n), np.arange(m - 1)) % 2 == 0).ravel(); a, b, c, d = I[:, :-1].ravel(), J[:, :-1].ravel(), J[:, 1:].ravel(), I[:, 1:].ravel(); A.append((V.reshape(-1, 3), np.concatenate([np.stack([a, b, c], 1)[q], np.stack([a, c, d], 1)[q], np.stack([a, b, d], 1)[~q], np.stack([b, c, d], 1)[~q]]), k))
-    u = np.linspace(0, 1, 18); strip([(0, 0), (0, 3.)], 2); strip([(x, 3 + 36 * x) for x in u], 0); strip([(1., z) for z in np.linspace(0, 39, 14)], 1); P, T, K = assemble(A, .05); P[:, :2] += 0; return Sheets(P, T, K, {0: 2200., 1: 1600., 2: 1600.}, {0: 1400., 1: 1800., 2: 1800.}, .06)
+    u = np.linspace(0, 1, 18); strip([(0, 0), (0, 3.)], 2); strip([(x, 3 + 36 * x) for x in u], 0); strip([(1., z) for z in np.linspace(0, 39, 14)], 1); P, T, K = assemble(A, .05); P[:, :2] += 0; return Sheets(P, T, K, {0: 2200., 1: 1600., 2: 1600.}, {0: 1400., 1: 1800., 2: 1800.}, .05, 5.)
 def blocks(g, R=2850.):      # city blocks on a 62 m grid, tallest in the middle -> (x, y, wx, wy, height, style)
     B = []
     for i in range(-47, 48):
         for j in range(-47, 48):
             x, y = 62. * i, 62. * j; r = math.hypot(x, y)
             if r > R or g.random() < .10: continue
-            hgt = g.uniform(14, 34) + 210 * math.exp(-(r / 620) ** 2) * g.uniform(.3, 1.25) + (g.uniform(40, 90) if g.random() < .06 else 0); w = g.uniform(30, 44, 2); B.append((x, y, *w, hgt, int(g.integers(5))))
+            hgt = g.uniform(14, 34) + 210 * math.exp(-(r / 620) ** 2) * g.uniform(.3, 1.25) + (g.uniform(40, 90) if g.random() < .06 else 0); w = g.uniform(30, 44, 2); k = int(g.integers(5)); hgt = min(hgt, 27.) if abs(x) < 200 and -1300 < y < -850 else hgt      # keeps the view from the rooftop open
+            if (i, j) != (0, -21): B.append((x, y, *w, hgt, k))      # that one is the rooftop in the picture (balloon.py)
     return np.array(B)
 def town(g, h=19.):
     A = []; B = blocks(g); ID = []
@@ -53,12 +54,12 @@ def town(g, h=19.):
         c = [];
         for o, u in (((x - a / 2, y - b / 2, 0), (a, 0, 0)), ((x + a / 2, y - b / 2, 0), (0, b, 0)), ((x + a / 2, y + b / 2, 0), (-a, 0, 0)), ((x - a / 2, y + b / 2, 0), (0, -b, 0))): c.append((*panel(o, u, (0, 0, z), h, g), int(k)))
         c.append((*panel((x - a / 2, y - b / 2, z), (a, 0, 0), (0, b, 0), h, g), 5)); p, t, kk = assemble(c, .5); A.append((p, t, kk))
-    n = np.cumsum([0] + [len(p) for p, _, _ in A]); print('buildings', len(B), flush=True); return Sheets(np.concatenate([a[0] for a in A]), np.concatenate([a[1] + k for a, k in zip(A, n)]), np.concatenate([a[2] for a in A]), 1300., 3000., .06)
+    n = np.cumsum([0] + [len(p) for p, _, _ in A]); print('buildings', len(B), flush=True); return Sheets(np.concatenate([a[0] for a in A]), np.concatenate([a[1] + k for a, k in zip(A, n)]), np.concatenate([a[2] for a in A]), 1300., 3000., .05, 3.)
 def make(name, nc):
     c = SC[name]; R = c['D'] / 2; h = c['D'] / nc; X, Y, z0, z1 = c['box']; tau = math.sqrt(R / 9.81) if name != 'head' else R / c['V']
     s = Sim((-X, -Y, z0), (X, Y, z1), h, body if name == 'head' else None, T=3 * tau, open_=name == 'head', drag={'head': .0, 'car': .02, 'house': .01, 'bowl': .002, 'city': .0002}[name]); cz = c['top'] + c['gap'] + R; We = 25; V = c['V'] or 90.; T0 = 1000 * V * V * R / We
     if name == 'car': s.setsolid(voxcar(s, carX(CAR['P'])))
-    x0, y0 = c.get('at', (0, 0)); s.ball((x0, y0, cz), R, (0, 0, -c['V'])); s.rubber((x0, y0, cz), R, (0, 0, -c['V']), T0, 3 * R, c['lim'], sub=6 if nc > 48 else 5); s.sh = {'house': house, 'bowl': bowl, 'city': town}[name](np.random.default_rng(6)) if name in ('house', 'bowl', 'city') else None; s.sh and (setattr(s.sh, 'rel', {'house': .45, 'bowl': 2., 'city': .8}[name]), print('sheet points', len(s.sh.X), 'triangles', len(s.sh.T))); return s, c
+    x0, y0 = c.get('at', (0, 0)); s.ball((x0, y0, cz), R, (0, 0, -c['V'])); s.rubber((x0, y0, cz), R, (0, 0, -c['V']), T0, 3 * R, c['lim'], sub=6 if nc > 48 else 5); s.sh = {'house': house, 'bowl': bowl, 'city': town}[name](np.random.default_rng(6)) if name in ('house', 'bowl', 'city') else None; s.sh and (setattr(s.sh, 'rel', {'house': .45, 'bowl': 1.2, 'city': .8}[name]), print('sheet points', len(s.sh.X), 'triangles', len(s.sh.T))); return s, c
 SKN = SC_.skin(CAR)
 def panels(s, X): p = X[SKN]; c = p.mean(1); n_ = np.cross(p[:, 2] - p[:, 0], p[:, 3] - p[:, 1]); n_ /= np.linalg.norm(n_, axis=1)[:, None] + 1e-9; return np.maximum(0, np.maximum(s.pressure(c + n_ * s.h * .8), s.pressure(c + n_ * s.h * 1.8)))
 def crush(P, dt, T):      # the car under the recorded water pressure
@@ -89,5 +90,5 @@ def main(name, nc=48, out=None):
         n = s.advance(c['sp'] / FPS) if f else 0
         if f == 0: s.U[:] = 0; s.M[:] = 0
         q = save(s, out, f); on = s.eo.mean()
-        if f % 6 == 0 or f < 3: print(f, 't', round(s.t, 4), 'steps', n, 'it', s.it if f else 0, 'cells', len(s.L) if f else 0, 'skin %', round(on * 100), 'v', np.percentile(np.linalg.norm(s.V, axis=1), [50, 99]).round(1), 'tris', len(q['F']), 'drops', len(q['D']), *(('sheet left %', round(s.sh.ok.mean() * 100), 'v', np.abs(s.sh.V).max().round(1)) if s.sh else ()), 'left %', round(100 * len(s.X) / (np.pi / 6 * nc ** 3 * 8)), round(time.time() - t0), 's', flush=True)
+        if f % 6 == 0 or f < 3: print(f, 't', round(s.t, 4), 'steps', n, 'it', s.it if f else 0, 'cells', len(s.L) if f else 0, 'skin %', round(on * 100), 'v', np.percentile(np.linalg.norm(s.V, axis=1), [50, 99]).round(1), 'tris', len(q['F']), 'drops', len(q['D']), *(('sheet left %', round(s.sh.jo.mean() * 100), 'v', np.abs(s.sh.V).max().round(1)) if s.sh else ()), 'left %', round(100 * len(s.X) / (np.pi / 6 * nc ** 3 * 8)), round(time.time() - t0), 's', flush=True)
 if __name__ == '__main__': main(sys.argv[1], *map(int, sys.argv[2:3]), *sys.argv[3:4])
