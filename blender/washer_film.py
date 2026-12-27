@@ -21,7 +21,7 @@ def c_rip(s, d): u = s / d; return dict(eye=lerp((1.0, -3.7, .75), (.8, -4.2, .6
 def c_sky(s, d): p = rp(.11 + s); u = sm(s / 1.5); return dict(eye=p + lerp((.45, -2.0, .55), (.35, -1.25, 1.75), u), tgt=p + [.12 * u, .15 * u, -.35 * u], fov=lerp(60, 66, u))
 def c_sock(s, d): u = sm(s / d); return dict(eye=lerp((.62, -2.7, .60), (.46, -1.15, .42), sm((s - .4) / 2.6)), tgt=lerp((.12, .5, 1.75), (.40, .5, .22), sm((s - .5) / 1.2)), fov=50)
 #        (shot, set, simulation, seconds, simulated second at the start, playback speed, camera, place)
-SHOTS = [('hook', 'home', 'wall', 1.9, .06, .5, c_hook, HOME), ('walk', 'room', 'walk', 3.7, .80, 1., c_walk, HOME), ('fridge', 'room', 'fridge', 3.9, .55, 1., c_fridge, HOME), ('bolt', 'room', 'bolt', 3.3, .40, 1., c_bolt, HOME), ('wall', 'home', 'wall', 4.0, .02, .5, c_wall, HOME), ('street', 'road', 'street', 4.2, .15, 1., c_street, ROAD), ('rip', 'road', 'rip', 2.4, -.025, .05, c_rip, ROAD), ('sky', 'road', 'sky', 2.4, .11, 1., c_sky, ROAD), ('sock', 'road', 'sock', 3.2, .75, 1., c_sock, ROAD)]
+SHOTS = [('hook', 'home', 'wall', 1.9, .17, .5, c_hook, HOME), ('walk', 'room', 'walk', 3.7, .80, 1., c_walk, HOME), ('fridge', 'room', 'fridge', 3.7, .85, 1., c_fridge, HOME), ('bolt', 'room', 'bolt', 3.3, .40, 1., c_bolt, HOME), ('wall', 'home', 'wall', 4.0, .02, .5, c_wall, HOME), ('street', 'road', 'street', 4.2, .15, 1., c_street, ROAD), ('rip', 'road', 'rip', 2.4, -.014, .05, c_rip, ROAD), ('sky', 'road', 'sky', 2.4, .11, 1., c_sky, ROAD), ('sock', 'road', 'sock', 3.2, .75, 1., c_sock, ROAD)]
 A0 = {}; FR = []
 for n_, env, k_, d_, t0, sp, c_, at in SHOTS:
     A0[n_] = len(FR) / FPS; m = round(d_ * FPS); FR += [(n_, env, k_, i / FPS, d_, t0 + i / FPS * sp, sp, c_, at) for i in range(m)]

@@ -44,7 +44,7 @@ def sound():
     import score; SR = score.SR; A = FM.A0; g = np.random.default_rng(9); old = score.sfx; sh = {q[0]: q for q in FM.SHOTS}
     def env(n, a, d): t = np.arange(n) / SR; return np.minimum(1, t / a) * np.exp(-np.maximum(0, t - a) / d)
     def st(f): return np.stack([f(), f()], 1)
-    def rpm(n): return dict(walk=lambda s: min(1400, 1400 * max(0, s + .8 - .4) / 2.8), fridge=lambda s: min(2000, 2000 * max(0, s + .55 - .3) / 2.3), bolt=lambda s: 600 + 2400 * min(1, max(0, (s + .4 - .2) / 2.4)), street=lambda s: 6000 + 1000 * (s + .15))[n]
+    def rpm(n): return dict(walk=lambda s: min(1400, 1400 * max(0, s + .8 - .4) / 2.8), fridge=lambda s: min(2000, 2000 * max(0, s + .85 - .3) / 2.3), bolt=lambda s: 600 + 2400 * min(1, max(0, (s + .4 - .2) / 2.4)), street=lambda s: 6000 + 1000 * (s + .15))[n]
     def sfx(n, s=None):
         if n[:5] == 'spin_':      # the machine itself: motor and belt note climbing with the real drum speed, and the brick thumping once per turn
             k = n[5:]; m = int(SR * s); t = np.arange(m) / SR; r = np.interp(t, np.linspace(0, s, 400), [rpm(k)(x) for x in np.linspace(0, s, 400)]) / 60; ph = 2 * np.pi * np.cumsum(r) / SR; lo = 10 if k != 'street' else 3.; x = np.stack([sum(np.sin(h * ph * lo + p) / h for h, p in ((1, 0), (2, 1.), (3, .4 + e), (5, 2.))) for e in (0, .7)], 1) * .16
@@ -56,11 +56,11 @@ def sound():
         if n == 'whir': m = int(SR * s); t = np.arange(m) / SR; x = st(lambda: score.bp(g.standard_normal(m), 250, 2600)) * (.55 + .45 * np.sin(2 * np.pi * 17 * t))[:, None] * np.minimum(1, (s - t) / .5)[:, None]; return x / np.abs(x).max() * .6
         if n == 'flop': m = int(SR * .25); x = st(lambda: score.bp(g.standard_normal(m), 80, 900)) * env(m, .004, .035)[:, None]; return x / np.abs(x).max() * .7
         return old(n, s)
-    score.sfx = sfx; q = A; brk = (.0833 - .06) / .5; cues = [(0, 'hit', .9), (brk, 'boom', .8), (brk, 'debris', .9, 1.8), (.02, 'clank', .7)]
+    score.sfx = sfx; q = A; brk = 0.; cues = [(0, 'hit', .9), (brk, 'boom', .8), (brk, 'debris', .9, 1.8), (.02, 'clank', .7)]
     for k in ('walk', 'fridge', 'bolt', 'street'):
         t0, d = sh[k][4], sh[k][3]; cues.append((q[k], 'spin_' + k, dict(walk=.55, fridge=.6, bolt=.65, street=.45)[k], d))
         ks = [(t, j) for t, j in knocks(k, t0 + d - .1, dict(walk=1.0, fridge=1.2, bolt=1.6, street=4.)[k]) if t > t0][:16]; cues += [(q[k] + t - t0, 'clank' if k == 'street' or j > 2.5 else 'thud', min(.8, .22 + .06 * j)) for t, j in ks]
-    cues += [(q['fridge'] + 3.35, 'hit', .55), (q['fridge'] + 3.35, 'debris', .35, .5), (q['bolt'] + 1.31, 'hit', .9), (q['bolt'] + 1.31, 'clank', .8), (q['wall'] + (.0833 - .02) / .5, 'hit', 1.), (q['wall'] + .13, 'boom', .8), (q['wall'] + .13, 'debris', 1., 3.), (q['wall'] + .1, 'rumble', .5, 2.5), (q['wall'] + 3.95, 'riser', .5, 1.6), (q['rip'] + .5, 'hit', 1.), (q['rip'] + .5, 'boom', .9), (q['rip'] + .5, 'tear', .9, 1.9), (q['rip'] + .7, 'debris', .4, 1.6), (q['rip'] + .5, 'riser', .55, 1.5), (q['sky'], 'whir', .7, 2.4), (q['sky'], 'wind', .6, 2.4), (q['sock'], 'wind', .12, 3.1), (q['sock'] + 1.43, 'flop', .5)]
+    cues += [(q['fridge'] + 3.05, 'hit', .55), (q['fridge'] + 3.05, 'debris', .35, .5), (q['bolt'] + 1.31, 'hit', .9), (q['bolt'] + 1.31, 'clank', .8), (q['wall'] + (.075 - .02) / .5, 'hit', 1.), (q['wall'] + .13, 'boom', .8), (q['wall'] + .13, 'debris', 1., 3.), (q['wall'] + .1, 'rumble', .5, 2.5), (q['wall'] + 3.95, 'riser', .5, 1.6), (q['rip'] + .28, 'hit', 1.), (q['rip'] + .28, 'boom', .9), (q['rip'] + .28, 'tear', .9, 1.9), (q['rip'] + .48, 'debris', .4, 1.6), (q['rip'] + .28, 'riser', .55, 1.5), (q['sky'], 'whir', .7, 2.4), (q['sky'], 'wind', .6, 2.4), (q['sock'], 'wind', .12, 3.1), (q['sock'] + 1.43, 'flop', .5)]
     os.makedirs('out/wm', exist_ok=True); score.build(cues, N / FPS, 'out/wm/mix.wav', dict(root=43, bpm=126, gain=.75, silence=[(q['sky'] + .4, N / FPS)]), [0])
 if __name__ == '__main__':
     if sys.argv[1] == 'still': CW = int(os.environ.get('CW', 270)); R = [cv2.resize(frame(int(f)), (CW, CW * 16 // 9), interpolation=cv2.INTER_AREA) for f in sys.argv[2].split(',')]; c = int(os.environ.get('COL', 7)); R += [R[0] * 0] * (-len(R) % c); cv2.imwrite(sys.argv[3], np.vstack([np.hstack(R[i:i + c]) for i in range(0, len(R), c)])[..., ::-1])
