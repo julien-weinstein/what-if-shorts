@@ -1,0 +1,2 @@
+import cv2, numpy as np, sys
+a = [cv2.imread(f'out/tn/{n}.jpg') for n in sys.argv[1:]]; h = [cv2.resize(x, (880, int(x.shape[0] * 880 / x.shape[1]))) for x in a]; k = (len(h) + 1) // 2; A = np.vstack(h[:k]); B = np.vstack(h[k:]) if len(h) > 1 else A[:0]; H = max(len(A), len(B)); p = lambda x: np.pad(x, ((0, H - len(x)), (0, 0), (0, 0))); cv2.imwrite('out/tn/look.jpg', np.hstack([p(A), p(B)]) if len(h) > 1 else A)
