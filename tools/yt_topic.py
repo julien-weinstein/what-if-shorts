@@ -1,0 +1,25 @@
+# topic check before pitching: python3 tools/yt_topic.py TRAIN  (add ideas to I: searches, title must match, title must not match)
+import sys
+# every long video (>4 min) of one idea, flops included, with channel sizes: medians per idea
+from yt_channels import *
+def sec(t): 
+    p=[int(x) for x in re.findall(r'\d+',t or '0')]; return sum(v*60**i for i,v in enumerate(reversed(p)))
+def s(a):
+    q,sp=a; o=[]
+    for v in walk(page('https://www.youtube.com/results?hl=en&gl=US&search_query='+urllib.parse.quote(q)+'&sp='+sp),'videoRenderer'):
+        r=(v.get('ownerText',{}).get('runs') or [{}])[0]; o.append((v['videoId'],''.join(x['text'] for x in v['title']['runs']),num(v.get('viewCountText',{}).get('simpleText','')),v.get('publishedTimeText',{}).get('simpleText',''),v.get('lengthText',{}).get('simpleText',''),r.get('navigationEndpoint',{}).get('browseEndpoint',{}).get('canonicalBaseUrl','').strip('/')))
+    return o
+def subs(h):
+    m=re.search(r'([\d.,]+[KMB]?) subscribers',g(f'https://www.youtube.com/{h}?hl=en&gl=US')); return h,num(m[1]) if m else None
+I={'TRAIN':(['can you stop a train with','what would it take to stop a runaway train','what if a train couldn\'t stop','how many cars does it take to stop a train','stop the train physics simulation','what could stop a train','train vs everything simulation'],r"(stop|vs|surviv|block|break).*\btrain\b|\btrain\b.*(stop|vs|surviv|block|break)",r'gta|roblox|spider|minecraft|lego|song|kids|subway surf|vlog|strike|metro line'),
+'WIND':(['what if the wind kept getting stronger','wind gets stronger every second','what if the wind got faster and couldn\'t stop','what if wind never stopped getting faster','wind speed vs house'],r"wind\b.*(stronger|faster|doubl|never stop|couldn.t stop|house)",r'roblox|say windy|turbine')}
+k=sys.argv[1]; Q,r,no=I[k]; P={'last month':'EgYIBBABGAM%3D','this year':'EgYIBRABGAM%3D','all time':'EgQQARgD'}
+with ThreadPoolExecutor(4) as ex:
+    J=[(q,sp) for q in Q for sp in P.values()]; R=dict(zip(J,ex.map(s,J)))
+    print('##',k); keep={}
+    for n,sp in P.items():
+        d={x[0]:x for q in Q for x in R[(q,sp)] if re.search(r,x[1],re.I) and not re.search(no,x[1],re.I) and sec(x[4])>=240}; keep.update(d); v=[x[2] for x in d.values()]
+        print(f'  {n}: videos {len(v)} median {int(st.median(v)) if v else 0:,} | over 10K {sum(a>=1e4 for a in v)} | under 1K {sum(a<1e3 for a in v)}')
+    w=sorted(keep.values(),key=lambda x:-x[2]); S=dict(ex.map(subs,{x[5] for x in w[:22] if x[5]}))
+    for x in w[:22]: print('    ',f'{int(x[2]):>10,}',x[1][:70],'|',x[3],x[4],'|',x[5],S.get(x[5]))
+    print('  what-if style titles:'); [print('    ',f'{int(x[2]):>10,}',x[1][:75],'|',x[3]) for x in w if re.search('what (if|would|could)',x[1],re.I)][:12]
