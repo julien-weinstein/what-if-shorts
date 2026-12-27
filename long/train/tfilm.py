@@ -147,7 +147,7 @@ sh('shipwait', None, 'dock', 'ship', hit('ship', -14, SC['shipwait'][1] / 30 - S
 a = W('shiphit', 'out') + .05; b = W('shiphit', 'those') + .1; c = W('shiphit', 'they') + .1; h = .5
 sh('shiphit', a, 'dock', 'ship', hit('ship', -14, h, .8), follow((-44, -26, 6), (-40, -27, 6), 4, -40, -10, 8, 60, sh=(h, .3)), sun=218, dust=1)
 sh('shiphit', b - a, 'dock', 'ship', hit('ship', 12, .35, .8), fix((52, 26, 5), (62, 28, 6), (10, 0, 7), (16, 0, 7), 66, sh=(.3, .25)), sun=140, dust=1)
-sh('shiphit', c - b, 'dock', 'ship', hit('ship', 8, 0., .30), fix((36, -26, 15), (44, -25, 14), (14, 0, 6), (20, 0, 5), 60), slow=.3, sun=140, dust=1)
+sh('shiphit', c - b, 'dock', 'ship', hit('ship', 34.5, 0., .30), fix((45, -14, 15), (53, -13.5, 14), (24, 1, 11.5), (32, 1, 10), 60), slow=.3, sun=140, dust=1)
 sh('shiphit', None, 'dock', 'ship', hit('ship', 48, 0., .7), fix((104, -30, 12), (110, -28, 11), (40, 0, 6), None, 62), sun=140, dust=1)
 a = W('shipend', 'the') - .15; b = W('shipend', 'and') - .1
 sh('shipend', a, 'dock', 'ship', (5.2, .9), fix((118, -62, 22), (122, -56, 24), (30, 0, 8), None, 58), sun=140, res=('eighty', '80'))
