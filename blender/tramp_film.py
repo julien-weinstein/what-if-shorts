@@ -13,7 +13,7 @@ def c_piano(s, d): u = sm(s / d); return dict(eye=lerp((-2.4, -6.6, 2.3), (-1.7,
 def c_car(s, d): p = cz('car', s + .15, .3); return dict(eye=lerp((6.6, -12.2, 6.3), (5.2, -11.6, 5.7), s / d), tgt=(p[0] * .5, p[1] * .4, 4.3 + .5 * (p[2] - 4.2)), fov=60)
 def c_eleph(s, d): p = cz('elephant', s + .15, .3); u = s / d; return dict(eye=lerp((-6.4, -11.1, 2.4), (-4.7, -8.1, 1.6), sm(u)), tgt=(p[0] * .5, p[1] * .4, max(1.6, 4.0 + .55 * (p[2] - 4.0))), fov=62)
 def c_wide(s, d): u = s / d; return dict(eye=lerp((-190, -230, 150.), (-150, -205, 95.), u), tgt=lerp((0, 0, 95), (0, 0, 52), u), fov=66)
-def c_under(s, d): u = s / d; return dict(eye=lerp((4.6, -10.5, 1.25), (2.4, -5.6, 1.0), sm(s / 2.)), tgt=lerp((0, 0, 6.5), (0, 0, 1.9), sm(s / 1.8)) if s < 2.7 else lerp((0, 0, 1.9), (0, 0, 5.2), sm((s - 2.7) / 1.8)), fov=74)
+def c_under(s, d): u = s / d; return dict(eye=lerp((4.6, -10.5, 1.25), (2.4, -5.6, 1.0), sm(s / 2.)), tgt=lerp((0, 0, 6.5), (0, 0, 1.9), sm(s / 1.8)) if s < 2.7 else lerp((0, 0, 1.9), (0, 0, 3.7), sm((s - 2.7) / 1.8)), fov=74)
 def c_up(s, d): p = cz('jumbo', 8.55 + s, .3); u = s / d; return dict(eye=lerp((118, -96, 150), (84, -92, 196), sm(u)), tgt=lerp((0, 0, 70), p, sm((s + .5) / 1.6)), fov=58)
 G1, G2 = 'garden', 'jumbo'
 #        (shot, set, simulation, seconds, simulated second at the start, playback speed, camera)
