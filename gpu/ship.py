@@ -86,7 +86,7 @@ def building(K, x, y, W, D, H, mat, lev=6.):      # every level (two storeys): f
                     a = -L / 2 + i * L / m; o = np.array([x + a, y + s * q / 2, z]) if u == 0 else np.array([x + s * q / 2, y + a, z]); ex = np.array([1., 0, 0]) if u == 0 else np.array([0, 1., 0]); p = K.part([(0, 0), (L / m * .985, 0), (L / m * .985, h - .06), (0, h - .06)], .5, o, ex, (0, 0, 1.), mat); P.append(p); c = o + ex * L / m / 2
                     f = fl[0 if c[0] < x else 1]; J.append((p, f, tuple(c + [0, 0, h - .3]), 5e7, 4e8, .15)); g = last.get('fl'); g and J.append((p, g[0 if c[0] < x else 1], tuple(c), 5e7, 4e8, .15))
         last = dict(fl=fl, co=co)
-    q = max(1., h / 6.2) ** 2; J[J0:] = [(a, b, p, F * q, T * q ** 1.5, e) for a, b, p, F, T, e in J[J0:]]
+    q = max(1., h / 6.2); J[J0:] = [(a, b, p, F * q * (1. if F < 6e7 else q), T * q * q * (1. if F < 6e7 else q), e) for a, b, p, F, T, e in J[J0:]]
 WD = {}
 def pier(K):      # 40 km/h, cruising speed, into the container terminal: a quay of concrete blocks with cranes on it
     P = ship(K, -408.); r = K.r; blocks(K, (44, 96), (-120, 120), 0., 21., (13, 20, 21), F=8e6)
@@ -148,7 +148,7 @@ def soak(x: V1, v: V1, m: wp.array(dtype=wp.float32), vol: wp.array(dtype=wp.flo
     if dry[i] == 1 or p[0] < 1.0 or p[1] < 1.0 or p[2] < 0.0 or p[0] > float(n.shape[0]) - 2.0 or p[1] > float(n.shape[1]) - 2.0 or p[2] > float(n.shape[2]) - 2.0: return
     f = wp.min(1.0, FM.tri(n, p[0] - .5, p[1] - .5, p[2] - .5) / rest)
     if f < .03: return
-    a = FM.gat(u0, 0, x[i], lo, h); b = FM.gat(u1, 1, x[i], lo, h); c = FM.gat(u2, 2, x[i], lo, h); r = wp.vec3(a[0], b[0], c[0]) - v[i]; l = wp.length(r); D = r * (500.0 * 1.1 * ar[i] * l * f); lm = .3 * m[i] / dt * l; ld = wp.length(D)
+    a = FM.gat(u0, 0, x[i], lo, h); b = FM.gat(u1, 1, x[i], lo, h); c = FM.gat(u2, 2, x[i], lo, h); r = wp.vec3(a[0], b[0], c[0]) - v[i]; l = wp.length(r); D = r * (500.0 * 1.1 * ar[i] * l * f); lm = .9 * m[i] / dt * l; ld = wp.length(D)
     if ld > lm: D = D * (lm / ld)
     F[i] = D + wp.vec3(0.0, 0.0, 9810.0 * wp.min(vol[i], m[i] / 550.0) * f)
 @wp.kernel

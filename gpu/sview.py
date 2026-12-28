@@ -15,6 +15,7 @@ class Sea:
         for i, q in enumerate([(-f, -f, x0, f), (x0, -f, min(x1, xe), y0), (x0, y1, min(x1, xe), f)] + ([(x1, -f, f, f)] if land is None else [])): o = flat(f'sea{i}', S.m, q[0], q[1], q[2], q[3], S.sea); attr(o, 'foam', np.zeros(4))
     def frame(S, z, cam=None):
         drop(S.o); drop(S.p); S.o = S.p = None; c = z['c'].astype('f4') / 120; fo = z['fo'].astype('f4') / 255; c = np.concatenate([c, np.zeros((*c.shape[:2], 4), 'f4')], 2); fo = np.concatenate([fo, np.zeros((*fo.shape[:2], 4), 'f4')], 2); h = S.h; n = c.shape; X, Y, Z = [S.lo[i] + (np.arange(n[i]) + .5) * h for i in range(3)]
+        if S.mirror: c[:, :4] = c[:, 4:5]; c[:, -8:] = c[:, -9:-8]; fo[:, :4] = fo[:, 4:5]; fo[:, -8:] = fo[:, -9:-8]
         flat0 = np.clip((S.sea - Z) / h + .5, 0, 1); e = np.minimum(np.minimum(np.arange(n[0]), n[0] - 1 - np.arange(n[0]))[:, None] if S.land is None else np.arange(n[0])[:, None], np.minimum(np.arange(n[1]), n[1] - 1 - np.arange(n[1]))[None] + (999 if S.mirror else 0)); w = np.clip((e - 3.5) / 14., 0, 1); w = (w * w * (3 - 2 * w))[..., None]
         k = (X < S.land)[:, None, None] if S.land is not None else 1.; c = gaussian_filter(np.minimum(c, 1.3), .75); c = c * w + flat0 * k * (1 - w); fo = gaussian_filter(fo, 1.) * w; u = S.up
         if u > 1: c, fo = zoom(c, u, order=1, grid_mode=True, mode='nearest'), zoom(fo, u, order=1, grid_mode=True, mode='nearest'); c = gaussian_filter(c, .9)
@@ -53,9 +54,9 @@ class Scene:
     def frame(S, f):
         z = np.load(f'{S.d}/{f:04d}.npz')
         if S.parts: p = f'{S.d}/{f + 1:04d}.npz'; y = np.load(p) if os.path.exists(p) else z; S.parts.set(z['x'], z['q'] / 32767., y['x'], y['q'] / 32767.)
+        for o in getattr(S, 'mir', []): bpy.data.objects.remove(o, do_unlink=True)
         S.sea.frame(z, S.eye)
         if S.name == 'mega':      # the coast goes on: mirror images of the water, the spray and the city on both sides
-            for o in getattr(S, 'mir', []): bpy.data.objects.remove(o, do_unlink=True)
             S.mir = []; L = S.sea.hi[1] - S.sea.lo[1]
             for o in list(bpy.context.scene.collection.all_objects):
                 if o.type not in ('MESH', 'VOLUME', 'POINTCLOUD', 'CURVES') or o.name.startswith(('sea', 'street', 'far', 'land')) or o.type == 'VOLUME' and o.name.startswith('haze') or o.hide_render: continue
