@@ -13,11 +13,15 @@ def call(m, u, d=None, tries=6):
             if m != 'GET': raise      # a repeated POST could start a second paid job
             time.sleep(2 ** k)
     raise SystemExit('gave up ' + u)
+VOL = HERE + '/../out/gpu_vol'; DC = 'EU-RO-1'      # shared 50 GB disk next to the GPUs (about 12 cents a day), mounted at /runpod-volume, linked as /w/v
+def vol():
+    if not os.path.exists(VOL): r = call('POST', API + '/network-volumes', dict(name='whatif', dataCenter=DC, size=50)); open(VOL, 'w').write(r['id'])
+    return open(VOL).read().strip()
 def eid(): return open(ID).read().strip()
 def up(workers=3, pools=('ADA_24',)):
     w = base64.b64encode(open(HERE + '/worker.py', 'rb').read()).decode()
-    sh = 'set -e; apt-get update -qq; apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libxext6 libgl1 libegl1 libgomp1 libxfixes3 libxxf86vm1 ffmpeg >/dev/null; pip install -q --root-user-action=ignore runpod bpy==5.3.1 warp-lang numba scipy opencv-python-headless OpenEXR pillow; echo $WORKER | base64 -d > /worker.py; exec python -u /worker.py'
-    r = call('POST', API + '/serverless', dict(name=NAME, image='python:3.13-slim-bookworm', args="bash -c '" + sh + "'", env=dict(WORKER=w, NVIDIA_DRIVER_CAPABILITIES='all', NVIDIA_VISIBLE_DEVICES='all'), disk=30, type='QUEUE', gpu=dict(pools=list(pools), count=1), workers=dict(min=0, max=workers, idleTimeout=IDLE), scaling=dict(type='QUEUE_DELAY', queueDelay=4), flashboot='FLASHBOOT', timeout=3600000))
+    sh = 'set -e; apt-get update -qq; apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libxext6 libgl1 libegl1 libgomp1 libxfixes3 libxxf86vm1 ffmpeg >/dev/null; V=/runpod-volume; mkdir -p $V /w; ln -sfn $V /w/v; export PYTHONUSERBASE=$V/py WARP_CACHE_PATH=$V/warp NUMBA_CACHE_DIR=$V/numba; [ -f $V/py/ok2 ] || (flock 9; [ -f $V/py/ok2 ] || pip install -q --user --root-user-action=ignore runpod bpy==5.3.1 warp-lang numba scipy opencv-python-headless OpenEXR pillow mujoco && touch $V/py/ok2) 9>$V/lock; echo $WORKER | base64 -d > /worker.py; exec python -u /worker.py'
+    r = call('POST', API + '/serverless', dict(name=f'{NAME}-{int(time.time())}', image='python:3.13-slim-bookworm', args="bash -c '" + sh + "'", env=dict(WORKER=w, NVIDIA_DRIVER_CAPABILITIES='all', NVIDIA_VISIBLE_DEVICES='all'), disk=30, mounts=dict(network=[dict(volumeId=vol())]), type='QUEUE', gpu=dict(pools=list(pools), count=1), workers=dict(min=0, max=workers, idleTimeout=IDLE), scaling=dict(type='QUEUE_DELAY', queueDelay=4), flashboot='FLASHBOOT', timeout=3600000))
     os.makedirs(os.path.dirname(ID), exist_ok=True); open(ID, 'w').write(r['id']); print('endpoint', r['id'])
 def pack(put):
     F = {}

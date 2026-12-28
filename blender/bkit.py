@@ -91,6 +91,10 @@ def skyline(T, rng, fh=4.):
 def setup(pct, spp, thr=.05, bounces=4, exposure=0., blur=.5):
     sc = bpy.context.scene; cam = bpy.data.cameras.new('c'); cam.sensor_fit = 'VERTICAL'; co = link(bpy.data.objects.new('c', cam)); sc.camera = co; r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, pct; r.fps = 30; r.use_motion_blur = blur > 0; r.motion_blur_shutter = blur; c = sc.cycles; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = thr; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = bounces; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 4; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 6; r.use_persistent_data = not os.environ.get('NOPD')
     if os.environ.get('TH'): r.threads_mode = 'FIXED'; r.threads = int(os.environ['TH'])
+    if os.environ.get('GPU'):      # rented card (gpu/gpu.py): GPU=1
+        p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'OPTIX'; p.get_devices()
+        for d in p.devices: d.use = d.type == 'OPTIX'
+        sc.cycles.device = 'GPU'; r.use_persistent_data = True
     sc.view_layers[0].use_pass_z = True; r.image_settings.media_type = 'MULTI_LAYER_IMAGE'; r.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; r.image_settings.color_depth = '16'; r.image_settings.exr_codec = 'ZIP'; return sc, co
 def aim(co, c, fr):
     e, tg = Vector(c['eye']), Vector(c['tgt']); cam = co.data; cam.angle = math.radians(c.get('fov', 50)); d = (tg - e).length; cam.clip_start = d * .004; cam.clip_end = max(20000, d * 100); q = (tg - e).to_track_quat('-Z', 'Y').to_euler(); q.rotate_axis('Z', math.radians(c.get('roll', 0))); q.make_compatible(co.rotation_euler); co.location = e; co.rotation_euler = q; co.keyframe_insert('location', frame=fr); co.keyframe_insert('rotation_euler', frame=fr); ap = c.get('ap', 0); cam.dof.use_dof = ap > 0
