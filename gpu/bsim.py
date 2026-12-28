@@ -1,7 +1,7 @@
 # Long-form #9, "What if a bullet kept getting 10 times bigger?": what the bullet hits.   python bsim.py NAME OUT [frames]   -> OUT/geo.npz + OUT/ffff.npz (one per video frame)
 # The bullet flies along +x at 850 m/s. Every scene: solids cut into glued pieces (smash.py), dust and air (dust.py), and the bullet's own shock wave.
 import sys, os, time, math, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-BRICK, CONC, GLASS, WOOD, TILE, PLASTER, CLOTH, ROCK, SNOW, FRAME, RED, BA, BB_, BC, BD = range(15); RHO = {BRICK: 1900, CONC: 2400, GLASS: 2500, WOOD: 600, TILE: 1900, PLASTER: 900, CLOTH: 200, ROCK: 2700, SNOW: 400, FRAME: 700, RED: 1900, BA: 320, BB_: 320, BC: 320, BD: 320}; RT = [RHO[i] for i in range(15)]
+BRICK, CONC, GLASS, WOOD, TILE, PLASTER, CLOTH, ROCK, SNOW, FRAME, RED, BA, BB_, BC, BD, MARBLE, LIME = range(17); RHO = {BRICK: 1900, CONC: 2400, GLASS: 2500, WOOD: 600, TILE: 1900, PLASTER: 900, CLOTH: 200, ROCK: 2700, SNOW: 400, FRAME: 700, RED: 1900, BA: 320, BB_: 320, BC: 320, BD: 320, MARBLE: 2700, LIME: 2300}; RT = [RHO[i] for i in range(17)]
 MORTAR = float(os.environ.get('MORTAR', .00022))      # masonry pulls apart at about 1 MPa (strain x 9 GPa)
 def slug(k): L = .03 * 10 ** k; return dict(R=.13 * L, L=L, mass=.0095 * 1000 ** k)
 def holes(H, ax):      # H = windows (a0, a1, z0, z1) along the wall; ax = which way the wall runs
@@ -75,20 +75,41 @@ def cityplan(sd=7, X=(-260, 1700), Y=(-660, 660)):      # (x0, y0, x1, y1, heigh
 def city(R):
     for i, (a, b, c, d, z, k) in enumerate(cityplan()): R.block([a, b, 0], [c, d, z], float(os.environ.get('CH', 6.)), RHO[BA], part=BA + k, c=1500., b=.0010, seed=i, grain=2.5, jit=.22)
     return dict(k=4, tip=(-420, 0, 78.), dt=1 / 30 / 3, n=330, air=([-300, -700, 0], [1800, 700, 520], 10.), unit=300., settle=1.)
-def everest(res=None):      # height of the real mountain in metres, x east and y north of the summit (public elevation tiles, 34 m)
+@scene
+def bunker(R): R.block([0, -1.3, 0], [1., 1.3, 2.], (.036, .036, .036), RHO[CONC], part=CONC, b=.0003, grain=6.); return dict(k=1, tip=(-1.1, .02, 1.02), dt=1 / 30 / 60, n=330, air=([-2.4, -2.4, 0], [4.4, 2.4, 3.2], .04), unit=.3)
+@scene
+def temple(R):      # Greek temple, 14 x 31 m, 6 x 13 marble columns; the bullet flies down one long row
+    h = .27; k = dict(b=.0004, c=2500.); r = .72; H = 8.4; c0 = lambda a, b: (lambda c: np.hypot(c[..., 0] - a, c[..., 1] - b) < r * (1.08 - .22 * c[..., 2] / H))
+    def rnd(a, b):      # square rings pulled into circles: a round column whose blocks still fit together
+        def f(G): X, Y = G[..., 0] - a, G[..., 1] - b; m = np.maximum(abs(X), abs(Y)); l = np.hypot(X, Y) + 1e-9; q = m / l * (1.08 - .22 * G[..., 2] / H); return np.stack([a + X * q, b + Y * q, G[..., 2]], -1)
+        return f
+    P = [(x, y) for x in np.linspace(0, 30, 13) for y in (0, 12.5)] + [(x, y) for x in (0, 30) for y in (2.5, 5, 7.5, 10)]
+    for i, (x, y) in enumerate(P): R.block([x - r, y - r, 0], [x + r, y + r, H], h, RHO[MARBLE], part=MARBLE, seed=i, jit=.25, shape=rnd(x, y), grain=4., **k); R.block([x - .95, y - .95, H], [x + .95, y + .95, H + .5], h, RHO[MARBLE], part=MARBLE, **k)
+    B = lambda lo, hi, **q: R.block(lo, hi, h * 1.25, RHO[MARBLE], **{'part': MARBLE, **k, **q})
+    for y in (0, 12.5): B((-.9, y - .8, H + .5), (30.9, y + .8, H + 2.3))
+    for x in (0, 30): B((x - .8, .8, H + .5), (x + .8, 11.7, H + 2.3)); B((x - .8, -.8, H + 2.3), (x + .8, 13.3, H + 5.2), keep=lambda c: c[..., 2] < H + 2.35 + .38 * (7.05 - abs(c[..., 1] - 6.25)))
+    B((-1.2, -1.4, H + 2.3), (31.2, 13.9, H + 2.65), shape=lambda G: G + np.stack([0 * G[..., 0], 0 * G[..., 0], .38 * (7.65 - abs(G[..., 1] - 6.25))], -1), part=TILE)
+    for y in (3.4, 8.6): B((4, y, 0), (26, y + .5, H + 1.8))
+    return dict(k=2, tip=(-7, .12, 3.6), dt=1 / 30 / 6, n=420, air=([-12, -9, 0], [48, 22, 20], .3), unit=2., join=.36, jb=.0004, settle=.3)
+@scene
+def pyramid(R):      # Great Pyramid as built: 230 m wide, 147 m tall
+    R.block([-115, -115, 0], [115, 115, 147], float(os.environ.get('CH', 3.4)), RHO[LIME], part=LIME, b=.0005, jit=.13, grain=4., keep=lambda c: np.maximum(abs(c[..., 0]), abs(c[..., 1])) < 115 * (1 - c[..., 2] / 147) + .5); return dict(k=3, tip=(-160, 1., 42.), dt=1 / 30 / 3, n=420, air=([-190, -170, 0], [330, 170, 260], 3.), unit=30., settle=.6)
+def everest(wide=False):      # height of the real mountain in metres, x east and y north of the summit (public elevation tiles, 34 m)
     from scipy.interpolate import RegularGridInterpolator
-    z = np.load(os.path.dirname(os.path.abspath(__file__)) + '/../out/dem/everest.npz'); H, s, py, px = z['H'], float(z['res']), int(z['py']), int(z['px']); H = H * 1.; yy, xx = np.mgrid[:H.shape[0], :H.shape[1]]; H += 96 * np.exp(-((yy - py) ** 2 + (xx - px) ** 2) / 18.); return RegularGridInterpolator(((py - np.arange(H.shape[0]))[::-1] * s, (np.arange(H.shape[1]) - px) * s), H[::-1], bounds_error=False, fill_value=None)      # the tiles round off the top by 96 m
+    D = os.path.dirname(os.path.abspath(__file__)) + '/../out/dem/'
+    if wide: z = np.load(D + 'wide.npz'); H, s, py, px = z['H'] * 1., float(z['res']), float(z['py']) - .5, float(z['px']) - .5; return RegularGridInterpolator(((py - np.arange(H.shape[0]))[::-1] * s, (np.arange(H.shape[1]) - px) * s), H[::-1], bounds_error=False, fill_value=4500.)
+    z = np.load(D + 'everest.npz'); H, s, py, px = z['H'], float(z['res']), int(z['py']), int(z['px']); H = H * 1.; yy, xx = np.mgrid[:H.shape[0], :H.shape[1]]; H += 96 * np.exp(-((yy - py) ** 2 + (xx - px) ** 2) / 18.); return RegularGridInterpolator(((py - np.arange(H.shape[0]))[::-1] * s, (np.arange(H.shape[1]) - px) * s), H[::-1], bounds_error=False, fill_value=None)      # the tiles round off the top by 96 m
 BASE = 6300.
 @scene
 def everesta(R):
-    f = everest(); h = float(os.environ.get('CH', 90.)); T = 2600.; Z = lambda c: f(np.stack([c[..., 1], c[..., 0]], -1)); n = max(4, int(round(T / h)))
+    f = everest(); h = float(os.environ.get('CH', 70.)); T = 2600.; Z = lambda c: f(np.stack([c[..., 1], c[..., 0]], -1)); n = max(4, int(round(T / h)))
     def shape(G): t = (G[..., 2] - BASE) / T; G = G.copy(); G[..., 2] = BASE + t * np.maximum(60., Z(G) - BASE); return G
-    R.block([-3600, -3600, BASE], [3600, 3600, BASE + T], (h, h, T / n), RHO[ROCK], part=ROCK, c=2500., b=.0005, grain=3.5, shape=shape, thick=lambda c: np.maximum(.35, (Z(c) - BASE) / T), keep=lambda c: Z(c) - BASE > .36 * T); return dict(k=5, tip=(-4300, -150, 8080.), dt=1 / 30 * 1.5, n=360, air=([-7000, -6000, 5000], [9000, 6000, 12500], 100.), unit=3000., floor=BASE, settle=20.)
+    R.block([-3600, -3600, BASE], [3600, 3600, BASE + T], (h, h, T / n), RHO[ROCK], part=ROCK, c=2500., b=.0009, grain=3.5, shape=shape, thick=lambda c: np.maximum(.35, (Z(c) - BASE) / T), keep=lambda c: Z(c) - BASE > .36 * T); return dict(k=5, tip=(-5400, -150, 8080.), dt=1 / 30 * 1.5, n=360, air=([-7000, -6000, 5000], [9000, 6000, 12500], 100.), unit=3000., floor=BASE, settle=20., df=.12, fix=lambda X: (X[:, 2] < BASE + 1.2 * h) | (Z(X) - BASE < .46 * T))
 if __name__ == '__main__':
     from smash import Rock, Sim, wp; from dust import Air; name, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True); t0 = time.time(); R = Rock(); D = SCENES[name](R)
     if D.get('join'): R.join(D['join'], c=1500., b=D.get('jb', .0006))
-    A = R.arrays(); n = int(sys.argv[3]) if len(sys.argv) > 3 else D['n']; S = Sim(A, floor=D.get('floor', 0.), damp=D.get('damp', .06)); s = slug(D['k']); S.shoot(D['tip'], 850., s['R'], s['L'], s['mass']); R0 = S.shock(); D.get('settle') and S.settle(D['settle']); print('ps settled, snapped', int((S.bd[8].numpy() == 0).sum()), round(time.time() - t0), 's', flush=True); np.savez(out + '/geo.npz', V=A['V'], X=A['X'], part=A['part'], Fb=A['Fb'], bullet=[S.S.R, S.S.L, S.S.N], air=[*D['air'][0], D['air'][2]], dt=D['dt'], unit=D['unit']); print('pieces', len(A['X']), 'glue', len(A['A']), 'mass', round(float(A['M'].sum())), 'dt', S.dt, 'R0', round(R0, 2), flush=True)
-    air = Air(*D['air']); AA, BB = A['A'], A['B']; f32 = lambda a: wp.array(np.asarray(a, 'f4'), dtype=wp.float32, device=S.d); size = np.abs(A['V']).mean((1, 2)); vol = f32(8 * np.abs(A['V']).mean(1).prod(1)); DF = np.array([.035, .035, .0, .008, .03, .05, .01, .035, .3, .005, .035, .03, .03, .03, .03])[A['part']]; per = .5 * (A['M'][AA] * DF[AA] + A['M'][BB] * DF[BB]) / 18; was = np.ones(len(AA), bool); pend = np.zeros(len(AA)); D0 = A['X'][BB] - A['X'][AA]; E0 = S.energy(); sub = D.get('sub', 2)
+    A = R.arrays(); n = int(sys.argv[3]) if len(sys.argv) > 3 else D['n']; S = Sim(A, D['fix'](A['X']) if D.get('fix') else None, floor=D.get('floor', 0.), damp=D.get('damp', .06)); s = slug(D['k']); S.shoot(D['tip'], 850., s['R'], s['L'], s['mass']); R0 = S.shock(); D.get('settle') and S.settle(D['settle']); print('ps settled, snapped', int((S.bd[8].numpy() == 0).sum()), round(time.time() - t0), 's', flush=True); np.savez(out + '/geo.npz', V=A['V'], X=A['X'], part=A['part'], Fb=A['Fb'], bullet=[S.S.R, S.S.L, S.S.N], air=[*D['air'][0], D['air'][2]], dt=D['dt'], unit=D['unit']); print('pieces', len(A['X']), 'glue', len(A['A']), 'mass', round(float(A['M'].sum())), 'dt', S.dt, 'R0', round(R0, 2), flush=True)
+    air = Air(*D['air']); AA, BB = A['A'], A['B']; f32 = lambda a: wp.array(np.asarray(a, 'f4'), dtype=wp.float32, device=S.d); size = np.abs(A['V']).mean((1, 2)); vol = f32(8 * np.abs(A['V']).mean(1).prod(1)); DF = np.array([.035, .035, .0, .008, .03, .05, .01, .035, .3, .005, .035, .03, .03, .03, .03, .03, .03])[A['part']] * D.get('df', 1.); per = .5 * (A['M'][AA] * DF[AA] + A['M'][BB] * DF[BB]) / 18; was = np.ones(len(AA), bool); pend = np.zeros(len(AA)); D0 = A['X'][BB] - A['X'][AA]; E0 = S.energy(); sub = D.get('sub', 2)
     for f in range(n):
         if f:
             for q in range(sub):

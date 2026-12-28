@@ -16,28 +16,39 @@ def solid(name, col, s, rough=.9, kind='', col2=None, spec=.3):      # texture s
 def glass(): m, t, b = mat('glass', (.05, .07, .08), .03, spec=.9); b.inputs['Alpha'].default_value = .45; b.inputs['Transmission Weight'].default_value = 0; return m
 WALLS = [(.30, .27, .23), (.17, .19, .22), (.20, .125, .095), (.40, .39, .37)]
 def palette(s=1.):      # (outside, inside of the break) for every material number in bsim.py
-    C = [((.36, .10, .055), 'brick', .25), ((.40, .39, .37), '', 1.), None, ((.30, .17, .075), '', .4), ((.17, .065, .045), 'tile', .3), ((.74, .71, .65), '', 1.), ((.10, .17, .26), '', .3), ((.17, .15, .135), 'mount', 260.), ((.86, .88, .92), '', 1.), ((.82, .82, .80), '', .5), ((.36, .10, .055), '', .25), *[(c, 'win', 12.) for c in WALLS]]; O = []
+    C = [((.36, .10, .055), 'brick', .25), ((.40, .39, .37), '', 1.), None, ((.30, .17, .075), '', .4), ((.17, .065, .045), 'tile', .3), ((.74, .71, .65), '', 1.), ((.10, .17, .26), '', .3), ((.17, .15, .135), 'mount', 260.), ((.86, .88, .92), '', 1.), ((.82, .82, .80), '', .5), ((.36, .10, .055), '', .25), *[(c, 'win', 12.) for c in WALLS], ((.68, .64, .56), '', .8), ((.52, .39, .23), '', 5.)]; O = []
     for i, c in enumerate(C):
         if c is None: g = glass(); O += [g, g]; continue
         O += [solid(f'o{i}', c[0], c[2] * s, kind=c[1]), solid(f'i{i}', tuple(np.minimum(.9, np.array(c[0]) * 1.12 + .02)) if c[1] != 'win' else (.36, .34, .32), c[2] * .6 * s)]
     return O
+def bullet(R, L, N):
+    u = np.linspace(0, 1, 40) ** 2; prof = [(R * math.sqrt(a * (2 - a)), -a * N) for a in u] + [(R, -L * .80), (R * .965, -L * .803), (R * .965, -L * .812), (R, -L * .815), (R, -L * .97), (R * .93, -L), (0, -L)]; cu, t, b = mat('cu', (.72, .33, .14), .2, 1.); n = noise(t, 9. / L, 8., vec='Position'); t.links.new(ramp(t, n, [(.3, (.16,) * 3), (.75, (.34,) * 3)]), b.inputs['Roughness']); o = lathe('bullet', prof, cu, 96); o.rotation_euler = (0, math.pi / 2, 0); [setattr(p, 'use_smooth', True) for p in o.data.polygons]; o.data.set_sharp_from_angle(angle=.5); return o
+def fly(o, p, v):
+    for k in (2, 0, 1): o.location = p + v * (k - 1); o.keyframe_insert('location', frame=k)
+    for a in o.animation_data.action.layers[0].strips[0].channelbags[0].fcurves: [setattr(b, 'interpolation', 'LINEAR') for b in a.keyframe_points]
 class Piece:
     def __init__(S, d, sc=1., dust=(.36, .10, .055), vx=1.):
-        S.d = d; z = np.load(d + '/geo.npz'); S.V, S.X, S.part, S.Fb = z['V'], z['X'], z['part'], z['Fb']; S.R, S.L, S.N = z['bullet']; S.air = z['air']; S.dt = float(z['dt']); S.M = palette(sc); S.o = S.vo = None; S.vx = vx; m = len(S.X); S.n = int((S.Fb.max() + 1)); u = np.linspace(0, 1, 40) ** 2
-        prof = [(S.R * math.sqrt(a * (2 - a)), -a * S.N) for a in u] + [(S.R, -S.L * .80), (S.R * .965, -S.L * .803), (S.R * .965, -S.L * .812), (S.R, -S.L * .815), (S.R, -S.L * .97), (S.R * .93, -S.L), (0, -S.L)]; cu, t, b = mat('cu', (.72, .33, .14), .2, 1.); n = noise(t, 9. / S.L, 8., vec='Position'); t.links.new(ramp(t, n, [(.3, (.16,) * 3), (.75, (.34,) * 3)]), b.inputs['Roughness']); S.bul = lathe('bullet', prof, cu, 96); S.bul.rotation_euler = (0, math.pi / 2, 0); [setattr(p, 'use_smooth', True) for p in S.bul.data.polygons]; S.bul.data.set_sharp_from_angle(angle=.5)
+        S.d = d; z = np.load(d + '/geo.npz'); S.V, S.X, S.part, S.Fb = z['V'], z['X'], z['part'], z['Fb']; S.R, S.L, S.N = z['bullet']; S.air = z['air']; S.dt = float(z['dt']); S.M = palette(sc); S.o = S.vo = None; S.vx = vx; m = len(S.X); S.n = int((S.Fb.max() + 1))
+        S.bul = bullet(S.R, S.L, S.N)
         v = bpy.data.materials.new('dust'); v.use_nodes = True; t = v.node_tree; t.nodes.clear(); o = nd(t, 'ShaderNodeOutputMaterial'); p = nd(t, 'ShaderNodeVolumePrincipled'); a = nd(t, 'ShaderNodeAttribute', attribute_name='density'); k = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); k.inputs[1].default_value = 3 / (2 * 2600 * 20e-6) * 2 * vx; t.links.new(a.outputs['Fac'], k.inputs[0]); t.links.new(k.outputs[0], p.inputs['Density']); p.inputs['Density Attribute'].default_value = ''; p.inputs['Color'].default_value = (*np.clip(np.array(dust) ** .35, 0, .95), 1); p.inputs['Anisotropy'].default_value = .35; t.links.new(p.outputs[0], o.inputs['Volume']); S.dm = v      # 20 micron powder
         C = S.X[:, None, None] + S.V[:, FACE]; S.rest = C; e1 = C[:, :, 1] - C[:, :, 0]; e2 = C[:, :, 3] - C[:, :, 0]; nn = np.abs(np.cross(e1, e2)); ax = nn.argmax(-1); iu = np.where(ax == 0, 1, 0); iv = np.where(ax == 2, 1, 2); ii = np.arange(4)[None, None]; S.uv = np.stack([np.take_along_axis(C, iu[..., None, None].repeat(4, 2), 3)[..., 0], np.take_along_axis(C, iv[..., None, None].repeat(4, 2), 3)[..., 0], (np.abs(np.cross(e1, e2)[..., 2]) / (np.linalg.norm(nn, axis=-1) + 1e-12))[..., None].repeat(4, 2)], -1).astype('f4')
+    def slope(S, f): X = S.X; e = 40.; C = S.rest; g = lambda dx, dy: f(np.stack([C[..., 1] + dy, C[..., 0] + dx], -1)); gx, gy = (g(e, 0) - g(-e, 0)) / 80, (g(0, e) - g(0, -e)) / 80; w = 1 / np.sqrt(1 + gx ** 2 + gy ** 2); S.uv[..., 2] = np.where(S.Fb[..., None] < 0, w, 0); S.nrm = np.stack([-gx * w, -gy * w, w], -1)
     def pose(S, z): q = z['q'].astype('f4') / 32767; q /= np.linalg.norm(q, axis=1, keepdims=True); return z['x'], q
     def frame(S, f, step=1):
         p = lambda k: f'{S.d}/{k:04d}.npz'; z = np.load(p(f)); al = np.unpackbits(z['al']); x, q = S.pose(z); sh = (S.Fb < 0) | (al[np.maximum(S.Fb, 0)] == 0); c, k = np.nonzero(sh); V = S.V[c[:, None], FACE[k]]
         def turn(x, q): u = q[c][:, None, :3]; w = q[c][:, None, 3:]; t = 2 * np.cross(u, V); return x[c][:, None] + V + w * t + np.cross(u, t)
         Y = turn(x, q); n = len(c); drop(S.o); me = bpy.data.meshes.new('pieces'); me.vertices.add(4 * n); me.vertices.foreach_set('co', Y.astype('f4').ravel()); me.loops.add(4 * n); me.loops.foreach_set('vertex_index', np.arange(4 * n, dtype='i4')); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(n, dtype='i4') * 4); me.polygons.foreach_set('material_index', (S.part[c] * 2 + (S.Fb[c, k] >= 0)).astype('i4')); [me.materials.append(m) for m in S.M]; me.update(calc_edges=True); S.o = link(bpy.data.objects.new('pieces', me)); attr(S.o, 'rest', S.rest[c, k], 'FLOAT_VECTOR'); attr(S.o, 'uv', S.uv[c, k], 'FLOAT_VECTOR'); vb = np.zeros(3)
         if os.path.exists(p(f + step)): z2 = np.load(p(f + step)); attr(S.o, 'velocity', (turn(*S.pose(z2)) - Y) * 30., 'FLOAT_VECTOR'); vb = z2['pb'] - z['pb']
-        S.bul.location = z['pb'] + vb; S.bul.keyframe_insert('location', frame=2); S.bul.location = z['pb']; S.bul.keyframe_insert('location', frame=1); S.bul.location = z['pb'] - vb; S.bul.keyframe_insert('location', frame=0)
-        for a in S.bul.animation_data.action.layers[0].strips[0].channelbags[0].fcurves: [setattr(b, 'interpolation', 'LINEAR') for b in a.keyframe_points]
+        if hasattr(S, 'nrm'):      # the unbroken mountain is shaded as the smooth surface it was cut from
+            N = np.cross(Y[:, 1] - Y[:, 0], Y[:, 3] - Y[:, 0]); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9; N = np.repeat(N[:, None], 4, 1); m = S.nrm[c, k]; N *= np.sign((N * m).sum(-1, keepdims=True) + 1e-9); ok = (S.Fb[c, k] < 0) & (np.linalg.norm(x[c] - S.X[c], axis=1) < 60); N[ok] = m[ok]; me.polygons.foreach_set('use_smooth', np.ones(n, bool)); me.normals_split_custom_set(N.reshape(-1, 3))
+        fly(S.bul, z['pb'], vb)
         drop(S.vo); S.vo = None; d = z['d'].astype('f4') * (float(z['dm']) / 65535)
         if d.max() > 1e-7: g = vdb.FloatGrid(); g.copyFromArray(d, tolerance=float(d.max()) * 2e-5); g.name = 'density'; g.transform = vdb.createLinearTransform(float(S.air[3])); g.transform.postTranslate(tuple(S.air[:3] + S.air[3] / 2)); g.gridClass = vdb.GridClass.FOG_VOLUME; w = f'/tmp/d{os.getpid()}_{f}.vdb'; vdb.write(w, grids=[g]); v = bpy.data.volumes.new('d'); v.filepath = w; v.materials.append(S.dm); S.vo = link(bpy.data.objects.new('d', v)); [os.remove(o) for o in [getattr(S, 'old', '')] if o and os.path.exists(o)]; S.old = w
         return z['pb']
+class Metal:      # things made by csim.py, painted as in the shredder film, with flying scraps
+    def __init__(S, d, name, q=1., step=1):
+        import shview; z = np.load(d + '/mesh.npz'); S.T = shview.Thing(d, q, name); S.d = d; S.R, S.L, S.N = z['bullet']; S.T.flo = float(z['floor']); S.T.nc = 0; S.bul = bullet(S.R, S.L, S.N)
+    def frame(S, f, step=1): z = np.load(f'{S.d}/{f:04d}.npz'); p = f'{S.d}/{f + 1:04d}.npz'; vb = np.load(p)['pb'] - z['pb'] if os.path.exists(p) else np.zeros(3); S.T.frame(f, .5); fly(S.bul, z['pb'], vb); return z['pb']
 def start(pct, spp, bounces=6):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(int(pct), int(spp), bounces=bounces, blur=.5); r = sc.render; r.resolution_x, r.resolution_y = 1920, 1080; co.data.sensor_fit = 'HORIZONTAL'; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 97; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.cycles.volume_bounces = 5; return sc, co
 def grass(s=1.): m, t, b = mat('grass', (.10, .16, .04), .95, spec=.15); t.links.new(ramp(t, noise(t, .35 / s, 12., .7), [(.3, (.055, .10, .022)), (.55, (.10, .16, .038)), (.8, (.17, .20, .07))]), b.inputs['Base Color']); bump(t, b, noise(t, 14 / s, 8., .8), .9, .06 * s); return m
@@ -71,9 +82,20 @@ def towera(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 26
 def towers(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 85 and -260 < x < 700); return dict(dust=(.42, .40, .37), sc=2., haze=2600.)
 @sets
 def city(): sky(30, 215, .09, turb=1.3); ground_city((-5000, 7000), (-5000, 5000), lambda x, y: -290 < x < 1700 and -690 < y < 660); return dict(dust=(.42, .39, .35), sc=2., haze=4200.)
+def land(f, g, M, inn=None, name='land'):
+    X, Y = np.meshgrid(g, g, indexing='ij'); Z = f(np.stack([Y, X], -1)); Z0 = Z
+    if inn: Z = inn(X, Y, Z)
+    n = len(g); i = np.arange(n * n).reshape(n, n); o = mesh(name, np.stack([X, Y, Z], -1).reshape(-1, 3), np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4), M, True); gx, gy = np.gradient(Z0, g[1] - g[0]); attr(o, 'rest', np.stack([X, Y, Z], -1), 'FLOAT_VECTOR'); attr(o, 'uv', np.stack([X, Y, 1 / np.sqrt(1 + gx ** 2 + gy ** 2)], -1), 'FLOAT_VECTOR'); return o
 @sets
 def everesta():
-    from bsim import everest, BASE; sky(30, 235, .085, turb=.35); f = everest(); g = np.arange(-20000, 20001, 50.); X, Y = np.meshgrid(g, g, indexing='ij'); Z = f(np.stack([Y, X], -1)); inn = (np.abs(X) < 3600) & (np.abs(Y) < 3600) & (Z - BASE > .36 * 2600); Z = np.where(inn, BASE + 0 * Z, Z); n = len(g); i = np.arange(n * n).reshape(n, n); o = mesh('land', np.stack([X, Y, Z], -1).reshape(-1, 3), np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4), solid('snowrock', (.17, .15, .135), 260., kind='mount'), True); gx, gy = np.gradient(Z, 50.); attr(o, 'rest', np.stack([X, Y, Z], -1), 'FLOAT_VECTOR'); attr(o, 'uv', np.stack([X, Y, 1 / np.sqrt(1 + gx ** 2 + gy ** 2)], -1), 'FLOAT_VECTOR'); return dict(dust=(.48, .46, .44), sc=1., haze=60000.)
+    from bsim import everest, BASE; sky(30, 235, .085, turb=.35); f = everest(); M = solid('snowrock', (.17, .15, .135), 260., kind='mount'); land(f, np.arange(-9000, 9001, 35.), M, lambda X, Y, Z: np.where((np.abs(X) < 3560) & (np.abs(Y) < 3560) & (Z - BASE > .4 * 2600), np.minimum(Z, BASE + 300), Z)); land(everest(True), np.arange(-42000, 42001, 120.), M, lambda X, Y, Z: np.where((np.abs(X) < 8800) & (np.abs(Y) < 8800), Z - 1500, Z), 'far'); flat('sea', M, -400000, -400000, 400000, 400000, 3800.); return dict(dust=(.62, .60, .58), sc=1., haze=38000., vx=.012, dem=f)
+@sets
+def bunker(): sky(36, 205, .09); flat('g', solid2('dirt', (.20, .17, .13), 1.5), -200, -200, 200, 200); return dict(dust=(.42, .40, .37), sc=.35)
+@sets
+def temple():
+    sky(24, 212, .09); flat('g', solid2('dry', (.27, .22, .13), 6.), -3000, -3000, 3000, 3000); st = solid2('step', (.60, .56, .48), 1.5); [boxes('st%d' % i, [(15, 6.25, -.15 - .3 * i + .15)], [(33.2 + 1.2 * i, 15.4 + 1.2 * i, .3 if i else .29)], st) for i in range(1)]; r = np.random.default_rng(2); trees([(x, y, r.uniform(4, 7)) for x, y in r.uniform((-60, 28), (140, 160), (34, 2))], r, .7); return dict(dust=(.60, .56, .50), sc=1., haze=5000.)
+@sets
+def pyramid(): sky(28, 210, .09, turb=1.4); m, t, b = mat('sand', (.52, .37, .20), .95, spec=.1); n = noise(t, .012, 10., .6); t.links.new(ramp(t, n, [(.3, (.42, .29, .15)), (.7, (.60, .44, .25))]), b.inputs['Base Color']); bump(t, b, noise(t, .09, 10., .7), .6, 2.5); flat('g', m, -30000, -30000, 30000, 30000); return dict(dust=(.60, .48, .34), sc=2., haze=6500.)
 def solid2(name, col, s, rough=.9): m, t, b = mat(name, col, rough, spec=.25); c = np.array(col); t.links.new(ramp(t, noise(t, 1.6 / s, 12., .7), [(.3, tuple(c * .65)), (.7, tuple(np.minimum(1, c * 1.3)))]), b.inputs['Base Color']); bump(t, b, noise(t, 28 / s, 12., .75), .7, .012 * s); return m
 def haze(D, col=(.50, .60, .74), e=.62):      # far things fade into the air: every surface seen by the camera is mixed with the sky's glow by its distance
     for m in bpy.data.materials:
@@ -89,7 +111,13 @@ def trees(P, r, dens=1.):      # crowns made of thousands of leaves
     for i, (x, y, h) in enumerate(P):
         for o in proto[i % 3]:
             n = o if i < 3 else o.copy(); i < 3 or link(n); n.location = (x, y, 0); n.scale = (h,) * 3; n.rotation_euler = (0, 0, i * 1.7)
+@sets
+def cara(): sky(36, 205, .09); flat('g', solid2('tarmac', (.075, .075, .08), 1.2), -300, -300, 300, 300); boxes('line', [(x, y, .003) for x in np.arange(-60, 60, 5.2) for y in (-1.7, 1.7)], [(3., .12, .004)] * 48, mat('ln', (.75, .75, .72), .7)[0]); trees([(x, 26 + 4 * math.sin(x), 8 + 2 * math.sin(x * 3)) for x in np.arange(-70, 90, 7.)], np.random.default_rng(1), .7); return dict(metal='car')
+@sets
+def cars(): return cara()
+@sets
+def jet(): sky(30, 205, .09); flat('g', solid2('apron', (.26, .26, .25), 8.), -4000, -4000, 4000, 4000); boxes('term', [(0, 170, 8), (-190, 190, 6), (210, 180, 7)], [(150, 40, 16), (90, 40, 12), (110, 40, 14)], mat('tm', (.5, .52, .54), .5)[0]); return dict(metal='jet', q=2., haze=3000.)
 if __name__ == '__main__':
-    d, name, out, fr, pct, spp = sys.argv[1:7]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); K = SETS[name](); P = Piece(d, K['sc'], K['dust'], K.get('vx', 1.)); K.get('haze') and haze(K['haze']); v = lambda s: tuple(float(a) for a in s.split('/')); cam = [(v(a), v(b), float(c)) for a, b, c in [s.split(':') for s in sys.argv[7:]]]
+    d, name, out, fr, pct, spp = sys.argv[1:7]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); K = SETS[name](); P = Metal(d, K['metal'], K.get('q', 1.)) if 'metal' in K else Piece(d, K['sc'], K['dust'], K.get('vx', 1.)); K.get("haze") and haze(K['haze']); K.get('dem') and P.slope(K['dem']); v = lambda s: tuple(float(a) for a in s.split('/')); cam = [(v(a), v(b), float(c)) for a, b, c in [s.split(':') for s in sys.argv[7:]]]
     for i, f in enumerate(int(x) for x in fr.split(',')):
         for j, (e, g, fov) in enumerate(cam): t0 = time.time(); P.frame(f) if j == 0 else 0; aim(co, dict(eye=e, tgt=g, fov=fov), 1); sc.frame_set(1); sc.render.filepath = f'{out}/{j}{f:03d}.jpg'; bpy.ops.render.render(write_still=True); print('FRAME', f, round(time.time() - t0, 1), flush=True)

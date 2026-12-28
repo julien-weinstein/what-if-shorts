@@ -42,7 +42,7 @@ class Thing:
         z = np.load(f'{S.d}/{f:04d}.npz'); al = np.unpackbits(z['al'])[:len(S.F)] == 1; x = z['x']; F = S.F[al]; drop(S.o); me = bpy.data.meshes.new('thing'); me.vertices.add(len(x)); me.vertices.foreach_set('co', x.ravel()); me.loops.add(3 * len(F)); me.loops.foreach_set('vertex_index', F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start', np.arange(len(F)) * 3); me.polygons.foreach_set('material_index', S.part[F].max(1).astype('i4')); [me.materials.append(m) for m in S.M]; me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); me.set_sharp_from_angle(angle=.6); S.o = link(bpy.data.objects.new('thing', me))
         e = abs(np.linalg.norm(x[S.F[:, 0]] - x[S.F[:, 1]], axis=1) / S.l0 - 1); w = np.zeros(len(x), 'f4'); np.maximum.at(w, S.F.ravel(), np.repeat(np.where(al, np.clip(e * 2.2, 0, 1), 1.), 3).astype('f4')); S.wear = w; attr(S.o, 'wear', w); p = f'{S.d}/{f + 1:04d}.npz'
         if os.path.exists(p): attr(S.o, 'velocity', ((np.load(p)['x'] - x) * 60. * sp).astype('f4'), 'FLOAT_VECTOR')
-        S.chips(f, x, al); return float(z['a'])
+        S.chips(f, x, al); return float(z['a']) if 'a' in z.files else 0.
     def chips(S, f, x, al):      # scraps: a share of the pieces that tear loose fly off and fall, from where the simulation tore them
         hz, q = S.hz, S.q; n = int(.75 * math.sqrt(q) ** .6 * hz); P, C = [], []; prev = al
         for k in range(f, max(0, f - n), -1):
