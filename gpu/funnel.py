@@ -1,37 +1,61 @@
-"""What a tornado looks like, from nado.py's wind: cloud where the air is thin enough for water to condense (same height rule as the cloud base), dirt lifted near the strongest wind, burning gas carried round and up.
-   volumes(F, R, t, fire, ...) -> dict of grids for wview.Fog-like volumes.   python gpu/funnel.py shape   prints funnel widths;   python gpu/funnel.py test OUT F:R:fire ..   draws them"""
-import sys, os, math; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.abspath(__file__)) + '/../blender']
-import numpy as np; from scipy.ndimage import gaussian_filter, map_coordinates
-fuj = lambda F: 14.1 * (F + 2) ** 1.5 * .44704; TOP = math.sqrt(1.25); P0 = 101325.; Hs = 8400.
-def cond_r(F, R, z, base):      # radius inside which cloud forms: dip at height z must reach the pressure of the cloud base
-    V = fuj(F) / TOP; need = np.log(1.) + np.maximum(base - np.asarray(z, float), 1e-3) / Hs; x2 = 2 * V * V / 82656. / need - 1; return R * np.sqrt(np.maximum(x2, 0))
+"""What a tornado looks like, from nado.py's wind. Cloud where the air is thin enough for water to condense (same rule as the height of the cloud base; fire warms and dries the air, which lifts that base: about 125 m per degree),
+   dirt lifted near the strongest wind, burning gas riding round and up, soot where it has burnt out. All of it carried by the flow itself.
+   STAGE[k] = (F, R, base, fire 0..1); TOPS = how high the column is drawn: burning ones carry on as smoke above the cloud base   python funnel.py shape | test OUT stage ..   (stage number, optionally :time)"""
+import sys, os, math; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, H_ + '/../blender']
+import numpy as np, warp as wp
+fuj = lambda F: 14.1 * (F + 2) ** 1.5 * .44704; TOP = math.sqrt(1.25); Hs = 8400.
+STAGE = {1: (1, 25., 500., 0.), 3: (3, 45., 650., 0.), 4: (3.5, 60., 750., .45), 5: (5, 120., 1500., .6), 7: (7, 260., 2300., .8), 9: (9, 650., 3000., .95), 12: (12, 2500., 4000., 1.)}
+TOPS = {9: 4500., 12: 13000.}; LOOK = {7: dict(fine=1.3, flare=.3), 9: dict(fine=1.8, flare=.6), 12: dict(fine=3., flare=1.1)}
+def cond_r(F, R, z, base): V = fuj(F) / TOP; need = np.maximum(base - np.asarray(z, float), 1e-3) / Hs; return R * np.sqrt(np.maximum(2 * V * V / 82656. / need - 1, 0))
 _N = {}
-def cnoise(n=96, seed=0, beta=3.2):      # tiling cloud noise, values about -1..1
-    if (n, seed, beta) not in _N:
-        r = np.random.default_rng(seed); k = np.fft.fftfreq(n) * n; q = np.sqrt(k[:, None, None] ** 2 + k[None, :, None] ** 2 + k[None, None, :] ** 2); q[0, 0, 0] = 1; a = np.fft.ifftn(np.fft.fftn(r.normal(size=(n,) * 3)) * np.where(q < 2, 0, q ** (-beta / 2))).real; _N[(n, seed, beta)] = (a / a.std() / 2).astype('f4')
-    return _N[(n, seed, beta)]
-def swirl(X, Y, Z, V, R, t, cell, seed=0, T=1.6):      # noise carried by the flow: two copies that take turns, so the shear never winds it up into threads
-    r = np.hypot(X, Y); th = np.arctan2(Y, X); x = r / R; om = V * 2 / (1 + x * x) / R; w = .5 * V * 2 / (1 + x * x) ** 2; o = 0; T = T * 2 * math.pi * R / V / 2; N = cnoise(seed=seed); n = N.shape[0]
-    for k in (0, .5):
-        ph = (t / T + k) % 1; a = (ph - .5) * T; h = th - om * a; c = np.stack([r * np.cos(h) / cell + 31 * k + 7 * math.floor(t / T + k), r * np.sin(h) / cell, (Z - w * a) / cell]) % n; o = o + map_coordinates(N, c, order=1, mode='grid-wrap') * (1 - abs(2 * ph - 1)) / math.sqrt(max(1e-3, ph ** 2 + (1 - ph) ** 2) if False else 1.)
-    return o
-def volumes(F, R, t, fire=0., base=700., half=None, top=None, n=150, dirt=1., seed=0):      # fire 0..1: how much of the funnel burns
-    V = fuj(F) / TOP; half = half or max(3.2 * R, 1.25 * float(cond_r(F, R, .75 * base, base))); top = top or base * 1.02; h = 2 * half / n; nz = max(24, int(top / h)); g = (np.arange(n) + .5) * h - half; z = (np.arange(nz) + .5) * h; X, Y, Z = np.meshgrid(g, g, z, indexing='ij'); lean = .10 * R * np.sin(Z / (1.7 * R) - .5 * t); X = X - lean; r = np.hypot(X, Y)
-    s1 = swirl(X, Y, Z, V, R, t, max(h * 1.5, R / 14), seed); s2 = swirl(X, Y, Z, V, R, t, max(h, R / 34), seed + 1); q = s1 + .45 * s2
-    rc = np.minimum(cond_r(F, R, Z, base), half * .93); e = np.clip((rc * (1 + .16 * q) - r) / (.10 * R + .06 * rc), 0, 1); cloud = e * e * (3 - 2 * e) * (rc > .05 * R)
-    x = r / R; hd = R * (.35 + .10 * F ** .5); dust = np.exp(-((x - 1.15) / .55) ** 2) * np.exp(-Z / hd) * np.clip(.65 + .9 * q, 0, 2) * dirt
-    G = dict(cloud=cloud, dust=dust)
-    if fire > 0:      # burning gas rides the updraft just inside the strongest wind; it burns out with height unless there is a lot of it
-        hf = top * (.12 + 1.1 * fire); f = np.exp(-((x - .85) / .42) ** 2) * np.clip(1.15 - Z / hf, 0, 1) ** .6 * np.clip(.25 + 1.5 * q + .5 * fire, 0, 1.6); G['fire'] = f * min(1., 2 * fire); G['temp'] = 1000 + 1000 * np.clip(f, 0, 1.1)
-    lo = np.array([-half, -half, 0.]); w = np.clip((half - np.maximum(np.abs(X + lean), np.abs(Y))) / (.12 * half), 0, 1); return {k: (v if k == 'temp' else v * w).astype('f4') for k, v in G.items()}, h, lo
+def cnoise(dev, n=128, seed=0, beta=3.3):      # tiling cloud noise, about -1..1
+    if (dev, seed) not in _N: r = np.random.default_rng(seed); k = np.fft.fftfreq(n) * n; q = np.sqrt(k[:, None, None] ** 2 + k[None, :, None] ** 2 + k[None, None, :] ** 2); q[0, 0, 0] = 1; a = np.fft.ifftn(np.fft.fftn(r.normal(size=(n,) * 3)) * np.where(q < 3, 0, q ** (-beta / 2))).real; _N[(dev, seed)] = wp.array((a / a.std() / 2).astype('f4'), dtype=wp.float32, device=dev)
+    return _N[(dev, seed)]
+A3 = wp.array3d(dtype=wp.float32)
+@wp.func
+def look(N: A3, p: wp.vec3):
+    n = N.shape[0]; fx = wp.floor(p[0]); fy = wp.floor(p[1]); fz = wp.floor(p[2]); a = p[0] - fx; b = p[1] - fy; c = p[2] - fz; i = ((int(fx) % n) + n) % n; j = ((int(fy) % n) + n) % n; k = ((int(fz) % n) + n) % n; I = (i + 1) % n; J = (j + 1) % n; K = (k + 1) % n
+    return (1.0 - c) * ((1.0 - b) * (N[i, j, k] * (1.0 - a) + N[I, j, k] * a) + b * (N[i, J, k] * (1.0 - a) + N[I, J, k] * a)) + c * ((1.0 - b) * (N[i, j, K] * (1.0 - a) + N[I, j, K] * a) + b * (N[i, J, K] * (1.0 - a) + N[I, J, K] * a))
+@wp.func
+def swirl(N: A3, r: wp.float32, th: wp.float32, z: wp.float32, V: wp.float32, R: wp.float32, t: wp.float32, cell: wp.float32):      # two copies that take turns, so the shear never winds the pattern up into threads
+    x = r / R; om = 2.0 * V / (1.0 + x * x) / R; w = V / ((1.0 + x * x) * (1.0 + x * x)); T = 5.0 * R / V; s = float(0.0)
+    for k in range(2):
+        q = t / T + .5 * float(k); c = wp.floor(q); f = q - c; a = (f - .5) * T; h = th - om * a; s = s + look(N, wp.vec3(r * wp.cos(h) / cell + 37.0 * float(k) + 17.0 * c, r * wp.sin(h) / cell + 11.0 * c, (z - w * a) / (1.3 * cell))) * (1.0 - wp.abs(2.0 * f - 1.0))
+    return s * 1.25
+@wp.kernel
+def fill(N: A3, M: A3, V: wp.float32, R: wp.float32, base: wp.float32, fire: wp.float32, t: wp.float32, h: wp.float32, half: wp.float32, top: wp.float32, F: wp.float32, cap: wp.float32, fine: wp.float32, flare: wp.float32, cl: A3, du: A3, fi: A3, te: A3, so: A3):
+    i, j, k = wp.tid(); z = (float(k) + .5) * h; X = (float(i) + .5) * h - half; y = (float(j) + .5) * h - half; g = wp.min(1.0, z / (2.0 * R)); lx = g * R * (.22 * wp.sin(z / (2.6 * R) - .35 * t * V / R / 6.0) + .10 * wp.sin(z / (1.1 * R) + t * .2 * V / R / 6.0)); ly = g * R * .18 * wp.cos(z / (2.1 * R) - .3 * t * V / R / 6.0)
+    x = X - lx; yy = y - ly; r = wp.sqrt(x * x + yy * yy) / (1.0 + flare * (z / top) * (z / top)); th = wp.atan2(yy, x); s1 = swirl(N, r, th, z, V, R, t, wp.max(h * 1.2, R / (11.0 * fine))); s2 = swirl(M, r, th, z, V, R, t, wp.max(h * .8, R / (32.0 * fine))); q = s1 + .5 * s2
+    edge = wp.clamp((half - wp.max(wp.abs(X), wp.abs(y))) / (.10 * half), 0.0, 1.0); u = r / R; need = wp.max(base - z, .02 * base) / 8400.0; rc = wp.min(R * wp.sqrt(wp.max(2.0 * V * V / 82656.0 / need - 1.0, 0.0)), cap)
+    e = wp.clamp((rc * (1.0 + .20 * q) - r) / (.05 * R + .05 * rc), 0.0, 1.0) * wp.clamp((rc - .05 * R) / (.1 * R), 0.0, 1.0); hd = R * (.45 + .12 * wp.sqrt(F)); du[i, j, k] = edge * wp.exp(-((u - 1.25) / .6) * ((u - 1.25) / .6)) * wp.exp(-z / hd) * wp.clamp(.5 + 1.3 * q, 0.0, 2.0)
+    hf = top * (.10 + .85 * fire * fire) ; b = wp.clamp(1.1 - z / hf, 0.0, 1.0); f = float(0.0)
+    if fire > 0.0: rf = .95 + .35 * z / hf; a = (u - rf) / (.42 + .2 * z / hf); f = wp.exp(-a * a) * wp.clamp((q + .55 * fire * wp.sqrt(b) + .15 - .9 * (1.0 - b)) * 1.9, 0.0, 1.0)
+    burn = fire * wp.clamp(z / hf, 0.0, 1.0); fi[i, j, k] = f * edge; te[i, j, k] = 1050.0 + 1150.0 * wp.clamp(f * (.55 + .9 * s2 + .3 * s1), 0.0, 1.0)
+    so[i, j, k] = wp.clamp((top - z) / (.12 * top), 0.0, 1.0) * edge * fire * wp.exp(-((u - 1.15) / .8) * ((u - 1.15) / .8)) * wp.clamp(.35 + 1.2 * q, 0.0, 1.5) * (1.0 - .8 * f) * (.25 + .75 * burn); cl[i, j, k] = wp.clamp((top - z) / (.12 * top), 0.0, 1.0) * edge * e * e * (3.0 - 2.0 * e) * (1.0 - .75 * f)
+def volumes(F, R, t, fire=0., base=700., n=220, top=None, half=None, dev=None, fine=1., flare=0.):
+    dev = dev or ('cuda:0' if wp.is_cuda_available() else 'cpu'); V = fuj(F) / TOP; top = top or base; half = half or max(3.4 * R * (1 + .75 * flare), 1.35 * min(4.5 * R, float(cond_r(F, R, .8 * base, base)))); h = 2 * half / n; nz = max(24, int(top / h)); s = (n, n, nz); G = [wp.zeros(s, dtype=wp.float32, device=dev) for _ in range(5)]
+    wp.launch(fill, s, [cnoise(dev), cnoise(dev, seed=1), V, R, base, fire, t, h, half, top, F, min(.85 * half, (9. - 6.4 * fire) * R), fine, flare, *G], device=dev); G = dict(zip(('cloud', 'dust', 'fire', 'temp', 'soot'), [g.numpy() for g in G])); return G, h, np.array([-half, -half, 0.])
+class Funnel:      # draws volumes() at a place
+    def __init__(S, WV, dust=(.30, .22, .15)):
+        import bpy; from bkit import nd; S.fog = WV.Fog(1., dust); m = S.fog.m; m['cloud'] = m['fog']
+        def vol(name): v = bpy.data.materials.new('dust' + name); v.use_nodes = True; t = v.node_tree; t.nodes.clear(); return v, t, nd(t, 'ShaderNodeOutputMaterial'), nd(t, 'ShaderNodeAttribute', attribute_name='density')
+        v, t, o, d = vol('soot'); p = nd(t, 'ShaderNodeVolumePrincipled'); p.inputs['Color'].default_value = (.16, .13, .11, 1); p.inputs['Density'].default_value = 1.; p.inputs['Density Attribute'].default_value = 'density'; p.inputs['Anisotropy'].default_value = .3; t.links.new(p.outputs[0], o.inputs['Volume']); m['soot'] = v
+        v, t, o, d = vol('flame'); a = nd(t, 'ShaderNodeAttribute', attribute_name='temperature'); mr = nd(t, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 1050.; mr.inputs['From Max'].default_value = 2200.; t.links.new(a.outputs['Fac'], mr.inputs[0]); c = nd(t, 'ShaderNodeValToRGB'); E = c.color_ramp.elements; E[0].color = (.16, .012, .0008, 1); E[1].color = (1., .52, .13, 1)
+        for x, k in ((.25, (.42, .055, .004)), (.55, (.85, .20, .02))): E.new(x).color = (*k, 1)
+        t.links.new(mr.outputs[0], c.inputs[0]); e = nd(t, 'ShaderNodeEmission'); t.links.new(c.outputs[0], e.inputs['Color']); S.pw = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); S.pw.inputs[1].default_value = 2.2; t.links.new(d.outputs['Fac'], S.pw.inputs[0]); t.links.new(S.pw.outputs[0], e.inputs['Strength'])
+        ab = nd(t, 'ShaderNodeVolumeAbsorption'); ab.inputs['Color'].default_value = (.1, .1, .1, 1); t.links.new(d.outputs['Fac'], ab.inputs['Density']); ad = nd(t, 'ShaderNodeAddShader'); t.links.new(e.outputs[0], ad.inputs[0]); t.links.new(ab.outputs[0], ad.inputs[1]); t.links.new(ad.outputs[0], o.inputs['Volume']); m['flame'] = v
+    def put(S, F, R, t, fire, base, at=(0, 0, 0), n=220, keep=False, scale=1., only=None, **k):      # one volume per kind, thickness per funnel radius
+        if not keep: S.fog.clear()
+        G, h, lo = volumes(F, R, t, fire, base, n, **k); h *= scale; lo = lo * scale + np.asarray(at, float); R = R * scale
+        for a, m, d in (('cloud', 'cloud', 10. * (1 - .88 * fire)), ('dust', 'dust', 5. * (1 - .6 * fire)), ('soot', 'soot', 5. * (1 - .55 * fire))):
+            if G[a].max() > 1e-3 and only is None: S.fog.put(dict(density=G[a] * d / R), m, h, lo)
+        if fire > 0: S.fog.put(dict(density=G['fire'] * 9 / R, temperature=G['temp']), 'flame', h, lo)
 if __name__ == '__main__':
     if sys.argv[1] == 'shape':
-        for F, R, b in ((1, 25, 700), (3, 100, 700), (5, 300, 700), (7, 750, 1000), (9, 2000, 1200), (12, 6000, 1500)): print(f'F{F} strongest wind at {R} m: cloud funnel radius ' + ', '.join(f'{int(b * u)} m up {float(cond_r(F, R, b * u, b)):.0f} m' for u in (0, .25, .5, .75, .95)))
+        for F, R, b, f in STAGE.values(): print(f'F{F} fastest wind at {R:.0f} m, cloud base {b:.0f} m: cloud radius ' + ', '.join(f'{int(b * u)} m up {float(cond_r(F, R, b * u, b)):.0f} m' for u in (0, .25, .5, .75)))
     else:
         from bkit import *; import bpy, time; from bview import start; import wview as WV
-        out = sys.argv[2]; os.makedirs(out, exist_ok=True); sc, co = start('40', '8'); grey = WV.grey(9, 215); WV.flat('g', WV.solid2('field', (.09, .10, .035), 30.), -60000, -60000, 60000, 60000); fog = WV.Fog(1., (.30, .22, .15)); fog.m['cloud'] = fog.m['fog']
+        out = sys.argv[2]; os.makedirs(out, exist_ok=True); sc, co = start(os.environ.get('PCT', '40'), '10'); sc.cycles.volume_biased = os.environ.get('BIAS', '1') == '1'; sky(4, 250, .035, turb=2.5); WV.flat('g', WV.solid2('field', (.09, .10, .035), 30.), -90000, -90000, 90000, 90000); fu = Funnel(WV); n = int(os.environ.get('VN', 220))
         for a in sys.argv[3:]:
-            F, R, fi = map(float, a.split(':')); t0 = time.time(); G, h, lo = volumes(F, R, 3.7, fi, base=max(700., 2.2 * R)); fog.clear(); u = 1 / h; b = max(700., 2.2 * R); d = 3.4 * max(R, b * .45)
-            fog.put(dict(density=G['cloud'] * 9 / R), 'cloud', h, lo); fog.put(dict(density=G['dust'] * 5 / R), 'dust', h, lo)
-            if fi > 0: fog.put(dict(density=G['fire'] * 6 / R, temperature=G['temp'] * 1.6), 'glow', h, lo)
-            aim(co, dict(eye=(-.55 * d, -d, .035 * d), tgt=(0, 0, .40 * b), fov=62), 1); aim(co, dict(eye=(-.55 * d, -d, .035 * d), tgt=(0, 0, .40 * b), fov=62), 2); sc.frame_set(1); sc.render.filepath = f'{out}/F{int(F)}_{int(R)}_{int(fi * 10)}.jpg'; bpy.ops.render.render(write_still=True); print('FRAME', a, round(time.time() - t0, 1), flush=True)
+            k, _, T = a.partition(':'); F, R, b, fi = STAGE[int(k)]; sf = float(os.environ.get('SF', 1)) * 60 / R if 'SF' in os.environ else 1.; t0 = time.time(); tp = TOPS.get(int(k), b); fu.put(F, R, float(T or 0) + 40, fi, b, n=n, top=tp, scale=sf, only=os.environ.get('ONLY'), **LOOK.get(int(k), {})); t1 = time.time(); half = max(3.4 * R, 1.35 * min(4.5 * R, float(cond_r(F, R, .8 * b, b)))); d = max(1.5 * half, 1.15 * tp); e = dict(eye=(-.5 * d, -.87 * d, .02 * d), tgt=(0, 0, .42 * tp), fov=66); e = dict(e, eye=tuple(sf * c for c in e['eye']), tgt=tuple(sf * c for c in e['tgt'])); aim(co, e, 1); aim(co, e, 2)
+            sc.frame_set(1); sc.render.filepath = f'{out}/F{int(k):02d}_{float(T or 0):.2f}.jpg'; bpy.ops.render.render(write_still=True); print('FRAME', a, 'biased', sc.cycles.volume_biased, 'volume', round(t1 - t0, 1), 'all', round(time.time() - t0, 1), flush=True)
