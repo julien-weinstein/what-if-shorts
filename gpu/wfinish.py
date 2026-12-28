@@ -28,7 +28,10 @@ def letter(im, n, P):
         for a, b, x in P:
             if a <= t < b and not x.startswith('What if the wind'): T(W / 2, H - 88, x, 54 if len(x) < 52 else 48, st=.11)
     im.alpha_composite(l); return np.asarray(im.convert('RGB'))
-get = lambda n: cv2.imread(f'{IN}/{n:05d}.jpg')
+def get(n):      # the two shots full of flying debris flicker (strobe): a longer exposure, three frames, calms them (gpu/flashmap.py)
+    a = next((x for x, y in ((T0['w400'], T0['street']), (T0['street'], T0['w800'])) if round(x * 30) <= n < round(y * 30)), None)
+    if a is None: return cv2.imread(f'{IN}/{n:05d}.jpg')
+    e = round((T0['street'] if a == T0['w400'] else T0['w800']) * 30); return np.mean([cv2.imread(f'{IN}/{k:05d}.jpg').astype('f4') for k in range(max(round(a * 30), n - 1), min(e, n + 2))], 0).round().astype('u1')
 def sound():
     from realmix import mix; o = dict; C = []; V, P = voice()
     for f, a, b, t in V: C.append((t, D + '/vo/' + os.path.basename(f), 1, o(at=a, len=b - a, fade_in=.02, fade_out=.05, rms=-16.5, voice=1)))

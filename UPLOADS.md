@@ -3977,7 +3977,7 @@ The pyramid survived 6,400 km/h and only lost its tip. What should face the wind
 
 ## #197. How tall can a roller coaster get? (Short)
 
-**File:** `videos/197-roller-coaster.mp4` (27.9 s) · **Thumbnail:** `out/thumbs/197-roller-coaster.png`
+**File:** `videos/197-roller-coaster.mp4` (27.3 s) · **Thumbnail:** `out/thumbs/197-roller-coaster.png`
 
 **Title:** How Tall Can a Roller Coaster Get? 🎢
 
