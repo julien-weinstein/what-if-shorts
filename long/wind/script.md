@@ -15,3 +15,26 @@ WORKED OUT. Pressure of the wind q = 1/2 x 1.2 kg/m3 x v^2. Air stopped by a wal
  25,600 7,110  31 MPa       ~8,000-9,000 C       surface of the Sun: 5,500 C. Low orbit: 28,000 km/h
  51,200 14,200              faster than escape velocity (40,270 km/h): the air leaves Earth
 SIMULATED, never scripted: gas flow (gpu/wind.py) and breaking parts (gpu/build.py) push each other. Change the words, not the physics.
+ Records: strongest gust ever measured by an instrument on the ground 408 km/h (Barrow Island, Australia, 1996, Cyclone Olivia); tornado winds by radar about 484 (Oklahoma, 1999).
+TEST RUNS (Dec 28): house 100: holds. 200: loses windows, door, chimney, stands. 400: torn apart. Skyscraper 800: glass gone in a second, falls over about 8 s. Towers 1,600: torn apart. Eiffel 3,200: broken up in about 1.5 s, gone in 4. Pyramid 6,400: loses only its tip in 14 s, so it is the first thing that survives; 12,800 comes straight after with the same pyramid.
+
+DRAFT (not bought; check against the final simulations first). Every line at most two short sentences.
+## film
+[cold] This wind is moving at eight hundred kilometres an hour. We're not even close to done.
+[title] What if the wind kept doubling?
+[w50] Fifty. Annoying.
+[w100] A hundred. That's a full storm. Goodbye, windows.
+[w200] Two hundred. A major hurricane. The house is still standing. Mostly.
+[w400] Four hundred. As fast as the strongest gust ever measured on the ground.
+[w400b] And there goes the neighbourhood.
+[w800] Eight hundred. Now we need something bigger.
+[w1600] Sixteen hundred. Faster than sound. You wouldn't hear it coming.
+[w3200] Thirty-two hundred. Air slamming into the tower hits four hundred degrees.
+[w6400] Sixty-four hundred. And finally, something that can take it.
+[tip] It lost the tip.
+[w12800] Double it. The air is now so hot that it glows.
+[w25600] Twenty-five thousand six hundred. Hotter than the surface of the Sun.
+[orbit] It goes round the whole planet in ninety-four minutes.
+[w51200] One more. Fifty-one thousand. That's faster than escape velocity.
+[leave] So the wind leaves.
+[end] The good news: no more wind.
