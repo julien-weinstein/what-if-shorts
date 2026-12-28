@@ -51,7 +51,7 @@ def sound():
     bed('wd_plasma', 'w25600', 'orbit', -17, fi=.2); ev('wd_plasma', at('w25600', 5), -17, 6., rate=.7); ev('wd_crack', at('w25600', 7), -10, 3., rate=.8); ev('wd_stone', at('w25600', 50), -18, 4.8, rate=.75)
     bed('wd_fire', 'orbit', 'w51200', -25, lp=700, fi=.2, fo=.5); bed('wd_1600', 'orbit', 'w51200', -29, lp=500)
     ev('wd_vent', T0['w51200'], -21, 5., fi=.05, fo=2.5); ev('wd_1600', T0['w51200'], -26, T0['leave'] - T0['w51200'] + 3., lp=900, fo=6.)      # then true silence: no air, no sound
-    WIND = ('wd_050', 'wd_100', 'wd_200', 'wd_400', 'wd_800', 'wd_1600', 'wd_fire', 'wd_plasma', 'co_city'); [c[3].update(flat=1, rms=c[3]['rms'] + (3.5 if c[3]['rms'] < -18 else 1)) for c in C if c[1] in WIND]
+    WIND = ('wd_050', 'wd_100', 'wd_200', 'wd_400', 'wd_800', 'wd_1600', 'wd_fire', 'wd_plasma', 'co_city'); [c[3].update(flat=1, rms=c[3]['rms'] + (6 if c[3]['rms'] < -18 else 3)) for c in C if c[1] in WIND]
     mix(C, F.TOTAL, 'out/wd/mix.wav')
 if __name__ == '__main__':
     m = sys.argv[1]
