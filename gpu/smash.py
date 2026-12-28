@@ -4,14 +4,14 @@ import numpy as np, warp as wp, math
 wp.init(); wp.config.quiet = True
 class Rock:      # collects blocks into one list of pieces
     def __init__(S): S.V, S.C, S.M, S.K, S.A, S.B, S.P, S.E, S.b, S.Fc, S.Fb = [], [], [], [], [], [], [], [], [], [], []; S.n = S.nb = 0
-    def block(S, lo, hi, h, rho=2000., c=2500., b=.0015, part=0, jit=.33, keep=None, seed=0, grain=5., soft=.45, shape=None):      # keep(xyz of cell centres) -> bool mask, for holes and shapes; c = speed of sound in the solid, b = strain at which the glue snaps; grain = size of the lumps it tends to break into (in pieces), soft = strength of the glue between lumps
+    def block(S, lo, hi, h, rho=2000., c=2500., b=.0015, part=0, jit=.33, keep=None, seed=0, grain=5., soft=.45, shape=None, thick=None):      # keep(xyz of cell centres) -> bool mask, for holes and shapes; c = speed of sound in the solid, b = strain at which the glue snaps; grain = size of the lumps it tends to break into (in pieces), soft = strength of the glue between lumps
         lo, hi = np.asarray(lo, float), np.asarray(hi, float); h = np.broadcast_to(np.asarray(h, float), 3); n = np.maximum(1, np.round((hi - lo) / h).astype(int)); d = (hi - lo) / n; r = np.random.default_rng(seed + S.n)
         G = np.stack(np.meshgrid(*[np.linspace(l, u, k + 1) for l, u, k in zip(lo, hi, n)], indexing='ij'), -1); J = r.uniform(-jit, jit, G.shape) * d
         for ax in range(3): q = [slice(None)] * 4; q[3] = ax; q[ax] = 0; J[tuple(q)] = 0; q[ax] = -1; J[tuple(q)] = 0      # the outside stays flat
         G = G + J
         if shape is not None: G = shape(G)      # bend the finished grid into a roof, a cone, a hill
         I, Jj, K = np.meshgrid(*[np.arange(k) for k in n], indexing='ij'); cor = np.stack([G[I + a, Jj + e, K + f] for a in (0, 1) for e in (0, 1) for f in (0, 1)], 3); cen = cor.mean(3); on = np.ones(tuple(n), bool) if keep is None else keep(cen); idx = np.full(tuple(n), -1); idx[on] = np.arange(on.sum()) + S.n; m = int(on.sum())
-        S.V.append(cor[on] - cen[on][:, None]); S.C.append(cen[on]); vol = np.prod(d); S.M.append(np.full(m, rho * vol)); S.K.append(np.full(m, part)); face = np.array([[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]); fb = np.full((m, 6), -1)
+        S.V.append(cor[on] - cen[on][:, None]); S.C.append(cen[on]); vol = np.prod(d); pt = np.full(m, part) if not callable(part) else part(cen[on]); rh = np.asarray(rho)[pt] if np.ndim(rho) else np.full(m, float(rho)); th = 1. if thick is None else thick(cen[on]); S.M.append(rh * vol * th); S.K.append(pt); rho = float(rh.mean()); face = np.array([[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]); fb = np.full((m, 6), -1)
         from scipy.spatial import cKDTree      # lumps of many sizes: big seeds are rare, small ones common, so cracks wander and rubble is uneven
         k = max(4, int(m / grain ** 3)); sd = cen[on][r.choice(m, min(m, k), replace=False)]; wt = r.pareto(1.6, len(sd)).clip(0, 6) * h.min() * grain * .22; dd, ii = cKDTree(sd).query(cen[on], k=min(8, len(sd))); dd, ii = dd.reshape(m, -1), ii.reshape(m, -1); lump = np.full(tuple(n), -1); lump[on] = ii[np.arange(m), (dd - wt[ii]).argmin(1)]
         def glue(i, j, li, lj, L, E): st = np.where(li == lj, 1.7, soft) * r.lognormal(0, .25, len(i)); S.A.append(i); S.B.append(j); S.E.append(np.full(len(i), E)); S.b.append(b * L * st); k = np.arange(len(i)) + S.nb; S.nb += len(i); return k
@@ -96,6 +96,12 @@ class Sim:
                 if k % 8 == 7 or k == n - 1: S.vb = S.vb + np.array([float(S.P.numpy()[0][0]) / S.Mb, 0, 0]); S.P.zero_(); S.S.v = wp.vec3(*S.vb)
                 S.pb = S.pb + S.vb * dt; S.S.p = wp.vec3(*S.pb)
         S.t += T
+    def settle(S, T, k=40):      # let it take its own weight before the show, with glue that cannot snap and the motion damped out
+        b = S.bd[7]; S.bd[7] = wp.array(b.numpy() * 1e3, dtype=wp.float32, device=S.d); m, S.Mb = S.Mb, 0.; p = S.S.p; S.S.p = wp.vec3(-1e9, 0., 0.); a = S.__dict__.pop('aim', None)
+        for i in range(k): S.run(T / k); S.v.assign(S.v.numpy() * .8); S.w.assign(S.w.numpy() * .8)
+        S.v.zero_(); S.w.zero_(); S.bd[7] = b; S.Mb = m; S.S.p = p; S.P.zero_()
+        if a is not None: S.aim = a
+        S.t = 0.
     def state(S): return S.x.numpy(), S.q.numpy(), S.bd[8].numpy()
     def energy(S): m, v, w, J = S.m.numpy().astype(float), S.v.numpy(), S.w.numpy(), S.J.numpy(); return .5 * (m * (v ** 2).sum(1)).sum() + .5 * (J * (w ** 2).sum(1)).sum() + (.5 * S.Mb * S.vb[0] ** 2 if S.Mb else 0)
 @wp.kernel
