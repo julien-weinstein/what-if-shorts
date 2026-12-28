@@ -48,7 +48,8 @@ def street(R):      # four houses in a row, the bullet goes in at the first fron
     return dict(k=2, tip=(-6, .55, 2.15), dt=1 / 30 / 5, n=330, air=([-17, -27, 0], [96, 27, 27], .34), unit=2., join=.31, df=.5)
 def tower(R, at, w=36., fl=60, H=4., h=1.2, sd=0):
     x0, y0 = at; Z = fl * H; t = .6; a0, b0 = x0 - w / 2, y0 - w / 2; k = dict(c=2500., b=.0004, seed=sd)
-    def skin_(ax): return lambda c: np.where(((c[:, ax] - (a0, b0)[ax]) % 6 < 1.3) | (c[:, 2] % H > H * .68) | (c[:, 2] < H), CONC, GLASS)
+    def skin_(ax):      # one column of blocks, then windows: counted in blocks, so every window has straight sides
+        o, L = ((a0 + t, w - 2 * t), (b0, w))[ax]; d = L / max(1, round(L / h)); B_ = max(2, round(6 / d)); return lambda c: np.where((np.floor((c[:, ax] - o) / d) % B_ == (B_ - 1 if ax == 0 else 0)) | (np.floor((c[:, ax] - o) / d) >= round(L / d) - 1) | (c[:, 2] % H > H * .68) | (c[:, 2] < H), CONC, GLASS)
     for x in (a0, a0 + w - t): R.block([x, b0, 0], [x + t, b0 + w, Z], (t, h, H / 3), RT, part=skin_(1), jit=.1, **k)
     for y in (b0, b0 + w - t): R.block([a0 + t, y, 0], [a0 + w - t, y + t, Z], (h, t, H / 3), RT, part=skin_(0), jit=.1, **k)
     q = w * .17

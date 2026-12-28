@@ -1,0 +1,3 @@
+# frames of the film on rented cards: bash gpu/bframes.sh OUTNAME PCT SPP LIST1 [LIST2 ..]  (one job per list) -> out/bf/OUTNAME/*.jpg
+cd "$(dirname "$0")/.."; o=$1 p=$2 s=$3; shift 3; P=gpu/smash.py,gpu/dust.py,gpu/bsim.py,gpu/bview.py,gpu/bfilm.py,gpu/sheet.py,blender/bkit.py,out/dem/everest.npz,out/dem/wide.npz; i=${I0:-0}; mkdir -p out/bf/$o
+for l in "$@"; do i=$((i+1)); (timeout 3500 python3 gpu/gpu.py run "export GPU=1; cd /w; rm -rf /w/$o$i; python gpu/bfilm.py /w/v/bl /w/$o$i $l $p $s 2>&1 | grep 'Error\|line\|FRAME'" --put $P --get "$o$i/*.jpg" --out out/bf/$o --limit 3400 > out/bf/$o$i.log 2>&1; mv out/bf/$o/$o$i/*.jpg out/bf/$o/ 2>/dev/null) & done; wait; ls out/bf/$o/*.jpg | wc -l; grep -h "Error" out/bf/$o*.log | head -3

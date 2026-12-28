@@ -56,7 +56,7 @@ class Metal:      # things made by csim.py, painted as in the shredder film, wit
         import shview; z = np.load(d + '/mesh.npz'); S.T = shview.Thing(d, q, name); S.d = d; S.R, S.L, S.N = z['bullet']; S.T.flo = float(z['floor']); S.T.nc = 0; S.bul = bullet(S.R, S.L, S.N)
     def frame(S, f, step=1): z = np.load(f'{S.d}/{f:04d}.npz'); p = f'{S.d}/{f + 1:04d}.npz'; vb = np.load(p)['pb'] - z['pb'] if os.path.exists(p) else np.zeros(3); S.T.frame(f, .5); fly(S.bul, z['pb'], vb); return z['pb']
 def start(pct, spp, bounces=6):
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(int(pct), int(spp), bounces=bounces, blur=.5); r = sc.render; r.resolution_x, r.resolution_y = 1920, 1080; co.data.sensor_fit = 'HORIZONTAL'; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 97; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.cycles.volume_bounces = 5; return sc, co
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(int(pct), int(spp), bounces=bounces, blur=.5); r = sc.render; r.resolution_x, r.resolution_y = 1920, 1080; co.data.sensor_fit = 'HORIZONTAL'; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 97; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.cycles.volume_bounces = 5; sc.cycles.volume_biased = True; sc.cycles.volume_step_rate = 2.; sc.cycles.volume_max_steps = 256; return sc, co
 def grass(s=1.): m, t, b = mat('grass', (.10, .16, .04), .95, spec=.15); t.links.new(ramp(t, noise(t, .35 / s, 12., .7), [(.3, (.055, .10, .022)), (.55, (.10, .16, .038)), (.8, (.17, .20, .07))]), b.inputs['Base Color']); bump(t, b, noise(t, 14 / s, 8., .8), .9, .06 * s); return m
 def flat(name, m, x0, y0, x1, y1, z=0.): return mesh(name, np.array([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], float), np.array([[0, 1, 2, 3]]), m)
 SETS = {}
@@ -69,9 +69,9 @@ def bricks(): return brick()
 def housea(far=0):
     sky(32, 215, .09); flat('g', grass(), -400, -400, 900, 400); r = np.random.default_rng(4); path = solid2('path', (.36, .35, .33), 1.); flat('road', solid2('road', (.055, .055, .06), 1.5), -13, -400, -6.5, 400, .012); flat('p', path, -6.5, -1, 0, 1, .014); hedge = solid2('hedge', (.03, .075, .018), .6)
     boxes('fence', [(-5.9, y, .5) for y in np.arange(-13, 13, .22) if abs(y) > 1.2], [(.04, .12, 1.)] * sum(abs(y) > 1.2 for y in np.arange(-13, 13, .22)), mat('white', (.8, .8, .78), .6)[0]); trees([(x + far * (x > 20), y * (1.5 if far else 1), r.uniform(5, 9)) for x, y in ((40, -34), (-30, -38), (30, 24), (58, -48), (54, 15), (60, -25), (55, 30), (13, 19), (75, 4), (90, -40), (95, 38), (-30, 20), (-34, -14), (120, 0), (130, 60), (140, -55))], r)
-    return dict(dust=(.44, .36, .29), sc=1.)
+    return dict(dust=(.44, .36, .29), sc=1., vx=.3)
 @sets
-def street(): housea(70); return dict(dust=(.44, .36, .29), sc=1.)
+def street(): housea(70); return dict(dust=(.44, .36, .29), sc=1., vx=.35)
 def ground_city(X, Y, skip=None, far=True, sd=3):      # streets, and plain buildings out to the horizon
     r = np.random.default_rng(sd); flat('g', solid2('asph', (.085, .085, .088), 60.), -40000, -40000, 40000, 40000, -.05); M = [solid(f'b{i}', c, 12., kind='win') for i, c in enumerate(WALLS)]; P = [[], [], [], []]
     for x in np.arange(X[0], X[1], 66.):
@@ -83,11 +83,11 @@ def ground_city(X, Y, skip=None, far=True, sd=3):      # streets, and plain buil
 def boxuv(o):      # flat coordinates for the window pattern on boxes
     me = o.data; me = o.data; n = len(me.polygons); v = np.zeros(len(me.vertices) * 3, 'f4'); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3); l = np.zeros(n * 4, 'i4'); me.loops.foreach_get('vertex_index', l); C = v[l].reshape(n, 4, 3); nn = np.abs(np.cross(C[:, 1] - C[:, 0], C[:, 3] - C[:, 0])); ax = nn.argmax(1); u = np.where((ax == 0)[:, None], C[..., 1], C[..., 0]); w = np.where((ax == 2)[:, None], C[..., 1], C[..., 2]); a = me.attributes.new('uv', 'FLOAT_VECTOR', 'CORNER'); a.data.foreach_set('vector', np.stack([u, w, (ax == 2)[:, None].repeat(4, 1)], -1).astype('f4').ravel()); b = me.attributes.new('rest', 'FLOAT_VECTOR', 'POINT'); b.data.foreach_set('vector', v.ravel())
 @sets
-def towera(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 75 and -200 < x < 330); return dict(dust=(.42, .40, .37), sc=2., haze=2600.)
+def towera(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 75 and -200 < x < 330); return dict(dust=(.42, .40, .37), vx=.45, sc=2., haze=2600.)
 @sets
-def towers(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 85 and -260 < x < 700); return dict(dust=(.42, .40, .37), sc=2., haze=2600.)
+def towers(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 85 and -260 < x < 700); return dict(dust=(.42, .40, .37), vx=.45, sc=2., haze=2600.)
 @sets
-def city(): sky(30, 215, .09, turb=1.3); ground_city((-5000, 7000), (-5000, 5000), lambda x, y: -290 < x < 1700 and -690 < y < 660); return dict(dust=(.42, .39, .35), sc=2., haze=4200.)
+def city(): sky(30, 215, .09, turb=1.3); ground_city((-5000, 7000), (-5000, 5000), lambda x, y: -290 < x < 1700 and -690 < y < 660); return dict(dust=(.42, .39, .35), vx=.45, sc=2., haze=4200.)
 def land(f, g, M, inn=None, name='land'):
     X, Y = np.meshgrid(g, g, indexing='ij'); Z = f(np.stack([Y, X], -1)); Z0 = Z
     if inn: Z = inn(X, Y, Z)
@@ -95,18 +95,19 @@ def land(f, g, M, inn=None, name='land'):
 @sets
 def everesta():
     from bsim import everest, BASE; sky(30, 235, .085, turb=.35); f = everest(); M = solid('snowrock', (.17, .15, .135), 260., kind='mount'); land(f, np.arange(-9000, 9001, 17.), M, lambda X, Y, Z: np.where((np.hypot(X, Y) < 2700) & (Z - BASE > .48 * 2600), Z - 420, np.where((np.hypot(X, Y) < 2950) & (Z - BASE > .34 * 2600), Z - 22, Z))); land(everest(True), np.arange(-42000, 42001, 120.), M, lambda X, Y, Z: np.where((np.abs(X) < 8800) & (np.abs(Y) < 8800), Z - 1500, Z), 'far'); flat('sea', M, -400000, -400000, 400000, 400000, 3800.); return dict(dust=(.62, .60, .58), sc=1., haze=30000., vx=.012, dem=f)
-class Giant:      # the next one: 30 km long, sliding in over the Himalaya
-    def __init__(S): S.b = bullet(3900., 30000., 16500.)
-    def frame(S, f): fly(S.b, np.array([-9000. + 57. * f, 16000., 13500.]), np.array([57., 0, 0]))
+class Giant:      # the next one: 30 km long, sliding in over the Himalaya (seen with the back to what is left of Everest)
+    d, r = np.array([.82, .572, 0]), np.array([.572, -.82, 0])
+    def __init__(S): S.b = bullet(3900., 30000., 16500.); S.b.rotation_euler = (0, math.pi / 2, math.atan2(-.82, .572))
+    def frame(S, f): fly(S.b, np.array([-2500., -8200., 13500.]) + S.d * 21000 + S.r * (-12300 + 62. * (f - 95)), S.r * 62.)
 @sets
 def giant(): K = everesta(); return K
 @sets
 def bunker(): sky(36, 205, .09); flat('g', solid2('dirt', (.20, .17, .13), 1.5), -200, -200, 200, 200); return dict(dust=(.42, .40, .37), sc=.35)
 @sets
 def temple():
-    sky(24, 212, .09); flat('g', solid2('dry', (.27, .22, .13), 6.), -3000, -3000, 3000, 3000); st = solid2('step', (.60, .56, .48), 1.5); [boxes('st%d' % i, [(15, 6.25, -.15 - .3 * i + .15)], [(33.2 + 1.2 * i, 15.4 + 1.2 * i, .3 if i else .29)], st) for i in range(1)]; r = np.random.default_rng(2); trees([(x, y, r.uniform(4, 7)) for x, y in r.uniform((-60, 28), (140, 160), (34, 2))], r, .7); return dict(dust=(.60, .56, .50), sc=1., haze=5000.)
+    sky(24, 212, .09); flat('g', solid2('dry', (.27, .22, .13), 6.), -3000, -3000, 3000, 3000); st = solid2('step', (.60, .56, .48), 1.5); [boxes('st%d' % i, [(15, 6.25, -.15 - .3 * i + .15)], [(33.2 + 1.2 * i, 15.4 + 1.2 * i, .3 if i else .29)], st) for i in range(1)]; r = np.random.default_rng(2); trees([(x, y, r.uniform(4, 7)) for x, y in r.uniform((-60, 28), (140, 160), (34, 2))], r, .7); return dict(dust=(.60, .56, .50), vx=.3, sc=1., haze=5000.)
 @sets
-def pyramid2(): return pyramid()
+def pyramid2(): return {**pyramid(), 'vx': .35}
 @sets
 def pyramid(): sky(28, 210, .09, turb=1.4); m, t, b = mat('sand', (.52, .37, .20), .95, spec=.1); n = noise(t, .012, 10., .6); t.links.new(ramp(t, n, [(.3, (.42, .29, .15)), (.7, (.60, .44, .25))]), b.inputs['Base Color']); bump(t, b, noise(t, .09, 10., .7), .6, 2.5); flat('g', m, -30000, -30000, 30000, 30000); return dict(dust=(.60, .48, .34), sc=2., haze=6500.)
 def solid2(name, col, s, rough=.9): m, t, b = mat(name, col, rough, spec=.25); c = np.array(col); t.links.new(ramp(t, noise(t, 1.6 / s, 12., .7), [(.3, tuple(c * .65)), (.7, tuple(np.minimum(1, c * 1.3)))]), b.inputs['Base Color']); bump(t, b, noise(t, 28 / s, 12., .75), .7, .012 * s); return m
