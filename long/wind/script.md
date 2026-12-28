@@ -18,23 +18,27 @@ SIMULATED, never scripted: gas flow (gpu/wind.py) and breaking parts (gpu/build.
  Records: strongest gust ever measured by an instrument on the ground 408 km/h (Barrow Island, Australia, 1996, Cyclone Olivia); tornado winds by radar about 484 (Oklahoma, 1999).
 TEST RUNS (Dec 28): house 100: holds. 200: loses windows, door, chimney, stands. 400: torn apart. Skyscraper 800: glass gone in a second, falls over about 8 s. Towers 1,600: torn apart. Eiffel 3,200: broken up in about 1.5 s, gone in 4. Pyramid 6,400: loses only its tip in 14 s, so it is the first thing that survives; 12,800 comes straight after with the same pyramid.
 
-DRAFT (not bought; check against the final simulations first). Every line at most two short sentences.
+FINAL. Every line at most two short sentences.
 ## film
-[cold] This wind is moving at eight hundred kilometres an hour. We're not even close to done.
+[cold] This is wind. Just... quite a lot of it.
 [title] What if the wind kept doubling?
-[w50] Fifty. Annoying.
-[w100] A hundred. That's a full storm. Goodbye, windows.
-[w200] Two hundred. A major hurricane. The house is still standing. Mostly.
-[w400] Four hundred. As fast as the strongest gust ever measured on the ground.
-[w400b] And there goes the neighbourhood.
-[w800] Eight hundred. Now we need something bigger.
-[w1600] Sixteen hundred. Faster than sound. You wouldn't hear it coming.
-[w3200] Thirty-two hundred. Air slamming into the tower hits four hundred degrees.
-[w6400] Sixty-four hundred. And finally, something that can take it.
-[tip] It lost the tip.
-[w12800] Double it. The air is now so hot that it glows.
-[w25600] Twenty-five thousand six hundred. Hotter than the surface of the Sun.
-[orbit] It goes round the whole planet in ninety-four minutes.
-[w51200] One more. Fifty-one thousand. That's faster than escape velocity.
-[leave] So the wind leaves.
-[end] The good news: no more wind.
+[w50] Fifty kilometres an hour. Annoying.
+[w100] A hundred. That's a full storm. There go the windows.
+[w200] Two hundred. A major hurricane. There goes the fence. And the trees. The house is still standing.
+[w400] Four hundred. About as strong as the strongest gust ever measured on the ground.
+[street] And that's the whole street.
+[w800] Eight hundred. We need bigger buildings.
+[glass] First the glass. Then everything else.
+[w1600] Sixteen hundred. Faster than sound. You'd never hear it coming.
+[w3200] Thirty-two hundred. Air slamming into the tower heats up to four hundred degrees.
+[iron] Seven thousand pieces of iron. Gone in four seconds.
+[w6400] Sixty-four hundred. Now the air is so hot, it glows.
+[pyr] So does anything survive this? Six million tonnes of pyramid.
+[tip] It lost the tip. That's it.
+[w12800] Fine. Double it.
+[peel] Now the wind is eating it. One block at a time.
+[w25600] Twenty-five thousand six hundred. That air is hotter than the surface of the Sun.
+[orbit] It goes all the way round the Earth in ninety-four minutes.
+[w51200] One last time. Fifty-one thousand. That's faster than escape velocity.
+[leave] Which means the wind leaves. And it takes the sky with it.
+[end] Good news, though. No more wind.

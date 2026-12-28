@@ -19,7 +19,7 @@ def yard(K):      # the house of the film and what stands around it; wind along 
         for z in (.4, 1.25): K.plank((x, -9.32, z), (x + 2., -9.32, z), .08, .035, (0, 1, 0), 'stud', 1.1)
         for u in np.arange(x + .08, x + 2., .165): K.plank((u, -9.28, .1), (u, -9.28, 1.55 + .05 * math.sin(u * 9)), .14, .02, (0, 1, 0), 'board', .9)
     def bolts(A):      # as built: walls bolted to the floor and floor to the ground, framing tied together; the roof only nailed on
-        z = A['jp'][:, 2]; h = (np.abs(A['jp'][:, 1]) < 3.9) & (np.abs(A['jp'][:, 0]) < 4.6); g = np.array([B.MAT[B.NAMES[a]][0] > 400 and B.NAMES[a] not in ('glass', 'white', 'plaster') for a in A['mat']]); g = g[A['ja']] & g[A['jb']]; A['js'][h & g & (z < .5), :2] *= 9.; A['js'][h & g & (z >= .5) & (z < 2.7), :2] *= 2.5
+        z = A['jp'][:, 2]; h = (np.abs(A['jp'][:, 1]) < 3.9) & (np.abs(A['jp'][:, 0]) < 4.6); g = np.array([B.MAT[B.NAMES[a]][0] > 400 and B.NAMES[a] not in ('glass', 'white', 'plaster') for a in A['mat']]); g = g[A['ja']] & g[A['jb']]; A['js'][h & g & (z < .5), :2] *= 9.; A['js'][h & g & (z >= .5) & (z < 2.7), :2] *= 2.5; A['js'][np.abs(A['jp'][:, 1] + 9.35) < .3, :2] *= .3      # an old fence
     return dict(tune=bolts, lo=(-14, -14, 0), hi=(24, 11, 12), h=.25, fix=lambda X: (X[:, 2] < .2) & (np.abs(X[:, 1]) < 3.7) & (np.abs(X[:, 0]) < 4.4) | (np.abs(X[:, 1] + 9.4) < .05) & (X[:, 2] < .9))
 def tower(K, at=(0, 0), W=30., D=30., nf=40, fh=3.6, nb=4, lev=1, glass=2):      # office tower: steel columns, concrete floors, a concrete core, glass skin
     x0, y0 = at; H = fh * lev; xs, ys = np.linspace(-W / 2, W / 2, nb + 1) + x0, np.linspace(-D / 2, D / 2, nb + 1) + y0; n = nf // lev; r = K.r; bw, bd = W / nb, D / nb; up = (0, 0, 1.); c0 = len(K.X)
