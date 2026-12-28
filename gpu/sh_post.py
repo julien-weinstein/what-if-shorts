@@ -1,4 +1,4 @@
-# Captions, grade, sound and MP4 of #195.   python3 gpu/shpost.py still f0,f1 OUT.jpg | part K N | sound      (FD = folder with the Blender frames)
+# Captions, grade, sound and MP4 of #195.   python3 gpu/sh_post.py still f0,f1 OUT.jpg | part K N | sound      (FD = folder with the Blender frames)
 import sys, os, math, subprocess; os.chdir('/home/user/what-if-shorts'); sys.path[:0] = ['blender', 'cine', 'gpu']
 import numpy as np, cv2, bpost, shfilm as FM; from shfilm import sm, FPS, N, SHOTS, FR
 W, H = 1080, 1920; FD = os.environ.get('FD', 'out/sh/f'); WHT, YEL = '#ffffff', '#ffd23c'
