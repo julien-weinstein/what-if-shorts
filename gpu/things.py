@@ -22,8 +22,8 @@ def car(h):      # 4.3 m hatchback, ~1.3 t. parts: 0 paint, 1 glass, 2 dark (und
     for y in (-.25, .75):
         for s in (-1, 1): S.panel([s * .38 - .25, y, .5], [.5, 0, 0], [0, .5, 0], h, 9., C * .6, 2, y=.1, b=.8); S.panel([s * .38 - .25, y + .5, .5], [.5, 0, 0], [0, .15, .65], h, 9., C * .6, 2, y=.1, b=.8)
     S.weld(h, C); A = S.arrays(); q = 1300. / A['M'].sum(); A['M'] *= q; A['k'] *= q; return shatter(A, 1, .02)
-def tank(h):      # 7.4 m tank, ~50 t: armour is thick plate, so it is heavy and very strong. parts: 0 paint, 2 tracks, 4 engine, 5 bare steel
-    S = Body(); a = dict(y=.07, b=.35, bend=1.2, th=h * 1.5); c = 750.; W = 1.75
+def tank(h, c=1300.):      # 7.4 m tank, ~50 t: armour is thick plate, so it is heavy and very strong. parts: 0 paint, 2 tracks, 4 engine, 5 bare steel
+    S = Body(); a = dict(y=.07, b=.35, bend=1.2, th=h * 1.5); W = 1.75
     P = [(-3.6, .75), (-3.3, .45), (3.2, .45), (3.7, .95), (2.6, 1.55), (-3.4, 1.55)]; P.append(P[0])
     for s in (-1, 1): S.panel([s * 1.05, -3.3, .5], [0, 6.2, 0], [0, 0, 1.0], h, 420., c, 0, **a)
     for (y0, z0), (y1, z1) in zip(P[:-1], P[1:]): S.panel([-W if z0 > 1.5 and z1 > 1.5 else -1.05, y0, z0], [2 * W if z0 > 1.5 and z1 > 1.5 else 2.1, 0, 0], [0, y1 - y0, z1 - z0], h, 420., c, 0, **a)
@@ -32,7 +32,7 @@ def tank(h):      # 7.4 m tank, ~50 t: armour is thick plate, so it is heavy and
         for (y0, z0), (y1, z1) in zip(q[:-1], q[1:]): S.panel([s * 1.4 - .32, y0, z0], [.64, 0, 0], [0, y1 - y0, z1 - z0], h, 260., c, 2, **a)
         for y in np.linspace(-2.7, 2.7, 7): S.tube([s * 1.4 - .22, y, .42], [s * 1.4 + .22, y, .42], .37, h, 160., c, 5, **a); S.panel([s * 1.62, y - .26, .16], [0, .52, 0], [0, 0, .52], h, 160., c, 5, **a)
     loft(S, [-1.7, -1.3, .6, 1.5], [.9, 1.25, 1.25, .75], [1.58, 1.58, 1.58, 1.62], [2.25, 2.4, 2.4, 2.1], h, 480., c, 0, **a); S.panel([-1.1, -1.6, 1.62], [2.2, 0, 0], [0, 0, .65], h, 480., c, 0, **a); S.panel([-.75, 1.5, 1.66], [1.5, 0, 0], [0, 0, .42], h, 480., c, 0, **a)
-    S.tube([0, 1.3, 1.95], [0, 4.4, 1.98], [.17, .13, .13, .14], h, 500., c, 0, y=.2, b=.5, bend=1.2); S.solid([-.09, .4, 1.86], [.09, 4.35, 2.04], 1.5 * h, 3500., c, 4, y=.2, b=.5); S.solid([-.7, -3.1, .6], [.7, -1.7, 1.35], 1.8 * h, 3500., c, 4, y=.03, b=.3); S.tube([-.4, -.5, 2.4], [-.4, -.5, 2.6], .3, h, 200., c, 0, **a)
+    S.tube([0, 1.3, 1.95], [0, 4.4, 1.96], [.17, .14, .14, .15], h, 200., c, 0, y=.2, b=.5, bend=1.2); S.solid([-.11, -1.55, 1.85], [.11, 4.3, 2.07], .11, 700., c * 2.4, 4, y=.2, b=.5); S.solid([-.6, -1.25, 1.66], [.6, 1.46, 2.21], .11, 600., c * 2.4, 4, y=.2, b=.5); u = np.linspace(.004, .3, max(2, int(.3 / h)))[:, None]; w = np.linspace(0, 2 * math.pi, 40, endpoint=False)[None]; S.patch(np.stack([-.4 + u * np.cos(w), -.5 + u * np.sin(w), np.full((len(u), 40), 2.6)], -1), 200., c, 0, y=.07, b=.35, closed=(False, True)); S.solid([-.7, -3.1, .6], [.7, -1.7, 1.35], 1.8 * h, 3500., c, 4, y=.03, b=.3); S.tube([-.4, -.5, 2.4], [-.4, -.5, 2.6], .3, h, 200., c, 0, **a)
     S.weld(h, c, y=.07, b=.3, reach=1.7); return S.arrays()
 def jet(h, L=70.7):      # jumbo jet, 70.7 m long, 64 m wing, ~180 t empty (h about 0.2). parts: 0 white, 1 windows, 6 stripe, 5 engine metal, 4 core
     S = Body(); q = L / 70.7; ys = np.array([-35, -33.5, -30, -24, -14, 14, 24, 32, 35.3]) * q; loft(S, list(ys), [.4 * q, 1.7 * q, 2.8 * q, 3.25 * q, 3.25 * q, 3.25 * q, 2.6 * q, 1.1 * q, .3 * q], [v * q for v in (4.2, 3.0, 2.2, 2., 2., 2., 2.9, 4.8, 5.8)], [v * q for v in (5.2, 7.4, 9.4, 9.8, 9.0, 8.6, 8.4, 7.6, 6.9)], h, 32., C, 0, p=2.4); X, K = S.X[-1], S.K[-1]; z = X[:, 2] / q; K[(abs(z - 6.) < .22) & (abs(X[:, 0]) > 2.2 * q) & (np.floor(X[:, 1] / (1.1 * q)) % 2 == 0)] = 1; K[(z > 4.6) & (z < 5.2)] = 6
@@ -63,7 +63,7 @@ def machine(q, h, c, dens=1.):      # the shredder itself, as something to shred
         S.solid([s * t.a - .35 * q, t.L + .1 * q, z - .4 * q], [s * t.a + .35 * q, t.L + .9 * q, z + .4 * q], 1.6 * h, 2500. * dens, c, 4)
     S.weld(h, c, y=.05, b=.25, reach=1.7); return S.arrays()
 def jammed(h):      # the first shredder with the tank stuck in it
-    T = tank(h); T['X'][:, 2] += 3. + .62; T['part'] = T['part'] + 10; return join(machine(1., h, 560.), T)
+    T = tank(h, 750.); T['X'][:, 2] += 3. + .62; T['part'] = T['part'] + 10; return join(machine(1., h, 560.), T)
 def ship(h, L=300.):      # container ship 300 m long, 40 m wide. parts: 0 hull, 1 red bottom, 2 deck, 3 white tower, 4 engine, 5.. containers
     S = Body(); c = C; ys = [-150, -146, -120, 100, 135, 150]; loft(S, ys, [15, 19, 20, 20, 12, 1.2], [6, 2, 0, 0, 0, 4], [25, 25, 24, 24, 26, 29], h, 420., c, 0, p=7., th=h); X, K = S.X, S.K
     for i in (-1, -2): K[i][X[i][:, 2] < 9] = 1

@@ -4,15 +4,20 @@ import numpy as np, warp as wp, math
 wp.init(); wp.config.quiet = True
 class Rock:      # collects blocks into one list of pieces
     def __init__(S): S.V, S.C, S.M, S.K, S.A, S.B, S.P, S.E, S.b, S.Fc, S.Fb = [], [], [], [], [], [], [], [], [], [], []; S.n = S.nb = 0
-    def block(S, lo, hi, h, rho=2000., c=2500., b=.0015, part=0, jit=.33, keep=None, seed=0, bump=0.):      # keep(xyz of cell centres) -> bool mask, for holes and shapes; c = speed of sound in the solid, b = strain at which the glue snaps
+    def block(S, lo, hi, h, rho=2000., c=2500., b=.0015, part=0, jit=.33, keep=None, seed=0, grain=5., soft=.45):      # keep(xyz of cell centres) -> bool mask, for holes and shapes; c = speed of sound in the solid, b = strain at which the glue snaps; grain = size of the lumps it tends to break into (in pieces), soft = strength of the glue between lumps
         lo, hi = np.asarray(lo, float), np.asarray(hi, float); h = np.broadcast_to(np.asarray(h, float), 3); n = np.maximum(1, np.round((hi - lo) / h).astype(int)); d = (hi - lo) / n; r = np.random.default_rng(seed + S.n)
         G = np.stack(np.meshgrid(*[np.linspace(l, u, k + 1) for l, u, k in zip(lo, hi, n)], indexing='ij'), -1); J = r.uniform(-jit, jit, G.shape) * d
         for ax in range(3): q = [slice(None)] * 4; q[3] = ax; q[ax] = 0; J[tuple(q)] = 0; q[ax] = -1; J[tuple(q)] = 0      # the outside stays flat
         G = G + J; I, Jj, K = np.meshgrid(*[np.arange(k) for k in n], indexing='ij'); cor = np.stack([G[I + a, Jj + e, K + f] for a in (0, 1) for e in (0, 1) for f in (0, 1)], 3); cen = cor.mean(3); on = np.ones(tuple(n), bool) if keep is None else keep(cen); idx = np.full(tuple(n), -1); idx[on] = np.arange(on.sum()) + S.n; m = int(on.sum())
         S.V.append(cor[on] - cen[on][:, None]); S.C.append(cen[on]); vol = np.prod(d); S.M.append(np.full(m, rho * vol)); S.K.append(np.full(m, part)); face = np.array([[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]); fb = np.full((m, 6), -1)
+        from scipy.spatial import cKDTree      # lumps of many sizes: big seeds are rare, small ones common, so cracks wander and rubble is uneven
+        k = max(4, int(m / grain ** 3)); sd = cen[on][r.choice(m, min(m, k), replace=False)]; wt = r.pareto(1.6, len(sd)).clip(0, 6) * h.min() * grain * .22; dd, ii = cKDTree(sd).query(cen[on], k=min(8, len(sd))); dd, ii = dd.reshape(m, -1), ii.reshape(m, -1); lump = np.full(tuple(n), -1); lump[on] = ii[np.arange(m), (dd - wt[ii]).argmin(1)]
+        def glue(i, j, li, lj, L, E): st = np.where(li == lj, 1.7, soft) * r.lognormal(0, .25, len(i)); S.A.append(i); S.B.append(j); S.E.append(np.full(len(i), E)); S.b.append(b * L * st); k = np.arange(len(i)) + S.nb; S.nb += len(i); return k
+        for o in [(1, 1, 0), (1, -1, 0), (1, 0, 1), (1, 0, -1), (0, 1, 1), (0, 1, -1)]:      # slanting glue across the edges, so that no direction is weaker than another
+            a = tuple(slice(max(0, -q), k_ - max(0, q)) for q, k_ in zip(o, n)); e = tuple(slice(max(0, q), k_ - max(0, -q)) for q, k_ in zip(o, n)); i, j = idx[a], idx[e]; ok = (i >= 0) & (j >= 0)
+            if ok.any(): L = float(np.linalg.norm(d * np.abs(o))); S.P.append((cen[a][ok] + cen[e][ok]) / 2); glue(i[ok], j[ok], lump[a][ok], lump[e][ok], L, rho * c * c * vol / L ** 2 * .5)
         for ax in range(3):
-            a = tuple(slice(0, -1) if q == ax else slice(None) for q in range(3)); e = tuple(slice(1, None) if q == ax else slice(None) for q in range(3)); i, j = idx[a], idx[e]; ok = (i >= 0) & (j >= 0); i, j = i[ok], j[ok]; k = np.arange(len(i)) + S.nb; S.nb += len(i)
-            S.A.append(i); S.B.append(j); S.P.append(cor[a][ok][:, face[2 * ax + 1]].mean(1)); S.E.append(np.full(len(i), rho * c * c * vol / d[ax] ** 2)); S.b.append(b * d[ax] * r.lognormal(0, .35, len(i))); fb[i - S.n, 2 * ax + 1] = k; fb[j - S.n, 2 * ax] = k      # stiffness = E A / L; strength varies from glue to glue
+            a = tuple(slice(0, -1) if q == ax else slice(None) for q in range(3)); e = tuple(slice(1, None) if q == ax else slice(None) for q in range(3)); i, j = idx[a], idx[e]; ok = (i >= 0) & (j >= 0); li, lj = lump[a][ok], lump[e][ok]; S.P.append(cor[a][ok][:, face[2 * ax + 1]].mean(1)); i, j = i[ok], j[ok]; k = glue(i, j, li, lj, d[ax], rho * c * c * vol / d[ax] ** 2 * .6); fb[i - S.n, 2 * ax + 1] = k; fb[j - S.n, 2 * ax] = k      # stiffness = E A / L; strength varies from glue to glue
         S.Fb.append(fb); S.n += m; return idx
     def join(S, reach, c=2500., b=.0015, rho=2000.):      # glue touching blocks together
         from scipy.spatial import cKDTree
