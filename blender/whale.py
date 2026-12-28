@@ -135,13 +135,13 @@ class Place:
     def water(S, k, t):
         [drop(o) for o in S.o]; S.o = []; n = dict(pool=116, sea=110)[k]; f = (t - FM.TW[k]) * FPS; f = int(round(min(max(f, 0), n - 1))); Z = np.load(f'out/wh/w_{k}/{f:04d}.npz'); P = Z['P'].astype(float); T = Z['F']; v = Z['v']; D, Dv = Z['D'], Z['Dv']; g = np.random.default_rng(4)
         if k == 'sea': dz = S0 + .6; x0, x1, y0, y1 = S.box; e = np.minimum(np.minimum(P[:, 0] - x0, x1 - P[:, 0]), np.minimum(P[:, 1] - y0, y1 - P[:, 1])); q = FM.smv(e / 18.); lev = np.median(P[(e < 8) & (P[:, 2] > -3), 2]) if f < 3 else getattr(S, 'lev', -.5); S.lev = lev; up = P[:, 2] > -9; P[:, 2] = np.where(up, S0 + (P[:, 2] - lev) * q, P[:, 2]); ok = (e[T] > -.1).all(1); T = T[ok]; D = D + [0, 0, S0 - lev]
-        o = mesh('water', P, T, S.wm[k], True); attr(o, 'velocity', v, 'FLOAT_VECTOR'); attr(o, 'foam', Z['foam']); S.o.append(o); m, h = dict(sea=(11, 1.), pool=(5, .4))[k]
+        o = mesh('water', P, T, S.wm[k], True); attr(o, 'velocity', v, 'FLOAT_VECTOR'); attr(o, 'foam', Z['foam']); S.o.append(o); m, h = dict(sea=(48, 1.), pool=(5, .4))[k]
         if k == 'pool' and len(D): q = (D[:, 2] > .45) | ((D[:, 0] > 1) & (D[:, 0] < 51) & (abs(D[:, 1]) < 12.5)); q &= (np.linalg.norm(Dv, axis=1) > 3.4) | (np.linalg.norm(D[:, :2] - R(k).at(t)[:2], axis=1) < 15); D, Dv = D[q], Dv[q]      # crumbs of solver noise along the walls are not splashes
         if k == 'sea' and len(D): q = FM.seadrops(D, Dv, t); D, Dv = D[q], Dv[q]
         if k == 'sea':      # torn water: the coarse lumps shed fine spray all over their surface
             i = np.flatnonzero((P[:, 2] > S0 + 1.6) & (Z['foam'] > .25) & (abs(P[:, 1]) < 40)); i = i[np.argsort(i * 7919 % 100003)][:60000]
-            if len(i): c = 10; Q = np.repeat(P[i], c, 0); u = g.normal(0, 1, Q.shape); Q = Q + u * (.35 + .9 * g.random((len(Q), 1)) ** 2) * 1.3; S.o.append(points('mistd', Q, .10 * np.exp(.5 * g.normal(0, 1, len(Q))), S.dm, np.repeat(v[i], c, 0)))
-        if len(D): Q = np.repeat(D, m, 0) + g.normal(0, h * 1.3, (len(D) * m, 3)); r = h * (.072 if k == 'sea' else .075) * np.exp(.55 * g.normal(0, 1, len(Q))); S.o.append(points('spray', Q, r, S.dm, np.repeat(Dv, m, 0)))
+            if len(i): c = 30; Q = np.repeat(P[i], c, 0); u = g.normal(0, 1, Q.shape); Q = Q + u * (.35 + .9 * g.random((len(Q), 1)) ** 2) * 1.3; S.o.append(points('mistd', Q, .045 * np.exp(.5 * np.minimum(g.normal(0, 1, len(Q)), 1.6)), S.dm, np.repeat(v[i], c, 0)))
+        if len(D): Q = np.repeat(D, m, 0) + g.normal(0, h * 1.3, (len(D) * m, 3)); r = h * (.036 if k == 'sea' else .075) * np.exp(.55 * np.minimum(g.normal(0, 1, len(Q)), 1.6 if k == 'sea' else 9.)); S.o.append(points('spray', Q, r, S.dm, np.repeat(Dv, m, 0)))
     def spray(S, t):      # sand thrown up while the whale skids: each grain flies on a plain ballistic path from where the belly touched
         q = R('beach'); k0 = int(q.when(628.) * 60); A, V = [], []
         for a in range(max(k0, int(t * 60) - 130), int(t * 60)):

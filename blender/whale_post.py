@@ -12,7 +12,7 @@ CAP = dict(hook=[(-1, 9, 'CAN A WATER SLIDE', 230, 96, WHT), (-1, 9, 'LAUNCH A',
     sea1=[(-1, 9, '1 KM TALL', 300, 150, YEL)], sea2=[(-1, 9, '485 km/h', 1500, 124, WHT)], sea4=[(2.3, 9, 'Finally.', 1560, 140, WHT)],
     end=[(.25, 9, 'It wants to go again.', 1470, 92, WHT)])
 def items(n, s): return [(t, W / 2, y, z, c, bell(s, a, b) if a >= 0 and b < 9 else (sm((s - a) / .10) if a > 0 else 1.), 1 + .10 * math.exp(-max(0, s - a) * 12) * (a > 0)) for a, b, t, y, z, c in CAP.get(n, [])]
-N_W = dict(pool=115, sea=109); MIST = dict(pool2=(.5, .03, 3.), sea4=(2.6, .055, 9.))      # radius of a puff (m), strength, slowest drop that counts
+N_W = dict(pool=115, sea=109); MIST = dict(pool2=(.5, .03, 3.), sea4=(2.6, .05, 0.))      # radius of a puff (m), strength, slowest drop that counts
 def splats(L, f, P, R, a, col, top=.62):      # soft round puffs: position (m), radius (m), strength
     if not len(P): return L
     R = np.broadcast_to(R, len(P)); a = np.broadcast_to(a, len(P)); c = FM.cam(f); e, t = np.array(c['eye']), np.array(c['tgt']); g = t - e; g /= np.linalg.norm(g); r = np.cross(g, [0, 0, 1]); r /= np.linalg.norm(r); u = np.cross(r, g); D = P - e; z = D @ g; F = H / 2 / math.tan(math.radians(c['fov'] / 2)); ok = z > np.maximum(R * 1.5, 1.); D, z, R, a = D[ok], z[ok], R[ok], a[ok]; q = 4; w, h = W // q, H // q; pad = 60; x, y, rad = (W / 2 + F * (D @ r) / z) / q + pad, (H / 2 - F * (D @ u) / z) / q + pad, F * R / z / q; w2, h2 = w + 2 * pad, h + 2 * pad; A = np.zeros((h2, w2), 'f4')

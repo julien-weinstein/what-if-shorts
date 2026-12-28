@@ -4,7 +4,7 @@ FPS = 30; lerp = lambda a, b, u: np.asarray(a, float) * (1 - u) + np.asarray(b, 
 def sm(x): x = min(1., max(0., x)); return x * x * (3 - 2 * x)
 smv = lambda x: (lambda y: y * y * (3 - 2 * y))(np.clip(x, 0, 1))
 def seadrops(D, V, t):      # keep the splash, not the crumbs of solver noise far from it
-    c = R('sea').at(ts)[0]; r = np.hypot((D[:, 0] - c) * .7, D[:, 1]); return (t > ts) & (np.linalg.norm(V, axis=1) > 4) & (r < 12 + 16 * (t - ts))
+    c = R('sea').at(ts)[0]; r = np.hypot((D[:, 0] - c) * .7, D[:, 1]); return (t > ts) & ((np.linalg.norm(V, axis=1) > 4) | (D[:, 2] > 5)) & (r < 12 + 16 * (t - ts))
 _R = {}; OFF = dict(small=(-72., 0., 0.))      # the ordinary slide stands on the lawn, clear of the pool
 class Rec:      # one simulated attempt
     def __init__(s, k):
