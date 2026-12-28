@@ -10,8 +10,14 @@ def cell(d: wp.vec3, z: wp.float32, V: wp.float32, R: wp.float32, vi: wp.float32
     r = wp.max(wp.length(d), 1.0e-3); x = r / R; e = d / r; t = wp.vec3(-e[1], e[0], 0.0); h = hf * R; g = 2.0 * x / (1.0 + x * x); k = wp.exp(-z / h); s = 1.0 / (1.0 + x * x)
     return t * (V * g) - e * (vi * V * g * k) + wp.vec3(0.0, 0.0, vi * V * 4.0 * s * s * hf * (1.0 - k))
 @wp.func
+def ring(d: wp.vec3, z: wp.float32, V: wp.float32, R: wp.float32, vi: wp.float32, hf: wp.float32):      # a very wide tornado (high swirl): quiet core, and the updraft in a ring around it. Inflow f = 2.2 x^5 / (a + x^6), updraft (1/x) d(x f)/dx: nothing made, nothing lost
+    r = wp.max(wp.length(d), 1.0e-3); x = r / R; e = d / r; t = wp.vec3(-e[1], e[0], 0.0); h = hf * R; g = 2.0 * x / (1.0 + x * x); k = wp.exp(-z / h); y = wp.min(x, 30.0); x4 = y * y * y * y; q = 3.81 + x4 * y * y
+    return t * (V * g) - e * (vi * V * 2.2 * x4 * y / q * k) + wp.vec3(0.0, 0.0, vi * V * 50.3 * x4 / (q * q) * hf * (1.0 - k))
+@wp.func
 def air(p: wp.vec3, c: wp.vec3, V: wp.float32, R: wp.float32, fw: wp.vec3, ph: wp.float32):      # V = fastest wind of the big vortex alone; ph = angle of the first small one
-    z = wp.max(p[2], 0.0); d = wp.vec3(p[0] - c[0], p[1] - c[1], 0.0); r = wp.length(d) / R; u = cell(d, z, V, R, .5, .5) + fw * (1.0 / (1.0 + r * r))
+    z = wp.max(p[2], 0.0); d = wp.vec3(p[0] - c[0], p[1] - c[1], 0.0); r = wp.length(d) / R; u = fw * (1.0 / (1.0 + r * r))
+    if R > 400.0: u = u + ring(d, z, V, R, .5, .5)
+    else: u = u + cell(d, z, V, R, .5, .5)
     sr = wp.clamp(70.0 / R, .06, .26); n = int(wp.clamp(1.04 / sr, 4.0, 14.0))
     for i in range(n):
         a = ph + 6.2831853 * float(i) / float(n); u = u + cell(d - wp.vec3(wp.cos(a) * R, wp.sin(a) * R, 0.0), z, SV * V, sr * R, SI, SH) * wp.exp(0.0)
@@ -31,7 +37,8 @@ def pull(x: wp.array(dtype=wp.vec3), q: wp.array(dtype=wp.quat), v: wp.array(dty
     F[i] = T
 @wp.kernel
 def fly(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), vt: wp.array(dtype=wp.float32), c: wp.vec3, V: wp.float32, R: wp.float32, fw: wp.vec3, ph: wp.float32, dt: wp.float32, sd: wp.int32):      # leaves, boards, roofing torn up all along the way: drag against weight (vt = speed at which each falls)
-    i = wp.tid(); u = air(x[i], c, V, R, fw, ph); r = u - v[i]; l = wp.length(r); k = 9.81 / (vt[i] * vt[i]); f = 1.0 / (1.0 + k * l * dt); v[i] = u - r * f - wp.vec3(0.0, 0.0, 9.81 * dt * f); y = x[i] + v[i] * dt
+    i = wp.tid(); u = air(x[i], c, V, R, fw, ph); r = u - v[i]; l = wp.length(r); k = 9.81 / (vt[i] * vt[i]); f = 1.0 / (1.0 + k * l * dt); v[i] = u - r * f - wp.vec3(0.0, 0.0, 9.81 * dt * f) + wp.vec3(0.0, 0.0, .5 * k * (r[0] * r[0] + r[1] * r[1]) * wp.max(0.0, 1.0 - x[i][2] / (1.5 * vt[i])) * dt * f);      # near the ground, wind over the top lifts as well (half the drag)
+    y = x[i] + v[i] * dt
     if y[2] < .05: y = wp.vec3(y[0], y[1], .05); v[i] = wp.vec3(v[i][0] * .8, v[i][1] * .8, wp.max(0.0, v[i][2]))
     d = wp.vec3(y[0] - c[0], y[1] - c[1], 0.0)
     if wp.length(d) > 5.0 * R or y[2] > 9.0 * R: s = wp.rand_init(sd, i); a = 6.2831853 * wp.randf(s); q = R * (.8 + 2.4 * wp.randf(s)); y = wp.vec3(c[0] + q * wp.cos(a), c[1] + q * wp.sin(a), .05); v[i] = wp.vec3(0.0)
@@ -59,7 +66,7 @@ def main(name, out, N=None):
     grow = lambda ab: (lambda t: ab[0] + (ab[1] - ab[0]) * min(1., max(0., t * fps / n))); fF, fR = grow(F), grow(R); S = Storm(W, x0, y0, sp, fR, fF); ids = np.array([p[0] for p in K.props], int); PR = np.array([p[1:] for p in K.props], float).reshape(len(ids), 7); ar = W.ar.numpy(); hold = np.ones(W.n, 'f4'); hold[ids] = -PR[:, 3]; bl = np.zeros(W.n, bool) if 'rho' not in c else np.ones(W.n, bool); hold[bl] = -A['T'][bl]
     for i, p in zip(ids, PR): L, w, H = p[1:4]; ar[i] = np.array([w * H, L * H, L * w]) * (1. if p[0] in (1, 3, 7, 2) else .6)
     W.ar.assign(ar); S.hold.assign(hold); np.savez(out + '/geo.npz', f0=0, b=-1, U=fuj(F[1]), props=PR, pid=ids, big=np.array(K.big), storm=np.array([*F, *R, sp, x0, y0, n, fps]), **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')}); print(name, 'parts', W.n, 'joints', len(A['ja']), f'F{F[0]} to F{F[1]}, {fuj(F[1]) * 3.6:.0f} km/h', flush=True)
-    nd = 40000; a = rng.uniform(0, 2 * np.pi, nd); r_ = R[0] * rng.uniform(.6, 3.2, nd); dx = wp.array(np.c_[x0 + r_ * np.cos(a), y0 + r_ * np.sin(a), np.full(nd, .05)].astype('f4'), dtype=wp.vec3, device=W.d); dv_ = wp.zeros(nd, dtype=wp.vec3, device=W.d); vt = wp.array(rng.lognormal(math.log(dict(downtown=40., metro=55.).get(name, 9.)), .5, nd).astype('f4'), dtype=wp.float32, device=W.d)
+    nd = 90000 if name == 'metro' else 60000 if name == 'downtown' else 40000; a = rng.uniform(0, 2 * np.pi, nd); r_ = R[0] * rng.uniform(.6, 3.2, nd); dx = wp.array(np.c_[x0 + r_ * np.cos(a), y0 + r_ * np.sin(a), np.full(nd, .05)].astype('f4'), dtype=wp.vec3, device=W.d); dv_ = wp.zeros(nd, dtype=wp.vec3, device=W.d); vt = wp.array(rng.lognormal(math.log(dict(downtown=40., metro=55.).get(name, 9.)), .5, nd).astype('f4'), dtype=wp.float32, device=W.d)
     def debris(t, T): [wp.launch(fly, nd, [dx, dv_, vt, wp.vec3(*S.at(t + k * T / 8), 0.), fuj(fF(t)) / TOP, fR(t), wp.vec3(sp, 0., 0.), S.ph, T / 8, int(t * 300) * 8 + k], device=W.d) for k in range(8)]
     for k in range(90): debris(-3 + k / fps, 1 / fps)
     v0 = W.v.numpy(); gone = np.zeros(len(ids), bool); hit = np.zeros(len(K.big), bool); EV = []; top = np.array([p[-1] for p in K.big])

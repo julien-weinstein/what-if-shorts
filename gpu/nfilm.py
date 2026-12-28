@@ -19,8 +19,8 @@ S = [  # name, simulation, first frame, seconds, camera, narration, F on screen
  ('f7', 'rail', 0, 3.4, mv((105, -52, 3), (-60, 60, 48), 66, (98, -48, 2.6), (-50, 60, 45), shake=.3), [('rail', .1)], 7),
  ('f7b', 'rail', 70, 3.7, mv((80, -350, 14), (0, 40, 125), 58, (70, -335, 12), (10, 40, 130), shake=.5), [('rail2', 2.2)], 7),
  ('f7c', 'rail', 160, 3.9, mv((-90, -240, 40), (20, 90, 90), 62, (-80, -225, 32), (40, 90, 100), shake=.8), [], 7),
- ('f8', 'refinery', 30, 3.2, mv((60, -760, 50), (0, 200, 240), 60, (50, -730, 46), (10, 200, 240), shake=.8), [('f8', .1)], 8),
- ('f8b', 'refinery', 90, 4.0, mv((210, -350, 14), (0, 120, 130), 64, (195, -335, 12), (10, 120, 140), shake=.9), [('f8b', .15)], 8),
+ ('f8', 'refinery', 6, 3.2, mv((60, -760, 50), (0, 200, 240), 60, (50, -730, 46), (10, 200, 240), shake=.8), [('f8', .1)], 8),
+ ('f8b', 'refinery', 44, 4.0, mv((210, -350, 14), (0, 120, 130), 64, (195, -335, 12), (10, 120, 140), shake=.9), [('f8b', .15)], 8),
  ('f9', 'refinery', 215, 3.2, mv((-420, -960, 300), (20, 250, 280), 58, (-390, -920, 260), (50, 250, 300), shake=1.), [], 9),
  ('f10', 'downtown', 0, 4.4, mv((-250, -1450, 90), (-60, 100, 420), 60, (-220, -1380, 80), (-40, 100, 400), shake=1.2), [('f10', .1)], 10),
  ('f10b', 'downtown', 72, 3.6, mv((420, -560, 20), (0, 80, 190), 66, (400, -540, 18), (10, 80, 185), shake=1.5), [('f10b', .1)], 10),
@@ -58,7 +58,7 @@ elif __name__ == '__main__':
         i, k = FR[n]; s = S[i]; t0 = time.time(); f = s[2] + k
         if s[1] != cur: cur = s[1]; sc, co = start(pct, spp); sc.cycles.volume_biased = True; X = nspace.Space() if cur == 'space' else nview.Scene(ROOT, cur)
         if cur == 'space': X.frame(f)
-        else: X.frame(f, vn)
+        else: X.eye = cam(n)[0]; X.frame(f, vn)
         t1 = time.time()
         for j in (0, 1): aim(co, nspace.CAM((f + j) / 30) if cur == 'space' else X.cam(*cam(min(n + j, N - 1) if FR[min(n + j, N - 1)][0] == i else n)), 1 + j)
         sc.frame_set(1); sc.render.filepath = p; bpy.ops.render.render(write_still=True); print('FRAME', n, s[0], f, round(t1 - t0, 1), round(time.time() - t1, 1), flush=True)
