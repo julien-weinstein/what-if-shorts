@@ -3942,7 +3942,7 @@ How it was made: the foam, the flights and the crashes are computer physics simu
 
 ## Long-form #10. What if the wind kept doubling?
 
-**File:** `videos/long-10-wind.mp4` (16:9, 2:10) · **Thumbnail:** `out/thumbs/long-10-wind.png`
+**File:** `videos/long-10-wind.mp4` (16:9, 2:10) · **Thumbnail:** `out/thumbs/long-10-wind-v2.png`
 
 **Title:** What If the Wind Kept Doubling?
 
