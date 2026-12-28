@@ -1,0 +1,4 @@
+import numpy as np, sys, glob      # a tank gun is far stiffer than the simulated metal: let it follow the turret as one rigid piece (best-fit turn and shift of the turret)
+d = sys.argv[1]; X = np.load(d + '/mesh.npz')['X'].astype(float); z0 = X[:, 2].max(); T = (X[:, 2] > z0 - .85) & (X[:, 1] > -1.6) & (X[:, 1] < 1.35); G = (X[:, 1] > 1.52) & (abs(X[:, 0] - .05) < .25) & (X[:, 2] > z0 - .85) & (X[:, 2] < z0 - .4); print('turret', T.sum(), 'gun', G.sum(), X[G].min(0).round(2), X[G].max(0).round(2)); c0 = X[T].mean(0)
+for p in sorted(glob.glob(d + '/[0-9]*.npz')):
+    z = dict(np.load(p)); x = z['x'].astype(float); c = x[T].mean(0); U, _, V = np.linalg.svd((X[T] - c0).T @ (x[T] - c)); R = (U @ np.diag([1, 1, np.sign(np.linalg.det(U @ V))]) @ V).T; x[G] = (X[G] - c0) @ R.T + c; z['x'] = x.astype('f4'); np.savez(p, **z)

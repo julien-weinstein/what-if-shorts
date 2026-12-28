@@ -1,3 +1,3 @@
 # frames on the rented cards: bash gpu/film.sh OUTNAME PCT SPP LIST1 [LIST2 ..]  (one job per list) -> out/sh/OUTNAME/*.jpg
-cd "$(dirname "$0")/.."; o=$1 p=$2 s=$3; shift 3; P=gpu/crush.py,gpu/things.py,gpu/shred.py,gpu/rigs.py,gpu/shview.py,gpu/sheet.py,gpu/shfilm.py,gpu/tears.py,blender/bkit.py; i=0; mkdir -p out/sh/$o
+cd "$(dirname "$0")/.."; o=$1 p=$2 s=$3; shift 3; P=gpu/crush.py,gpu/things.py,gpu/shred.py,gpu/rigs.py,gpu/shview.py,gpu/sheet.py,gpu/shfilm.py,gpu/tears.py,gpu/rigidgun.py,gpu/gunwag.py,blender/bkit.py; i=0; mkdir -p out/sh/$o
 for l in "$@"; do i=$((i+1)); (timeout 2400 python3 gpu/gpu.py run "export GPU=1; cd /w; rm -rf /w/$o$i; python gpu/shfilm.py /w/v/sh /w/$o$i $l $p $s 2>&1 | grep 'Error\|line\|FRAME .*0 '; ${POST:-true}" --put $P --get "$o$i/*.jpg,tear.npz" --out out/sh/$o --limit 2300 > out/r_$o$i.log 2>&1; mv out/sh/$o/$o$i/*.jpg out/sh/$o/ 2>/dev/null) & done; wait; ls out/sh/$o/*.jpg | wc -l; grep -h "Error" out/r_$o*.log | head -3

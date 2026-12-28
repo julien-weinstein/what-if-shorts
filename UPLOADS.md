@@ -3856,3 +3856,29 @@ How it was made: computer physics simulations of the whale, the slide, the hotel
 ```
 It missed the ocean by 3 metres on try four. What should we send down the slide next? 👇
 ```
+
+---
+
+## #195. Can a shredder shred a bigger shredder? (Short)
+
+**File:** `videos/195-shredder.mp4` (9:16, 0:28) · **Thumbnail:** `out/thumbs/195-shredder.png`
+
+**Title:** Can a Shredder Shred a BIGGER Shredder? 🤔
+
+**Description:**
+
+```
+First it ate a car. Then a tank jammed it. So we built a bigger shredder and fed it the first one.
+
+Then it got out of hand: a jumbo jet, a 300-metre container ship, and finally a shredder about 800 metres tall that eats the other shredders.
+
+How it was made: computer physics simulations. The metal bends, folds and tears on its own, and the first shredder has a motor with limited power, so the tank really does jam it. The ship and the last shredder are sped up.
+
+#whatif #physics #simulation #shredder #shorts
+```
+
+**Pinned comment:**
+
+```
+What should we feed the biggest shredder next? 👇
+```
