@@ -7,6 +7,7 @@ def bigpal():      # skyscrapers, iron, stone
     P = CV.palette((.86, .72, .34)); g, t, b = mat('sky_glass', (.10, .17, .20), .04, .2, spec=1.); b.inputs['Base Color'].default_value = (.07, .13, .16, 1); P2 = dict(P, light=mat('lightm', (.10, .22, .16), .5)[0], glass=P['glass']); return P2
 def stonemat(c=(.62, .50, .33)):      # weathered limestone, streaked in courses
     m = solid2('stone', c, 14.); return m
+VK = [0]      # every volume file needs its own name for the whole run, or Blender draws an old one
 class Fog:      # volumes: fog where the air is chilled by expanding, dust carried off, glow where it is hot enough to shine
     def __init__(S, sc, dust=(.42, .33, .24), fog=1., dk=1.):
         S.sc = sc; S.k = 0; S.o = []; S.old = []; S.fog = fog; S.dk = dk; S.m = {}
@@ -19,7 +20,7 @@ class Fog:      # volumes: fog where the air is chilled by expanding, dust carri
             n = min(int(round(w / h)), next(iter(G.values())).shape[1]); a0 = (next(iter(G.values())).shape[1] - n) // 2; c = lo[1] + (a0 + n / 2) * h; G = {q: gaussian_filter(np.concatenate([a[:, a0:a0 + n]] * (2 * k + 1), 1), (0, 1.2, 0)) for q, a in G.items()}; lo = np.array([lo[0], c - (k + .5) * n * h, lo[2]])
             y = np.linspace(-1, 1, n * (2 * k + 1)); G = {q: a if q == 'temperature' else a * np.clip((1 - np.abs(y)) / .12, 0, 1)[None, :, None] for q, a in G.items()}
         for n, a in G.items(): g = vdb.FloatGrid(); g.copyFromArray(a.astype('f4'), tolerance=float(np.abs(a).max()) * 1e-4); g.name = n; g.transform = vdb.createLinearTransform(float(h)); g.transform.postTranslate(tuple(np.asarray(lo, float) + h / 2)); g.gridClass = vdb.GridClass.FOG_VOLUME; gs.append(g)
-        S.k += 1; w = f'/tmp/w{os.getpid()}_{S.k}.vdb'; vdb.write(w, grids=gs); v = bpy.data.volumes.new('v'); v.filepath = w; v.materials.append(S.m[m]); S.o.append(link(bpy.data.objects.new('v', v))); S.old.append(w)
+        VK[0] += 1; w = f'/tmp/w{os.getpid()}_{VK[0]}.vdb'; vdb.write(w, grids=gs); v = bpy.data.volumes.new('v'); v.filepath = w; v.materials.append(S.m[m]); S.o.append(link(bpy.data.objects.new('v', v))); S.old.append(w)
     def clear(S): D = {o.data for o in S.o}; [bpy.data.objects.remove(o) for o in S.o]; [bpy.data.volumes.remove(d) for d in D]; [os.path.exists(w) and os.remove(w) for w in S.old]; S.o, S.old = [], []
 def edge(d, w0=.08, skip_y=False):
     for ax in (0, 2) if skip_y else (0, 1, 2): w = w0 if ax != 0 else max(w0, .16); m = d.shape[ax]; e = np.clip((np.minimum(np.arange(m), m - 1 - np.arange(m)) if ax < 2 else m - 1 - np.arange(m)) / (w * m), 0, 1); d = d * (e * e * (3 - 2 * e)).reshape([-1 if q == ax else 1 for q in range(3)])
@@ -47,7 +48,7 @@ class Trees:      # a worked-out formula: each tree is a stiff trunk hinged at t
                 for k in (0, 1, 2): th, x = S.P[i][min(max(0, f + k - 1), len(S.P[i]) - 1)]; o.location.x = b + x; o.location.z = .12 * S.H[i] * math.sin(th); o.rotation_quaternion = (Matrix.Rotation(th, 4, 'Y') @ Matrix.Rotation(i * 1.7, 4, 'Z')).to_quaternion(); o.keyframe_insert('location', frame=k); o.keyframe_insert('rotation_quaternion', frame=k)
 class Scene:
     def __init__(S, root, name, kmh, dust=True):
-        S.d = f'{root}/{name}{kmh}'; S.G = dict(np.load(S.d + '/geo.npz')); import wsim; S.c = SCALE[name]; KMH[0] = kmh; K = SETS[name](); S.K = K; M = bigpal(); M.update(K.get('mats', {})); S.P = CV.Parts(S.G, M); S.copies(K, M); S.U = float(S.G['U']); S.f = None; S.lo, S.hi, S.h = S.c; S.fog = Fog(1., K.get('dust', (.42, .33, .24))); S.dm = mat('specks', K.get('speck', (.30, .22, .14)), .9)[0]; S.sp = None; S.m = K.get('m', 2); S.kg = K.get('dk', 1.); S.fog.reps = K.get('wide'); S.T = Trees(K['trees'], S.U) if K.get('trees') else None; K.get('haze') and haze(K['haze'])
+        S.d = f'{root}/{name}{kmh}'; S.G = dict(np.load(S.d + '/geo.npz')); import wsim; S.c = SCALE[name]; KMH[0] = kmh; K = SETS[name](); S.K = K; M = bigpal(); M.update(K.get('mats', {})); S.P = CV.Parts(S.G, M); S.copies(K, M); S.U = float(S.G['U']); S.f = None; S.lo, S.hi, S.h = S.c; S.fog = Fog(1., K.get('dust', (.42, .33, .24))); S.dm = mat('specks', K.get('speck', (.30, .22, .14)), .9)[0]; S.sp = None; S.m = K.get('m', 2); S.kg = K.get('dk', 1.); S.fog.reps = K.get('wide'); S.T = Trees(K['trees'], S.U) if K.get('trees') else None; K.get('haze') and haze(K['haze'], *((.20, .13, .10), .30) if K.get('dusk') else ())
     def copies(S, K, M):      # the same simulation all around: moved, mirrored across the wind (still true), and a few frames later
         S.V = []; R = K.get('reps', []); n = K.get('lags', [2, 5, 9]); col = K.get('cols', [None] * len(n))
         for j, lag in enumerate(n):
@@ -87,15 +88,15 @@ def yard():
     r = np.random.default_rng(3); sky(30, 200, .075, turb=2.0); flat('lawn', solid2('lawnm', (.052, .098, .018), 2.), -30000, -30000, 30000, 30000); flat('road', solid2('road', (.075, .075, .08), .8), -600, -19.5, 600, -12.5, .012); boxes('dash', [(x, -16, .016) for x in np.arange(-200, 200, 6.)], [(2.5, .14, .006)] * 67, mat('ln', (.72, .72, .68), .7)[0]); flat('path', solid2('conc', (.40, .39, .37), .5), -.7, -9.2, .7, -3.6, .014)
     X = [(i * 23. + (6 if j else 0), j, k) for k in range(-4, 5) for j in (0, 1) for i in range(-6, 8)]; R = [(x, (-31.5 if j else 0) + k * 78. + .8 * math.sin(x * 7 + k), 0, j) for x, j, k in X if not (j == 0 and k == 0 and abs(x) < 1)]
     T = [(x + r.uniform(-2, 2), y + r.uniform(-2, 2), r.uniform(6, 10)) for k in range(-3, 4) for x in np.arange(-130, 160, 17.) for y in (14. + k * 78, -45. + k * 78)]; [flat(f'rd{k}', solid2('road', (.075, .075, .08), .8), -600, -19.5 + k * 78, 600, -12.5 + k * 78, .012) for k in range(-4, 5) if k]
-    CV.lawn(60, lambda x, y: ((y > -12) | (y < -20)) & ~((np.abs(x) < 1.1) & (y < -3) & (y > -9.8)) & ~((np.abs(x) < 4.3) & (np.abs(y) < 3.6))); return dict(haze=700., specks=9000, sr=.007, speck=(.16, .13, .05), dk=.35, dust=(.45, .40, .30), reps=R, trees=T, lags=[1, 3, 5, 8], cols=[((.70, .66, .55), (.13, .12, .125)), ((.42, .52, .46), (.20, .10, .075)), ((.66, .42, .34), (.10, .11, .13)), ((.74, .74, .72), (.20, .10, .075))])
+    CV.lawn(60, lambda x, y: ((y > -12) | (y < -20)) & ~((np.abs(x) < 1.1) & (y < -3) & (y > -9.8)) & ~((np.abs(x) < 4.3) & (np.abs(y) < 3.6))); return dict(haze=700., specks=9000, sr=.007, speck=(.16, .13, .05), dk=.12, dust=(.45, .40, .30), reps=R, trees=T, lags=[1, 3, 5, 8], cols=[((.70, .66, .55), (.13, .12, .125)), ((.42, .52, .46), (.20, .10, .075)), ((.66, .42, .34), (.10, .11, .13)), ((.74, .74, .72), (.20, .10, .075))])
 @sets
 def tower(): grey(24, 205); asph(); river(-95); return dict(dk=.4, haze=2600., specks=20000, sr=.12, dust=(.50, .46, .40), fk=.03, wide=(100, 5), reps=downtown(104, 100, 7, 8, 80, 9), lags=[2, 6, 11, 14], cols=SKINS(), mats=skin('m', (.05, .15, .20)))
 @sets
-def city(): (sky(4.5, 235, .05, turb=2.) if KMH[0] > 5000 else grey(16, 205)); asph(); river(-130); return dict(haze=3200., specks=30000, sr=.18, dust=(.50, .45, .38), fk=.03, reps=downtown(330, 240, 3, 4), lags=[2, 5, 8], cols=SKINS()[1:], mats=skin('m', (.05, .15, .20)), wide=(240, 2))
+def city(): (sky(4.5, 235, .05, turb=2.) if KMH[0] > 5000 else grey(16, 205)); asph(); river(-130); return dict(dusk=KMH[0] > 5000, haze=3200., specks=30000, sr=.18, dust=(.50, .45, .38), fk=.03, reps=downtown(330, 240, 3, 4), lags=[2, 5, 8], cols=SKINS()[1:], mats=skin('m', (.05, .15, .20)), gk=.22, wide=(240, 2))
 @sets
-def eiffel(): grey(24, 200); flat('park', solid2('lawnm', (.10, .085, .045), 9.), -30000, -30000, 30000, 30000, 0); return dict(haze=2600., specks=20000, sr=.14, mats=dict(steel=mat('iron', (.23, .13, .065), .55, .3)[0]), gk=.05, dk=.7)
+def eiffel(): grey(24, 200); flat('park', solid2('lawnm', (.10, .085, .045), 9.), -30000, -30000, 30000, 30000, 0); return dict(haze=2600., specks=20000, sr=.14, mats=dict(steel=mat('iron', (.23, .13, .065), .55, .3)[0]), gk=.05, dk=.22)
 @sets
-def pyramid(): sky(5, 235, .045, turb=2.); flat('g', solid2('sand', (.40, .28, .15), 30.), -30000, -30000, 30000, 30000); return dict(haze=5000., specks=30000, sr=.35, speck=(.45, .33, .18), dust=(.60, .47, .30), dk=.8, mats=dict(slab=stonemat()), gk=.02)
+def pyramid(): sky(5, 235, .045, turb=2.); flat('g', solid2('sand', (.40, .28, .15), 30.), -30000, -30000, 30000, 30000); return dict(haze=5000., specks=30000, sr=.35, speck=(.45, .33, .18), dust=(.60, .47, .30), dk=.8, dusk=1, mats=dict(slab=stonemat()), gk=.02 if KMH[0] < 20000 else .004)
 if __name__ == '__main__':
     root, name, kmh, out, fr, pct, spp = sys.argv[1:8]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); t0 = time.time(); S = Scene(root, name, int(kmh)); print('built', round(time.time() - t0, 1), flush=True); v = lambda s: tuple(float(a) for a in s.split('/')); cam = [(v(a), v(b), float(c)) for a, b, c in [s.split(':') for s in sys.argv[8:]]]
     for f in [int(x) for x in fr.split(',')]:
