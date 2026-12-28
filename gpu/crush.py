@@ -88,9 +88,9 @@ def tool(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), m: wp.array(dty
         sg = wp.float32(1 - 2 * s); hw = t.a + t.R * 1.02; up = X[2] - t.z0; lim = hw + wp.max(0.0, up - t.R * .3) * t.slope
         if up < t.top and up > -t.R:
             p = X[0] * sg - lim
-            if p > 0.0: n = wp.normalize(wp.vec3(-sg, 0.0, t.slope)); vn = wp.dot(v[i], n); F = F + n * (k * wp.min(p, .02 * t.R) - .2 * g * wp.min(vn, 0.0)) 
+            if p > 0.0 and p < .3 * t.R: n = wp.normalize(wp.vec3(-sg, 0.0, t.slope)); vn = wp.dot(v[i], n); F = F + n * (k * wp.min(p, .02 * t.R) - .2 * g * wp.min(vn, 0.0)) 
             p = X[1] * sg - t.L
-            if p > 0.0: n = wp.vec3(0.0, -sg, 0.0); vn = wp.dot(v[i], n); F = F + n * (k * wp.min(p, .02 * t.R) - .2 * g * wp.min(vn, 0.0))
+            if p > 0.0 and p < .3 * t.R: n = wp.vec3(0.0, -sg, 0.0); vn = wp.dot(v[i], n); F = F + n * (k * wp.min(p, .02 * t.R) - .2 * g * wp.min(vn, 0.0))
     p = t.floor - X[2]
     if p > 0.0: F = F + wp.vec3(0.0, 0.0, k * wp.min(p, .02 * t.R) - .3 * g * wp.min(v[i][2], 0.0)) - wp.vec3(v[i][0], v[i][1], 0.0) * (.05 * g)
     wp.atomic_add(f, i, F)

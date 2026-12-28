@@ -32,7 +32,7 @@ def tank(h):      # 7.4 m tank, ~50 t: armour is thick plate, so it is heavy and
         for (y0, z0), (y1, z1) in zip(q[:-1], q[1:]): S.panel([s * 1.4 - .32, y0, z0], [.64, 0, 0], [0, y1 - y0, z1 - z0], h, 260., c, 2, **a)
         for y in np.linspace(-2.7, 2.7, 7): S.tube([s * 1.4 - .22, y, .42], [s * 1.4 + .22, y, .42], .37, h, 160., c, 5, **a); S.panel([s * 1.62, y - .26, .16], [0, .52, 0], [0, 0, .52], h, 160., c, 5, **a)
     loft(S, [-1.7, -1.3, .6, 1.5], [.9, 1.25, 1.25, .75], [1.58, 1.58, 1.58, 1.62], [2.25, 2.4, 2.4, 2.1], h, 480., c, 0, **a); S.panel([-1.1, -1.6, 1.62], [2.2, 0, 0], [0, 0, .65], h, 480., c, 0, **a); S.panel([-.75, 1.5, 1.66], [1.5, 0, 0], [0, 0, .42], h, 480., c, 0, **a)
-    S.tube([0, 1.45, 1.95], [0, 5.6, 2.0], [.13, .10, .09, .09], h, 500., c, 0, y=.07, b=.35, bend=1.2); S.solid([-.7, -3.1, .6], [.7, -1.7, 1.35], 1.8 * h, 3500., c, 4, y=.03, b=.3); S.tube([-.4, -.5, 2.4], [-.4, -.5, 2.6], .3, h, 200., c, 0, **a)
+    S.tube([0, 1.3, 1.95], [0, 4.4, 1.98], [.17, .13, .13, .14], h, 500., c, 0, y=.2, b=.5, bend=1.2); S.solid([-.09, .4, 1.86], [.09, 4.35, 2.04], 1.5 * h, 3500., c, 4, y=.2, b=.5); S.solid([-.7, -3.1, .6], [.7, -1.7, 1.35], 1.8 * h, 3500., c, 4, y=.03, b=.3); S.tube([-.4, -.5, 2.4], [-.4, -.5, 2.6], .3, h, 200., c, 0, **a)
     S.weld(h, c, y=.07, b=.3, reach=1.7); return S.arrays()
 def jet(h, L=70.7):      # jumbo jet, 70.7 m long, 64 m wing, ~180 t empty (h about 0.2). parts: 0 white, 1 windows, 6 stripe, 5 engine metal, 4 core
     S = Body(); q = L / 70.7; ys = np.array([-35, -33.5, -30, -24, -14, 14, 24, 32, 35.3]) * q; loft(S, list(ys), [.4 * q, 1.7 * q, 2.8 * q, 3.25 * q, 3.25 * q, 3.25 * q, 2.6 * q, 1.1 * q, .3 * q], [v * q for v in (4.2, 3.0, 2.2, 2., 2., 2., 2.9, 4.8, 5.8)], [v * q for v in (5.2, 7.4, 9.4, 9.8, 9.0, 8.6, 8.4, 7.6, 6.9)], h, 32., C, 0, p=2.4); X, K = S.X[-1], S.K[-1]; z = X[:, 2] / q; K[(abs(z - 6.) < .22) & (abs(X[:, 0]) > 2.2 * q) & (np.floor(X[:, 1] / (1.1 * q)) % 2 == 0)] = 1; K[(z > 4.6) & (z < 5.2)] = 6
@@ -77,3 +77,7 @@ def ship(h, L=300.):      # container ship 300 m long, 40 m wide. parts: 0 hull,
         for x in np.arange(-18.3, 13, 12.3):
             for z in range(3 if y < 95 else 2): box([x, y, 25.4 + z * 9.], [x + 11.6, y + 12.2, 25.4 + z * 9. + 8.5], 90., 5 + int(r.integers(5)))
     S.weld(h * .8, c, reach=1.2); return S.arrays()
+def all_(h):      # the three earlier shredders together (blue x4, green x18, red x45), for the last machine
+    M = [machine(45., h, 3600.), machine(18., h, 2600.), machine(4., h * .75, 1300.)]; R = []
+    for i, (m, y, x) in enumerate(zip(M, (75, -215, -318), (0, 0, 5))): m['X'][:, 1] += y; m['X'][:, 0] += x; m['part'] = m['part'] + 10 * i; R.append(m)
+    return join(*R)
