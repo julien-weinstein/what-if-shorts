@@ -4,7 +4,7 @@
 import numpy as np, warp as wp, math, sys, time; from scipy.spatial import cKDTree
 wp.init()
 #          density, bend strength Pa, bend for good before breaking (rad), balls' friction
-MAT = dict(stud=(480, 4.0e7, .05), board=(480, 3.5e7, .06), roof=(900, 1.5e7, .03), glass=(2500, 4e7, .002), brick=(1900, 6e5, .002), plaster=(800, 3e6, .02), steel=(7850, 2.5e8, 1.2), sheet=(7850, 2.5e8, 2.), soft=(90, 1e6, 1.5), white=(700, 2e7, .4), floor=(550, 3.5e7, .05), body=(900, 5e7, .5))
+MAT = dict(stud=(480, 4.0e7, .05), board=(480, 3.5e7, .06), roof=(900, 1.5e7, .03), glass=(2500, 4e7, .002), brick=(1900, 6e5, .002), plaster=(800, 3e6, .02), steel=(7850, 2.5e8, 1.2), sheet=(7850, 2.5e8, 2.), soft=(90, 1e6, 1.5), white=(700, 2e7, .4), floor=(550, 3.5e7, .05), body=(900, 5e7, .5), light=(28, 1e6, .5))
 NAMES = list(MAT)
 #          joint between two different parts: pull N, turn N m, bend for good before tearing (rad)
 def joint(a, b):
@@ -12,6 +12,7 @@ def joint(a, b):
     if 'glass' in s: return (300., 6., .04)
     if s == {'brick'}: return (9000., 90., .015)
     if 'brick' in s: return (1500., 30., .02)
+    if 'light' in s: return (60., 2., .3)
     if 'soft' in s or 'white' in s: return (250., 5., .3)
     if s <= {'steel', 'sheet'}: return (3.0e4, 1.5e3, .35)
     if s == {'stud'}: return (4500., 160., .35)
@@ -101,10 +102,10 @@ def touch(grid: wp.uint64, y: V3, y0: V3, so: I1, rad: F1, rm: wp.float32, x: V3
     if z > 0.0: mm = m[a] / ns[a] * 1.5; fn = mm * ck * z; fn = wp.where(va[2] > 0.0, fn * .2, fn) - .2 * mm / dt * wp.min(va[2], 0.0); h = wp.vec3(va[0], va[1], 0.0); lh = wp.length(h) + 1.0e-9; c = wp.vec3(0.0, 0.0, fn) - h / lh * wp.min(.65 * fn, .2 * mm / dt * lh); F = F + c; G = G + wp.cross(ra, c)
     wp.atomic_add(f, a, F); wp.atomic_add(tq, a, G)
 @wp.kernel
-def move(x: V3, q: Q4, v: V3, w: V3, m: F1, I: V3, fix: I1, ext: V3, ar: V3, wind: wp.vec3, f: V3, tq: V3, dt: wp.float32, g: wp.float32, calm: wp.float32):
-    i = wp.tid(); F = f[i] + ext[i]; T = tq[i]; f[i] = wp.vec3(0.0); tq[i] = wp.vec3(0.0)
+def move(x: V3, q: Q4, v: V3, w: V3, m: F1, I: V3, fix: I1, ext: V3, ar: V3, wind: wp.vec3, f: V3, tq: V3, dt: wp.float32, g: wp.float32, calm: wp.float32, etq: V3, own: wp.float32):
+    i = wp.tid(); F = f[i] + ext[i]; T = tq[i] + etq[i]; f[i] = wp.vec3(0.0); tq[i] = wp.vec3(0.0)
     if fix[i] == 1: return
-    r = wp.quat_rotate_inv(q[i], wind - v[i]); D = wp.quat_rotate(q[i], wp.vec3(r[0] * wp.abs(r[0]) * ar[i][0], r[1] * wp.abs(r[1]) * ar[i][1], r[2] * wp.abs(r[2]) * ar[i][2])) * .7      # air drag, face by face
+    r = wp.quat_rotate_inv(q[i], wind - v[i]); D = wp.quat_rotate(q[i], wp.vec3(r[0] * wp.abs(r[0]) * ar[i][0], r[1] * wp.abs(r[1]) * ar[i][1], r[2] * wp.abs(r[2]) * ar[i][2])) * (.7 * own)      # air drag, face by face
     ld = wp.length(D); lm = m[i] / dt * .5 * wp.length(r)
     if ld > lm: D = D * (lm / ld)
     v[i] = (v[i] + ((F + D) / m[i] - wp.vec3(0.0, 0.0, g)) * dt) * calm; L = wp.quat_rotate_inv(q[i], T); W = wp.quat_rotate_inv(q[i], w[i]); W = W + wp.cw_div(L - wp.cross(W, wp.cw_mul(I[i], W)) * .0, I[i]) * dt; l = wp.length(W)
@@ -115,7 +116,7 @@ def m2q(R):      # rotation matrices -> quaternions x y z w
 class World:
     def __init__(S, A, dt=1e-4, floor=0., mu=.5, dev=None):
         S.d = dev or ('cuda:0' if wp.is_cuda_available() else 'cpu'); S.A = A; S.dt = dt; S.floor = floor; S.mu = mu; f = lambda a, t=wp.float32: wp.array(np.asarray(a, 'i4' if t == wp.int32 else 'f4'), dtype=t, device=S.d); n = S.n = len(A['X']); q = m2q(A['R']); S.x, S.q, S.v, S.w = f(A['X'], wp.vec3), f(q, wp.quat), f(np.zeros((n, 3)), wp.vec3), f(np.zeros((n, 3)), wp.vec3); S.m, S.I, S.fix = f(A['M']), f(A['I'], wp.vec3), f(A['fix'], wp.int32)
-        S.f, S.tq, S.ext = [f(np.zeros((n, 3)), wp.vec3) for _ in range(3)]; b = np.array([A['poly'][i:j].max(0) - A['poly'][i:j].min(0) for i, j in zip(A['po'], A['po'][1:])]); S.ar = f(np.stack([b[:, 1] * A['T'], b[:, 0] * A['T'], A['A']], 1), wp.vec3); S.s, S.so = f(A['s'], wp.vec3), f(A['so'], wp.int32); S.y, S.y0 = f(A['w'], wp.vec3), f(A['w'], wp.vec3); rad = A.get('rad', np.full(len(A['s']), A['r'])); S.rad = f(rad); S.rm = float(rad.max()); S.ns = f(np.bincount(A['so'], minlength=n)); S.g = wp.HashGrid(128, 128, 64, device=S.d); S.ck = .06 / dt ** 2
+        S.f, S.tq, S.ext, S.etq = [f(np.zeros((n, 3)), wp.vec3) for _ in range(4)]; S.own = 1.; b = np.array([A['poly'][i:j].max(0) - A['poly'][i:j].min(0) for i, j in zip(A['po'], A['po'][1:])]); S.ar = f(np.stack([b[:, 1] * A['T'], b[:, 0] * A['T'], A['A']], 1), wp.vec3); S.s, S.so = f(A['s'], wp.vec3), f(A['so'], wp.int32); S.y, S.y0 = f(A['w'], wp.vec3), f(A['w'], wp.vec3); rad = A.get('rad', np.full(len(A['s']), A['r'])); S.rad = f(rad); S.rm = float(rad.max()); S.ns = f(np.bincount(A['so'], minlength=n)); S.sa = f((A['A'] / np.bincount(A['so'], minlength=n))[A['so']]); S.g = wp.HashGrid(128, 128, 64, device=S.d); S.ck = .06 / dt ** 2
         a, b, p = A['ja'], A['jb'], A['jp']; mm = A['M'][a] * A['M'][b] / (A['M'][a] + A['M'][b]); T = lambda i: np.einsum('nji,nj->ni', A['R'][i], p - A['X'][i]); pa, pb = T(a), T(b); Ia, Ib = A['I'][a].min(1), A['I'][b].min(1); mi = np.minimum(1 / (1 / A['M'][a] + (pa ** 2).sum(1) / Ia), 1 / (1 / A['M'][b] + (pb ** 2).sum(1) / Ib)); deg = np.maximum(np.bincount(np.r_[a, b], minlength=n)[a], np.bincount(np.r_[a, b], minlength=n)[b])
         k = mi / deg * .5 / dt ** 2; kr = np.minimum(Ia, Ib) / deg * .25 / dt ** 2; from scipy.spatial.transform import Rotation as Ro; q0 = (Ro.from_quat(q[b]).inv() * Ro.from_quat(q[a])).as_quat(); js = A['js']
         S.J = [f(a, wp.int32), f(b, wp.int32), f(pa, wp.vec3), f(pb, wp.vec3), f(q0, wp.quat), f(k), f(kr), f(.35 * k * dt), f(.35 * kr * dt), f(js[:, 0]), f(js[:, 1]), f(js[:, 2])]; S.bent, S.used, S.on = f(np.zeros((len(a), 3)), wp.vec3), f(np.zeros(len(a))), f(np.ones(len(a)), wp.int32); S.t = 0.
@@ -125,7 +126,7 @@ class World:
             if act and i % 5 == 0: act(S, S.t + i * S.dt)
             L(joints, len(S.J[0]), [*S.J, S.x, S.q, S.v, S.w, S.bent, S.used, S.on, S.f, S.tq, soft]); L(place, len(S.s), [S.s, S.so, S.x, S.q, S.y])
             if i % 10 == 0: S.g.build(S.y, 2.05 * S.rm)
-            L(touch, len(S.s), [S.g.id, S.y, S.y0, S.so, S.rad, S.rm, S.x, S.v, S.w, S.m, S.ns, S.ck, S.dt, S.mu, S.floor, S.f, S.tq]); L(move, S.n, [S.x, S.q, S.v, S.w, S.m, S.I, S.fix, S.ext, S.ar, W, S.f, S.tq, S.dt, g, calm])
+            L(touch, len(S.s), [S.g.id, S.y, S.y0, S.so, S.rad, S.rm, S.x, S.v, S.w, S.m, S.ns, S.ck, S.dt, S.mu, S.floor, S.f, S.tq]); L(move, S.n, [S.x, S.q, S.v, S.w, S.m, S.I, S.fix, S.ext, S.ar, W, S.f, S.tq, S.dt, g, calm, S.etq, S.own])
         S.t += T
     def settle(S, T=.4): S.run(T, soft=1e6, calm=1 - 4 * S.dt * 5); S.v.zero_(); S.w.zero_(); S.t = 0.
     def state(S): return S.x.numpy(), S.q.numpy(), S.on.numpy()
