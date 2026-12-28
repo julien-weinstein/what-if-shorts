@@ -7,13 +7,13 @@ class Body:      # collects sheets and solids into one list of nodes, springs an
     def add(S, X, m, part):
         X = np.asarray(X, float); o = S.n; S.X.append(X); S.M.append(np.broadcast_to(m, len(X)).astype(float)); S.K.append(np.full(len(X), part)); S.n += len(X); return o
     def spring(S, i, j, k, y, b, t=0): i = np.asarray(i).ravel(); S.I.append(i); S.J.append(np.asarray(j).ravel()); S.k.append(np.full(len(i), float(k))); S.y.append(np.full(len(i), float(y))); S.b.append(np.full(len(i), float(b))); S.T.append(np.full(len(i), t))
-    def patch(S, P, rho, c, part, y=.02, b=.25, bend=.25, closed=(False, False)):      # P (nu, nv, 3) grid of points; rho kg/m2 ; c wave speed (stiffness): k L = m c^2
+    def patch(S, P, rho, c, part, y=.02, b=.25, bend=.8, closed=(False, False)):      # P (nu, nv, 3) grid of points; rho kg/m2 ; c wave speed (stiffness): k L = m c^2
         nu, nv = P.shape[:2]; a = np.linalg.norm(np.cross(P[1, 0] - P[0, 0], P[0, 1] - P[0, 0])); du = np.linalg.norm(np.diff(P, axis=0), axis=2); dv = np.linalg.norm(np.diff(P, axis=1), axis=2); A = float(np.median(du) * np.median(dv)); m = rho * A; o = S.add(P.reshape(-1, 3), m, part); g = np.arange(nu * nv).reshape(nu, nv) + o
         if closed[0]: g = np.concatenate([g, g[:1]]); 
         if closed[1]: g = np.concatenate([g, g[:, :1]], 1)
         E = m * c * c      # force per unit strain
         S.spring(g[:-1], g[1:], E, y, b); S.spring(g[:, :-1], g[:, 1:], E, y, b); S.spring(g[:-1, :-1], g[1:, 1:], E * .6, y, b); S.spring(g[1:, :-1], g[:-1, 1:], E * .6, y, b)
-        S.spring(g[:-2], g[2:], E * bend, y * .6, 9., 1); S.spring(g[:, :-2], g[:, 2:], E * bend, y * .6, 9., 1)
+        S.spring(g[:-2], g[2:], E * bend, y * 1.2, 9., 1); S.spring(g[:, :-2], g[:, 2:], E * bend, y * 1.2, 9., 1)
         q = np.stack([g[:-1, :-1], g[1:, :-1], g[1:, 1:], g[:-1, 1:]], -1).reshape(-1, 4); S.F.append(np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])); return g
     def panel(S, o, u, v, h, *a, **k):      # flat sheet from corner o along vectors u, v
         o, u, v = (np.asarray(q, float) for q in (o, u, v)); nu, nv = [max(2, int(round(np.linalg.norm(q) / h)) + 1) for q in (u, v)]; return S.patch(o + np.linspace(0, 1, nu)[:, None, None] * u + np.linspace(0, 1, nv)[None, :, None] * v, *a, **k)
@@ -42,7 +42,7 @@ def springs(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), I: wp.array(
     i = I[s]; j = J[s]; d = x[j] - x[i]; l = wp.length(d) + 1.0e-9; n = d / l; e = l / L[s] - 1.0
     if e > y[s]: L[s] = l / (1.0 + y[s]); e = y[s]
     elif e < -y[s]: L[s] = wp.max(l / (1.0 - y[s]), .12 * L0[s]); e = wp.max(e, -4.0 * y[s])
-    if l > L0[s] * (1.0 + b[s]) or (T[s] == 1 and l > 1.35 * L0[s]):
+    if l > L0[s] * (1.0 + b[s]) or (T[s] == 1 and l > 1.6 * L0[s]):
         alive[s] = 0; return
     q = n * (k[s] * e + c[s] * wp.dot(v[j] - v[i], n)); wp.atomic_add(f, i, q); wp.atomic_sub(f, j, q)
 @wp.kernel
@@ -78,7 +78,7 @@ def tool(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), m: wp.array(dty
                         ph = (th + 62.8318531) * wp.float32(t.n) / 6.2831853; ph = (1.0 - (ph - wp.floor(ph))) * 6.2831853 / wp.float32(t.n) * r      # distance back from the tooth face
                         if ph < p: p = ph; n = et * sg
                         rel = v[i] - vs; rn = wp.dot(rel, n); fn = k * wp.min(p, .02 * t.R) - .3 * g * wp.min(rn, 0.0); rt = rel - n * rn; lt = wp.length(rt) + 1.0e-6
-                        P = n * fn - rt / lt * wp.min(t.mu * fn, .3 * g * lt); F = F + P; wp.atomic_add(tq, 0, -wp.dot(P, et) * r * sg)
+                        P = n * fn - rt / lt * wp.min(t.mu * fn, .3 * g * lt); F = F + P; wp.atomic_add(tq, 0, wp.dot(P, et) * r * sg)
                 elif r < t.Rs: F = F + er * (k * wp.min(t.Rs - r, .02 * t.R)) - (v[i] - vs) * (.1 * g)
     # hopper: sloping side walls down to the rotors, straight end walls; below them the scrap falls free
     for s in range(2):
@@ -110,7 +110,7 @@ class Sim:
             wp.launch(touch, N, [S.g.id, S.x, S.v, S.m, S.r, S.body, S.x0, .84 * S.h, dt, S.f], device=S.d)
             wp.launch(tool, N, [S.x, S.v, S.m, S.tool, S.ang, S.w, dt, S.f, S.tq], device=S.d); wp.launch(move, N, [S.x, S.v, S.m, S.f, g, dt, vmax], device=S.d)
             if q % 16 == 15 or q == n - 1:
-                k = q % 16 + 1; load = float(S.tq.numpy()[0]) / k; S.tq.zero_(); drive = min(tmax, max(-tmax, (w0 - S.om) * inertia / .05)); S.om = max(0., S.om + (drive - load) / inertia * dt * k); S.a_ += S.om * dt * k; S.w.fill_(S.om); S.ang.fill_(S.a_); S.load = load
+                k = q % 16 + 1; load = float(S.tq.numpy()[0]) / k; S.tq.zero_(); drive = min(tmax, max(-tmax, (w0 - S.om) * inertia / .004)); S.om = max(0., S.om + (drive - load) / inertia * dt * k); S.a_ += S.om * dt * k; S.w.fill_(S.om); S.ang.fill_(S.a_); S.load = load
         S.t += T
     def tris(S):      # triangles whose three edges still hold
         if not hasattr(S, 'e'):

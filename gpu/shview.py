@@ -9,8 +9,8 @@ def steel(name, col, sc, rust=.0, rough=.35, metal=1.):
 def paint(name, col, sc=1.):      # car paint: shiny outside, bare torn metal where the sheet was stretched (attribute 'wear')
     m, t, b = mat(name, col, .25, 0., coat=.6); w = tone(t, 'wear'); n = noise(t, 28. / sc, 6.); a = nd(t, 'ShaderNodeMath', operation='MULTIPLY_ADD'); t.links.new(w, a.inputs[0]); a.inputs[1].default_value = 1.6; t.links.new(n, a.inputs[2]); f = ramp(t, a.outputs[0], [(.95, (0, 0, 0)), (1.05, (1, 1, 1))]); x = nd(t, 'ShaderNodeMix', data_type='RGBA'); t.links.new(f, x.inputs[0]); x.inputs[6].default_value = (*col, 1); x.inputs[7].default_value = (.42, .42, .43, 1); t.links.new(x.outputs[2], b.inputs['Base Color']); t.links.new(f, b.inputs['Metallic']); return m
 def stage(t):
-    W = t.a + t.R; s = t.R / .62; sky(38, 145, .11); g = steel('floor', (.30, .29, .28), 4 * s, 0, .8, 0.); mesh('ground', np.array([[-900, -900, t.floor], [900, -900, t.floor], [900, 900, t.floor], [-900, 900, t.floor]], float) * [s, s, 1], np.array([[0, 1, 2], [0, 2, 3]]), g)
-    y = steel('body', (.80, .42, .03), s, 1, .42, 0.); dk = steel('dark', (.10, .10, .11), s, 0, .5, .6); hw = W * 1.0 + .02 * s; L = t.L; T = t.top; th = .08 * s
+    W = t.a + t.R; s = t.R / .62; sky(42, 150, .085); g = steel('floor', (.13, .125, .12), 4 * s, 0, .85, 0.); mesh('ground', np.array([[-900, -900, t.floor], [900, -900, t.floor], [900, 900, t.floor], [-900, 900, t.floor]], float) * [s, s, 1], np.array([[0, 1, 2], [0, 2, 3]]), g)
+    y = steel('body', (.50, .20, .008), s, 1, .5, 0.); dk = steel('dark', (.10, .10, .11), s, 0, .5, .6); hw = W * 1.0 + .02 * s; L = t.L; T = t.top; th = .08 * s
     for q in (-1, 1):      # sloping hopper walls and end plates
         z = np.array([-t.R, t.R * .3, T]); x = q * (hw + np.maximum(0, z - t.R * .3) * t.slope); V, F = [], []
         for k, d in enumerate((0, th)): V += [(x[i] + q * d, y_, z[i]) for i in range(3) for y_ in (-L - th, L + th)]
@@ -34,7 +34,7 @@ class Thing:
         e = abs(np.linalg.norm(x[S.F[:, 0]] - x[S.F[:, 1]], axis=1) / S.l0 - 1); w = np.zeros(len(x), 'f4'); np.maximum.at(w, S.F.ravel(), np.repeat(np.where(al, np.clip(e * 2.2, 0, 1), 1.), 3).astype('f4')); S.wear = w; attr(S.o, 'wear', w); p = f'{S.d}/{f + 1:04d}.npz'
         if os.path.exists(p): attr(S.o, 'velocity', ((np.load(p)['x'] - x) * 60.).astype('f4'), 'FLOAT_VECTOR')
         return float(z['a'])
-CAM = dict(a=dict(eye=(3.6, -5.6, 4.6), tgt=(0, .2, .2), fov=56), top=dict(eye=(.9, -2.6, 4.9), tgt=(0, .1, -.2), fov=58), low=dict(eye=(4.6, -4.2, -2.1), tgt=(0, 0, -1.3), fov=52))
+CAM = dict(a=dict(eye=(2.3, -4.3, 4.3), tgt=(0, -.1, .25), fov=60), top=dict(eye=(.9, -2.6, 4.9), tgt=(0, .1, -.2), fov=58), low=dict(eye=(4.6, -4.2, -2.1), tgt=(0, 0, -1.3), fov=52))
 if __name__ == '__main__':
     d, out, fr, pct, spp = sys.argv[1:6]; cam = sys.argv[6] if len(sys.argv) > 6 else 'a'; os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(int(pct), int(spp), bounces=6, blur=.5); r = sc.render; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.cycles.use_denoising = True
     n = os.environ.get('RIG', 'car'); t = rig(n); R = stage(t); T = Thing(d, t.R / .62); k = t.R / .62; c = {a: (tuple(q * k for q in b) if a != 'fov' else b) for a, b in CAM[cam].items()}
