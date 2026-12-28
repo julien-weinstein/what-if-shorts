@@ -11,7 +11,7 @@ def path():      # centre line of the track: flat, once round the loop, flat; re
 def clear(K, tr):      # does any column stand in the way of the train (1.5 m wide each side of the middle is too close)?
     own = {t[0] for t in tr}; bad = 0
     for i in range(tr[-1][0] + 4, len(K.X)):
-        q = np.asarray(K.X[i]) + np.asarray(K.Q[i])[:, 0] * np.linspace(-2, 2, 9)[:, None]
+        q = np.asarray(K.X[i]) + np.asarray(K.Q[i])[:, 0] * np.linspace(-.5, .5, 9)[:, None] * np.ptp(K.poly[i][:, 0])
         for sp, o, t, n, ln in tr: d = q - o; b = np.cross(n, t); bad += int(((np.abs(d @ t) < ln / 2) & (np.abs(d @ b) < 1.0) & (d @ n > .1) & (d @ n < 1.9)).any())
     print('columns in the way of the train:', bad, flush=True)
 def scene(x0=-42., cars=5):
@@ -48,32 +48,34 @@ def scene(x0=-42., cars=5):
         for u, (dx, hh) in enumerate(((1.27, .52), (-1.27, .74))): e = pan((x + dx, y, z + hh / 2 + .03), (0, 1, 0), (0, 0, 1), 1.24, hh, .035, f0[2 if u == 0 else 0], (x + dx, y, z + .04)); J += [(e, q[4 if u == 0 else 0], np.array([x + dx, y + s * .63, z + .3]), 8e4, 3e3, .8) for s, q in zip((-1, 1), g)]
         for dx in (-.45, .55): b = K.part(rect(1.05, .85), .10, np.array([x + dx - .28, y, z + .55]), np.array([0, 1., 0]), np.array([-.17, 0, .985]) / np.linalg.norm([-.17, 0, .985]), 'soft'); a = K.part(rect(.45, 1.05), .12, np.array([x + dx, y, z + .22]), np.array([1., 0, 0]), np.array([0, 1., 0]), 'soft'); J += [(f0[1 if dx > 0 else 0], a, np.array([x + dx, y, z + .1]), 4e4, 3e3, .8), (a, b, np.array([x + dx - .25, y, z + .25]), 3e4, 3e3, .8)]
         if c == 0:
-            nose = [K.part([(-.62, 0), (.62, 0), (.40, .55), (-.40, .55)], .03, np.array([x + 1.32, y, z + .02]), np.array([0, 1., 0]), np.array([.88, 0, .47]), 'body'), K.part([(-.60, 0), (.60, 0), (.36, .62), (-.36, .62)], .03, np.array([x + 1.24, y, z + .52]), np.array([0, 1., 0]), np.array([.93, 0, -.36]), 'body')]; J += [(f0[2], nose[0], np.array([x + 1.3, y, z + .03]), 1.5e5, 6e3, .8), (e, nose[1], np.array([x + 1.25, y, z + .5]), 1e5, 4e3, .8), (nose[0], nose[1], np.array([x + 1.8, y, z + .28]), 9e4, 4e3, .8)]
+            nose = [K.part([(-.62, 0), (.62, 0), (.40, .55), (-.40, .55)], .03, np.array([x + 1.32, y, z + .02]), np.array([0, 1., 0]), np.array([.88, 0, .47]), 'body'), K.part([(-.60, 0), (.60, 0), (.36, .62), (-.36, .62)], .03, np.array([x + 1.24, y, z + .52]), np.array([0, 1., 0]), np.array([.93, 0, -.36]), 'body')]; J += [(f0[2], nose[0], np.array([x + 1.3, y, z + .03]), 1.5e5, 6e3, .8), (e, nose[1], np.array([x + 1.25, y, z + .5]), 1e5, 4e3, .8), (nose[0], nose[1], np.array([x + 1.8, y, z + .28]), 2.5e5, 1e4, .8)]
         if prev is not None: J.append((prev, f0[2], np.array([x + 1.5, y, z]), 4.5e5, 2.5e4, 1.2))
         prev = f0[0]; wheels += [(f0[2 if dx > 0 else 0], (x + dx, y + s * .55, z - .30)) for dx in (-.95, .95) for s in (-1, 1)]
     return K, tr, wheels, fixed, ntrack, x0, feet
 @wp.kernel
-def roll(wb: wp.array(dtype=wp.int32), wl: B.V3, side: B.F1, ok: B.I1, tp: B.I1, tl: B.F1, x: B.V3, q: B.Q4, v: B.V3, w: B.V3, m: B.F1, dt: wp.float32, fin: wp.float32, fout: wp.float32, fx: B.F1, ext: B.V3, etq: B.V3, load: B.F1):
-    i = wp.tid(); a = wb[i]; r = wp.quat_rotate(q[a], wl[i]); p = x[a] + r; load[i] = 0.0
-    if ok[i] == 0: return
+def roll(wb: wp.array(dtype=wp.int32), wl: B.V3, side: B.F1, ok: B.I1, tp: B.I1, tl: B.F1, x: B.V3, q: B.Q4, v: B.V3, w: B.V3, m: B.F1, dt: wp.float32, fin: wp.float32, fout: wp.float32, cu: B.V3, ext: B.V3, etq: B.V3, load: B.F1):
+    i = wp.tid(); a = wb[i]; r = wp.quat_rotate(q[a], wl[i]); p = x[a] + r
+    if ok[i] != 1: return
+    load[i] = 0.0
     best = wp.float32(1.0e9); bj = wp.int32(-1); bu = wp.float32(0.0)
     for j in range(tp.shape[0]):
         k = tp[j]; d = p - x[k]; ax = wp.quat_rotate(q[k], wp.vec3(1.0, 0.0, 0.0)); u = wp.dot(d, ax); h = .5 * tl[j]; c = wp.length(d - ax * wp.clamp(u, -h, h))
         if c < best: best = c; bj = j; bu = u
     k = tp[bj]; h = .5 * tl[bj]
-    if wp.abs(bu) > h + .35 or best > 1.3: ok[i] = 0; return      # the end of a broken track
-    ax = wp.quat_rotate(q[k], wp.vec3(1.0, 0.0, 0.0)); by = wp.quat_rotate(q[k], wp.vec3(0.0, 1.0, 0.0)); nz = wp.quat_rotate(q[k], wp.vec3(0.0, 0.0, 1.0)); goal = x[k] + ax * bu + by * (side[i] * .55) + nz * .67; e = p - goal; e = e - ax * wp.dot(e, ax); rk = p - x[k]; sl = v[a] + wp.cross(w[a], r) - v[k] - wp.cross(w[k], rk); vt = wp.dot(sl, ax); sl = sl - ax * vt
-    M = m[a]; F = e * (-M * .001 / (dt * dt)) - sl * (M * .010 / dt); up = wp.dot(F, nz); L = wp.length(F); load[i] = L
-    if up < -fout or L > fin or wp.length(e) > .30: ok[i] = 0; return
-    F = F - ax * (wp.sign(vt) * wp.min(.012 * L, wp.abs(vt) * M * .1 / dt)); wp.atomic_add(ext, a, F); wp.atomic_add(etq, a, wp.cross(r, F)); wp.atomic_sub(ext, k, F); wp.atomic_sub(etq, k, wp.cross(rk, F))
+    if wp.abs(bu) > h + .35 or best > 1.3: ok[i] = -2; load[i] = best; return      # the end of a broken track
+    ax = wp.quat_rotate(q[k], wp.vec3(1.0, 0.0, 0.0)); by = wp.quat_rotate(q[k], wp.vec3(0.0, 1.0, 0.0)); nz = wp.quat_rotate(q[k], wp.vec3(0.0, 0.0, 1.0)); arc = .5 * (bu * bu - h * h); goal = x[k] + (by * cu[bj][1] + nz * cu[bj][2]) * arc + ax * bu + by * (side[i] * .55) + nz * .67; ax = wp.normalize(ax + (by * cu[bj][1] + nz * cu[bj][2]) * bu); e = p - goal; e = e - ax * wp.dot(e, ax); rk = p - x[k]; sl = v[a] + wp.cross(w[a], r) - v[k] - wp.cross(w[k], rk); vt = wp.dot(sl, ax); sl = sl - ax * vt
+    F = e * -1.0e7 - sl * 2.5e4; up = wp.dot(F, nz); L = wp.length(F); load[i] = L
+    if up < -fout or L > fin or wp.length(e) > .30: ok[i] = wp.where(wp.length(e) > .3, -3, wp.where(L > fin, -4, -5)); return
+    F = F - ax * (wp.sign(vt) * wp.min(.012 * L, wp.abs(vt) * 2.5e4)); wp.atomic_add(ext, a, F); wp.atomic_add(etq, a, wp.cross(r, F)); wp.atomic_sub(ext, k, F); wp.atomic_sub(etq, k, wp.cross(rk, F))
 def main(kmh, out, secs, slow, x0=-42., dt=None):
     os.makedirs(out, exist_ok=True); K, tr, wheels, fixed, nt, x0, feet = scene(x0); A = K.arrays(r=.075, reach=-9., fix=lambda X: np.isin(np.arange(len(X)), list(fixed)), jf=lambda a, b: (1e5, 1e4, .1)); U = kmh / 3.6; dt = dt or min(1e-4, 9e-3 / max(U, 1)); P = B.World(A, dt=dt, mu=.35); n = P.n; v = np.zeros((n, 3), 'f4'); v[nt:, 0] = U
     np.savez(out + '/geo.npz', nt=nt, U=U, slow=slow, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')}); I = lambda a: wp.array(np.asarray(a, 'i4'), dtype=wp.int32, device=P.d); F = lambda a: wp.array(np.asarray(a, 'f4'), dtype=wp.float32, device=P.d); wb = np.array([w[0] for w in wheels]); wp_ = np.array([w[1] for w in wheels]); wl = np.einsum('nji,nj->ni', A['R'][wb], wp_ - A['X'][wb])
     side = np.array([1. if (wp_[i, 1] + SH / 2) > 0 else -1. for i in range(len(wb))]); s0 = np.sign(np.einsum('ni,ni->n', A['R'][[tr[0][0]] * len(wb), :, 1], np.tile([0, 1., 0], (len(wb), 1)))); arg = [I(wb), wp.array(wl.astype('f4'), dtype=wp.vec3, device=P.d), F(side * s0), I(np.ones(len(wb))), I([t[0] for t in tr]), F([t[4] for t in tr])]; ld = F(np.zeros(len(wb)))
+    Tn = np.array([t[2] for t in tr]); ln = np.array([t[4] for t in tr]); dT = np.zeros_like(Tn); dT[1:-1] = (Tn[2:] - Tn[:-2]) / (ln[1:-1] + .5 * ln[2:] + .5 * ln[:-2])[:, None]; cu = np.einsum('nji,nj->ni', A['R'][[t[0] for t in tr]], dT); cu = wp.array(cu.astype('f4'), dtype=wp.vec3, device=P.d)      # the rails are smooth curves between the ends of the pieces
     P.own = 1.; P.every = 1; P.v.assign(v); nf = int(secs * slow * 30); t0 = time.time(); peak = 0; k = max(1, int(round(1 / 30 / slow / dt / 5))); e0 = P.energy(); print(kmh, 'km/h  parts', n, 'track', nt, 'joints', len(A['ja']), 'mass of the train', round(A['M'][nt:].sum()), 'kg  dt', dt, 'frames', nf, flush=True)
-    def act(S, t): S.ext.zero_(); S.etq.zero_(); wp.launch(roll, len(wb), [*arg, S.x, S.q, S.v, S.w, S.m, dt, 2.2e6, 5e5, S.m, S.ext, S.etq, ld], device=S.d)
+    def act(S, t): S.ext.zero_(); S.etq.zero_(); wp.launch(roll, len(wb), [*arg, S.x, S.q, S.v, S.w, S.m, dt, 2.2e6, 5e5, cu, S.ext, S.etq, ld], device=S.d)
     for f in range(nf):
-        x, q, on = P.state(); vv = P.v.numpy(); okw = arg[3].numpy(); np.savez(f'{out}/{f:04d}.npz', x=x.astype('f4'), q=q.astype('f4'), on=np.packbits(on.astype(bool)), v=vv.astype('f4'), ok=okw); peak = max(peak, ld.numpy().max())
-        if f % max(1, nf // 14) == 0: c = x[nt:].mean(0); print(f'{f:4d} {f / 30 / slow:6.3f} s  train at {c.round(1)} {np.linalg.norm(vv[nt:].mean(0)) * 3.6:6.0f} km/h  wheels on {okw.sum()}/{len(wb)}  joints broken {(on == 0).mean():.3f}  wheel load {peak / 1e3:.0f} kN  energy {P.energy() / e0:.3f}  {time.time() - t0:.0f} s', flush=True)
+        x, q, on = P.state(); vv = P.v.numpy(); okw = arg[3].numpy(); np.savez(f'{out}/{f:04d}.npz', x=x.astype('f4'), q=q.astype('f4'), on=np.packbits(on.astype(bool)), v=vv.astype('f4'), ok=okw == 1, why=okw, load=ld.numpy()); peak = max(peak, ld.numpy().max())
+        if f % max(1, nf // 14) == 0: c = x[nt:].mean(0); print(f'{f:4d} {f / 30 / slow:6.3f} s  train at {c.round(1)} {np.linalg.norm(vv[nt:].mean(0)) * 3.6:6.0f} km/h  wheels on {(okw == 1).sum()}/{len(wb)}  joints broken {(on == 0).mean():.3f}  wheel load {peak / 1e3:.0f} kN  energy {P.energy() / e0:.3f}  {time.time() - t0:.0f} s', flush=True)
         P.run(k * 5 * dt, act=act)
 if __name__ == '__main__': a = sys.argv; main(float(a[1]), a[2], float(a[3]), float(a[4]), *map(float, a[5:6]))
