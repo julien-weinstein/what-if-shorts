@@ -63,7 +63,7 @@ class Funnel:      # draws volumes() at a place
         if not keep: S.fog.clear()
         G, h, lo = volumes(F, R, t, fire, base, n, **k); h *= scale; lo = lo * scale + np.asarray(at, float); R = R * scale
         if roof: d, h2, lo2 = deck(F, R / scale, t); S.fog.put(dict(density=d * 3.5 / R), 'deck', h2 * scale, lo2 * scale + np.asarray(at, float) + [0, 0, roof * scale])
-        D = dict(cloud=10. * (1 - .88 * fire), dust=2.6 * (1 - .6 * fire), soot=5. * (1 - .55 * fire), fire=9.); any_ = (G['cloud'] + G['dust'] + G['soot'] + G['fire']) * 1e-7 / R; g = {n: G[n] * (k / R) + any_ for n, k in D.items()}      # every grid must exist: Blender takes a missing one as solid smoke
+        D = dict(cloud=10. * (1 - .88 * fire), dust=2.6 * (1 - .85 * fire), soot=4. * (1 - .7 * fire), fire=11.); any_ = (G['cloud'] + G['dust'] + G['soot'] + G['fire']) * 1e-7 / R; g = {n: G[n] * (k / R) + any_ for n, k in D.items()}      # every grid must exist: Blender takes a missing one as solid smoke
         g['temperature'] = np.where(G['fire'] > 0, G['temp'], 0); u = 1 / R; S.det[0].inputs['Center'].default_value = tuple(np.asarray(at, float)); S.det[0].inputs['Angle'].default_value = -t * fuj(F) / TOP / (R / scale) * 1.1; S.det[1].inputs['Scale'].default_value = 9. * u; S.det[2].inputs[1].default_value = tuple(-np.asarray(at, float) + [0, 0, -t * fuj(F) * .35 * scale])
         S.fog.put(g, 'all', h, lo)
 if __name__ == '__main__':

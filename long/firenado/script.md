@@ -7,7 +7,7 @@ Tank fireball: D = 5.8 m^(1/3) m, .45 m^(1/3) s (m = kg of fuel): 8 t -> 116 m. 
 Fire in a spinning column gathers in the middle (hot gas is light), wreckage circles outside it. Fire whirls are real; the strongest known (Carr Fire, Redding, California, 2018) had winds of about 230 km/h.
 SIMULATED: wind field with suction vortices, buildings of parts that bend and break, tanks that burst, burning fuel. Change the words, not the physics.
 
-## Big events (gap to the one before, how it is more extreme)
+BIG EVENTS (gap to the one before, how it is more extreme)
 cold open city in the vortex 0:00 | title 0:04 | barn roof 0:10 | barn gone 0:15 | station blows 0:23 | tornado catches fire 0:28 | street of houses 0:38 | cars go up 0:44 | freight cars fly 0:54 | tank cars burst in the air 1:00 | refinery tanks, 12 in a row 1:10 | downtown first tower 1:26 | towers lifted 1:34 | whole city 1:46 | skyline gone 1:56 | from space 2:06
 
 ## film
