@@ -22,6 +22,12 @@ I.update({
  'HAMMER':(['giant hammer vs building simulation','what if a hammer kept getting bigger','giant hammer smash car simulation','world\'s biggest hammer vs'],r"hammer",r'warhammer|thor|roblox|m\.?c\.? hammer|music|official|diamond|forging|lyric'),
  'BULLET':(['what if a bullet kept getting bigger','bigger and bigger bullet vs','bullet size comparison vs wall simulation','cannonball vs simulation bigger and bigger','railgun vs tank simulation'],r"(bullet|cannonball|railgun|projectile)",r'train|journal|roblox|for my|music|lyric|song|butterfly|official|live|rap|reload'),
  'WIND2':(['what if the wind kept getting stronger','tornado vs house simulation','wind speed vs building simulation','how much wind to destroy a skyscraper','wind speed comparison simulation'],r"(wind|tornado).*(stronger|faster|vs|speed|destroy|surviv|compar)",r'roblox|say windy|turbine|pc fan')})
+I.update({      # Dec 28, 2026, after #9
+ 'FASTBALL':(['what if you threw a baseball at the speed of light','what if a golf ball kept getting faster','what if a baseball kept doubling its speed','fastest object vs wall simulation','what if a train hit a wall at the speed of light','speed of light impact simulation'],r"(baseball|golf ball|speed of light|mach|faster|hypersonic).*",r'warp|star trek|roblox|song|lyric|pitching tips|swing|explained relativity|podcast|highlights'),
+ 'FIREWORK':(['biggest firework ever','what if a firework kept getting bigger','world\'s largest firework shell','what if a firework was the size of','firework size comparison'],r"firework",r'song|lyric|katy|roblox|drawing|store|haul|live'),
+ 'FIRE':(['what if fire kept getting hotter','what if a fire kept getting hotter and couldn\'t stop','heat vs everything simulation','temperature comparison melting','what if the temperature doubled every second'],r"(hott|heat|temperature|melt|fire )",r'song|lyric|roblox|recipe|cooker|pokemon|wings|podcast'),
+ 'VOLCANO':(['what if a volcano erupted under a city simulation','volcano gets bigger comparison eruption','volcanic eruption size comparison'],r"volcan|erupt",r'song|roblox|minecraft|live'),
+ 'BOMB':(['explosion size comparison','explosion comparison 3d','bigger and bigger explosions simulation','what if dynamite kept getting bigger'],r"explo|dynamite|tnt",r'minecraft|roblox|song|lyric')})
 SH=len(sys.argv)>2      # any second word: count Shorts (under 65 s) instead of long videos
 k=sys.argv[1]; Q,r,no=I[k]; P={'last month':'EgYIBBABGAM%3D','this year':'EgYIBRABGAM%3D','all time':'EgQQARgD'}
 with ThreadPoolExecutor(4) as ex:
