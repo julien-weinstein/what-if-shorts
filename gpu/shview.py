@@ -37,12 +37,22 @@ def mats(name, sc=1.):      # one material per part number (see gpu/things.py)
     if name == 'all_': return sum([[P(i, c)] + M[1:] + [dk()] * 4 for i, c in enumerate(((.45, .02, .015), (.03, .26, .07), (.02, .13, .45)))], [])
     return [P(0, (.62, .012, .01)), G(), dk(), mat('ty', (.018, .018, .018), .85)[0], en(), steel('rim', (.62, .62, .64), .3 * sc, 0, .3), mat('lamp', (.9, .85, .7), .1, 0., .9)[0]]
 class Thing:
-    def __init__(S, d, sc=1., name='car'): S.d = d; z = np.load(d + '/mesh.npz'); S.F, S.part, S.X = z['F'], z['part'], z['X']; S.M = mats(name, sc); S.o = None; S.l0 = np.linalg.norm(S.X[S.F[:, 0]] - S.X[S.F[:, 1]], axis=1); S.wear = np.zeros(len(S.X), 'f4')
+    def __init__(S, d, sc=1., name='car'): S.d = d; z = np.load(d + '/mesh.npz'); S.F, S.part, S.X = z['F'], z['part'], z['X']; S.M = mats(name, sc); S.o = S.co = None; S.dead = {}; S.q = sc; S.hz = 60; S.nc = 60; S.flo = -1e9; S.l0 = np.linalg.norm(S.X[S.F[:, 0]] - S.X[S.F[:, 1]], axis=1); S.wear = np.zeros(len(S.X), 'f4')
     def frame(S, f, sp=1.):
         z = np.load(f'{S.d}/{f:04d}.npz'); al = np.unpackbits(z['al'])[:len(S.F)] == 1; x = z['x']; F = S.F[al]; drop(S.o); me = bpy.data.meshes.new('thing'); me.vertices.add(len(x)); me.vertices.foreach_set('co', x.ravel()); me.loops.add(3 * len(F)); me.loops.foreach_set('vertex_index', F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start', np.arange(len(F)) * 3); me.polygons.foreach_set('material_index', S.part[F].max(1).astype('i4')); [me.materials.append(m) for m in S.M]; me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); me.set_sharp_from_angle(angle=.6); S.o = link(bpy.data.objects.new('thing', me))
         e = abs(np.linalg.norm(x[S.F[:, 0]] - x[S.F[:, 1]], axis=1) / S.l0 - 1); w = np.zeros(len(x), 'f4'); np.maximum.at(w, S.F.ravel(), np.repeat(np.where(al, np.clip(e * 2.2, 0, 1), 1.), 3).astype('f4')); S.wear = w; attr(S.o, 'wear', w); p = f'{S.d}/{f + 1:04d}.npz'
         if os.path.exists(p): attr(S.o, 'velocity', ((np.load(p)['x'] - x) * 60. * sp).astype('f4'), 'FLOAT_VECTOR')
-        return float(z['a'])
+        S.chips(f, x, al); return float(z['a'])
+    def chips(S, f, x, al):      # scraps: a share of the pieces that tear loose fly off and fall, from where the simulation tore them
+        hz, q = S.hz, S.q; n = int(.75 * math.sqrt(q) ** .6 * hz); P, C = [], []; prev = al
+        for k in range(f, max(0, f - n), -1):
+            if k not in S.dead:
+                a, b = (np.unpackbits(np.load(f'{S.d}/{j:04d}.npz')['al'])[:len(S.F)] == 1 for j in (k - 1, k)); d = np.flatnonzero(a & ~b); r = np.random.default_rng(k); d = r.choice(d, min(len(d), S.nc), replace=False); X = np.load(f'{S.d}/{k:04d}.npz')['x'][S.F[d]] if len(d) else np.zeros((0, 3, 3)); m = X.mean(1); S.dead[k] = (d, m, S.X[S.F[d]] - S.X[S.F[d]].mean(1, keepdims=True), r.normal(0, 1, (len(d), 3)) * [1.3, 1.3, .9] + [0, 0, 2.6], r.normal(0, 5, (len(d), 3)))
+            d, m, T, v, w = S.dead[k]
+            if not len(d): continue
+            t = (f - k) / hz; ok = m[:, 2] > -.2 * q; p = m + v * math.sqrt(q) * t - [0, 0, 4.9 * t * t]; p[:, 2] = np.maximum(p[:, 2], S.flo); ang = w * t / math.sqrt(q) * 2; c, s = np.cos(ang), np.sin(ang); Q = T * 1.5; y, z_ = Q[..., 1] * c[:, :1] - Q[..., 2] * s[:, :1], Q[..., 1] * s[:, :1] + Q[..., 2] * c[:, :1]; u, z_ = Q[..., 0] * c[:, 1:2] - z_ * s[:, 1:2], Q[..., 0] * s[:, 1:2] + z_ * c[:, 1:2]; P.append((p[:, None] + np.stack([u, y, z_], -1))[ok]); C.append(S.part[S.F[d]].max(1)[ok])
+        drop(S.co); S.co = None
+        if P and sum(map(len, P)): V = np.concatenate(P).reshape(-1, 3); S.co = mesh('chips', V, np.arange(len(V)).reshape(-1, 3), S.M[0]); [S.co.data.materials.append(m) for m in S.M[1:]]; S.co.data.polygons.foreach_set('material_index', np.concatenate(C).astype('i4')); attr(S.co, 'wear', np.random.default_rng(1).random(len(V)).astype('f4') * .6)
 CAM = dict(a=dict(eye=(3.0, -6.2, 5.6), tgt=(0, -.2, .3), fov=62), top=dict(eye=(.9, -2.6, 4.9), tgt=(0, .1, -.2), fov=58), low=dict(eye=(4.6, -4.2, -2.1), tgt=(0, 0, -1.3), fov=52))
 if __name__ == '__main__':
     d, out, fr, pct, spp = sys.argv[1:6]; cam = sys.argv[6] if len(sys.argv) > 6 else 'a'; os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(int(pct), int(spp), bounces=6, blur=.5); r = sc.render; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.cycles.use_denoising = True
