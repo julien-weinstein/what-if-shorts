@@ -3953,7 +3953,14 @@ It starts at 50 km/h, which is annoying. Then it doubles. Ten times.
 
 A house, a street, a skyline, the Eiffel Tower and the Great Pyramid all get a turn. By the end the air is hotter than the surface of the Sun, and then it leaves.
 
-TIMESTAMPS
+0:00 50 and 100 km/h
+0:17 200 and 400 km/h: the house
+0:35 800 and 1,600 km/h: the city
+0:54 3,200 km/h: the Eiffel Tower
+1:06 6,400 km/h: the air starts to glow
+1:27 12,800 km/h: the Great Pyramid
+1:41 25,600 km/h: around the planet
+1:53 51,200 km/h: the air leaves
 
 How it was made: the wind is a computer simulation of real airflow, including shock waves, and it pushes on buildings made of thousands of separate parts. Nothing is animated by hand. The house, towers and pyramid blow apart in real time. The views from space are sped up 600 to 900 times. The houses and towers in the background are copies of the simulated ones.
 
