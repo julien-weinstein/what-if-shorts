@@ -51,7 +51,10 @@ class Funnel:      # draws volumes() at a place
             if out is None: out = x
             else: q = nd(t, 'ShaderNodeAddShader'); t.links.new(out, q.inputs[0]); t.links.new(x, q.inputs[1]); out = q.outputs[0]
         for n, c, an in (('cloud', (.95, .96, .98), .5), ('dust', tuple(np.array(dust) ** .4), .3), ('soot', (.16, .13, .11), .3)): p = nd(t, 'ShaderNodeVolumePrincipled'); p.inputs['Color'].default_value = (*c, 1); p.inputs['Density'].default_value = 1.; p.inputs['Density Attribute'].default_value = n; p.inputs['Anisotropy'].default_value = an; add(p.outputs[0])
-        mr = nd(t, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 1050.; mr.inputs['From Max'].default_value = 2200.; t.links.new(A('temperature'), mr.inputs[0]); c = nd(t, 'ShaderNodeValToRGB'); E = c.color_ramp.elements; E[0].color = (.16, .012, .0008, 1); E[1].color = (1., .52, .13, 1)
+        mr = nd(t, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 1050.; mr.inputs['From Max'].default_value = 2200.; 
+        # flames finer than the grid can hold: eddies turning and rising with the funnel
+        gm = nd(t, 'ShaderNodeNewGeometry'); vr = nd(t, 'ShaderNodeVectorRotate'); vr.rotation_type = 'Z_AXIS'; t.links.new(gm.outputs['Position'], vr.inputs['Vector']); va = nd(t, 'ShaderNodeVectorMath', operation='ADD'); t.links.new(vr.outputs[0], va.inputs[0]); nt = nd(t, 'ShaderNodeTexNoise', i_Detail=5., i_Roughness=.62, i_Distortion=.6); t.links.new(va.outputs[0], nt.inputs['Vector']); S.det = (vr, nt, va)
+        k1 = nd(t, 'ShaderNodeMath', operation='MULTIPLY_ADD'); k1.inputs[1].default_value = 2600.; k1.inputs[2].default_value = -1300.; t.links.new(nt.outputs[0], k1.inputs[0]); k2 = nd(t, 'ShaderNodeMath', operation='ADD'); t.links.new(k1.outputs[0], k2.inputs[0]); t.links.new(A('temperature'), k2.inputs[1]); t.links.new(k2.outputs[0], mr.inputs[0]); c = nd(t, 'ShaderNodeValToRGB'); E = c.color_ramp.elements; E[0].color = (.16, .012, .0008, 1); E[1].color = (1., .52, .13, 1)
         for x, k in ((.25, (.42, .055, .004)), (.55, (.85, .20, .02))): E.new(x).color = (*k, 1)
         t.links.new(mr.outputs[0], c.inputs[0]); e = nd(t, 'ShaderNodeEmission'); t.links.new(c.outputs[0], e.inputs['Color']); S.pw = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); S.pw.inputs[1].default_value = 1.5; t.links.new(A('fire'), S.pw.inputs[0]); t.links.new(S.pw.outputs[0], e.inputs['Strength']); add(e.outputs[0])
         ab = nd(t, 'ShaderNodeVolumeAbsorption'); ab.inputs['Color'].default_value = (.1, .1, .1, 1); t.links.new(A('fire'), ab.inputs['Density']); add(ab.outputs[0]); t.links.new(out, o.inputs['Volume']); m['all'] = v
@@ -60,8 +63,8 @@ class Funnel:      # draws volumes() at a place
         if not keep: S.fog.clear()
         G, h, lo = volumes(F, R, t, fire, base, n, **k); h *= scale; lo = lo * scale + np.asarray(at, float); R = R * scale
         if roof: d, h2, lo2 = deck(F, R / scale, t); S.fog.put(dict(density=d * 3.5 / R), 'deck', h2 * scale, lo2 * scale + np.asarray(at, float) + [0, 0, roof * scale])
-        D = dict(cloud=10. * (1 - .88 * fire), dust=2.6 * (1 - .6 * fire), soot=5. * (1 - .55 * fire), fire=9.); g = {n: G[n] * (k / R) for n, k in D.items() if G[n].max() > 1e-3 and (only is None or n == only)}
-        if 'fire' in g: g['temperature'] = np.where(G['fire'] > 0, G['temp'], 0)
+        D = dict(cloud=10. * (1 - .88 * fire), dust=2.6 * (1 - .6 * fire), soot=5. * (1 - .55 * fire), fire=9.); any_ = (G['cloud'] + G['dust'] + G['soot'] + G['fire']) * 1e-7 / R; g = {n: G[n] * (k / R) + any_ for n, k in D.items()}      # every grid must exist: Blender takes a missing one as solid smoke
+        g['temperature'] = np.where(G['fire'] > 0, G['temp'], 0); u = 1 / R; S.det[0].inputs['Center'].default_value = tuple(np.asarray(at, float)); S.det[0].inputs['Angle'].default_value = -t * fuj(F) / TOP / (R / scale) * 1.1; S.det[1].inputs['Scale'].default_value = 9. * u; S.det[2].inputs[1].default_value = tuple(-np.asarray(at, float) + [0, 0, -t * fuj(F) * .35 * scale])
         S.fog.put(g, 'all', h, lo)
 if __name__ == '__main__':
     if sys.argv[1] == 'shape':

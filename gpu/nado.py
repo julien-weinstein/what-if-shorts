@@ -4,7 +4,7 @@
 import sys, os, math, time; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 import numpy as np, warp as wp, build as B
 fuj = lambda F: 14.1 * (F + 2) ** 1.5 * .44704; TOP = math.sqrt(1.25)      # Fujita's number is the 'fastest quarter mile', a wind averaged over 400 m: that is the big vortex (spin and inflow); the small ones are the gusts on top
-SV, SI, SH = .19, 2.2, .35      # smaller whirls (suction vortices) going round at the radius of strongest wind: size, spin, inflow, inflow depth, compared with the big one. Their real width stays around 100 m however big the storm is, so big storms have more of them (4 to 14)
+SV, SI, SH = .19, 2.2, .60      # smaller whirls (suction vortices) going round at the radius of strongest wind: size, spin, inflow, inflow depth, compared with the big one. Their real width stays around 100 m however big the storm is, so big storms have more of them (4 to 14)
 @wp.func
 def cell(d: wp.vec3, z: wp.float32, V: wp.float32, R: wp.float32, vi: wp.float32, hf: wp.float32):      # one vortex: spin, inflow at the ground, and exactly the updraft that inflow feeds
     r = wp.max(wp.length(d), 1.0e-3); x = r / R; e = d / r; t = wp.vec3(-e[1], e[0], 0.0); h = hf * R; g = 2.0 * x / (1.0 + x * x); k = wp.exp(-z / h); s = 1.0 / (1.0 + x * x)
@@ -26,7 +26,7 @@ def pull(x: wp.array(dtype=wp.vec3), q: wp.array(dtype=wp.quat), v: wp.array(dty
     if wp.dot(n, out[i]) < 0.0: s = -1.0
     P = n * (s * (pin[i] - po) * a[2] * wp.abs(wp.dot(n, out[i])) * wp.max(hold[i], 0.0)); lim = m[i] * 900.0; T = D + P; l = wp.length(T)      # air shut inside pushes walls and roof outwards until it has leaked out
     if hold[i] < 0.0:      # solid things (hold = -height): air speeding up over the top lifts them, as measured on cars and rail cars (lift coefficient about .7 side on), until they are well clear of the ground
-        U2 = (u[0] - v[i][0]) * (u[0] - v[i][0]) + (u[1] - v[i][1]) * (u[1] - v[i][1]); T = T + wp.vec3(0.0, 0.0, .7 * .5 * 1.2 * U2 * a[2] * wp.clamp(1.0 + (x[i][2] / hold[i] + .6) / 2.5, 0.0, 1.0))
+        U2 = (u[0] - v[i][0]) * (u[0] - v[i][0]) + (u[1] - v[i][1]) * (u[1] - v[i][1]); T = T + wp.vec3(0.0, 0.0, .7 * .5 * 1.2 * U2 * a[2] * wp.clamp(1.0 + (x[i][2] / hold[i] + .6) / 6.0, 0.0, 1.0))
     if l > lim: T = T * (lim / l)
     F[i] = T
 @wp.kernel
