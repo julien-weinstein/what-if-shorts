@@ -33,7 +33,7 @@ def mist(L, f):      # fine spray hangs round the drops as a soft white haze
     if n not in MIST: return L
     j = int(round((t - FM.TW[k]) * FPS))
     if j < 2: return L
-    Z = np.load(f'{WBD}/w_{k}/{min(j, N_W[k]):04d}.npz'); P = Z['D'] + (np.array([0, 0, FM.S0 + .5]) if k == 'sea' else 0.); R, a, vm = MIST[n]; P = P[(P[:, 2] > R * .3) & (np.linalg.norm(Z['Dv'], axis=1) > vm)]; return splats(L, f, P, R, a, (.70, .75, .78))
+    Z = np.load(f'{WBD}/w_{k}/{min(j, N_W[k]):04d}.npz'); P = Z['D'] + (np.array([0, 0, FM.S0 + .5]) if k == 'sea' else 0.); R, a, vm = MIST[n]; P = P[(FM.seadrops(Z['D'], Z['Dv'], t) if k == 'sea' else True) & (P[:, 2] > R * .3) & (np.linalg.norm(Z['Dv'], axis=1) > vm)]; return splats(L, f, P, R, a, (.70, .75, .78))
 YY, XX = np.mgrid[0:H, 0:W].astype('f4')
 def frame(f):
     i, s, _ = FR[f]; n = SHOTS[i][0]; im = cv2.imread(f'{FD}/{f:04d}.jpg')[..., ::-1]; im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); im = np.clip(cv2.addWeighted(im, 1.4, cv2.GaussianBlur(im, (0, 0), 1.4), -.4, 0), 0, 255); L = mist((im / 255.).astype('f4') ** 2.2, f)

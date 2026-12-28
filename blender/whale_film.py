@@ -2,6 +2,9 @@
 import math, os, numpy as np
 FPS = 30; lerp = lambda a, b, u: np.asarray(a, float) * (1 - u) + np.asarray(b, float) * u; S0 = -1.44      # height of the drawn sea
 def sm(x): x = min(1., max(0., x)); return x * x * (3 - 2 * x)
+smv = lambda x: (lambda y: y * y * (3 - 2 * y))(np.clip(x, 0, 1))
+def seadrops(D, V, t):      # keep the splash, not the crumbs of solver noise far from it
+    c = R('sea').at(ts)[0]; r = np.hypot((D[:, 0] - c) * .7, D[:, 1]); return (t > ts) & (np.linalg.norm(V, axis=1) > 4) & (r < 12 + 16 * (t - ts))
 _R = {}; OFF = dict(small=(-72., 0., 0.))      # the ordinary slide stands on the lawn, clear of the pool
 class Rec:      # one simulated attempt
     def __init__(s, k):
@@ -44,7 +47,7 @@ SHOTS = [
  ('sea3', 'sea', 'sea', 1.9, tl + 3.3, 1., ride('sea', (-14, -48, 17), (-26, -44, 14), (6, 0, -9), (10, 0, -8), 56), 0),
  ('sea4', 'sea', 'sea', 4.3, ts - .95, 1., None, 1),
  ('end', 'sea', 'sea', 1.9, .25, 1., None, 0)]
-_c = R('sea').at(ts + .15); SHOTS[13] = SHOTS[13][:6] + (fix(_c + [66, -58, 6], _c + [70, -60, 8], _c + [0, 0, 24], _c + [62, 0, 22], 62, 68, shake=(ts + .05, .6)), 1)
+_c = R('sea').at(ts + .15); SHOTS[13] = SHOTS[13][:6] + (fix(_c + [58, -74, 8], _c + [62, -76, 10], _c + [-4, 0, 24], _c + [36, 0, 21], 60, 64, shake=(ts + .05, .6)), 1)
 _e = R('sea').at(.3); SHOTS[14] = SHOTS[14][:6] + (fix(_e + [10, -30, 9], _e + [-2, -30, 13], _e + [2, 0, 0], _e + [12, 0, -4], 52, 62), 0)
 A0 = {}; FR = []
 for i_, (n_, sl_, k_, d_, t0_, r_, c_, w_) in enumerate(SHOTS):

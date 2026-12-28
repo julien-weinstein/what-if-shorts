@@ -21,7 +21,7 @@ def voxel(X, V, lo, h, solid, SV):      # cells inside the soft whale (17 rings 
 def cfg(k):
     R = np.load(f'out/wh/{k}.npz', allow_pickle=True); X = R['X'].astype(float); c = X.mean(1)
     if k == 'pool': i = int(np.argmax(X[:, 0:9, 0].max(1) > -3.)); return X, i, 116, (-8., -24., -3.2), (84., 24., 20.), .40
-    i = int(np.argmax(X[:, :, 2].min(1) < 3.)); x = c[i, 0]; return X, i, 110, (x - 40., -32., -32.), (x + 82., 32., 64.), .8
+    i = int(np.argmax(X[:, :, 2].min(1) < 3.)); x = c[i, 0]; return X, i, 110, (x - 62., -72., -28.), (x + 128., 72., 66.), 1.0
 def main(k, still=0):
     X, i0, N, lo, hi, h = cfg(k); dz = -lo[2]; lo = (lo[0], lo[1], 0.); hi = (hi[0], hi[1], hi[2] + dz); X = X + [0, 0, dz]      # the solver's own floor is z = 0, so everything is lifted by dz while it runs
     s = Sim(lo, hi, h, T={'pool': 1.2, 'sea': 3.}[k], drag={'pool': .01, 'sea': .003}[k], tol=float(os.environ.get('TOL', 4e-3))); s.dg = float(os.environ.get('DG', 1.0006)); x, y, z = s.mid(); z = z - dz; g = np.broadcast_to
