@@ -27,7 +27,7 @@ def fill(N: A3, M: A3, V: wp.float32, R: wp.float32, base: wp.float32, fire: wp.
     i, j, k = wp.tid(); z = (float(k) + .5) * h; X = (float(i) + .5) * h - half; y = (float(j) + .5) * h - half; g = wp.min(1.0, z / (2.0 * R)); lx = g * R * (.22 * wp.sin(z / (2.6 * R) - .35 * t * V / R / 6.0) + .10 * wp.sin(z / (1.1 * R) + t * .2 * V / R / 6.0)); ly = g * R * .18 * wp.cos(z / (2.1 * R) - .3 * t * V / R / 6.0)
     x = X - lx; yy = y - ly; r = wp.sqrt(x * x + yy * yy) / (1.0 + flare * (z / top) * (z / top)); th = wp.atan2(yy, x); s1 = swirl(N, r, th, z, V, R, t, wp.max(h * 1.2, R / (11.0 * fine))); s2 = swirl(M, r, th, z, V, R, t, wp.max(h * .8, R / (32.0 * fine))); q = s1 + .5 * s2
     edge = wp.clamp((half - wp.max(wp.abs(X), wp.abs(y))) / (.10 * half), 0.0, 1.0); u = r / R; need = wp.max(base - z, .02 * base) / 8400.0; rc = wp.min(R * wp.sqrt(wp.max(2.0 * V * V / 82656.0 / need - 1.0, 0.0)), cap)
-    e = wp.clamp((rc * (1.0 + .20 * q) - r) / (.05 * R + .05 * rc), 0.0, 1.0) * wp.clamp((rc - .05 * R) / (.1 * R), 0.0, 1.0); hd = R * (.45 + .12 * wp.sqrt(F)); du[i, j, k] = edge * wp.exp(-((u - 1.25) / .6) * ((u - 1.25) / .6)) * wp.exp(-z / hd) * wp.clamp(.5 + 1.3 * q, 0.0, 2.0)
+    e = wp.clamp((rc * (1.0 + .20 * q) - r) / (.05 * R + .05 * rc), 0.0, 1.0) * wp.clamp((rc - .05 * R) / (.1 * R), 0.0, 1.0); hd = R * (.45 + .12 * wp.sqrt(F)); du[i, j, k] = edge * wp.exp(-((u - 1.0) / .38) * ((u - 1.0) / .38)) * wp.exp(-z / hd) * wp.clamp(.5 + 1.3 * q, 0.0, 2.0)
     hf = top * (.10 + .85 * fire * fire) ; b = wp.clamp(1.1 - z / hf, 0.0, 1.0); f = float(0.0)
     if fire > 0.0: rf = .95 + .35 * z / hf; a = (u - rf) / (.42 + .2 * z / hf); f = wp.exp(-a * a) * wp.clamp((q + .55 * fire * wp.sqrt(b) + .15 - .9 * (1.0 - b)) * 1.9, 0.0, 1.0)
     burn = fire * wp.clamp(z / hf, 0.0, 1.0); fi[i, j, k] = f * edge; te[i, j, k] = 1050.0 + 1150.0 * wp.clamp(f * (.55 + .9 * s2 + .3 * s1), 0.0, 1.0)
@@ -42,12 +42,12 @@ class Funnel:      # draws volumes() at a place
         v, t, o, d = vol('soot'); p = nd(t, 'ShaderNodeVolumePrincipled'); p.inputs['Color'].default_value = (.16, .13, .11, 1); p.inputs['Density'].default_value = 1.; p.inputs['Density Attribute'].default_value = 'density'; p.inputs['Anisotropy'].default_value = .3; t.links.new(p.outputs[0], o.inputs['Volume']); m['soot'] = v
         v, t, o, d = vol('flame'); a = nd(t, 'ShaderNodeAttribute', attribute_name='temperature'); mr = nd(t, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 1050.; mr.inputs['From Max'].default_value = 2200.; t.links.new(a.outputs['Fac'], mr.inputs[0]); c = nd(t, 'ShaderNodeValToRGB'); E = c.color_ramp.elements; E[0].color = (.16, .012, .0008, 1); E[1].color = (1., .52, .13, 1)
         for x, k in ((.25, (.42, .055, .004)), (.55, (.85, .20, .02))): E.new(x).color = (*k, 1)
-        t.links.new(mr.outputs[0], c.inputs[0]); e = nd(t, 'ShaderNodeEmission'); t.links.new(c.outputs[0], e.inputs['Color']); S.pw = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); S.pw.inputs[1].default_value = 2.2; t.links.new(d.outputs['Fac'], S.pw.inputs[0]); t.links.new(S.pw.outputs[0], e.inputs['Strength'])
+        t.links.new(mr.outputs[0], c.inputs[0]); e = nd(t, 'ShaderNodeEmission'); t.links.new(c.outputs[0], e.inputs['Color']); S.pw = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); S.pw.inputs[1].default_value = 1.5; t.links.new(d.outputs['Fac'], S.pw.inputs[0]); t.links.new(S.pw.outputs[0], e.inputs['Strength'])
         ab = nd(t, 'ShaderNodeVolumeAbsorption'); ab.inputs['Color'].default_value = (.1, .1, .1, 1); t.links.new(d.outputs['Fac'], ab.inputs['Density']); ad = nd(t, 'ShaderNodeAddShader'); t.links.new(e.outputs[0], ad.inputs[0]); t.links.new(ab.outputs[0], ad.inputs[1]); t.links.new(ad.outputs[0], o.inputs['Volume']); m['flame'] = v
     def put(S, F, R, t, fire, base, at=(0, 0, 0), n=220, keep=False, scale=1., only=None, **k):      # one volume per kind, thickness per funnel radius
         if not keep: S.fog.clear()
         G, h, lo = volumes(F, R, t, fire, base, n, **k); h *= scale; lo = lo * scale + np.asarray(at, float); R = R * scale
-        for a, m, d in (('cloud', 'cloud', 10. * (1 - .88 * fire)), ('dust', 'dust', 5. * (1 - .6 * fire)), ('soot', 'soot', 5. * (1 - .55 * fire))):
+        for a, m, d in (('cloud', 'cloud', 10. * (1 - .88 * fire)), ('dust', 'dust', 2.6 * (1 - .6 * fire)), ('soot', 'soot', 5. * (1 - .55 * fire))):
             if G[a].max() > 1e-3 and only is None: S.fog.put(dict(density=G[a] * d / R), m, h, lo)
         if fire > 0: S.fog.put(dict(density=G['fire'] * 9 / R, temperature=G['temp']), 'flame', h, lo)
 if __name__ == '__main__':

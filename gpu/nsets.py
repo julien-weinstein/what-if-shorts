@@ -42,7 +42,7 @@ def gas(K):      # petrol station: steel canopy, shop, pumps, cars, a road tanke
         for d in (-1.2, 1.2): prop(K, 'pump', (x + d, 0, .92), .7, .5, 1.7, 180., 0, 25., .5)
     shed(K, (0, 17), 16., 8., 3.4, 0, skin='sheet', roof='sheet', bay=2.7, rise=.8, cw=.18)
     for i, (x, y, a) in enumerate(((-9, -2, 4), (1.8, 2.4, 180), (9, -2.3, 0), (-14, 9, 80), (13, 9, 95), (16, -9, 10), (-17, -9, 175))): prop(K, 'car', (x, y * 1.0 if abs(y) > 3 else y, .76), 4.4, 1.8, 1.45, 1450., a, 40., 1.)
-    prop(K, 'tanker', (-3, -10.5, 1.85), 15., 2.5, 3.5, 36000., 0, 26000., 90.)
+    prop(K, 'tanker', (-3, -10.5, 1.85), 15., 2.5, 3.5, 17000., 0, 6000., 90.)      # a quarter full
     return dict(fix=lambda X: np.zeros(len(X), bool), r=.075, reach=.06, dt=1.5e-4, anchor=(1.3, 3e5))
 def rail(K):      # freight yard: tank cars and box cars standing on rails with the brakes on, a steel warehouse
     r = K.r

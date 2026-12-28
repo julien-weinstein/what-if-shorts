@@ -49,13 +49,13 @@ class Props:
             if gone[j] and j not in S.burnt:      # burst: black, torn open and crushed
                 me = o.data.copy(); v = np.array([a.co for a in me.vertices]); r = np.random.default_rng(j); L, W, H = S.P[j][1:4]; v[:, 2] = np.where(v[:, 2] > 0, v[:, 2] * (.35 + .5 * np.abs(np.sin(v[:, 0] * 5 / L + j))), v[:, 2]); v[:, 1] *= 1 + .35 * np.sin(v[:, 0] * 9 / L + j) * (v[:, 2] > -.1 * H); me.vertices.foreach_set('co', v.ravel().astype('f4')); me.materials.clear(); me.materials.append(S.char); o.data = me; S.burnt[j] = 1
 class Fires:      # simulated fireballs (blender/firesim.py ball), one per burst: right size and time for its fuel, carried by the storm's wind
-    def __init__(S, d, EV, root): S.d, S.EV = d, EV; S.root = root; S.n = len([f for f in os.listdir(d) if f.endswith('.npz')]); S.D0 = float(os.environ.get('D0', 11.))
+    def __init__(S, d, EV, root): S.d, S.EV = d, EV; S.root = root; S.n = 90; S.D0 = float(os.environ.get('D0', 11.))
     def frame(S, f, fu, sf, wind):
         for e in S.EV:
             age = (f - e[0]) / 30.
             if age < 0: continue
             D = 5.8 * min(e[4], 60000. if e[6] == 1 else 1e9) ** (1 / 3); s = D / S.D0; t = age / math.sqrt(s) * 30; i = int(t)
-            if i >= S.n - 1: continue
+            if i >= S.n - 1 or not os.path.exists(f'{S.d}/{i:04d}.npz'): continue
             a = np.load(f'{S.d}/{i:04d}.npz'); T = a['T'].astype('f4'); so = a['so'].astype('f4'); h = float(a['h']) * s; p = np.array(e[1:4]) * [1, 1, 0]; p = p + wind(p + [0, 0, .3 * D], age) * [1, 1, .4] + [0, 0, max(0., e[3] - 1.5 * s)]; lo = (a['lo'] * s + p) * sf; w = 1. if t < S.n * .7 else max(0., (S.n - 1 - t) / (S.n * .3)); hot = np.clip((T - 900) / 900, 0, 1); q = sf * s
             fu.fog.put(dict(density=gaussian_filter(hot, .5) * 4. / q * w, temperature=np.clip(T, 1050, 2300)), 'flame', h * sf, lo); fu.fog.put(dict(density=so * 9. / q * w), 'soot', h * sf, lo)
 class Scene:
@@ -79,16 +79,16 @@ def land(col=(.10, .085, .03), far=60000.): return flat('land', solid2('landm', 
 def dusk(el, rot, s, turb=3.): sky(el, rot, s, turb=turb)
 @place
 def farm():
-    dusk(9, 236, .055); land((.135, .105, .035)); flat('yardg', solid2('dirtm', (.17, .125, .075), 4.), -30, -19, 24, 16, .0); flat('road', solid2('road', (.07, .07, .072), .8), -4000, -33, 4000, -26, .01); r = np.random.default_rng(1); return dict(fire=lambda f: 0.)
+    dusk(12, 236, .13); land((.135, .105, .035)); flat('yardg', solid2('dirtm', (.17, .125, .075), 4.), -30, -19, 24, 16, .0); flat('road', solid2('road', (.07, .07, .072), .8), -4000, -33, 4000, -26, .01); r = np.random.default_rng(1); return dict(fire=lambda f: 0.)
 @place
 def gas():
-    dusk(3.5, 236, .035); land((.085, .075, .035)); flat('fore', solid2('conc', (.27, .265, .25), 1.2), -26, -15, 26, 24, .0); flat('road', solid2('road', (.06, .06, .062), .8), -4000, -29, 4000, -18, .01); boxes('dash', [(x, -23.5, .02) for x in np.arange(-300, 300, 8.)], [(3., .15, .01)] * 75, mat('ln', (.72, .72, .68), .7)[0]); return dict(fire=lambda f: float(np.clip((f - 74) / 70., 0, 1) ** .6 * .62))
+    dusk(6, 236, .13); land((.085, .075, .035)); flat('fore', solid2('conc', (.27, .265, .25), 1.2), -26, -15, 26, 24, .0); flat('road', solid2('road', (.06, .06, .062), .8), -4000, -29, 4000, -18, .01); boxes('dash', [(x, -23.5, .02) for x in np.arange(-300, 300, 8.)], [(3., .15, .01)] * 75, mat('ln', (.72, .72, .68), .7)[0]); return dict(fire=lambda f: float(np.clip((f - 74) / 70., 0, 1) ** .6 * .62))
 @place
 def rail():
-    dusk(1.5, 236, .022); land((.075, .068, .05)); flat('ballast', solid2('ball', (.17, .16, .15), .5), -500, -18, 500, 18, .0); st = mat('railm', (.30, .27, .25), .3, .9)[0]; boxes('rails', [(0, j * 6. + s * .75, .13) for j in range(-2, 3) for s in (-1, 1)], [(1000, .07, .15)] * 10, st); boxes('ties', [(x, j * 6., .04) for j in range(-2, 3) for x in np.arange(-150, 150, .65)], [(.24, 2.6, .12)] * (5 * len(np.arange(-150, 150, .65))), mat('tie', (.09, .065, .045), .9)[0]); return dict(fire=lambda f: float(.62 + .12 * min(1., f / 270)))
+    dusk(4, 236, .10); land((.075, .068, .05)); flat('ballast', solid2('ball', (.17, .16, .15), .5), -500, -18, 500, 18, .0); st = mat('railm', (.30, .27, .25), .3, .9)[0]; boxes('rails', [(0, j * 6. + s * .75, .13) for j in range(-2, 3) for s in (-1, 1)], [(1000, .07, .15)] * 10, st); boxes('ties', [(x, j * 6., .04) for j in range(-2, 3) for x in np.arange(-150, 150, .65)], [(.24, 2.6, .12)] * (5 * len(np.arange(-150, 150, .65))), mat('tie', (.09, .065, .045), .9)[0]); return dict(fire=lambda f: float(.62 + .12 * min(1., f / 270)))
 @place
 def refinery():
-    dusk(-2., 236, .016); land((.06, .055, .045)); flat('pad', solid2('padm', (.13, .125, .115), 6.), -130, -60, 130, 150, .0); return dict(fire=lambda f: float(.74 + .2 * min(1., f / 200)))
+    dusk(1.5, 236, .085); land((.06, .055, .045)); flat('pad', solid2('padm', (.13, .125, .115), 6.), -130, -60, 130, 150, .0); return dict(fire=lambda f: float(.74 + .2 * min(1., f / 200)))
 if __name__ == '__main__':
     root, name, out, fr, pct, spp = sys.argv[1:7]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); sc.cycles.volume_biased = True; t0 = time.time(); S = Scene(root, name); print('built', round(time.time() - t0, 1), flush=True); v = lambda s: tuple(float(a) for a in s.split('/')); cam = [(v(a), v(b), float(c)) for a, b, c in [s.split(':') for s in sys.argv[7:]]]
     for f in [int(x) for x in fr.split(',')]:

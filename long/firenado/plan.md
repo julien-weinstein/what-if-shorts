@@ -22,3 +22,8 @@ Pacing rules in CLAUDE.md: first event within 15 s of the title, gaps never over
 2. Fire in the funnel: burning gas carried by the same flow (`firesim.py` rules), glow lights the scene.
 3. `gpu/shipsim.py`: ship of ribs and plates (`build.py`), sea from `foam.py`; tsunami as a large-scale water run (still-water, dam-break checks first).
 4. Test sheets, tiny full-length versions, flicker map, then full renders. Long-form first in the queue for the cards.
+
+## State (Dec 28, 2026)
+`gpu/nado.py` (wind check, simulations; ~15 s each on the card), `nsets.py` (places), `funnel.py` (look of the funnel), `nview.py` (drawing), `blender/firesim.py ball` (open-air fireball, kept on the volume as /w/v/nd/ball), `nrun.sh` (simulate), `nlook.sh TAG "SCENE frames cam .."` (test sheet).
+Lessons: the storm must pass about 1.35 funnel radii behind the target and the camera stand 3+ radii in front, or everything is orange fog; scenes over 60 m of funnel are drawn scaled down (Blender draws tiles in kilometre-sized smoke); cars only fly with suction vortices (small whirls inside the big one).
+To do: suburb/stadium (F9), downtown (F11), whole city (F12), shot list, narration, sound, thumbnail; then the ship.
