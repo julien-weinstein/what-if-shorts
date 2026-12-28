@@ -88,8 +88,8 @@ def building(K, x, y, W, D, H, mat, lev=6.):      # every level (two storeys): f
         last = dict(fl=fl, co=co)
     q = max(1., h / 6.2) ** 2; J[J0:] = [(a, b, p, F * q, T * q ** 1.5, e) for a, b, p, F, T, e in J[J0:]]
 WD = {}
-def pier(K):      # 20 km/h into the container terminal: a quay of concrete blocks with cranes on it
-    P = ship(K, -402.); r = K.r; blocks(K, (44, 96), (-120, 120), 0., 21., (13, 20, 21), F=8e6)
+def pier(K):      # 40 km/h, cruising speed, into the container terminal: a quay of concrete blocks with cranes on it
+    P = ship(K, -408.); r = K.r; blocks(K, (44, 96), (-120, 120), 0., 21., (13, 20, 21), F=8e6)
     for x in np.arange(4., 44, 8):      # open wharf, as container quays are built: a deck 1.8 m thick on concrete piles
         for y in np.arange(-115., 116, 10): d = K.box((x, y, 20.1), (7.9, 9.9, 1.75), 'slab'); a = K.box((x, y, .75), (1.5, 1.5, 1.4), 'slab'); b = K.box((x, y, 10.3), (1.5, 1.5, 17.6), 'slab'); K.J.append((a, b, (x, y, 1.5), 5e7, 9e7, .05)); K.J.append((b, d, (x, y, 19.15), 5e7, 9e7, .05)); WD[round(x), round(y)] = d
     for (x, y), d in WD.items(): [K.J.append((d, WD[k], None, 2.5e7, 6e7, .06)) for k in ((x + 8, y), (x, y + 10)) if k in WD]
@@ -97,7 +97,7 @@ def pier(K):      # 20 km/h into the container terminal: a quay of concrete bloc
     for i in range(4):
         for j in range(26):
             for k in range(int(r.integers(2, 6))): K.box((44 + i * 12.6 + 6.3, (j - 12.5) * 2.9 * 1.5 + 3, 21.1 + (k + .5) * 2.62), (12.2, 2.44, 2.6), CM[int(r.choice(5, p=[.3, .22, .2, .18, .1]))])
-    return dict(P=P, v=20 / 3.6, sea=16., dom=((-330, -132, 0), (47, 132, 48)), h=1.6, dt=8e-4, fixx=lambda X: ((X[:, 0] > 44) & (X[:, 2] < 21)) | (X[:, 2] < 1.4) & (X[:, 0] > 0), frames=270)
+    return dict(P=P, v=40 / 3.6, sea=16., dom=((-330, -132, 0), (47, 132, 48)), h=1.6, dt=8e-4, fixx=lambda X: ((X[:, 0] > 44) & (X[:, 2] < 21)) | (X[:, 2] < 1.4) & (X[:, 0] > 0), frames=270)
 def bridge(K):      # 100 km/h into a cable-stayed road bridge, deck 54 m above the seabed, pylon 175 m
     P = ship(K, -432.); r = K.r; xb = 20.; I = []
     for s in (-1, 1): I.append(blocks(K, (xb + s * 16 - 4, xb + s * 16 + 4), (-5, 5), 0., 176., (8, 10, 11), F=6e6))
