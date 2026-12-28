@@ -1,0 +1,4 @@
+# simulate a scene of the bullet film and look at it: bash gpu/btry.sh NAME FRAMES "ENV" CAM.. (CAM = ex/ey/ez:tx/ty/tz:fov; NOSIM=1 skips the simulation; N = frames to simulate) -> out/bl/NAME.jpg
+cd "$(dirname "$0")/.."; n=$1 f=$2; shift 2; mkdir -p out/bl; P=gpu/smash.py,gpu/dust.py,gpu/bsim.py,gpu/bview.py,gpu/sheet.py,blender/bkit.py$PUT
+S="rm -rf /w/v/bl/$n; mkdir -p /w/v/bl; python gpu/bsim.py $n /w/v/bl/$n $N 2>&1 | grep '^[0-9p]\|Error\|line';"; [ -n "$NOSIM" ] && S=""
+timeout ${LIM:-600} python3 gpu/gpu.py run "export GPU=1; $S rm -rf t_$n; python gpu/bview.py /w/v/bl/$n $n /w/t_$n $f ${PCT:-40} ${SPP:-40} $* 2>&1 | grep 'FRAME\|Error\|line'; python gpu/sheet.py t_$n $n.jpg ${COLS:-4} 760; du -sm /w/v/bl/$n" --put $P --get $n.jpg --out out/bl --limit ${LIM:-600} > out/bl/$n.log 2>&1; grep -v "WARN\|^ *$" out/bl/$n.log | cut -c1-170

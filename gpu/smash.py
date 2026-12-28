@@ -4,11 +4,13 @@ import numpy as np, warp as wp, math
 wp.init(); wp.config.quiet = True
 class Rock:      # collects blocks into one list of pieces
     def __init__(S): S.V, S.C, S.M, S.K, S.A, S.B, S.P, S.E, S.b, S.Fc, S.Fb = [], [], [], [], [], [], [], [], [], [], []; S.n = S.nb = 0
-    def block(S, lo, hi, h, rho=2000., c=2500., b=.0015, part=0, jit=.33, keep=None, seed=0, grain=5., soft=.45):      # keep(xyz of cell centres) -> bool mask, for holes and shapes; c = speed of sound in the solid, b = strain at which the glue snaps; grain = size of the lumps it tends to break into (in pieces), soft = strength of the glue between lumps
+    def block(S, lo, hi, h, rho=2000., c=2500., b=.0015, part=0, jit=.33, keep=None, seed=0, grain=5., soft=.45, shape=None):      # keep(xyz of cell centres) -> bool mask, for holes and shapes; c = speed of sound in the solid, b = strain at which the glue snaps; grain = size of the lumps it tends to break into (in pieces), soft = strength of the glue between lumps
         lo, hi = np.asarray(lo, float), np.asarray(hi, float); h = np.broadcast_to(np.asarray(h, float), 3); n = np.maximum(1, np.round((hi - lo) / h).astype(int)); d = (hi - lo) / n; r = np.random.default_rng(seed + S.n)
         G = np.stack(np.meshgrid(*[np.linspace(l, u, k + 1) for l, u, k in zip(lo, hi, n)], indexing='ij'), -1); J = r.uniform(-jit, jit, G.shape) * d
         for ax in range(3): q = [slice(None)] * 4; q[3] = ax; q[ax] = 0; J[tuple(q)] = 0; q[ax] = -1; J[tuple(q)] = 0      # the outside stays flat
-        G = G + J; I, Jj, K = np.meshgrid(*[np.arange(k) for k in n], indexing='ij'); cor = np.stack([G[I + a, Jj + e, K + f] for a in (0, 1) for e in (0, 1) for f in (0, 1)], 3); cen = cor.mean(3); on = np.ones(tuple(n), bool) if keep is None else keep(cen); idx = np.full(tuple(n), -1); idx[on] = np.arange(on.sum()) + S.n; m = int(on.sum())
+        G = G + J
+        if shape is not None: G = shape(G)      # bend the finished grid into a roof, a cone, a hill
+        I, Jj, K = np.meshgrid(*[np.arange(k) for k in n], indexing='ij'); cor = np.stack([G[I + a, Jj + e, K + f] for a in (0, 1) for e in (0, 1) for f in (0, 1)], 3); cen = cor.mean(3); on = np.ones(tuple(n), bool) if keep is None else keep(cen); idx = np.full(tuple(n), -1); idx[on] = np.arange(on.sum()) + S.n; m = int(on.sum())
         S.V.append(cor[on] - cen[on][:, None]); S.C.append(cen[on]); vol = np.prod(d); S.M.append(np.full(m, rho * vol)); S.K.append(np.full(m, part)); face = np.array([[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]); fb = np.full((m, 6), -1)
         from scipy.spatial import cKDTree      # lumps of many sizes: big seeds are rare, small ones common, so cracks wander and rubble is uneven
         k = max(4, int(m / grain ** 3)); sd = cen[on][r.choice(m, min(m, k), replace=False)]; wt = r.pareto(1.6, len(sd)).clip(0, 6) * h.min() * grain * .22; dd, ii = cKDTree(sd).query(cen[on], k=min(8, len(sd))); dd, ii = dd.reshape(m, -1), ii.reshape(m, -1); lump = np.full(tuple(n), -1); lump[on] = ii[np.arange(m), (dd - wt[ii]).argmin(1)]
@@ -78,20 +80,34 @@ class Sim:
         K = np.zeros(n); np.add.at(K, a, A['k']); np.add.at(K, b, A['k']); S.dt = float(cfl * 2 / math.sqrt((K / A['M']).max() * 2.5)); mm = np.minimum(A['M'][a], A['M'][b]); S.x, S.v, S.w, S.f, S.tq = f(X, wp.vec3), *[f(np.zeros((n, 3), 'f4'), wp.vec3) for _ in range(4)]; S.x0 = f(X, wp.vec3); S.q = f(np.tile(np.float32([0, 0, 0, 1]), (n, 1)), wp.quat); S.m, S.J, S.r = f(A['M']), f(J), f(r); S.rm = float(r.max()); S.fix = f(np.zeros(n, 'i4') if fixed is None else fixed.astype('i4'), wp.int32); S.free = f(np.zeros(n, 'i4'), wp.int32); S.hit = f(np.zeros(n, 'i4'), wp.int32)
         S.bd = [f(a, wp.int32), f(b, wp.int32), f(pa.astype('f4'), wp.vec3), f(pb.astype('f4'), wp.vec3), f(A['k']), f(damp * 2 * np.sqrt(A['k'] * mm)), f(A['k'] * ha ** 2 * .5), f(A['b']), f(np.ones(len(a), 'i4'), wp.int32)]; S.g = wp.HashGrid(160, 160, 160, device=S.d); S.P = f(np.zeros((1, 3), 'f4'), wp.vec3); S.S = Slug(); iz = int(A['X'][:, 2].argmin()); S.S.floor = float(floor if floor < -1e8 else min(floor, A['X'][iz, 2] - r[iz] * .8)); S.S.fk = float((K / A['M']).max() * .1); S.ck = float((K / A['M']).max() * .12); S.t = 0.; S.Mb = 0.
     def shoot(S, tip, speed, R, L, mass, nose=None): S.S.p = wp.vec3(*tip); S.S.v = wp.vec3(speed, 0., 0.); S.S.R = R; S.S.L = L; S.S.N = nose or L * .55; S.S.kc = .02; S.S.mu = .15; S.Mb = mass; S.vb = np.array([speed, 0., 0.]); S.pb = np.array(tip, float)
+    def shock(S, cd=.3, a=340.):      # line energy = air drag per metre flown
+        v = S.vb[0]; S.R0 = math.sqrt(.5 * 1.2 * v * v * cd * math.pi * S.S.R ** 2 / 101325.); S.beta = math.sqrt((v / a) ** 2 - 1); S.tp = .6 * S.S.L / v; A = S.A; F = np.array([[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]); n = np.zeros((len(A['X']), 4), 'f4')
+        for k in range(6): o = A['Fb'][:, k] < 0; Q = A['V'][o][:, F[k]]; n[o, :3] += .5 * np.cross(Q[:, 2] - Q[:, 0], Q[:, 3] - Q[:, 1])
+        S.aim = wp.array(n, dtype=wp.vec4, device=S.d); return S.R0
     def run(S, T, g=9.81, every=6):
         n = max(1, int(math.ceil(T / S.dt))); dt = T / n; N = len(S.A['X']); vm = float(np.abs(S.vb).max()) if S.Mb else 50.
         for k in range(n):
             wp.launch(bonds, len(S.bd[0]), [S.x, S.q, S.v, S.w, *S.bd, S.f, S.tq], device=S.d)
             if k % every == 0: wp.launch(loose, len(S.bd[0]), [S.bd[0], S.bd[1], S.bd[8], S.free], device=S.d); S.g.build(S.x, 2.1 * S.rm)
-            wp.launch(bump, N, [S.g.id, S.x, S.v, S.w, S.m, S.r, S.free, S.x0, S.rm, S.ck, dt, S.f, S.tq], device=S.d); wp.launch(slug, N, [S.x, S.v, S.m, S.r, S.S, dt, S.f, S.P, S.hit], device=S.d); wp.launch(step, N, [S.x, S.q, S.v, S.w, S.m, S.J, S.fix, S.f, S.tq, g, dt, .15 / dt], device=S.d)
+            wp.launch(bump, N, [S.g.id, S.x, S.v, S.w, S.m, S.r, S.free, S.x0, S.rm, S.ck, dt, S.f, S.tq], device=S.d); wp.launch(slug, N, [S.x, S.v, S.m, S.r, S.S, dt, S.f, S.P, S.hit], device=S.d)
+            if hasattr(S, 'aim'): wp.launch(wave, N, [S.x, S.aim, S.S, S.R0, S.beta, S.tp, S.f], device=S.d)
+            wp.launch(step, N, [S.x, S.q, S.v, S.w, S.m, S.J, S.fix, S.f, S.tq, g, dt, .15 / dt], device=S.d)
             if S.Mb:
                 if k % 8 == 7 or k == n - 1: S.vb = S.vb + np.array([float(S.P.numpy()[0][0]) / S.Mb, 0, 0]); S.P.zero_(); S.S.v = wp.vec3(*S.vb)
                 S.pb = S.pb + S.vb * dt; S.S.p = wp.vec3(*S.pb)
         S.t += T
     def state(S): return S.x.numpy(), S.q.numpy(), S.bd[8].numpy()
     def energy(S): m, v, w, J = S.m.numpy().astype(float), S.v.numpy(), S.w.numpy(), S.J.numpy(); return .5 * (m * (v ** 2).sum(1)).sum() + .5 * (J * (w ** 2).sum(1)).sum() + (.5 * S.Mb * S.vb[0] ** 2 if S.Mb else 0)
-def skin(A, x, q, alive):      # triangles to draw: outside faces and faces whose glue has snapped
-    F = np.array([[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]); fb = A['Fb']; sh = (fb < 0) | (alive[np.maximum(fb, 0)] == 0); c, k = np.nonzero(sh); V = A['V'][c[:, None], F[k]]; u = q[c][:, None, :3]; w = q[c][:, None, 3:]; t = 2 * np.cross(u, V); return x[c][:, None] + V + w * t + np.cross(u, t), c, fb[c, k] < 0      # quads (n, 4, 3), piece, was it an outside face
+@wp.kernel
+def wave(x: wp.array(dtype=wp.vec3), aim: wp.array(dtype=wp.vec4), S: Slug, R0: wp.float32, beta: wp.float32, tp: wp.float32, f: wp.array(dtype=wp.vec3)):      # shock wave of a body flying faster than sound: pressure rises at once on a cone behind the tip, falls below normal, then recovers
+    i = wp.tid(); d = x[i] - S.p; r = wp.max(S.R, wp.sqrt(d[1] * d[1] + d[2] * d[2])); t = (-d[0] - r * beta) / S.v[0]
+    if t < 0.0 or t > 2.0 * tp: return
+    q = r / R0; p = 101325.0 * wp.min(8.0, .4503 / (wp.pow(1.0 + 4.803 * q * q, .375) - 1.0)) * (1.0 - t / tp)      # strength with distance: Plooster's fit for a cylindrical blast
+    a = aim[i]; e = wp.vec3(0.0, d[1], d[2]) / r
+    if a[1] * e[1] > 0.0 or p < 0.0: e = wp.vec3(0.0, e[1], 0.0)
+    f[i] = f[i] + wp.vec3(0.0, e[1], wp.max(e[2], 0.0)) * (2.0 * p * wp.max(0.0, -(a[1] * d[1] + a[2] * d[2]) / r))
+def skin(A, x, q, alive, rest=False):      # triangles to draw: outside faces and faces whose glue has snapped
+    F = np.array([[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]); fb = A['Fb']; sh = (fb < 0) | (alive[np.maximum(fb, 0)] == 0); c, k = np.nonzero(sh); V = A['V'][c[:, None], F[k]]; u = q[c][:, None, :3]; w = q[c][:, None, 3:]; t = 2 * np.cross(u, V); Y = x[c][:, None] + V + w * t + np.cross(u, t); return (Y, c, fb[c, k] < 0, A['X'][c][:, None] + V) if rest else (Y, c, fb[c, k] < 0)      # quads (n, 4, 3), piece, was it an outside face
 if __name__ == '__main__':
     import sys, time; t0 = time.time()
     if sys.argv[1] == 'rest':      # a wall standing on the ground must stand still and keep its glue
