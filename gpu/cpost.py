@@ -18,7 +18,11 @@ def grade(im): x = im.astype('f4') / 255; g = x.mean(2, keepdims=True); x = np.c
 def frame(f): im = cv2.imread(f'{FD}/{f:04d}.jpg')[..., ::-1]; im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4) if im.shape[1] != W else im; return bpost.text((np.clip(grade(im), 0, 1) * 255).astype('u1').copy(), items(f))
 def sound():
     from realmix import mix; at = lambda n, sim: T0[n] + (sim - next(s[2] for s in S if s[0] == n)) / FPS; e = lambda n: T0[n] + DUR[n]; o = dict
-    C = [(0, 'co_birds', .09, o(len=T0['t1'], hp=350, fade_out=.1)), (T0['h0'], 'co_birds', .09, o(at=5, len=1.6, hp=350)), (at('h3', 150), 'co_birds', .10, o(len=9., hp=350, fade_in=1.2)),
+    BED = -28      # the place itself is always heard: no holes that sound like the audio stopped
+    C = [(0, 'co_garden', 1, o(len=T0['t1'] + .1, rms=BED, hp=150, fade_out=.15)), (T0['t1'], 'co_city', 1, o(len=T0['h0'] - T0['t1'], rms=BED + 1, hp=120, fade_in=.05, fade_out=.1)), (T0['h0'], 'co_garden', 1, o(at=3, len=N / FPS - T0['h0'], rms=BED, hp=150, fade_in=.1)),
+      (at('s2', 45), 'co_rain', 1, o(len=1.7, rms=-27, fade_in=.3, fade_out=.5)), (T0['p2'] + .2, 'co_air', 1, o(len=3., rms=-21, fade_in=.4, fade_out=.3)), (T0['p2'] + .8, 'co_rain', 1, o(len=2.4, rms=-25, fade_in=.4, fade_out=.4)), (T0['b1'] + 1.4, 'co_air', 1, o(len=2., rms=-24, fade_in=.6, fade_out=.1)),
+      (at('b2', 118), 'co_debris', 1, o(len=T0['t1'] - at('b2', 118) + .1, rms=-22, fade_in=.1, fade_out=.2)), (T0['t1'], 'co_fizz', 1, o(at=.2, len=2.4, rms=-26, fade_in=.05, fade_out=.8)), (T0['t3'], 'co_rain', 1, o(len=DUR['t3'], rms=-24, fade_in=.1, fade_out=.2)),
+      (T0['h0'], 'co_creak', 1, o(len=2., rms=-22, fade_in=.05, fade_out=.3)), (T0['h2'] - .2, 'co_rain', 1, o(len=2.6, rms=-23, fade_in=.3, fade_out=.3)), (T0['h2'], 'co_air', 1, o(at=.6, len=2.6, rms=-22, fade_in=.3, fade_out=.1)), (at('h3', 145), 'co_debris', 1, o(len=2.4, rms=-23, fade_in=.3, fade_out=.9)),
       (at('s1', 15) - .25, 'co_small', .75, o(len=1.9, fade_out=.5)), (T0['s2'] + .5, 'co_wind', .10, o(at=2., len=1.5, hp=250, fade_in=.3, fade_out=.3)),
       (at('p1', 15) - .15, 'co_person', .85, o(fade_out=.4)), (T0['p2'] + 1.2, 'co_wind', .16, o(at=1.9, len=2., hp=200, fade_in=.5, fade_out=.1)),
       (at('b1', 12) - .15, 'co_big', .8, o(len=3.5, fade_out=.4, env=lambda t: 1 - .45 * sm_(t, 1.6, 3.)), ), (at('b2', 110) - .75, 'co_big', .30, o(at=.4, len=.8, fade_in=.6, pan=-.4)), (at('b2', 112) - .06, 'co_shed', 1., o()), (at('b2', 135), 'co_fizz', .10, o(at=.5, len=1.6, fade_out=.1)),
