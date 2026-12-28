@@ -12,6 +12,25 @@ I2={     # checked Dec 28, 2026 (second round): python3 tools/yt_shorts.py 2
 'catapult/slingshot':(['giant slingshot simulation','slingshot car','catapult bigger and bigger','giant catapult launches car'],r'slingshot|catapult|trebuchet'),
 'elevator':(['falling elevator simulation','elevator falls what if','elevator crash simulation'],r'elevator|lift'),
 }
+I3={     # third round, Dec 28, 2026: python3 tools/yt_shorts.py 3
+'plane made of / heavier plane':(['how many passengers can a plane carry simulation','plane but it gets heavier simulation','what if a plane had','will it fly simulation'],r'plane|fly|jet'),
+'paper airplane bigger':(['giant paper airplane simulation','world\'s biggest paper airplane','paper airplane size of a boeing','paper plane bigger and bigger'],r'paper'),
+'bridge vs weight':(['how much weight can a bridge hold simulation','bridge vs heavier trucks simulation','bridge collapse simulation heavier and heavier','spaghetti bridge vs car'],r'bridge'),
+'balloons lift house':(['how many balloons to lift a house','balloons lift car simulation','helium balloons lift person how many'],r'balloon'),
+'jenga':(['giant jenga simulation','jenga tower bigger and bigger','jenga vs wrecking ball','world\'s biggest jenga'],r'jenga'),
+'toilet flush':(['giant toilet flush simulation','world\'s biggest toilet','flushing bigger and bigger things','toilet flush car'],r'toilet|flush'),
+'boat of / will it float':(['will it float simulation','how many cars can a ship carry before it sinks simulation','boat sinks heavier and heavier simulation','cruise ship with floors'],r'float|sink|boat|ship'),
+'swing / merry go round':(['merry go round faster and faster simulation','spinning ride too fast simulation','swing 360 faster simulation','roller coaster too fast simulation'],r'spin|swing|merry|coaster|carousel|ride'),
+'airbag / bubble wrap / pillows':(['how much bubble wrap to survive a fall','car bubble wrap crash simulation','jumping off building onto pillows simulation','how many mattresses to stop a car'],r'wrap|pillow|mattress|airbag|cushion'),
+}
+I4={     # roller coasters, Dec 28, 2026: python3 tools/yt_shorts.py 4
+'coaster any simulated':(['roller coaster simulation','impossible roller coaster simulation','crazy roller coaster would you ride','roller coaster simulator crash'],r'coaster'),
+'coaster taller / record':(['world\'s tallest roller coaster simulation','roller coaster gets taller and taller','roller coaster from space','skyscraper roller coaster'],r'coaster'),
+'coaster loop':(['roller coaster loop bigger and bigger','world\'s biggest loop roller coaster','car loop the loop simulation','giant loop simulation car'],r'loop'),
+'coaster faster / g-force':(['roller coaster gets faster and faster','roller coaster at the speed of sound','euthanasia coaster simulation','fastest roller coaster g force'],r'coaster'),
+'coaster jump / broken track':(['roller coaster jumps gap','roller coaster missing track simulation','roller coaster jump track','coaster broken track'],r'coaster|track'),
+'giant slide would you ride':(['would you ride this water slide','300m water slide skyscraper','impossible water slide simulation','world\'s tallest slide simulation'],r'slide'),
+}
 I={      # last checked Dec 28, 2026 (crushing and smashing)
 'hydraulic press':(['giant hydraulic press simulation','hydraulic press vs car simulation','hydraulic press gets stronger','hydraulic press vs strongest'],r'press|crush'),
 'shredder':(['giant shredder simulation','shredder vs car simulation','shredder bigger and bigger','shredder vs everything simulation'],r'shred'),
@@ -34,7 +53,7 @@ def s(a):
     return o
 if __name__=='__main__':
     import sys
-    if len(sys.argv)>1: I=I2
+    if len(sys.argv)>1: I={'2':I2,'3':I3,'4':I4}[sys.argv[1]]
     with ThreadPoolExecutor(6) as ex:
         J=[(k,q,n) for k in I for q in I[k][0] for n in P]; R=list(ex.map(lambda j:s((j[1],P[j[2]])),J))
     for k in I:

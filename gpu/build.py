@@ -123,7 +123,7 @@ class World:
     def run(S, T, g=9.81, wind=(0, 0, 0), soft=1., calm=1., act=None):
         n = max(1, int(round(T / S.dt))); L = lambda k, m, a: wp.launch(k, m, a, device=S.d); W = wp.vec3(*map(float, wind))
         for i in range(n):
-            if act and i % 5 == 0: act(S, S.t + i * S.dt)
+            if act and i % getattr(S, "every", 5) == 0: act(S, S.t + i * S.dt)
             L(joints, len(S.J[0]), [*S.J, S.x, S.q, S.v, S.w, S.bent, S.used, S.on, S.f, S.tq, soft]); L(place, len(S.s), [S.s, S.so, S.x, S.q, S.y])
             if i % 10 == 0: S.g.build(S.y, 2.05 * S.rm)
             L(touch, len(S.s), [S.g.id, S.y, S.y0, S.so, S.rad, S.rm, S.x, S.v, S.w, S.m, S.ns, S.ck, S.dt, S.mu, S.floor, S.f, S.tq]); L(move, S.n, [S.x, S.q, S.v, S.w, S.m, S.I, S.fix, S.ext, S.ar, W, S.f, S.tq, S.dt, g, calm, S.etq, S.own])
