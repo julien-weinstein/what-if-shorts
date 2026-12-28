@@ -5,7 +5,7 @@ FPS = 30; V = lambda *a: np.array(a, float); sm = lambda x: (lambda y: y * y * (
 def mv(e, g, fov, e2=None, g2=None, fov2=None, shake=0.): return dict(e=V(*e), g=V(*g), fov=fov, e2=V(*(e2 or e)), g2=V(*(g2 or g)), fov2=fov2 or fov, shake=shake)
 S = [  # name, simulation, first frame, seconds, camera, narration, F on screen
  ('cold', 'metro', 430, 3.5, mv((-3000, -9500, 3000), (0, 0, 1700), 58, (-2600, -8800, 2700), (100, 0, 1700), shake=8.), [('cold', .7)], None),
- ('title', 'farm', 0, 5.1, mv((-34, -60, 3.2), (-14, 10, 20), 64, (-31, -54, 3.0), (-8, 10, 18)), [('title', .2)], None),
+ ('title', 'refinery', 250, 5.1, mv((-700, -2900, 40), (60, 300, 760), 58, (-560, -2650, 36), (110, 300, 730), shake=1.), [('title', .2)], None),
  ('f1', 'farm', 78, 3.3, mv((17, -25, 2.0), (-6, 4, 9), 66, (16, -23, 1.8), (-4, 4, 8), shake=.05), [('f1', .1)], 1),
  ('f1b', 'farm', 150, 4.0, mv((-30, -48, 5), (0, 8, 17), 62, (-27, -46, 4), (2, 8, 20), shake=.1), [], 1),
  ('f3', 'farm', 232, 3.2, mv((44, -76, 22), (-4, 14, 26), 58, (40, -72, 18), (6, 14, 28), shake=.15), [('f3', .1)], 3),

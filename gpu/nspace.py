@@ -23,7 +23,7 @@ class Space:
         edge = 1.62 + .16 * a; c = np.clip((edge - r) / .5, 0, 1) * np.clip(.95 + .42 * a + .55 * np.exp(-(r / .7) ** 2), 0, 1.4); c *= 1 - np.exp(-(r / (.055 + .01 * s / 5)) ** 4)      # the hole over the funnel
         top = .125 + .022 * np.clip(a, -1.5, 2) + .016 * np.clip(lump, -1, 2.5) + .05 * np.exp(-(r / .33) ** 2) - .05 * np.exp(-(r / .09) ** 2) - .03 * np.clip(r / 1.7, 0, 1); bot = .085 - .05 * np.exp(-(r / .35) ** 2)
         nz = 40; dz = .22 / nz; z = (np.arange(nz) + .5) * dz; D = np.clip((top[..., None] - z) / (1.5 * dz), 0, 1) * np.clip((z - bot[..., None]) / (1.5 * dz), 0, 1) * c[..., None]
-        fl = np.exp(-(r / .06) ** 2) * 4. + np.exp(-(r / .2) ** 2) * 3. * np.clip(.5 + .5 * a, 0, 2); G = fl[..., None] * np.exp(-((z - .05) / .05) ** 2); return (D * 95.).astype('f4'), G.astype('f4'), dz
+        fl = np.exp(-(r / .06) ** 2) * 4. + np.exp(-(r / .26) ** 2) * 9. * np.clip(.35 + .5 * a, 0, 2); G = fl[..., None] * np.exp(-((z - .075) / .055) ** 2); return (D * 95.).astype('f4'), G.astype('f4'), dz
     def frame(S, f):
         import openvdb as vdb
         s = f / 30.; D, G, dz = S.grids(s); h = 2 * HX / NG; p = f'/tmp/sp{os.getpid()}_{f}.vdb'; M = [[h, 0, 0, 0], [0, h, 0, 0], [0, 0, dz, 0], [-HX, -HX, 0, 1]]; L = []
@@ -31,7 +31,7 @@ class Space:
         vdb.write(p, grids=L)
         if getattr(S, 'v', None): bpy.data.objects.remove(S.v, do_unlink=True); os.path.exists(S.old) and os.remove(S.old)
         v = bpy.data.volumes.new('st'); v.filepath = p; v.materials.append(S.m); S.v = link(bpy.data.objects.new('st', v)); S.old = p; S.eye.data.energy = 600 * (1 + .12 * math.sin(s * 5.1) * math.sin(s * 3.3))
-def CAM(s): k = 1 + .10 * s; a = -1.35 + .025 * s; return dict(eye=(3.5 * k * math.cos(a), 3.5 * k * math.sin(a), 2.1 * k), tgt=(0, 2.0 * k, .1), fov=62)
+def CAM(s): k = .66 * (1 + .09 * s); a = -1.35 + .025 * s; return dict(eye=(3.5 * k * math.cos(a), 3.5 * k * math.sin(a), 2.1 * k), tgt=(0, 2.0 * k, .1), fov=62)
 if __name__ == '__main__':
     out, fr, pct, spp = sys.argv[1:5]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); sc.cycles.volume_biased = True; S = Space(); L = [int(x) for x in fr.split(',')] if '-' not in fr else range(*map(int, fr.split('-')))
     for f in L: t0 = time.time(); S.frame(f); aim(co, CAM(f / 30), 1); aim(co, CAM((f + 1) / 30), 2); sc.frame_set(1); sc.render.filepath = f'{out}/space_{f:03d}.jpg'; bpy.ops.render.render(write_still=True); print('FRAME space', f, round(time.time() - t0, 1), flush=True)

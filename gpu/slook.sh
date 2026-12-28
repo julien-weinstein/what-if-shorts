@@ -1,0 +1,5 @@
+# test sheet of the ship: bash gpu/slook.sh TAG "SCENE f0,f1,.. eye:tgt:fov .." ..   (SIM="pier" simulates first, FR=60 only that many frames) -> out/sp/TAG.jpg
+cd "$(dirname "$0")/.."; t=$1; shift; mkdir -p out/sp; P=gpu/build.py,gpu/wind.py,gpu/wsim.py,gpu/wview.py,gpu/cview.py,gpu/bview.py,gpu/foam.py,gpu/cola_calc.py,gpu/cola_sim.py,gpu/eiffel_frame.py,gpu/nado.py,gpu/nsets.py,gpu/funnel.py,gpu/nview.py,gpu/ship.py,gpu/sview.py,gpu/sheet.py,blender/bkit.py
+C="export GPU=1; mkdir -p /w/v/sp; rm -rf sv sv.jpg; "; for k in $SIM; do C+="rm -rf /w/v/sp/$k; python gpu/ship.py $k /w/v/sp/$k $FR 2>&1 | grep 'Error\|line\|parts\|water\|bow' | cut -c1-260; "; done
+for a in "$@"; do set -- $a; k=$1 f=$2; shift 2; C+="python gpu/sview.py /w/v/sp $k sv $f ${PCT:-40} ${SPP:-12} $* 2>&1 | grep 'FRAME\|Error\|line\|built' | cut -c1-190; "; done
+timeout 3400 python3 gpu/gpu.py run "$C python gpu/sheet.py sv sv.jpg ${COL:-5} ${WID:-380}" --put $P --get sv.jpg --out out/sp/$t --limit 3000 > out/sp/$t.log 2>&1; mv out/sp/$t/sv.jpg out/sp/$t.jpg; grep -v "^ *$" out/sp/$t.log | tail -60
