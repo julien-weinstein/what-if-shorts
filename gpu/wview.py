@@ -46,7 +46,7 @@ def yard():
     r = np.random.default_rng(3); sky(30, 200, .075, turb=2.0); flat('lawn', solid2('lawnm', (.052, .098, .018), 2.), -30000, -30000, 30000, 30000); flat('road', solid2('road', (.075, .075, .08), .8), -600, -19.5, 600, -12.5, .012); boxes('dash', [(x, -16, .016) for x in np.arange(-200, 200, 6.)], [(2.5, .14, .006)] * 67, mat('ln', (.72, .72, .68), .7)[0]); flat('path', solid2('conc', (.40, .39, .37), .5), -.7, -9.2, .7, -3.6, .014)
     CV.neighbours([(-24, 2, 0, 9.0), (24, 1, 0, 8.4), (43, 2, 0, 9.6), (-43, 1, 0, 8.4), (-24, -33, 180, 9.), (0, -34, 180, 9.6), (22, -33, 180, 8.4), (-12, 30, 0, 9.), (12, 31, 0, 9.)], 2); trees([(x, y, r.uniform(6, 10)) for x, y in ((-34, 14), (-12, 15), (13, 16), (33, 14), (52, 15), (-54, 12), (-36, -44), (11, -46), (36, -44), (-11, -47), (0, 46), (-28, 40), (30, 42))], r); CV.tile(98., 82.); CV.lawn(70, lambda x, y: ((y > -12) | (y < -20)) & ~((np.abs(x) < 1.1) & (y < -3) & (y > -9.8)) & ~((np.abs(x) < 4.3) & (np.abs(y) < 3.6))); return dict(haze=700., specks=9000, sr=.007, speck=(.16, .13, .05), dk=.35, dust=(.45, .40, .30))
 @sets
-def tower(): grey(); ground_city((-1500, 2600), (-1500, 1500), lambda x, y: -110 < x < 170 and -110 < y < 60); return dict(haze=2600., specks=20000, sr=.12, dust=(.50, .46, .40), fk=.03)
+def tower(): grey(); ground_city((-1500, 2600), (-1500, 1500), lambda x, y: -420 < x < 620 and -480 < y < 330); return dict(haze=2600., specks=20000, sr=.12, dust=(.50, .46, .40), fk=.03)
 @sets
 def city(): grey(); ground_city((-2600, 4200), (-2200, 2200), lambda x, y: -140 < x < 330 and -190 < y < 150); return dict(haze=3600., specks=30000, sr=.18, dust=(.50, .45, .38), fk=.03)
 @sets

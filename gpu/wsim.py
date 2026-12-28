@@ -18,7 +18,9 @@ def yard(K):      # the house of the film and what stands around it; wind along 
         K.plank((x, -9.4, .03), (x, -9.4, 1.5), .09, .09, (0, 1, 0), 'stud', 1.6)
         for z in (.4, 1.25): K.plank((x, -9.32, z), (x + 2., -9.32, z), .08, .035, (0, 1, 0), 'stud', 1.1)
         for u in np.arange(x + .08, x + 2., .165): K.plank((u, -9.28, .1), (u, -9.28, 1.55 + .05 * math.sin(u * 9)), .14, .02, (0, 1, 0), 'board', .9)
-    return dict(lo=(-14, -14, 0), hi=(24, 11, 12), h=.25, fix=lambda X: (X[:, 2] < .2) & (np.abs(X[:, 1]) < 3.7) & (np.abs(X[:, 0]) < 4.4) | (np.abs(X[:, 1] + 9.4) < .05) & (X[:, 2] < .9))
+    def bolts(A):      # as built: walls bolted to the floor and floor to the ground, framing tied together; the roof only nailed on
+        z = A['jp'][:, 2]; h = (np.abs(A['jp'][:, 1]) < 3.9) & (np.abs(A['jp'][:, 0]) < 4.6); g = np.array([B.MAT[B.NAMES[a]][0] > 400 and B.NAMES[a] not in ('glass', 'white', 'plaster') for a in A['mat']]); g = g[A['ja']] & g[A['jb']]; A['js'][h & g & (z < .5), :2] *= 9.; A['js'][h & g & (z >= .5) & (z < 2.7), :2] *= 2.5
+    return dict(tune=bolts, lo=(-14, -14, 0), hi=(24, 11, 12), h=.25, fix=lambda X: (X[:, 2] < .2) & (np.abs(X[:, 1]) < 3.7) & (np.abs(X[:, 0]) < 4.4) | (np.abs(X[:, 1] + 9.4) < .05) & (X[:, 2] < .9))
 def tower(K, at=(0, 0), W=30., D=30., nf=40, fh=3.6, nb=4, lev=1, glass=2):      # office tower: steel columns, concrete floors, a concrete core, glass skin
     x0, y0 = at; H = fh * lev; xs, ys = np.linspace(-W / 2, W / 2, nb + 1) + x0, np.linspace(-D / 2, D / 2, nb + 1) + y0; n = nf // lev; r = K.r; bw, bd = W / nb, D / nb; up = (0, 0, 1.); c0 = len(K.X)
     for x in xs:
@@ -65,7 +67,7 @@ def pyramid(K):      # loose blocks, 5.8 m high courses: 230 m wide, 139 m tall,
     return dict(lo=(-230, -210, 0), hi=(560, 210, 270), h=4., fix=lambda X: X[:, 2] < 1., r=1.45, reach=-9., jf=jt, dt=1e-3, dust=120., snap=2, mu=.65)
 SC = dict(yard=yard, tower=one, city=city, eiffel=eiffel, pyramid=pyramid)
 def main(name, kmh, out, N=120):
-    os.makedirs(out, exist_ok=True); K = B.Kit(5); c = SC[name](K); A = K.arrays(fix=c['fix'], **{k: c[k] for k in ('r', 'reach', 'jf') if k in c}); P = B.World(A, floor=c.get('floor', 0.), dt=c.get('dt', 1e-4), mu=c.get('mu', .5)); P.settle(.25); U = kmh / 3.6; air = W_.Air(c['lo'], c['hi'], c['h'], U); t0 = time.time(); np.savez(out + '/geo.npz', f0=0, b=-1, U=U, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')})
+    os.makedirs(out, exist_ok=True); K = B.Kit(5); c = SC[name](K); A = K.arrays(fix=c['fix'], **{k: c[k] for k in ('r', 'reach', 'jf') if k in c}); c['tune'](A) if 'tune' in c else None; P = B.World(A, floor=c.get('floor', 0.), dt=c.get('dt', 1e-4), mu=c.get('mu', .5)); P.settle(.25); U = kmh / 3.6; air = W_.Air(c['lo'], c['hi'], c['h'], U); t0 = time.time(); np.savez(out + '/geo.npz', f0=0, b=-1, U=U, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')})
     ex = 25; dr = 1 / 30 / ex; ds = dr * air.vs; ns = max(1, math.ceil(ds / air.dt())); vm = max(3., .12 * U); print(name, kmh, 'parts', P.n, 'joints', len(A['ja']), 'cells', air.n, 'Mach', round(air.Us / air.c, 2), 'air steps a frame', ns * ex, flush=True); air.still(air.Us * .15); P.own = 0.
     nt = 60000; r = np.random.default_rng(1); lo, hi = [np.array(c[k], float) for k in ('lo', 'hi')]; tx = wp.array((lo + r.random((nt, 3)) * (hi - lo) * [1, 1, .45]).astype('f4'), dtype=wp.vec3, device=P.d); tv = wp.zeros(nt, dtype=wp.vec3, device=P.d)
     for f in range(N):

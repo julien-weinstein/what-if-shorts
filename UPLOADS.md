@@ -3915,3 +3915,27 @@ How it was made: every impact is a computer physics simulation. The walls, tower
 ```
 The pyramid survived the 30 metre bullet. What should the 30 KILOMETRE one hit? 👇
 ```
+
+## #196. What if a Coke + Mentos rocket kept getting bigger? (Short)
+
+**File:** `videos/196-coke-mentos.mp4` (27.8 s) · **Thumbnail:** `out/thumbs/196-coke-mentos.png`
+
+**Title:** What If a Coke + Mentos Rocket Kept Getting Bigger? 🚀
+
+**Description:**
+
+```
+Normal bottle. Human-sized bottle. One tonne. Skyscraper. Then 20,000 small ones under a house.
+
+Why the giant one never moves: make a bottle 10 times bigger and it gets 1,000 times heavier, but the opening it pushes through only gets 100 times bigger. That's why 20,000 small bottles can lift a house and one huge bottle can't lift itself.
+
+How it was made: the foam, the flights and the crashes are computer physics simulations. We assumed half of the fizz gets out in time.
+
+#shorts #whatif #physics
+```
+
+**Pinned comment:**
+
+```
+20,000 bottles lifted a house. What should we put on top next? 👇
+```
