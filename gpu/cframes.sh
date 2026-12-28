@@ -1,0 +1,3 @@
+# frames of #196 on rented cards: bash gpu/cframes.sh OUTNAME PCT SPP LIST1 [LIST2 ..]  (one job per list) -> out/co/OUTNAME/*.jpg
+cd "$(dirname "$0")/.."; o=$1 p=$2 s=$3; shift 3; P=gpu/build.py,gpu/foam.py,gpu/cola_calc.py,gpu/cola_sim.py,gpu/cola_crash.py,gpu/bview.py,gpu/cview.py,gpu/cfilm.py,blender/bkit.py; i=0; mkdir -p out/co/$o
+for l in "$@"; do i=$((i+1)); (timeout ${LIM:-3000} python3 gpu/gpu.py run "export GPU=1; cd /w; rm -rf /w/$o$i; python gpu/cfilm.py /w/v/co /w/$o$i $l $p $s 2>&1 | grep 'Error\|line\|FRAME'" --put $P --get "$o$i/*.jpg" --out out/co/$o --limit ${LIM:-3000} > out/co/$o$i.log 2>&1; mv out/co/$o/$o$i/*.jpg out/co/$o/ 2>/dev/null) & done; wait; ls out/co/$o/*.jpg | wc -l; grep -h "Error" out/co/$o*.log | head -3

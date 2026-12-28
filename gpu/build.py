@@ -150,7 +150,8 @@ def house(K, W=8.4, D=7., H=2.7, z0=0., pitch=38., shed=False, chimney=True, ins
             for u in (o[2], o[3]): K.plank(P(u, max(.05, o[4] - .05)), P(u, o[5] + .05), .05, .1, nr, 'stud', 1.2)
             K.plank(P(o[2], o[5]), P(o[3], o[5]), .05, .1, nr, 'stud', 1.2)
             if o[6] == 'win': K.plank(P(o[2], o[4]), P(o[3], o[4]), .05, .12, nr, 'stud', 1.2); m = (o[2] + o[3]) / 2; [K.pane(P(q + .03, o[4] + .03, .02), al, up, (o[3] - o[2]) / 2 - .06, o[5] - o[4] - .06) for q in (o[2], m)]; K.plank(P(m, o[4]), P(m, o[5]), .05, .05, nr, 'stud', 1.5)
-            else: K.plank(P((o[2] + o[3]) / 2, .02, .02), P((o[2] + o[3]) / 2, o[5] - .02, .02), o[3] - o[2] - .06, .04, nr, 'white', 1.1, .3)
+            q = .086; [K.plank(P(o[2] - .10, z, q), P(o[3] + .10, z, q), .13, .025, nr, 'white', 1.6) for z in ((o[4] - .03, o[5] + .04) if o[6] == 'win' else (o[5] + .04,))]; [K.plank(P(u, o[4] + (.04 if o[6] == 'win' else 0), q), P(u, o[5] - .03, q), .10, .025, nr, 'white', 1.2) for u in (o[2] - .02, o[3] + .02)]
+            if o[6] != 'win': K.plank(P((o[2] + o[3]) / 2, .02, .02), P((o[2] + o[3]) / 2, o[5] - .02, .02), o[3] - o[2] - .06, .04, nr, 'white', 1.1, .3)
         bw = .185; z = bw / 2; i = 0
         while z < (H if ax == 'y' else H + rise) + .02:      # boards outside, sheets of plaster inside
             half = (a1 - a0) / 2 if z < H or ax == 'y' else (D / 2) * (1 - (z - H) / rise)

@@ -12,7 +12,7 @@ def history(s, dt):      # thrust N, flow kg/s, jet speed m/s, drink left kg
 S = dict(small=dict(s=1., T=3.4, z=.10, wait=.5, lean=(.12, -.08), h=.0125, box=(2.6, 2.6, 1.1), ppc=27),
          person=dict(s=5., T=5., z=.35, wait=.5, lean=(-.06, .05), h=.04, box=(11, 11, 4.4), ppc=27),
          big=dict(s=8., T=5.6, z=.5, wait=.4, lean=(-1.2, .05), h=.07, box=(34, 13, 5), ppc=16, at=(9, 0)),
-         house=dict(s=1., T=4.0, z=.3, wait=.5, lean=(0, 0), h=.09, box=(46, 46, 6), ppc=8, n=20000, load=20000., half=(7.3, 7.3)),
+         house=dict(s=1., T=7.6, z=.3, wait=.5, lean=(0, 0), h=.09, box=(46, 46, 6), ppc=8, n=20000, load=20000., half=(7.3, 7.3)),
          stadium=dict(s=1000., T=9., z=26., wait=.4, lean=(0, 0), h=1.3, box=(330, 330, 110), ppc=8))
 def path(k, sub=40):
     c = S[k]; s = c['s']; n = c.get('n', 1); dt = 1 / 30 / sub; H = history(s, dt); N = int(c['T'] * 30); me = .048 * s ** 3; L = .33 * s; R = .055 * s; raft = 'half' in c; p = np.array([0, 0, c['z'] + (0 if raft else L / 2)]); q = np.array([0, 0, 0, 1.]); v = np.zeros(3); w = np.zeros(3); O = []; rng = np.random.default_rng(3)
@@ -32,11 +32,18 @@ def path(k, sub=40):
                     if z < 0: u = v + np.cross(w, e); fn = max(0., M * 900 / len(ring) * 8 * -z / max(L, .3) * 2 - 6 * M / len(ring) * 3 * u[2]); ut = np.array([u[0], u[1], 0]); g_ = np.array([0, 0, fn]) - ut / (np.linalg.norm(ut) + .05) * fn * .35; f_ = f_ + g_; tq = tq + np.cross(e, g_)
             v = v + f_ / M * dt; w = w + tq / J * dt; p = p + v * dt; dq = qmul(np.array([*w, 0.]), q); q = q + .5 * dt * dq; q /= np.linalg.norm(q)
     return np.array(O)
+def landed(P, d):      # after touchdown the raft is where the crash simulation put it: best rigid fit to its planks
+    from scipy.spatial.transform import Rotation as Ro; G = np.load(d + '/geo.npz'); f0 = int(G['f0']); p, q = P[f0][:3], P[f0][3:7]; R = np.stack([rot(q, e) for e in np.eye(3)], 1); l = (G['X'] - p) @ R; import build as B; k = (l[:, 2] < .42) & (G['mat'] != B.NAMES.index('body')); f = f0; P = P.copy()
+    while f < len(P) and os.path.exists(f'{d}/{f:04d}.npz'):
+        x = np.load(f'{d}/{f:04d}.npz')['x'][k]; a, b = l[k].mean(0), np.median(x, 0) * 0 + x.mean(0); r, _ = Ro.align_vectors(x - b, l[k] - a); P[f][:3] = b - r.apply(a); P[f][3:7] = r.as_quat(); f += 1
+    for g in range(f0, f - 1): P[g][7:10] = (P[g + 1][:3] - P[g][:3]) * 30; P[g][10:13] = (Ro.from_quat(P[g + 1][3:7]) * Ro.from_quat(P[g][3:7]).inv()).as_rotvec() * 30
+    P[f - 1:] = P[f - 1]; P[f - 1:, 7:13] = 0; return P
 def main(k, out):
     import foam as FM, warp as wp; c = S[k]; s = c['s']; P = path(k); h = c['h']; b = c['box']; cx, cy = c.get('at', (0, 0)); lo = [cx - b[0] / 2, cy - b[1] / 2, 0]; hi = [cx + b[0] / 2, cy + b[1] / 2, b[2]]; os.makedirs(out, exist_ok=True); n = c.get('n', 1); raft = 'half' in c; L, R = .33 * s, .055 * s
     F = FM.Foam(lo, hi, h, c.get('cap', 9000000), ppc=c['ppc'], kd=.25, foamlife=8.); rng = np.random.default_rng(7); t0 = time.time()
     if k == 'stadium': C = F.centres(); F.sd = wp.array(stadium(C).astype('f4'), dtype=wp.float32, device=F.d)
     if raft: off = rng.uniform(-1, 1, (n, 2)) * c['half']
+    if raft and os.path.exists(out + '/../land/geo.npz'): P = landed(P, out + '/../land')
     np.save(out + '/path.npy', P); acc = 0.
     for f in range(len(P)):
         p, q, v, w, m, qm, vj = P[f][:3], P[f][3:7], P[f][7:10], P[f][10:13], *P[f][13:16]; G = P[min(f + 1, len(P) - 1)]
@@ -48,8 +55,9 @@ def main(k, out):
             if qm > 0:
                 acc += n * qm * dt / FOAM / F.vol; a = int(acc); acc -= a; ax = rot(qq, np.array([0, 0, 1.])); r1 = rng.random(a) ** .5 * .0109 * s; th = rng.uniform(0, 2 * np.pi, a); e1 = rot(qq, np.array([1., 0, 0])); e2 = rot(qq, np.array([0, 1., 0])); X = pp + (r1 * np.cos(th))[:, None] * e1 + (r1 * np.sin(th))[:, None] * e2 - ax * ((0 if raft else L / 2) + (rng.random(a) * vj * dt)[:, None]); sp = .11; V = -ax * (vj * rng.normal(1, .10, a))[:, None] + e1 * (vj * rng.normal(0, sp, a))[:, None] + e2 * (vj * rng.normal(0, sp, a))[:, None] + v
                 if raft: i = rng.integers(0, n, a); X = X + off[i, :1] * e1 + off[i, 1:] * e2
-                X[:, 2] = np.maximum(X[:, 2], .2 * h); F.add(X, V, tau=.22 * s ** .5)
+                X[:, 2] = np.maximum(X[:, 2], .2 * h); F.add(X, V, tau=(.38 if raft else .22) * s ** .5)
             if not raft and pp[2] < b[2] + L: F.body([dict(kind=0, p=pp, q=qq, v=v, w=w, b=(R, R, L * .40))])
+            elif raft: F.body([dict(kind=1, p=pp + rot(qq, np.array([0, 0, o])), q=qq, v=v + np.cross(w, rot(qq, np.array([0, 0, o]))), w=w, b=u) for o, u in ((.18, (7.3, 7.3, .17)), (2.3, (4.3, 3.6, 1.95)))] if pp[2] < b[2] + 1 else [])
             else: F.body([])
             F.step(dt, its=40)
 def stadium(C):      # bowl: pitch 118 x 82 m flat, then stands rising 30 m over 45 m; the floor is z = 0
