@@ -50,7 +50,7 @@ def tower(): grey(); ground_city((-1500, 2600), (-1500, 1500), lambda x, y: -420
 @sets
 def city(): grey(); ground_city((-2600, 4200), (-2200, 2200), lambda x, y: -140 < x < 330 and -190 < y < 150); return dict(haze=3600., specks=30000, sr=.18, dust=(.50, .45, .38), fk=.03)
 @sets
-def eiffel(): grey(20); ground_city((-2600, 3600), (-2400, 2400), lambda x, y: -300 < x < 700 and -130 < y < 90); flat('park', solid2('lawnm', (.06, .10, .02), 6.), -300, -70, 760, 70, .02); r = np.random.default_rng(4); trees([(x, s * y + r.uniform(-3, 3), r.uniform(9, 14)) for x in np.arange(-280, 700, 14.) for s in (-1, 1) for y in (84, 96)], r, .6); return dict(haze=3200., specks=20000, sr=.14, mats=dict(steel=mat('iron', (.20, .115, .06), .55, .3)[0]), gk=.05)
+def eiffel(): grey(20); ground_city((-2600, 3600), (-2400, 2400), lambda x, y: -420 < x < 700 and -620 < y < 90); flat('park', solid2('lawnm', (.06, .10, .02), 6.), -420, -600, 760, 88, .02); r = np.random.default_rng(4); trees([(x, s * y + r.uniform(-3, 3), r.uniform(9, 14)) for x in np.arange(-280, 700, 14.) for s in (-1, 1) for y in (84, 96)], r, .6); return dict(haze=3200., specks=20000, sr=.14, mats=dict(steel=mat('iron', (.20, .115, .06), .55, .3)[0]), gk=.05)
 @sets
 def pyramid(): sky(26, 210, .08, turb=2.); BV.pyramid.__wrapped__() if hasattr(BV.pyramid, '__wrapped__') else None; m = solid2('sand', (.52, .37, .20), 30.); flat('g', m, -30000, -30000, 30000, 30000); return dict(haze=5000., specks=30000, sr=.35, speck=(.45, .33, .18), dust=(.60, .47, .30), dk=2., mats=dict(slab=stonemat()), gk=.02)
 if __name__ == '__main__':

@@ -56,15 +56,15 @@ def eiffel(K):      # the tower's real frame (long/train/eiffel_sim.py): every b
     def j(a, b): return (6e6, 1.1e6, .35)
     return dict(lo=(-120, -110, 0), hi=(420, 110, 340), h=2.8, fix=lambda X: X[:, 2] < 5., r=.5, reach=.45, jf=j, dt=3e-4, dust=80., snap=2)
 def pyramid(K):      # loose blocks, 5.8 m high courses: 230 m wide, 139 m tall, about 6 million tonnes, held by weight and friction alone
-    n = 24; hh = 139. / n; r = K.r
+    n = int(os.environ.get('PYN', 24)); hh = 139. / n; r = K.r
     for k in range(n):
-        w = 230. * (1 - (k + .3) / n); m = max(1, int(round(w / 9.))); s = w / m
+        w = 230. * (1 - (k + .3) / n); m = max(1, int(round(w / (9. * 24 / n)))); s = w / m
         for i in range(m):
             for j in range(m):
                 if 1 < i < m - 2 and 1 < j < m - 2 and k < n - 3 and (i + j) % 2 == 0 and False: continue
                 K.box((-w / 2 + (i + .5) * s, -w / 2 + (j + .5) * s, (k + .5) * hh), (s * .985, s * .985, hh * .99), 'slab')
     K.J.append((0, 1, None, 1., 1., .001))
-    return dict(lo=(-230, -210, 0), hi=(560, 210, 270), h=4., fix=lambda X: X[:, 2] < 1., r=1.45, reach=-9., jf=jt, dt=1e-3, dust=120., snap=2, mu=.65)
+    return dict(lo=(-230, -210, 0), hi=(560, 210, 270), h=4., fix=lambda X: X[:, 2] < 1., r=1.45 * 24 / n, reach=-9., jf=jt, dt=1e-3 * 24 / n, dust=120., snap=2, mu=.65)
 SC = dict(yard=yard, tower=one, city=city, eiffel=eiffel, pyramid=pyramid)
 def main(name, kmh, out, N=120):
     os.makedirs(out, exist_ok=True); K = B.Kit(5); c = SC[name](K); A = K.arrays(fix=c['fix'], **{k: c[k] for k in ('r', 'reach', 'jf') if k in c}); c['tune'](A) if 'tune' in c else None; P = B.World(A, floor=c.get('floor', 0.), dt=c.get('dt', 1e-4), mu=c.get('mu', .5)); P.settle(.25); U = kmh / 3.6; air = W_.Air(c['lo'], c['hi'], c['h'], U); t0 = time.time(); np.savez(out + '/geo.npz', f0=0, b=-1, U=U, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')})
