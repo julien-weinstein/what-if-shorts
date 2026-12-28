@@ -135,7 +135,7 @@ def mega(K):      # 100,000 km/h = 18 Mt of TNT, 3.3 km offshore in 500 m of wat
     floor = lambda x: np.interp(x, [-900, -60, -20], [-500, -30, 0]); cx = -900 - math.sqrt(2) * Rc
     def top(x, y): q = np.hypot(x - cx, y); return np.where(q < math.sqrt(2) * Rc, -Dc * (1 - (q / Rc) ** 2), Dc * np.exp(-((q - math.sqrt(2) * Rc) / 130.) ** 2))
     def vel(X): q = np.hypot(X[:, 0] - cx, X[:, 1]); k = math.sqrt(9.81 * Dc) * np.clip((q - 1100) / 1100, 0, 1) * np.where(q < math.sqrt(2) * Rc, 1, np.exp(-((q - math.sqrt(2) * Rc) / 160.) ** 2)); return np.stack([(X[:, 0] - cx) / q * k, X[:, 1] / q * k, 0 * q], 1)
-    return dict(P=None, r=1.7, v=0., sea=-3., dom=((-1700, -720, -500), (980, 720, 700)), h=8.5, dt=1.2e-3, fixx=lambda X: np.zeros(len(X), bool), frames=480, bed=lambda c: c[..., 2] - floor(c[..., 0]), sheet=(floor, top, vel), floor=0.)
+    return dict(P=None, r=1.7, v=0., sea=-3., dom=((-1700, -720, -500), (980, 720, 700)), h=8.5, dt=1.2e-3, fixx=lambda X: np.zeros(len(X), bool), frames=400, bed=lambda c: c[..., 2] - floor(c[..., 0]), sheet=(floor, top, vel), floor=0.)
 SC = dict(pier=pier, bridge=bridge, city=city, harbour=harbour, mega=mega)
 V1 = wp.array(dtype=wp.vec3)
 @wp.kernel

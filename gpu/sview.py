@@ -10,12 +10,12 @@ def water(name='sea', deep=(.006, .045, .062), sc=1.):
     m, t, b = mat(name, deep, .08, spec=.5); L = t.links.new; b.inputs['IOR'].default_value = 1.33; g = nd(t, 'ShaderNodeNewGeometry'); a = nd(t, 'ShaderNodeAttribute', attribute_name='foam'); N = lambda s, d, r=.6: (lambda n: (L(g.outputs['Position'], n.inputs['Vector']), n.outputs[0])[1])(nd(t, 'ShaderNodeTexNoise', i_Scale=s / sc, i_Detail=d, i_Roughness=r)); M = lambda op, x, y: (lambda n: ([L(v, n.inputs[i]) if not isinstance(v, (int, float)) else setattr(n.inputs[i], 'default_value', v) for i, v in enumerate((x, y))], n.outputs[0])[1])(nd(t, 'ShaderNodeMath', operation=op))
     f = M('ADD', M('MULTIPLY', a.outputs['Fac'], 1.7), M('SUBTRACT', M('MULTIPLY', N(.25, 9., .7), 1.5), 1.15)); f = M('MINIMUM', M('MAXIMUM', f, 0.), 1.); mx = nd(t, 'ShaderNodeMix', data_type='RGBA'); mx.inputs[6].default_value = (*deep, 1); mx.inputs[7].default_value = (.80, .85, .87, 1); L(f, mx.inputs[0]); L(mx.outputs[2], b.inputs['Base Color']); L(M('ADD', .08, M('MULTIPLY', f, .6)), b.inputs['Roughness']); bump(t, b, M('ADD', N(.05, 8.), M('MULTIPLY', N(.45, 6.), .14)), .6, 2.6 * sc); return m
 class Sea:
-    def __init__(S, G, sc=1., land=None, up=2, wild=1.):
-        S.lo, S.hi, S.h, S.sea = np.array(G['lo'], float), np.array(G['hi'], float), float(G['h']), float(G['sea']); S.up = up; S.sc = sc; S.wild = wild; S.m = water(sc=sc); S.o = S.p = None; S.dm = mat('drops', (.86, .90, .92), .6)[0]; S.fog = WV.Fog(1., dust=(.88, .90, .93)); S.rng = np.random.default_rng(1); (x0, y0), (x1, y1) = S.lo[:2] + 2 * S.h, S.hi[:2] - 2 * S.h; f = 60000.; S.land = land; xe = f if land is None else land
+    def __init__(S, G, sc=1., land=None, up=2, wild=1., mirror=0, drop_=1.):
+        S.lo, S.hi, S.h, S.sea = np.array(G['lo'], float), np.array(G['hi'], float), float(G['h']), float(G['sea']); S.up = up; S.sc = sc; S.wild = wild; S.mirror = mirror; S.dr = drop_; S.m = water(sc=sc); S.o = S.p = None; S.dm = mat('drops', (.86, .90, .92), .6)[0]; S.fog = WV.Fog(1., dust=(.88, .90, .93)); S.rng = np.random.default_rng(1); (x0, y0), (x1, y1) = S.lo[:2] + 2 * S.h, S.hi[:2] - 2 * S.h; f = 60000.; S.land = land; (y0, y1) = (y0 - (y1 - y0) - 4 * S.h, y1 + (y1 - y0) + 4 * S.h) if mirror else (y0, y1); xe = f if land is None else land
         for i, q in enumerate([(-f, -f, x0, f), (x0, -f, min(x1, xe), y0), (x0, y1, min(x1, xe), f)] + ([(x1, -f, f, f)] if land is None else [])): o = flat(f'sea{i}', S.m, q[0], q[1], q[2], q[3], S.sea); attr(o, 'foam', np.zeros(4))
     def frame(S, z, cam=None):
         drop(S.o); drop(S.p); S.o = S.p = None; c = z['c'].astype('f4') / 120; fo = z['fo'].astype('f4') / 255; c = np.concatenate([c, np.zeros((*c.shape[:2], 4), 'f4')], 2); fo = np.concatenate([fo, np.zeros((*fo.shape[:2], 4), 'f4')], 2); h = S.h; n = c.shape; X, Y, Z = [S.lo[i] + (np.arange(n[i]) + .5) * h for i in range(3)]
-        flat0 = np.clip((S.sea - Z) / h + .5, 0, 1); e = np.minimum(np.minimum(np.arange(n[0]), n[0] - 1 - np.arange(n[0]))[:, None] if S.land is None else np.arange(n[0])[:, None], np.minimum(np.arange(n[1]), n[1] - 1 - np.arange(n[1]))[None]); w = np.clip((e - 3.5) / 14., 0, 1); w = (w * w * (3 - 2 * w))[..., None]
+        flat0 = np.clip((S.sea - Z) / h + .5, 0, 1); e = np.minimum(np.minimum(np.arange(n[0]), n[0] - 1 - np.arange(n[0]))[:, None] if S.land is None else np.arange(n[0])[:, None], np.minimum(np.arange(n[1]), n[1] - 1 - np.arange(n[1]))[None] + (999 if S.mirror else 0)); w = np.clip((e - 3.5) / 14., 0, 1); w = (w * w * (3 - 2 * w))[..., None]
         k = (X < S.land)[:, None, None] if S.land is not None else 1.; c = gaussian_filter(np.minimum(c, 1.3), .75); c = c * w + flat0 * k * (1 - w); fo = gaussian_filter(fo, 1.) * w; u = S.up
         if u > 1: c, fo = zoom(c, u, order=1, grid_mode=True, mode='nearest'), zoom(fo, u, order=1, grid_mode=True, mode='nearest'); c = gaussian_filter(c, .9)
         d = 'cuda:0' if wp.is_cuda_available() else 'cpu'; g = h / u; mc = wp.MarchingCubes(*c.shape); mc.surface(wp.array(c.astype('f4'), dtype=wp.float32, device=d), .48); V = mc.verts.numpy(); F = mc.indices.numpy().reshape(-1, 3)[:, ::-1]
@@ -23,7 +23,7 @@ class Sea:
         D, dv = z['d'].astype('f4'), z['dv'].astype('f4'); q = D[:, 2] > S.sea - 40 * S.sc; D, dv = D[q], dv[q]
         if cam is not None and len(D): q = np.linalg.norm(D - cam, axis=1) > 22 * h; D, dv = D[q], dv[q]
         if len(D):
-            r = S.rng; m = int(np.clip(2.6e6 / len(D), 2, 30)); Q = np.repeat(D, m, 0) + r.normal(0, 1, (len(D) * m, 3)) * h * (.4 + r.exponential(.7, (len(D) * m, 1))); rad = h * .055 * np.exp(r.normal(-.2, .5, len(Q))); S.p = points('spray', Q.astype('f4'), rad, S.dm, np.repeat(dv, m, 0))
+            r = S.rng; m = int(np.clip(2.6e6 * (1.6 if S.dr < 1 else 1) / len(D), 2, 40)); Q = np.repeat(D, m, 0) + r.normal(0, 1, (len(D) * m, 3)) * h * (.4 + r.exponential(.7, (len(D) * m, 1))); rad = h * .055 * S.dr * np.exp(r.normal(-.2, .5, len(Q))); S.p = points('spray', Q.astype('f4'), rad, S.dm, np.repeat(dv, m, 0))
         if S.fog:
             S.fog.clear()
             if len(D) > 200:
@@ -46,14 +46,21 @@ CITYM = lambda: dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3, panel=True
 @place
 def harbour(): sky(17, 150, .12, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), 300, -60000, 60000, 60000, -.05); skyline_(860, 0, 300); return dict(land=300., haze=7500., mats=CITYM())
 @place
-def mega(): sky(11, 160, .13, turb=3.); flat('street', solid2('asph2', (.13, .13, .135), 12.), -20, -60000, 60000, 60000, -.05); skyline_(1000, 0, 420, spread=2600., far=3500.); return dict(land=-20., haze=11000., sc=3.2, wild=.6, mats=CITYM())
+def mega(): sky(26, 118, .125, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), -20, -60000, 60000, 60000, -.05); skyline_(1000, 0, 420, spread=2600., far=3500.); return dict(land=-20., haze=11000., sc=3.2, wild=.22, mats=CITYM())
 class Scene:
     def __init__(S, root, name):
-        S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; S.K = PLACE[name](); M = mats(); M.update(S.K.get('mats', {})); S.sea = Sea(S.G, land=S.K.get('land'), sc=S.K.get('sc', 1.), wild=S.K.get('wild', 1.), up=1 if name == 'mega' else 2); S.parts = CV.Parts(S.G, M) if 'X' in S.G else None; S.eye = None; haze(S.K['haze'], (.55, .64, .76), .55)
+        S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; S.K = PLACE[name](); M = mats(); M.update(S.K.get('mats', {})); S.sea = Sea(S.G, land=S.K.get('land'), sc=S.K.get('sc', 1.), wild=S.K.get('wild', 1.), up=1 if name == 'mega' else 2, mirror=name == 'mega', drop_=.4 if name == 'mega' else .75); S.parts = CV.Parts(S.G, M) if 'X' in S.G else None; S.eye = None; haze(S.K['haze'], (.55, .64, .76), .55)
     def frame(S, f):
         z = np.load(f'{S.d}/{f:04d}.npz')
         if S.parts: p = f'{S.d}/{f + 1:04d}.npz'; y = np.load(p) if os.path.exists(p) else z; S.parts.set(z['x'], z['q'] / 32767., y['x'], y['q'] / 32767.)
         S.sea.frame(z, S.eye)
+        if S.name == 'mega':      # the coast goes on: mirror images of the water, the spray and the city on both sides
+            for o in getattr(S, 'mir', []): bpy.data.objects.remove(o, do_unlink=True)
+            S.mir = []; L = S.sea.hi[1] - S.sea.lo[1]
+            for o in list(bpy.context.scene.collection.all_objects):
+                if o.type not in ('MESH', 'VOLUME', 'POINTCLOUD', 'CURVES') or o.name.startswith(('sea', 'street', 'far', 'land')) or o.type == 'VOLUME' and o.name.startswith('haze') or o.hide_render: continue
+                if o.type == 'MESH' and max(o.dimensions) > 9000: continue
+                for k in (-1, 1): q = o.copy(); q.matrix_world = __import__('mathutils').Matrix(((1, 0, 0, 0), (0, -1, 0, k * L), (0, 0, 1, 0), (0, 0, 0, 1))) @ o.matrix_world; bpy.context.scene.collection.objects.link(q); S.mir.append(q)
 if __name__ == '__main__':
     root, name, out, fr, pct, spp = sys.argv[1:7]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); t0 = time.time(); S = Scene(root, name); print('built', round(time.time() - t0, 1), flush=True); v = lambda s: tuple(float(a) for a in s.split('/')); cam = [(v(a), v(b), float(c)) for a, b, c in [s.split(':') for s in sys.argv[7:]]]
     for f in [int(x) for x in fr.split(',')]:
