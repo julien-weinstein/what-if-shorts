@@ -41,8 +41,8 @@ def pier(): sky(32, 120, .11, turb=1.6); land(20.9, 96.); skyline_(420, 20.9); r
 @place
 def bridge(): sky(14, 215, .13, turb=2.5); [flat(f'bank{s}', solid2(f'bk{s}', (.10, .12, .05), 30.), -60000, min(s * 262, s * 60000), 60000, max(s * 262, s * 60000), 40.) for s in (-1, 1)]; return dict(haze=7000.)
 @place
-def city(): sky(24, 140, .12, turb=2.); flat('street', solid2('asph2', (.13, .13, .135), 12.), 0, -60000, 60000, 60000, -.05); skyline_(1050, 0, 300); return dict(land=0., haze=6500., mats=dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3), glass=NV.wins('w2', (.10, .15, .19), .03, em=.3), brick=NV.wins('w3', (.34, .16, .10), .03, em=.3)))
-CITYM = lambda: dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3), glass=NV.wins('w2', (.10, .15, .19), .03, em=.3), brick=NV.wins('w3', (.34, .16, .10), .03, em=.3))
+def city(): sky(24, 140, .12, turb=2.); flat('street', solid2('asph2', (.13, .13, .135), 12.), 0, -60000, 60000, 60000, -.05); skyline_(1050, 0, 300); return dict(land=0., haze=6500., mats=dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3, panel=True), glass=NV.wins('w2', (.10, .15, .19), .03, em=.3, panel=True), brick=NV.wins('w3', (.34, .16, .10), .03, em=.3, panel=True)))
+CITYM = lambda: dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3, panel=True), glass=NV.wins('w2', (.10, .15, .19), .03, em=.3, panel=True), brick=NV.wins('w3', (.34, .16, .10), .03, em=.3, panel=True))
 @place
 def harbour(): sky(17, 150, .12, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), 300, -60000, 60000, 60000, -.05); skyline_(860, 0, 300); return dict(land=300., haze=7500., mats=CITYM())
 @place
