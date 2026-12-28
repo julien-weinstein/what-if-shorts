@@ -35,7 +35,7 @@ def house(R, at=(0, 0), D=8., W=10., h=.11, fl=2, wall=BRICK, sd=0, inside=True)
 SCENES = {}
 def scene(f): SCENES[f.__name__] = f; return f
 @scene
-def brick(R): R.block([0, -.1075, 0], [.1025, .1075, .065], .0042, RHO[RED], b=.0008, part=RED); return dict(k=0, tip=(-.09, .004, .036), dt=1 / 30 / 300, n=230, air=([-.10, -.24, 0], [.42, .24, .34], .0035), unit=.05)
+def brick(R): R.block([0, -.1075, 0], [.1025, .1075, .065], .0042, RHO[RED], b=.0008, part=RED); return dict(k=0, tip=(-.09, .004, .036), dt=1 / 30 / 300, n=230, air=([-.18, -.32, 0], [.55, .32, .5], .0042), unit=.05)
 @scene
 def bricks(R):
     for i in range(10): R.block([i * .15, -.1075, 0], [i * .15 + .1025, .1075, .065], .0056, RHO[RED], b=.0008, part=RED, seed=i)

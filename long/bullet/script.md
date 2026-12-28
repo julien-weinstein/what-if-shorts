@@ -1,4 +1,4 @@
-# What If a Bullet Kept Getting 10 Times Bigger?  (long-form #9, 16:9, narrated)  DRAFT, no narration bought yet
+# What If a Bullet Kept Getting 10 Times Bigger?  (long-form #9, 16:9, narrated)  final
 
 Owner: "Yes to both ideas" (Dec 28, 2026). Same speed always; each shot 10 x longer = 1,000 x heavier = 1,000 x the energy. One or two short lines per shot. See PACING RULES in CLAUDE.md.
 WORKED OUT (7.62 mm rifle bullet: 9.5 g, 3 cm, 850 m/s = 3,060 km/h; 1/2 m v^2; 1 t TNT = 4.184 GJ):
@@ -6,11 +6,30 @@ WORKED OUT (7.62 mm rifle bullet: 9.5 g, 3 cm, 850 m/s = 3,060 km/h; 1/2 m v^2; 
  850 m/s = Mach 2.5. Everest: 8,849 m above the sea, about 3.6 km above base camp (5,364 m): the 3 km bullet is nearly as tall as the part you climb.
 SIMULATE, never fake: brick, car, house, tower, city blocks, mountain. The outcomes below are guesses until the simulations have run; change the words, not the physics.
 
-EVENT LIST (time, what breaks, why it is more extreme than the one before)
- 0:00 cold open: the 300 m bullet enters a city | 0:05 title | 0:09 brick bursts | 0:16 a row of ten bricks: how many does it stop in?
- 0:26 arm-sized: car, end to end | 0:35 line of cars | 0:44 bank vault door
- 0:55 car-sized: a house bursts | 1:04 a whole street | 1:14 jumbo jet, nose to tail | 1:24 cruise ship, lengthwise
- 1:36 house-sized: skyscraper, cut at the waist, falls | 1:47 a line of six | 1:58 dam, and what is behind it
- 2:12 skyscraper-sized: whole city, seen from the street | 2:22 from the air | 2:32 from orbit: the scar
- 2:44 mountain-sized: Everest | 2:56 the summit goes over the horizon | 3:08 the hole, seen from space
- 3:20 end: one more, ten times bigger, points at the camera; cut
+RESULTS OF THE SIMULATIONS (speed after): brick 504 m/s, ten bricks: stops in the third, 1 m concrete 525, house 842, temple 300, four houses 796, skyscraper 839, six 770 (91 %), pyramid 402 (stands), Everest 808. Re-check against out/bl/sims_*.log before buying narration.
+SHOTS, times and gaps between events: python3 gpu/bfilm.py. Eiffel Tower: about 10,100 t with its lifts, 330 m tall. Great Pyramid: about 6 million tonnes. K2: 8,611 m.
+
+## film
+[cold] This is a rifle bullet. Slightly enlarged.
+[title] What if a bullet kept getting ten times bigger?
+[brick] Normal size. One brick.
+[bricks] Ten bricks. It dies in number three.
+[ten1] Ten times longer is a thousand times heavier. Same speed.
+[metre] That wall was a metre thick.
+[ten2] Ten times bigger. Now it's as long as a car.
+[house] The house needs a second to realise.
+[temple] Solid marble. That actually slows it down.
+[street] Four houses. It barely notices.
+[ten3] Ten times bigger. About the weight of the Eiffel Tower.
+[tower] Cut off at the waist. And the top half has only one way to go.
+[six] Six in a row.
+[ninety] It leaves with ninety percent of its speed.
+[stop] So what does stop it? How about six million tonnes of pyramid?
+[stands] Straight through. And the pyramid doesn't care.
+[ten4] Ten times bigger. Almost as long as the Eiffel Tower is tall.
+[energy] That's the energy of fifty-five Hiroshima bombs.
+[remember] Remember the pyramid?
+[ten5] Ten times bigger. Three kilometres long. Meet Everest.
+[bomb] Sixteen times the biggest bomb ever built.
+[ever] Everest is no longer the tallest mountain. Congratulations, K2.
+[end] And the next one is thirty kilometres long.
