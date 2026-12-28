@@ -5,10 +5,10 @@ W, H = 1080, 1920; FD = os.environ.get('FD', 'out/sh/f'); WHT, YEL = '#ffffff', 
 def bell(s, a, b, r=.10): return sm((s - a) / r) * sm((b - s) / r)
 CAP = dict(hook=[(-1, 2.3, 'CAN A SHREDDER', 190, 112, WHT), (-1, 2.3, 'SHRED A', 312, 112, WHT), (-1, 2.3, 'BIGGER', 1400, 210, YEL), (-1, 2.3, 'SHREDDER?', 1590, 190, YEL), (2.45, 9, 'Car: easy.', 1500, 120, WHT)],
     tank=[(-1, 9, 'TANK', 230, 190, YEL), (1.75, 9, 'Jammed.', 1500, 150, WHT)],
-    big1=[(-1, 9, 'BIGGER SHREDDER', 230, 120, YEL)], big2=[(.25, 2.2, 'Now shred the shredder.', 1540, 92, WHT)],
+    big1=[(-1, 9, 'BIGGER SHREDDER', 230, 112, YEL), (.3, 9, 'Shred the shredder.', 1540, 92, WHT)], big2=[(1.5, 9, 'And the tank.', 1540, 112, WHT)],
     jet1=[(-1, 9, 'EVEN BIGGER', 230, 150, YEL)], jet2=[(.8, 9, 'Flight cancelled.', 1540, 112, WHT)],
-    ship1=[(-1, 9, 'WAY BIGGER', 230, 160, YEL)], ship2=[(.7, 9, 'Your package is delayed.', 1540, 92, WHT)],
-    all1=[(-1, 9, 'SKYSCRAPER BIG', 230, 130, YEL)], all2=[(.2, 9, 'Shred ALL the shredders.', 1540, 92, WHT)],
+    ship1=[(-1, 9, 'WAY BIGGER', 230, 160, YEL)], ship2=[(.7, 9, 'Your package is delayed.', 1540, 80, WHT)],
+    all1=[(-1, 9, 'SKYSCRAPER BIG', 230, 130, YEL)], all2=[(.2, 9, 'Shred ALL the shredders.', 1540, 80, WHT)],
     end=[(1.1, 2.75, 'Uh oh.', 1540, 170, YEL)])
 def items(n, s): return [(t, W / 2, y, z, c, bell(s, a, b) if a >= 0 and b < 9 else (sm((s - a) / .10) if a > 0 else sm((b - s) / .12)), 1 + .10 * math.exp(-max(0, s - a) * 12) * (a > 0)) for a, b, t, y, z, c in CAP.get(n, [])]
 YY, XX = np.mgrid[0:H, 0:W].astype('f4'); VG = (1 - .16 * np.clip(np.hypot((XX / W - .5), (YY / H - .5)) * 1.5 - .4, 0, 1) ** 1.5)[..., None]

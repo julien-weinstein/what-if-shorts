@@ -78,6 +78,7 @@ def ship(h, L=300.):      # container ship 300 m long, 40 m wide. parts: 0 hull,
             for z in range(3 if y < 95 else 2): box([x, y, 25.4 + z * 9.], [x + 11.6, y + 12.2, 25.4 + z * 9. + 8.5], 90., 5 + int(r.integers(5)))
     S.weld(h * .8, c, reach=1.2); return S.arrays()
 def all_(h):      # the three earlier shredders together (blue x4, green x18, red x45), for the last machine
-    M = [machine(45., h, 3600.), machine(18., h, 2600.), machine(4., h * .75, 1300.)]; R = []
+    CB = float(os.environ.get("CB", 1700))
+    M = [machine(45., h, CB), machine(18., h, CB * .75), machine(4., h * .75, CB * .5)]; R = []
     for i, (m, y, x) in enumerate(zip(M, (75, -215, -318), (0, 0, 5))): m['X'][:, 1] += y; m['X'][:, 0] += x; m['part'] = m['part'] + 10 * i; R.append(m)
     return join(*R)

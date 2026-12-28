@@ -54,7 +54,7 @@ elif __name__ == '__main__':
         t0 = time.time()
         if key != cur:
             cur = key; bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(int(pct), int(spp), bounces=6, blur=.5); r = sc.render; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 97; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
-            q = S[3]; tt = rig(str(float(q))); R = stage(tt, COL[q]); T = Thing(f'{ROOT}/{S[2]}', q, S[2]); T.hz = RATE.get(S[2], 60); T.nc = 60 * 60 // T.hz; T.flo = tt.floor; props(q, S[2]); R2 = []; F1 = max(int(x[:4]) for x in os.listdir(f'{ROOT}/{S[2]}') if x[:4].isdigit())
+            q = S[3]; tt = rig(str(float(q))); R = stage(tt, COL[q]); T = Thing(f'{ROOT}/{S[2]}', q, S[2]); T.hz = RATE.get(S[2], 60); T.nc = {'jammed': 14, 'car': 30, 'tank': 8}.get(S[2], 60) * 60 // T.hz; T.flo = tt.floor; props(q, S[2]); R2 = []; F1 = max(int(x[:4]) for x in os.listdir(f'{ROOT}/{S[2]}') if x[:4].isdigit())
             if key[2]:      # the last machine turns out to stand in the hopper of a far bigger one
                 old = set(bpy.data.objects); w0 = bpy.context.scene.world; big = rig('1650'); R2 = stage(big, COL[1650]); bpy.context.scene.world = w0; up = tt.floor - big.R * .98
                 [setattr(o, 'location', o.location + Vector((0, 0, up))) for o in bpy.data.objects if o not in old]; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith(('ground', 'tg', 'tc', 'far')) and o in old]
