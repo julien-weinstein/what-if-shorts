@@ -3939,3 +3939,31 @@ How it was made: the foam, the flights and the crashes are computer physics simu
 ```
 20,000 bottles lifted a house. What should we put on top next? 👇
 ```
+
+## Long-form #10. What if the wind kept doubling?
+
+**File:** `videos/long-10-wind.mp4` (16:9, 2:10) · **Thumbnail:** `out/thumbs/long-10-wind.png`
+
+**Title:** What If the Wind Kept Doubling?
+
+**Description:**
+
+```
+It starts at 50 km/h, which is annoying. Then it doubles. Ten times.
+
+A house, a street, a skyline, the Eiffel Tower and the Great Pyramid all get a turn. By the end the air is hotter than the surface of the Sun, and then it leaves.
+
+TIMESTAMPS
+
+How it was made: the wind is a computer simulation of real airflow, including shock waves, and it pushes on buildings made of thousands of separate parts. Nothing is animated by hand. The house, towers and pyramid blow apart in real time. The views from space are sped up 600 to 900 times. The houses and towers in the background are copies of the simulated ones.
+
+Real numbers: the strongest gust ever measured at ground level was 408 km/h (Barrow Island, Australia, 1996). Escape velocity is 40,270 km/h.
+
+#whatif #physics #simulation
+```
+
+**Pinned comment:**
+
+```
+The pyramid survived 6,400 km/h and only lost its tip. What should face the wind next? 👇
+```

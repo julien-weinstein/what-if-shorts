@@ -1,0 +1,4 @@
+# Are there quiet holes a phone would play as silence?   python3 cine/holes.py FILE [limit dB, default -35]      looks at every quarter second above 450 Hz
+import sys, subprocess, numpy as np; from scipy.signal import butter, sosfilt
+a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[1], '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, 'f4'); b = sosfilt(butter(4, 450, 'high', fs=16000, output='sos'), a); lim = float(sys.argv[2]) if len(sys.argv) > 2 else -35.
+L = [20 * np.log10(np.sqrt((b[i:i + 4000] ** 2).mean()) + 1e-6) for i in range(0, len(b) - 2000, 4000)]; Q = [(k / 4, round(x)) for k, x in enumerate(L) if x < lim]; print(len(L) / 4, 's, peak', round(20 * np.log10(np.abs(a).max() + 1e-6), 1), 'dB, holes:', Q[:40] or 'none', len(Q))
