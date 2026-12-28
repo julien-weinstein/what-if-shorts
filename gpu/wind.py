@@ -107,6 +107,8 @@ class Air:
     def dt(S, cfl=.38): v = (S.Us + S.c * (1 + .45 * (S.Us / S.c) ** 2 * .3) ** .5 * 1.25); return cfl * S.h / v
     def solid(S, W, vm): S.old, S.so = S.so, S.old; S.so.zero_(); S.aw.zero_(); wp.launch(mark, len(W.s), [W.y, W.so, W.v, W.sa, wp.vec3(*map(float, S.lo)), S.h, vm, S.so, S.aw], device=S.d); wp.launch(fresh, S.n, [S.so, S.old, S.q, S.inf], device=S.d)
     def blow(S, W, vm, kd=1.1): wp.launch(push, S.n, [S.so, S.q, S.h, S.ps, S.p0, S.F], device=S.d); W.ext.zero_(); W.etq.zero_(); wp.launch(load, len(W.s), [W.y, W.so, W.sa, W.x, W.v, wp.vec3(*map(float, S.lo)), S.h, vm, S.vs, 1., S.so, S.aw, S.F, S.q, W.ext, W.etq, W.ext, W.m, W.ns, kd], device=S.d)
+    def fields_small(S, m):      # temperature (K) and density, every m-th cell, for drawing
+        r, v, p, T = S.fields(); o = S.so.numpy() == 1; T[o] = 0; r[o] = 0; return T[::m, ::m, ::m].astype('f2'), r[::m, ::m, ::m].astype('f2')
     def fields(S): a = S.q.numpy(); r = a[..., 0]; v = a[..., 1:4] / r[..., None]; p = (GA - 1) * (a[..., 4] - .5 * r * (v ** 2).sum(-1)); return r, v, p, p / r / RG
 def hot(T):      # temperature of real air (it splits into atoms and glows) with the same heat as an ideal gas at T; equilibrium air near 100 atm
     h = 1004.5e-6 * np.asarray(T, float); return np.interp(h, [0, .30, .61, 1.05, 1.64, 2.25, 2.95, 3.65, 5.5, 8., 10.8, 14., 18., 28., 45.], [0, 300, 600, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 7000, 8000, 10000, 13000])

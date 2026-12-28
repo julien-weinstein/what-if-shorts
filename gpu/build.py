@@ -4,7 +4,7 @@
 import numpy as np, warp as wp, math, sys, time; from scipy.spatial import cKDTree
 wp.init()
 #          density, bend strength Pa, bend for good before breaking (rad), balls' friction
-MAT = dict(stud=(480, 4.0e7, .05), board=(480, 3.5e7, .06), roof=(900, 1.5e7, .03), glass=(2500, 4e7, .002), brick=(1900, 6e5, .002), plaster=(800, 3e6, .02), steel=(7850, 2.5e8, 1.2), sheet=(7850, 2.5e8, 2.), soft=(90, 1e6, 1.5), white=(700, 2e7, .4), floor=(550, 3.5e7, .05), body=(900, 5e7, .5), light=(28, 1e6, .5))
+MAT = dict(stud=(480, 4.0e7, .05), board=(480, 3.5e7, .06), roof=(900, 1.5e7, .03), glass=(2500, 4e7, .002), brick=(1900, 6e5, .002), plaster=(800, 3e6, .02), steel=(7850, 2.5e8, 1.2), sheet=(7850, 2.5e8, 2.), soft=(90, 1e6, 1.5), white=(700, 2e7, .4), floor=(550, 3.5e7, .05), body=(900, 5e7, .5), light=(28, 1e6, .5), slab=(2400, 6e6, .01))
 NAMES = list(MAT)
 #          joint between two different parts: pull N, turn N m, bend for good before tearing (rad)
 def joint(a, b):
@@ -52,8 +52,8 @@ class Kit:
             while x < W - 1e-6:
                 a, b = max(0, x), min(W, x + w); x += w
                 if b - a > .15 * w and (mask is None or mask((a + b) / 2, (j + .5) * h)): S.part([(a, j * h), (b, j * h), (b, (j + 1) * h), (a, (j + 1) * h)], t, o, ex, ey, mat)
-    def arrays(S, r=.045, reach=.035, fix=lambda x: np.zeros(len(x), bool)):
-        n = len(S.poly); X = np.array(S.X); R = np.array(S.Q); A = np.zeros(n); I = np.zeros((n, 3)); sp = []; so = []
+    def arrays(S, r=.045, reach=.035, fix=lambda x: np.zeros(len(x), bool), jf=None):
+        jf = jf or joint; n = len(S.poly); X = np.array(S.X); R = np.array(S.Q); A = np.zeros(n); I = np.zeros((n, 3)); sp = []; so = []
         for i, P in enumerate(S.poly):
             x, y = P[:, 0], P[:, 1]; Xx, Y = np.roll(x, -1), np.roll(y, -1); cr = x * Y - Xx * y; A[i] = cr.sum() / 2; m = MAT[NAMES[S.mat[i]]][0] * A[i] * S.t[i]; ixx = m * ((y * y + y * Y + Y * Y) * cr).sum() / 12 / A[i]; iyy = m * ((x * x + x * Xx + Xx * Xx) * cr).sum() / 12 / A[i]; tt = m * S.t[i] ** 2 / 12; I[i] = ixx + tt, iyy + tt, ixx + iyy; I[i] = np.maximum(I[i], m * (.5 * r) ** 2)
             lo, hi = P.min(0), P.max(0); d = 3.2 * r; g = [np.linspace(l + min(.8 * r, (h - l) / 2), h - min(.8 * r, (h - l) / 2), max(1, int(math.ceil((h - l - 1.6 * r) / d)) + 1)) if h - l > 1.7 * r else np.array([(l + h) / 2]) for l, h in zip(lo, hi)]; G = np.stack(np.meshgrid(*g, indexing='ij'), -1).reshape(-1, 2)
@@ -67,7 +67,7 @@ class Kit:
             q = np.einsum('nji,nj->ni', R[j], p - X[j]); lo = np.array([S.poly[u].min(0) for u in j]).reshape(-1, 2); hi = np.array([S.poly[u].max(0) for u in j]).reshape(-1, 2); e = np.maximum(np.maximum(lo - q[:, :2], q[:, :2] - hi), 0); return np.sqrt((e ** 2).sum(1) + np.maximum(np.abs(q[:, 2]) - T[j] / 2, 0) ** 2)
         if len(pr):
             g = np.minimum(gap(a, b, w[pr[:, 0]]) - T[a] / 2, gap(b, a, w[pr[:, 1]]) - T[b] / 2); ok = g < reach; pr, a, b = pr[ok], a[ok], b[ok]; key = np.minimum(a, b).astype(np.int64) * n + np.maximum(a, b); u, inv = np.unique(key, return_inverse=True); c = np.zeros((len(u), 3)); cnt = np.bincount(inv); np.add.at(c, inv, (w[pr[:, 0]] + w[pr[:, 1]]) / 2); c /= cnt[:, None]
-            for q, p, z in zip(u, c, cnt): i, j = int(q // n), int(q % n); F, tq, be = joint(NAMES[S.mat[i]], NAMES[S.mat[j]]); f = min(3., .7 + .3 * z); J.append((i, j, p, F * f, tq * f, be))
+            for q, p, z in zip(u, c, cnt): i, j = int(q // n), int(q % n); F, tq, be = jf(NAMES[S.mat[i]], NAMES[S.mat[j]]); f = min(3., .7 + .3 * z); J.append((i, j, p, F * f, tq * f, be))
         ja, jb = np.array([j[0] for j in J]), np.array([j[1] for j in J]); jp = np.array([(X[j[0]] + X[j[1]]) / 2 if j[2] is None else j[2] for j in J]); st = np.array([j[3:] for j in J]); st[:, :2] *= S.r.lognormal(0, .3, len(J))[:, None]
         return dict(X=X, R=R, M=M, I=I, mat=np.array(S.mat), mem=mem, T=T, A=A, poly=np.concatenate(S.poly), po=np.cumsum([0] + [len(p) for p in S.poly]), uv0=np.array(S.uv0), s=s, so=so, w=w, ja=ja, jb=jb, jp=jp, js=st, r=r, fix=fix(X))
 V3 = wp.array(dtype=wp.vec3); Q4 = wp.array(dtype=wp.quat); I1 = wp.array(dtype=wp.int32); F1 = wp.array(dtype=wp.float32)
