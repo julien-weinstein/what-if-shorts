@@ -29,7 +29,7 @@ def letter(im, n, P):
         if 0 <= u < 2.6: k = min(1, u / .16); T(90, 78, x, 108 * (1 + .22 * math.sin(k * math.pi)) if k < 1 else 108, YL, min(1, u / .06) * min(1, (2.6 - u) / .3), 'lt')
     if not title:
         for a, b, x in P:
-            if a <= t < b: T(W / 2, H - 92, x, 54 if len(x) < 52 else 48, st=.11)
+            if a <= t < b and not x.startswith('What if a bullet'): T(W / 2, H - 92, x, 54 if len(x) < 52 else 48, st=.11)
     im.alpha_composite(l); return np.asarray(im.convert('RGB'))
 def get(n, d=IN):
     p = f'{d}/{n:05d}.jpg'; k = 0

@@ -49,14 +49,14 @@ class Piece:
         drop(S.vo); S.vo = None; d = z['d'].astype('f4') * (float(z['dm']) / 65535)
         for ax in range(3):      # soft edge of the air box
             m = d.shape[ax]; e = np.clip((np.minimum(np.arange(m), m - 1 - np.arange(m)) if ax < 2 else m - 1 - np.arange(m)) / (.07 * m), 0, 1); d = d * (e * e * (3 - 2 * e)).reshape([-1 if q == ax else 1 for q in range(3)]).astype('f4')
-        if d.max() > 1e-7: g = vdb.FloatGrid(); g.copyFromArray(d, tolerance=float(d.max()) * 2e-5); g.name = 'density'; g.transform = vdb.createLinearTransform(float(S.air[3])); g.transform.postTranslate(tuple(S.air[:3] + S.air[3] / 2)); g.gridClass = vdb.GridClass.FOG_VOLUME; w = f'/tmp/d{os.getpid()}_{f}.vdb'; vdb.write(w, grids=[g]); v = bpy.data.volumes.new('d'); v.filepath = w; v.materials.append(S.dm); S.vo = link(bpy.data.objects.new('d', v)); [os.remove(o) for o in [getattr(S, 'old', '')] if o and os.path.exists(o)]; S.old = w
+        if d.max() > 1e-7: g = vdb.FloatGrid(); g.copyFromArray(d, tolerance=float(d.max()) * 2e-5); g.name = 'density'; g.transform = vdb.createLinearTransform(float(S.air[3])); g.transform.postTranslate(tuple(S.air[:3] + S.air[3] / 2)); g.gridClass = vdb.GridClass.FOG_VOLUME; S.k = getattr(S, 'k', 0) + 1; w = f'/tmp/d{os.getpid()}_{os.path.basename(S.d)}_{f}_{S.k}.vdb'; vdb.write(w, grids=[g]); v = bpy.data.volumes.new('d'); v.filepath = w; v.materials.append(S.dm); S.vo = link(bpy.data.objects.new('d', v)); [os.remove(o) for o in [getattr(S, 'old', '')] if o and os.path.exists(o)]; S.old = w
         return z['pb']
 class Metal:      # things made by csim.py, painted as in the shredder film, with flying scraps
     def __init__(S, d, name, q=1., step=1):
         import shview; z = np.load(d + '/mesh.npz'); S.T = shview.Thing(d, q, name); S.d = d; S.R, S.L, S.N = z['bullet']; S.T.flo = float(z['floor']); S.T.nc = 0; S.bul = bullet(S.R, S.L, S.N)
     def frame(S, f, step=1): z = np.load(f'{S.d}/{f:04d}.npz'); p = f'{S.d}/{f + 1:04d}.npz'; vb = np.load(p)['pb'] - z['pb'] if os.path.exists(p) else np.zeros(3); S.T.frame(f, .5); fly(S.bul, z['pb'], vb); return z['pb']
 def start(pct, spp, bounces=6):
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(int(pct), int(spp), bounces=bounces, blur=.5); r = sc.render; r.resolution_x, r.resolution_y = 1920, 1080; co.data.sensor_fit = 'HORIZONTAL'; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 97; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.cycles.volume_bounces = 5; sc.cycles.volume_biased = True; sc.cycles.volume_step_rate = 2.; sc.cycles.volume_max_steps = 256; return sc, co
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc, co = setup(int(pct), int(spp), bounces=bounces, blur=.5); r = sc.render; r.resolution_x, r.resolution_y = 1920, 1080; co.data.sensor_fit = 'HORIZONTAL'; r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.cycles.volume_bounces = 5; sc.cycles.volume_biased = True; sc.cycles.volume_step_rate = 1.; sc.cycles.volume_max_steps = 1024; return sc, co
 def grass(s=1.): m, t, b = mat('grass', (.10, .16, .04), .95, spec=.15); t.links.new(ramp(t, noise(t, .35 / s, 12., .7), [(.3, (.055, .10, .022)), (.55, (.10, .16, .038)), (.8, (.17, .20, .07))]), b.inputs['Base Color']); bump(t, b, noise(t, 14 / s, 8., .8), .9, .06 * s); return m
 def flat(name, m, x0, y0, x1, y1, z=0.): return mesh(name, np.array([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], float), np.array([[0, 1, 2, 3]]), m)
 SETS = {}
@@ -83,11 +83,11 @@ def ground_city(X, Y, skip=None, far=True, sd=3):      # streets, and plain buil
 def boxuv(o):      # flat coordinates for the window pattern on boxes
     me = o.data; me = o.data; n = len(me.polygons); v = np.zeros(len(me.vertices) * 3, 'f4'); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3); l = np.zeros(n * 4, 'i4'); me.loops.foreach_get('vertex_index', l); C = v[l].reshape(n, 4, 3); nn = np.abs(np.cross(C[:, 1] - C[:, 0], C[:, 3] - C[:, 0])); ax = nn.argmax(1); u = np.where((ax == 0)[:, None], C[..., 1], C[..., 0]); w = np.where((ax == 2)[:, None], C[..., 1], C[..., 2]); a = me.attributes.new('uv', 'FLOAT_VECTOR', 'CORNER'); a.data.foreach_set('vector', np.stack([u, w, (ax == 2)[:, None].repeat(4, 1)], -1).astype('f4').ravel()); b = me.attributes.new('rest', 'FLOAT_VECTOR', 'POINT'); b.data.foreach_set('vector', v.ravel())
 @sets
-def towera(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 75 and -200 < x < 330); return dict(dust=(.42, .40, .37), vx=.45, sc=2., haze=2600.)
+def towera(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 75 and -200 < x < 330); return dict(dust=(.42, .40, .37), vx=.45, sc=2., haze=4600.)
 @sets
-def towers(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 85 and -260 < x < 700); return dict(dust=(.42, .40, .37), vx=.45, sc=2., haze=2600.)
+def towers(): sky(34, 215, .09, turb=1.2); ground_city((-2600, 3400), (-2600, 2600), lambda x, y: abs(y + 26) < 85 and -260 < x < 700); return dict(dust=(.42, .40, .37), vx=.45, sc=2., haze=4600.)
 @sets
-def city(): sky(30, 215, .09, turb=1.3); ground_city((-5000, 7000), (-5000, 5000), lambda x, y: -290 < x < 1700 and -690 < y < 660); return dict(dust=(.42, .39, .35), vx=.45, sc=2., haze=4200.)
+def city(): sky(30, 215, .09, turb=1.3); ground_city((-5000, 7000), (-5000, 5000), lambda x, y: -290 < x < 1700 and -690 < y < 660); return dict(dust=(.42, .39, .35), vx=.45, sc=2., haze=7000.)
 def land(f, g, M, inn=None, name='land'):
     X, Y = np.meshgrid(g, g, indexing='ij'); Z = f(np.stack([Y, X], -1)); Z0 = Z
     if inn: Z = inn(X, Y, Z)
