@@ -88,7 +88,7 @@ def joints(ja: I1, jb: I1, pa: V3, pb: V3, q0: Q4, k: F1, kr: F1, c: F1, cr: F1,
 @wp.kernel
 def place(s: V3, so: I1, x: V3, q: Q4, y: V3): i = wp.tid(); y[i] = x[so[i]] + wp.quat_rotate(q[so[i]], s[i])
 @wp.kernel
-def touch(grid: wp.uint64, y: V3, y0: V3, so: I1, rad: F1, rm: wp.float32, x: V3, v: V3, w: V3, m: F1, ns: F1, ck: wp.float32, dt: wp.float32, mu: wp.float32, floor: wp.float32, f: V3, tq: V3):
+def touch(grid: wp.uint64, y: V3, y0: V3, so: I1, rad: F1, rm: wp.float32, x: V3, v: V3, w: V3, m: F1, ns: F1, ck: wp.float32, dt: wp.float32, mu: wp.float32, floor: wp.float32, f: V3, tq: V3, gmu: wp.float32):
     i = wp.hash_grid_point_id(grid, wp.tid()); a = so[i]; p = y[i]; ra = p - x[a]; va = v[a] + wp.cross(w[a], ra); Q = wp.hash_grid_query(grid, p, rad[i] + rm); j = wp.int32(0); F = wp.vec3(0.0); G = wp.vec3(0.0)
     while wp.hash_grid_query_next(Q, j):
         b = so[j]
@@ -99,7 +99,7 @@ def touch(grid: wp.uint64, y: V3, y0: V3, so: I1, rad: F1, rm: wp.float32, x: V3
             if un > 0.0: fn = fn * .25
             fn = wp.max(0.0, fn - .1 * mm / dt * wp.min(un, 0.0)); ut = u - n * un; lt = wp.length(ut) + 1.0e-9; c = n * fn - ut / lt * wp.min(mu * fn, .15 * mm / dt * lt); F = F + c; G = G + wp.cross(ra, c)
     z = floor + rad[i] * .6 - p[2]
-    if z > 0.0: mm = m[a] / ns[a] * 1.5; fn = mm * ck * z; fn = wp.where(va[2] > 0.0, fn * .2, fn) - .2 * mm / dt * wp.min(va[2], 0.0); h = wp.vec3(va[0], va[1], 0.0); lh = wp.length(h) + 1.0e-9; c = wp.vec3(0.0, 0.0, fn) - h / lh * wp.min(.65 * fn, .2 * mm / dt * lh); F = F + c; G = G + wp.cross(ra, c)
+    if z > 0.0: mm = m[a] / ns[a] * 1.5; fn = mm * ck * z; fn = wp.where(va[2] > 0.0, fn * .2, fn) - .2 * mm / dt * wp.min(va[2], 0.0); h = wp.vec3(va[0], va[1], 0.0); lh = wp.length(h) + 1.0e-9; c = wp.vec3(0.0, 0.0, fn) - h / lh * wp.min(gmu * fn, .2 * mm / dt * lh); F = F + c; G = G + wp.cross(ra, c)
     wp.atomic_add(f, a, F); wp.atomic_add(tq, a, G)
 @wp.kernel
 def move(x: V3, q: Q4, v: V3, w: V3, m: F1, I: V3, fix: I1, ext: V3, ar: V3, wind: wp.vec3, f: V3, tq: V3, dt: wp.float32, g: wp.float32, calm: wp.float32, etq: V3, own: wp.float32):
@@ -126,7 +126,7 @@ class World:
             if act and i % getattr(S, "every", 5) == 0: act(S, S.t + i * S.dt)
             L(joints, len(S.J[0]), [*S.J, S.x, S.q, S.v, S.w, S.bent, S.used, S.on, S.f, S.tq, soft]); L(place, len(S.s), [S.s, S.so, S.x, S.q, S.y])
             if i % 10 == 0: S.g.build(S.y, 2.05 * S.rm)
-            L(touch, len(S.s), [S.g.id, S.y, S.y0, S.so, S.rad, S.rm, S.x, S.v, S.w, S.m, S.ns, S.ck, S.dt, S.mu, S.floor, S.f, S.tq]); L(move, S.n, [S.x, S.q, S.v, S.w, S.m, S.I, S.fix, S.ext, S.ar, W, S.f, S.tq, S.dt, g, calm, S.etq, S.own])
+            L(touch, len(S.s), [S.g.id, S.y, S.y0, S.so, S.rad, S.rm, S.x, S.v, S.w, S.m, S.ns, S.ck, S.dt, S.mu, S.floor, S.f, S.tq, getattr(S, 'gmu', .65)]); L(move, S.n, [S.x, S.q, S.v, S.w, S.m, S.I, S.fix, S.ext, S.ar, W, S.f, S.tq, S.dt, g, calm, S.etq, S.own])
         S.t += T
     def settle(S, T=.4): S.run(T, soft=1e6, calm=1 - 4 * S.dt * 5); S.v.zero_(); S.w.zero_(); S.t = 0.
     def state(S): return S.x.numpy(), S.q.numpy(), S.on.numpy()

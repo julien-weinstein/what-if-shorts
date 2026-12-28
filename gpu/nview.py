@@ -91,7 +91,7 @@ class Scene:
             if e_ is not None: k &= np.linalg.norm(d - e_, axis=1) > (230. if S.name == 'downtown' else 1100.)
         r = np.random.default_rng(3).lognormal(0, .6, n) * (.045 * (R / 45.) ** .55); S.bits = points('bits', d[k], r[k], S.dm, v[k]) if S.name not in ('downtown', 'metro') else S.chunks(d, k, f); S.bits.parent = S.root
         fi = S.fire(f); lv = np.array([1, 3, 3.5, 5, 7, 9, 12.]); base = np.interp(F, lv, [500, 650, 750, 1500, 2300, 3000, 4000.]) if fi > .05 else np.interp(F, lv, [480, 520, 560, 700, 800, 900, 1000.]); low = np.interp(F, lv, [0, 0, 0, 0, .3, .6, 1.1])
-        S.fu.put(F, R, f / S.fps + 40, fi, base, at=(cx * S.sf, cy * S.sf, 0), n=vn, scale=S.sf, flare=float(low), fine=float(np.interp(F, lv, [1, 1, 1, 1.1, 1.3, 1.8, 3.])), top=max(base, 6. * R), half=None, roof=(max(base, 6. * R) * .97 if S.roof else 0.))
+        S.fu.put(F, R, f / S.fps + 40, fi, base, at=(cx * S.sf, cy * S.sf, 0), n=vn, scale=S.sf, flare=float(low), fine=float(np.interp(F, lv, [1, 1, 1, 1.1, 1.3, 1.8, 3.])), top=min(max(base, 6. * R), 7. * R if R < 260 else 1e9), half=None, roof=(max(base, 6. * R) * .97 if S.roof and (R > 260 or base < 7. * R) else 0.))
         if S.pow is not None: q, h, lo = S.pow; S.fu.fog.put(dict(density=q * float(os.environ.get('POW', .55)) / (R * S.sf)), 'dust', h * S.sf, lo * S.sf)
         if fi > .05:      # light thrown on the ground by the near side of the burning column, as bright per square metre as the flames in the picture
             if S.lamp is None: l = bpy.data.lights.new('glow', 'POINT'); l.color = (1., .42, .12); l.use_shadow = True; S.lamp = link(bpy.data.objects.new('glow', l)); S.lamp.visible_camera = False
