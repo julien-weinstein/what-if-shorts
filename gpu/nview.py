@@ -33,7 +33,7 @@ def mats():
     g = CV.glassy(); return dict(glass=mat('cglass', (.02, .03, .035), .05, spec=.9)[0], tyre=mat('tyre', (.02, .02, .021), .85)[0], lamp=mat('lamp', (.8, .8, .75), .15)[0], red=mat('redp', (.50, .025, .02), .35)[0], tankw=mat('tankw', (.62, .62, .60), .32, spec=.6)[0], steelb=mat('steelb', (.55, .56, .58), .28, .9)[0], steelg=mat('steelg', (.22, .23, .24), .5, .6)[0], dark=mat('dark', (.03, .03, .032), .7)[0], cab=mat('cab', (.45, .04, .03), .25, spec=.6, coat=.6)[0], rust=mat('rustp', (.26, .085, .045), .7)[0], hay=CV.grainy('hay', (.52, .37, .13), w=.05), paintw=mat('paintw', (.7, .7, .69), .4)[0])
 class Props:
     def __init__(S, G, root):
-        S.pid = G['pid']; S.P = G['props']; M = mats(); S.O = []; paints = [mat(f'pt{i}', c, .22, spec=.6, coat=.8)[0] for i, c in enumerate(PAINT)]; S.char = mat('char', (.022, .018, .016), .9)[0]; C = {}
+        S.pid = G['pid'].astype(int); S.P = G['props']; M = mats(); S.O = []; paints = [mat(f'pt{i}', c, .22, spec=.6, coat=.8)[0] for i, c in enumerate(PAINT)]; S.char = mat('char', (.022, .018, .016), .9)[0]; C = {}
         for j, p in enumerate(S.P):
             key = (*p[:4], j % 8 if K[int(p[0])] == 'car' else 0)
             if key not in C:
@@ -48,6 +48,19 @@ class Props:
             for k, a in ((1, z), (2, y)): q = a['q'][i]; o.location = a['x'][i].tolist(); o.rotation_quaternion = (q[3], q[0], q[1], q[2]); o.keyframe_insert('location', frame=k); o.keyframe_insert('rotation_quaternion', frame=k)
             if gone[j] and j not in S.burnt:      # burst: black, torn open and crushed
                 me = o.data.copy(); v = np.array([a.co for a in me.vertices]); r = np.random.default_rng(j); L, W, H = S.P[j][1:4]; v[:, 2] = np.where(v[:, 2] > 0, v[:, 2] * (.35 + .5 * np.abs(np.sin(v[:, 0] * 5 / L + j))), v[:, 2]); v[:, 1] *= 1 + .35 * np.sin(v[:, 0] * 9 / L + j) * (v[:, 2] > -.1 * H); me.vertices.foreach_set('co', v.ravel().astype('f4')); me.materials.clear(); me.materials.append(S.char); o.data = me; S.burnt[j] = 1
+_W = {}
+def finer(T, so, i):      # twice the resolution, with small eddies folded in: each point looks up the simulation a little to the side, following a swirling displacement that scrolls upwards
+    import warp as wp; D = 'cuda:0' if wp.is_cuda_available() else 'cpu'; n = tuple(2 * k for k in T.shape); o = [wp.zeros(n, dtype=wp.float32, device=D) for _ in range(2)]; wp.launch(fold, n, [wp.array(T, dtype=wp.float32, device=D), wp.array(so, dtype=wp.float32, device=D), FN.cnoise(D, seed=5), FN.cnoise(D, seed=6), FN.cnoise(D, seed=7), i * .12, *o], device=D); return o[0].numpy(), o[1].numpy()
+import warp as wp
+@wp.func
+def tri(a: FN.A3, p: wp.vec3):
+    x = wp.clamp(p[0], 0.0, float(a.shape[0]) - 1.01); y = wp.clamp(p[1], 0.0, float(a.shape[1]) - 1.01); z = wp.clamp(p[2], 0.0, float(a.shape[2]) - 1.01); i = int(x); j = int(y); k = int(z); f = x - float(i); g = y - float(j); h = z - float(k)
+    return (1.0 - h) * ((1.0 - g) * (a[i, j, k] * (1.0 - f) + a[i + 1, j, k] * f) + g * (a[i, j + 1, k] * (1.0 - f) + a[i + 1, j + 1, k] * f)) + h * ((1.0 - g) * (a[i, j, k + 1] * (1.0 - f) + a[i + 1, j, k + 1] * f) + g * (a[i, j + 1, k + 1] * (1.0 - f) + a[i + 1, j + 1, k + 1] * f))
+@wp.kernel
+def fold(T: FN.A3, so: FN.A3, A: FN.A3, B_: FN.A3, C: FN.A3, t: wp.float32, oT: FN.A3, oS: FN.A3):
+    i, j, k = wp.tid(); p = wp.vec3(float(i), float(j), float(k)) * .5; d = wp.vec3(0.0)
+    for q in range(3): s = wp.pow(2.0, float(q)); c = wp.vec3(p[0], p[1], p[2] - t * 8.0) * (.42 * s); d = d + wp.vec3(FN.look(A, c), FN.look(B_, c), FN.look(C, c)) * (3.4 / s)
+    oT[i, j, k] = tri(T, p + d); oS[i, j, k] = tri(so, p + d) * wp.clamp(.75 + .5 * d[0], .25, 1.4)
 class Fires:      # simulated fireballs (blender/firesim.py ball), one per burst: right size and time for its fuel, carried by the storm's wind
     def __init__(S, d, EV, root): S.d, S.EV = d, EV; S.root = root; S.n = 90; S.D0 = float(os.environ.get('D0', 11.))
     def frame(S, f, fu, sf, wind):
@@ -56,18 +69,18 @@ class Fires:      # simulated fireballs (blender/firesim.py ball), one per burst
             if age < 0: continue
             D = 5.8 * min(e[4], 60000. if e[6] == 1 else 1e9) ** (1 / 3); s = D / S.D0; t = age / math.sqrt(s) * 30; i = int(t)
             if i >= S.n - 1 or not os.path.exists(f'{S.d}/{i:04d}.npz'): continue
-            a = np.load(f'{S.d}/{i:04d}.npz'); T = a['T'].astype('f4'); so = a['so'].astype('f4'); h = float(a['h']) * s; p = np.array(e[1:4]) * [1, 1, 0]; p = p + wind(p + [0, 0, .3 * D], age) * [1, 1, .4] + [0, 0, max(0., e[3] - 1.5 * s)]; lo = (a['lo'] * s + p) * sf; w = 1. if t < S.n * .7 else max(0., (S.n - 1 - t) / (S.n * .3)); hot = np.clip((T - 900) / 900, 0, 1); q = sf * s
+            a = np.load(f'{S.d}/{i:04d}.npz'); T = a['T'].astype('f4'); so = a['so'].astype('f4'); h = float(a['h']) * s; T, so = finer(T, so, i); h = h / 2; p = np.array(e[1:4]) * [1, 1, 0]; p = p + wind(p + [0, 0, .3 * D], age) * [1, 1, .4] + [0, 0, max(0., e[3] - 1.5 * s)]; lo = (a['lo'] * s + p) * sf; w = 1. if t < S.n * .7 else max(0., (S.n - 1 - t) / (S.n * .3)); hot = np.clip((T - 900) / 900, 0, 1); q = sf * s
             fu.fog.put(dict(density=gaussian_filter(hot, .5) * 4. / q * w, temperature=np.clip(T, 1050, 2300)), 'flame', h * sf, lo); fu.fog.put(dict(density=so * 9. / q * w), 'soot', h * sf, lo)
 class Scene:
     def __init__(S, root, name):
-        S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; F0, F1, R0, R1, S.sp, S.x0, S.y0, S.n = S.G['storm']; S.F, S.R = (F0, F1), (R0, R1); S.sf = min(1., 60. / R1); S.root = link(bpy.data.objects.new('root', None)); before = set(bpy.data.objects); S.K = PLACE[name](); M = CV.palette((.36, .055, .035) if name == 'farm' else (.55, .56, .55), (.20, .20, .21)); M['steel'] = mat('stl', (.36, .37, .38) if name != 'refinery' else (.60, .60, .57), .42, .55)[0]; M['sheet'] = mat('sht', (.52, .54, .55), .38, .6)[0]; M.update(S.K.get('mats', {})); S.parts = CV.Parts(S.G, M, skip=set(S.G['pid'].tolist())); S.props = Props(S.G, S.root)
+        S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; F0, F1, R0, R1, S.sp, S.x0, S.y0, S.n, S.fps = [float(q) for q in S.G['storm']]; S.F, S.R = (F0, F1), (R0, R1); S.sf = min(1., 60. / R1); S.root = link(bpy.data.objects.new('root', None)); before = set(bpy.data.objects); S.K = PLACE[name](); M = CV.palette((.36, .055, .035) if name == 'farm' else (.55, .56, .55), (.20, .20, .21)); M['steel'] = mat('stl', (.36, .37, .38) if name != 'refinery' else (.60, .60, .57), .42, .55)[0]; M['sheet'] = mat('sht', (.52, .54, .55), .38, .6)[0]; M.update(S.K.get('mats', {})); S.parts = CV.Parts(S.G, M, skip=set(S.G['pid'].astype(int).tolist())); S.props = Props(S.G, S.root)
         for o in set(bpy.data.objects) - before: o.parent = o.parent or S.root
-        S.root.scale = (S.sf,) * 3; ev = f'{S.d}/events.npy'; S.EV = np.load(ev) if os.path.exists(ev) else []; S.fu = FN.Funnel(WV, S.K.get('dust', (.30, .22, .15))); S.fires = Fires(os.environ.get('BALL', f'{root}/ball'), S.EV, S.root); S.dm = mat('bits', (.10, .075, .05), .9)[0]; S.bits = None
+        S.root.scale = (S.sf,) * 3; ev = f'{S.d}/events.npy'; S.EV = np.load(ev) if os.path.exists(ev) else []; S.fu = FN.Funnel(WV, S.K.get('dust', (.30, .22, .15))); S.roof = os.environ.get('ROOF', '1') == '1'; S.fires = Fires(os.environ.get('BALL', f'{root}/ball'), S.EV, S.root); S.dm = mat('bits', (.10, .075, .05), .9)[0]; S.bits = None
     def fire(S, f): return S.K['fire'](f)
     def frame(S, f, vn=200):
         z = np.load(f'{S.d}/{f:04d}.npz'); p = f'{S.d}/{f + 1:04d}.npz'; y = np.load(p) if os.path.exists(p) else z; S.parts.set(z['x'], z['q'], y['x'], y['q']); S.props.set(z, y, z['gone']); cx, cy, R, F, ph = z['c']; S.fu.fog.clear(); drop(S.bits); d, v = z['d'], z['dv'].astype('f4'); k = (d[:, 2] > .12); n = len(d); r = np.random.default_rng(3).lognormal(0, .6, n) * (.045 * (R / 45.) ** .55); S.bits = points('bits', d[k], r[k], S.dm, v[k]); S.bits.parent = S.root
         fi = S.fire(f); lv = np.array([1, 3, 3.5, 5, 7, 9, 12.]); base = np.interp(F, lv, [500, 650, 750, 1500, 2300, 3000, 4000.]) if fi > .05 else np.interp(F, lv, [480, 520, 560, 700, 800, 900, 1000.]); low = np.interp(F, lv, [0, 0, 0, 0, .3, .6, 1.1])
-        S.fu.put(F, R, f / 30 + 40, fi, base, at=(cx * S.sf, cy * S.sf, 0), n=vn, scale=S.sf, flare=float(low), fine=float(np.interp(F, lv, [1, 1, 1, 1.1, 1.3, 1.8, 3.])), top=max(base, 6. * R), half=None)
+        S.fu.put(F, R, f / S.fps + 40, fi, base, at=(cx * S.sf, cy * S.sf, 0), n=vn, scale=S.sf, flare=float(low), fine=float(np.interp(F, lv, [1, 1, 1, 1.1, 1.3, 1.8, 3.])), top=max(base, 6. * R), half=None, roof=(max(base, 6. * R) * .97 if S.roof else 0.))
         V = FN.fuj(F) / FN.TOP
         def wind(p, age):      # where a fireball started at p has been carried after 'age' seconds: round with the spin at its radius
             c = np.array([cx - S.sp * age, cy]); q = p[:2] - c; r = np.hypot(*q); x = r / R; w = 2 * V / (1 + x * x) / R * min(1., age / 1.2) * .55 * age; rot = np.array([[math.cos(w), -math.sin(w)], [math.sin(w), math.cos(w)]]) @ q; return np.array([*(rot + [cx, cy] - p[:2]), V * .25 / (1 + x * x) * age])
@@ -89,6 +102,18 @@ def rail():
 @place
 def refinery():
     dusk(1.5, 236, .085); land((.06, .055, .045)); flat('pad', solid2('padm', (.13, .125, .115), 6.), -130, -60, 130, 150, .0); return dict(fire=lambda f: float(.74 + .2 * min(1., f / 200)))
+def wins(name, c, lit=.35, glass=(.03, .045, .06), w=3.2, h=3.6, em=3.):      # tower skin: rows of windows, some of them lit, that stick to each piece
+    m, t, b = mat(name, c, .5, spec=.5); at = nd(t, 'ShaderNodeAttribute', attribute_name='rest'); sp = nd(t, 'ShaderNodeSeparateXYZ'); t.links.new(at.outputs['Vector'], sp.inputs[0]); ad = nd(t, 'ShaderNodeMath', operation='ADD'); t.links.new(sp.outputs[0], ad.inputs[0]); t.links.new(sp.outputs[1], ad.inputs[1]); cb = nd(t, 'ShaderNodeCombineXYZ'); t.links.new(ad.outputs[0], cb.inputs[0]); t.links.new(sp.outputs[2], cb.inputs[1])
+    k = nd(t, 'ShaderNodeTexBrick', i_Scale=1., i_Brick_Width=w, i_Row_Height=h, i_Mortar_Size=.42, i_Mortar_Smooth=.05, i_Bias=0., offset=0.); k.inputs['Color1'].default_value = (0, 0, 0, 1); k.inputs['Color2'].default_value = (1, 1, 1, 1); k.inputs['Mortar'].default_value = (0, 0, 0, 1); t.links.new(cb.outputs[0], k.inputs['Vector']); x = nd(t, 'ShaderNodeMix', data_type='RGBA'); x.inputs[6].default_value = (*glass, 1); x.inputs[7].default_value = (*c, 1); t.links.new(k.outputs[1], x.inputs[0]); t.links.new(x.outputs[2], b.inputs['Base Color'])
+    g = nd(t, 'ShaderNodeMath', operation='GREATER_THAN'); g.inputs[1].default_value = 1 - lit; t.links.new(k.outputs[0], g.inputs[0]); e = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); e.inputs[1].default_value = em; t.links.new(g.outputs[0], e.inputs[0]); b.inputs['Emission Color'].default_value = (1., .72, .38, 1); t.links.new(e.outputs[0], b.inputs['Emission Strength']); return m
+@place
+def suburb():
+    dusk(-1., 236, .11); land((.045, .06, .025)); [flat(f'rd{j}', solid2('road', (.06, .06, .062), .8), -3000, y - 4, 3000, y + 4, .01) for j, y in enumerate((-40., 24., 88.))]; return dict(fire=lambda f: .92, mats=dict(board=mat('siding', (.55, .55, .50), .7)[0], white=mat('sid2', (.32, .42, .48), .7)[0], roof=mat('shing', (.10, .075, .07), .9)[0]))
+def night(): dusk(-3.5, 236, .22)
+@place
+def downtown(): night(); flat('land', solid2('asph', (.05, .05, .052), 60.), -60000, -60000, 60000, 60000, -.05); return dict(fire=lambda f: .97, mats=dict(slab=wins('w1', (.20, .19, .18)), steel=wins('w2', (.10, .11, .12), .45), brick=wins('w3', (.24, .13, .09), .3)))
+@place
+def metro(): night(); flat('land', solid2('asph', (.045, .045, .047), 200.), -200000, -200000, 200000, 200000, -.5); return dict(fire=lambda f: 1., mats=dict(slab=wins('w1', (.20, .19, .18), .4, w=7, h=7, em=5.), steel=wins('w2', (.10, .11, .12), .5, w=7, h=7, em=5.), brick=wins('w3', (.24, .13, .09), .35, w=7, h=7, em=5.)))
 if __name__ == '__main__':
     root, name, out, fr, pct, spp = sys.argv[1:7]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); sc.cycles.volume_biased = True; t0 = time.time(); S = Scene(root, name); print('built', round(time.time() - t0, 1), flush=True); v = lambda s: tuple(float(a) for a in s.split('/')); cam = [(v(a), v(b), float(c)) for a, b, c in [s.split(':') for s in sys.argv[7:]]]
     for f in [int(x) for x in fr.split(',')]:
