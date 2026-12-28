@@ -106,7 +106,7 @@ def metro(K):      # a whole city, 9 km across: every building a few big pieces
             d = math.hypot(x, y)
             if d > 4500 or abs(y - 1500 - 300 * math.sin(x / 1300)) < 190 or r.random() < .06: continue
             H = float(np.clip(r.lognormal(math.log(26 + 330 * math.exp(-(d / 1000.) ** 1.3)), .45), 14, 520)); W = r.uniform(48, 95) if H < 100 else r.uniform(52, 78); tower(K, x + r.uniform(-22, 22), y + r.uniform(-22, 22), W, r.uniform(48, 95) if H < 100 else W, H, ('slab', 'steel', 'brick')[int(r.integers(0, 3))], 14., 1 if H < 50 else 2 if H < 130 else 3); n += 1
-    print('buildings', n); return dict(fix=lambda X: np.zeros(len(X), bool), r=4., reach=-99., dt=2e-3, anchor=(18., 1.), rho=160., let=185.)
+    print('buildings', n); return dict(fix=lambda X: np.zeros(len(X), bool), r=5., reach=-99., dt=2e-3, anchor=(24., 1.), rho=160., let=185.)
 SETS = dict(suburb=suburb, downtown=downtown, metro=metro, farm=farm, gas=gas, rail=rail, refinery=refinery)
 def make(name, seed=5):
     K = B.Kit(seed); K.props = []; K.big = []; c = SETS[name](K); P = K.props; ids = {p[0] for p in P}; z, F0 = c['anchor']

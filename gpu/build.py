@@ -62,7 +62,7 @@ class Kit:
             G = G[ins] if ins.any() else np.zeros((1, 2)); zs = [0.] if S.t[i] < 2.2 * r else np.linspace(-S.t[i] / 2 + r, S.t[i] / 2 - r, max(2, int(S.t[i] / (3.2 * r)) + 1))
             for z in zs: sp.append(np.c_[G, np.full(len(G), z)]); so.append(np.full(len(G), i))
         s = np.concatenate(sp); so = np.concatenate(so); w = X[so] + np.einsum('nij,nj->ni', R[so], s); mem = np.array(S.mem); T = np.array(S.t); M = np.array([MAT[NAMES[k]][0] for k in S.mat]) * A * T; J = list(S.J)
-        tr = cKDTree(w); pr = tr.query_pairs(2 * r + reach + .06, output_type='ndarray'); a, b = so[pr[:, 0]], so[pr[:, 1]]; k = mem[a] != mem[b]; pr, a, b = pr[k], a[k], b[k]; dist = np.linalg.norm(w[pr[:, 0]] - w[pr[:, 1]], axis=1)      # nail parts that touch
+        tr = cKDTree(w); pr = tr.query_pairs(2 * r + reach + .06, output_type='ndarray') if reach > -5 else np.zeros((0, 2), int); a, b = so[pr[:, 0]], so[pr[:, 1]]; k = mem[a] != mem[b]; pr, a, b = pr[k], a[k], b[k]; dist = np.linalg.norm(w[pr[:, 0]] - w[pr[:, 1]], axis=1)      # nail parts that touch
         def gap(i, j, p):      # distance from point p to part j (as a slab outline box)
             q = np.einsum('nji,nj->ni', R[j], p - X[j]); lo = np.array([S.poly[u].min(0) for u in j]).reshape(-1, 2); hi = np.array([S.poly[u].max(0) for u in j]).reshape(-1, 2); e = np.maximum(np.maximum(lo - q[:, :2], q[:, :2] - hi), 0); return np.sqrt((e ** 2).sum(1) + np.maximum(np.abs(q[:, 2]) - T[j] / 2, 0) ** 2)
         if len(pr):
