@@ -3986,9 +3986,9 @@ The pyramid survived 6,400 km/h and only lost its tip. What should face the wind
 ```
 One loop. One train. A first hill that keeps getting taller: 25 m, 100 m, 400 m, as high as Everest, then from space.
 
-Dropping from space is barely faster at the bottom than you'd think. The train hits 4,041 km/h high up, but the thick air near the ground slows it to about 1,229 km/h. That's just enough to coast over the top of a 2 km loop.
+Dropping from space doesn't help as much as you'd think. The train hits 4,041 km/h high up, but the thicker air lower down slows it to about 1,229 km/h by the time it reaches the ground. That's just enough to coast over the top of a 2 km loop.
 
-How it was made: the loop, the train and the gift shop are computer physics simulations built from thousands of parts that bend and break. The big drops and the 2 km loop are calculated with gravity, friction and air drag. No riders were on board.
+How it was made: the loop, the train and the gift shop are computer physics simulations, built from separate parts that bend and break. The big drops and the 2 km loop are calculated with gravity, friction and air drag. No riders were on board.
 
 #shorts #rollercoaster #physics
 ```
