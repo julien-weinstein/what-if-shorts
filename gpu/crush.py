@@ -7,7 +7,10 @@ class Body:      # collects sheets and solids into one list of nodes, springs an
     def add(S, X, m, part):
         X = np.asarray(X, float); o = S.n; S.X.append(X); S.M.append(np.broadcast_to(m, len(X)).astype(float)); S.K.append(np.full(len(X), part)); S.n += len(X); return o
     def spring(S, i, j, k, y, b, t=0): i = np.asarray(i).ravel(); S.I.append(i); S.J.append(np.asarray(j).ravel()); S.k.append(np.full(len(i), float(k))); S.y.append(np.full(len(i), float(y))); S.b.append(np.full(len(i), float(b))); S.T.append(np.full(len(i), t))
-    def patch(S, P, rho, c, part, y=.02, b=.25, bend=.8, closed=(False, False)):      # P (nu, nv, 3) grid of points; rho kg/m2 ; c wave speed (stiffness): k L = m c^2
+    def patch(S, P, rho, c, part, y=.02, b=.25, bend=.8, closed=(False, False), th=0.):      # P (nu, nv, 3) grid of points; rho kg/m2 ; c wave speed (stiffness): k L = m c^2
+        if th:      # a plate with real thickness: two layers tied together, so it resists bending
+            U = np.gradient(P, axis=0) if not closed[0] else np.roll(P, -1, 0) - np.roll(P, 1, 0); V = np.gradient(P, axis=1) if not closed[1] else np.roll(P, -1, 1) - np.roll(P, 1, 1); n = np.cross(U, V); n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-12; kw = dict(y=y, b=b, bend=bend, closed=closed)
+            A = S.patch(P + n * th / 2, rho / 2, c, part, **kw); B = S.patch(P - n * th / 2, rho / 2, c, part, **kw); E = float(S.k[-1].max()) / bend; S.spring(A, B, E, y, b); S.spring(A[:-1], B[1:], E * .7, y, b); S.spring(A[1:], B[:-1], E * .7, y, b); S.spring(A[:, :-1], B[:, 1:], E * .7, y, b); S.spring(A[:, 1:], B[:, :-1], E * .7, y, b); return A
         nu, nv = P.shape[:2]; a = np.linalg.norm(np.cross(P[1, 0] - P[0, 0], P[0, 1] - P[0, 0])); du = np.linalg.norm(np.diff(P, axis=0), axis=2); dv = np.linalg.norm(np.diff(P, axis=1), axis=2); A = float(np.median(du) * np.median(dv)); m = rho * A; o = S.add(P.reshape(-1, 3), m, part); g = np.arange(nu * nv).reshape(nu, nv) + o
         if closed[0]: g = np.concatenate([g, g[:1]]); 
         if closed[1]: g = np.concatenate([g, g[:, :1]], 1)
