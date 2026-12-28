@@ -1,0 +1,2 @@
+# tornado simulations on the rented card: bash gpu/nrun.sh "farm gas" [lines of log to show]
+cd "$(dirname "$0")/.."; t=${1%% *}; timeout 1500 python3 gpu/gpu.py run "export GPU=1; mkdir -p /w/v/nd; for k in $1; do (rm -rf /w/v/nd/\$k; python gpu/nado.py \$k /w/v/nd/\$k > \$k.txt 2>&1) & done; wait; for k in $1; do grep -v 'Module\|^ \|Warp' \$k.txt | awk 'NR%2==1 || /events|Err/' | tail -${2:-14}; done" --put gpu/build.py,gpu/nado.py,gpu/nsets.py --limit 1400 > out/nd/sim_$t.log 2>&1; grep -v "^ *$" out/nd/sim_$t.log | cut -c1-240
