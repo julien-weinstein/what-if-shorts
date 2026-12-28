@@ -93,7 +93,7 @@ class Sim:
             if hasattr(S, 'aim'): wp.launch(wave, N, [S.x, S.aim, S.S, S.R0, S.beta, S.tp, S.f], device=S.d)
             wp.launch(step, N, [S.x, S.q, S.v, S.w, S.m, S.J, S.fix, S.f, S.tq, g, dt, .15 / dt], device=S.d)
             if S.Mb:
-                if k % 8 == 7 or k == n - 1: S.vb = S.vb + np.array([float(S.P.numpy()[0][0]) / S.Mb, 0, 0]); S.P.zero_(); S.S.v = wp.vec3(*S.vb)
+                if k % 8 == 7 or k == n - 1: S.vb = S.vb + np.array([float(S.P.numpy()[0][0]) / S.Mb, 0, 0]); S.vb = S.vb * (S.vb[0] > 4.); S.P.zero_(); S.S.v = wp.vec3(*S.vb)
                 S.pb = S.pb + S.vb * dt; S.S.p = wp.vec3(*S.pb)
         S.t += T
     def settle(S, T, k=40):      # let it take its own weight before the show, with glue that cannot snap and the motion damped out

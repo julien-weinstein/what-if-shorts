@@ -1,0 +1,2 @@
+# final simulations, one after another on one rented card: bash gpu/bsims.sh TAG scene scene ..   -> /w/v/bl/SCENE, log out/bl/sims_TAG.log
+cd "$(dirname "$0")/.."; t=$1; shift; python3 gpu/gpu.py run "export GPU=1; for n in $*; do echo == \$n; rm -rf /w/v/bl/\$n; python gpu/bsim.py \$n /w/v/bl/\$n 2>&1 | grep '^[0-9p]\|Error\|line'; done" --put gpu/smash.py,gpu/dust.py,gpu/bsim.py,out/dem/everest.npz --get nothing --limit 3400 > out/bl/sims_$t.log 2>&1
