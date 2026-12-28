@@ -1,0 +1,3 @@
+# test pictures of #196: bash gpu/cshots.sh TAG SCENE f0,f1 PCT SPP eye:tgt:fov ..   -> out/bl/c_TAG.jpg
+cd "$(dirname "$0")/.."; t=$1 k=$2 f=$3 p=$4 s=$5; shift 5; P=gpu/build.py,gpu/foam.py,gpu/cola_calc.py,gpu/cola_sim.py,gpu/cola_crash.py,gpu/bview.py,gpu/cview.py,gpu/sheet.py,blender/bkit.py
+timeout 900 python3 gpu/gpu.py run "export GPU=1; $PRE rm -rf c_$t; python gpu/cview.py /w/v/co $k c_$t $f $p $s $* 2>&1 | grep -v 'Saved\|^\$\|WARN\|Module\|Warp\|^   ' | tail -30; python gpu/sheet.py c_$t c_$t.jpg ${COL:-4} ${WID:-420}" --put $P --get c_$t.jpg --out out/bl --limit 900 > out/bl/c_$t.log 2>&1; tail -22 out/bl/c_$t.log | cut -c1-220
