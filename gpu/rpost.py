@@ -4,9 +4,9 @@ import numpy as np, cv2, bpost, rfilm as FM; from rfilm import sm, FPS, N, S, FR
 W, H = 1080, 1920; FD = os.environ.get('FD', 'out/rc/f'); WHT, YEL = '#ffffff', '#ffd23c'; DUR = {s[0]: s[3] for s in S}
 # shot, from, to (seconds after the shot starts), text, y, size, colour, [x]
 CAP = [('cold', -1, 1.7, 'HOW TALL CAN A', 200, 120, WHT), ('cold', -1, 1.7, 'ROLLER COASTER', 330, 120, WHT), ('cold', -1, 1.7, 'GET?', 520, 260, YEL),
- ('a1', 0, 1.5, '25 m HILL', 170, 170, YEL), ('a1', 1.6, 2.7, 'Too slow.', 1690, 140, WHT), ('a2', .3, 1.6, 'Ride it again!', 1690, 130, WHT),
+ ('a1', 0, 1.5, '25 m HILL', 170, 170, YEL), ('a1', 1.4, 2.4, 'Too slow.', 1690, 140, WHT), ('a2', .3, 1.6, 'Ride it again!', 1690, 130, WHT),
  ('b1', 0, 1.4, '100 m HILL', 170, 170, YEL), ('b1', 1.5, 2.4, 'Perfect.', 1690, 150, WHT), ('c0', 0, 1.3, '400 m HILL', 170, 170, YEL), ('c1', .95, 2.3, 'Less perfect.', 1690, 140, WHT),
- ('d0', 0, 1.7, '8,849 m HILL', 170, 160, YEL), ('d0', .5, 1.7, 'As tall as Everest', 320, 100, WHT), ('d1', .9, 2.8, 'It took a shortcut.', 1690, 115, WHT),
+ ('d0', 0, 1.7, '8,849 m HILL', 170, 160, YEL), ('d0', .5, 1.7, 'As tall as Everest', 320, 100, WHT), ('d1', .8, 2.4, 'It took a shortcut.', 1690, 115, WHT),
  ('e0', 0, 2.4, 'FROM SPACE', 170, 170, YEL), ('e0', .9, 2.4, 'Top speed: 4,041 km/h', 1650, 100, WHT), ('f0', 0, 1.8, '2 km LOOP', 170, 170, YEL), ('f0', .35, 1.8, 'old loop', 1370, 62, WHT, 290),
  ('f1', .5, 2.3, 'IT MADE IT!', 1500, 180, YEL), ('g0', .1, 1.1, 'Now the brakes...', 1300, 120, WHT), ('g2', .75, 3.1, 'EXIT THROUGH', 200, 130, WHT), ('g2', .75, 3.1, 'THE GIFT SHOP.', 340, 150, YEL)]
 def items(f):
@@ -24,8 +24,8 @@ def sound():
     def ev(n, t, rms, ln, fi=.02, fo=.3, **k): C.append((t, n, 1, o(len=ln, rms=rms, fade_in=fi, fade_out=fo, **k)))
     bed('ro_park', 'a1', 'c0', -25, hp=150); bed('ro_park', 'c1', 'd0', -25, hp=150); bed('ro_park', 'd1', 'e0', -25, hp=150); bed('ro_park', 'f0', 'f1', -25, hp=150); bed('ro_park', 'g0', None, -25, hp=150)
     bed('ro_high', 'cold', 'a1', -22); bed('ro_high', 'c0', 'c1', -23); bed('ro_high', 'd0', 'd1', -19); bed('ro_hum', 'e0', 'f0', -20, hp=90); bed('ro_high', 'f1', 'g0', -20)
-    ev('ro_dive', 0, -15, 1.75, at=.8); ev('ro_climb', T0['a1'], -16, 2.7); ev('ro_back', T0['a2'], -16, 1.65, at=.4); ev('ro_loop', T0['b1'], -15, 2.45, at=.3); ev('ro_dive', T0['c0'], -14, 1.35, at=1.6, fo=.08)
-    ev('ro_loop', T0['c1'], -15, .75, at=.5); ev('ro_rip', at('c1', 27), -13, 2.0); ev('ro_back', T0['d0'], -21, 1.7, at=.2); ev('ro_smash', at('d1', 7), -12, 2.75, fo=.5); ev('ro_rip', T0['d1'] + .7, -18, 2.0, at=.8)
+    ev('ro_dive', 0, -15, 1.75, at=.8); ev('ro_climb', T0['a1'], -16, 2.45); ev('ro_back', T0['a2'], -16, 1.65, at=.4); ev('ro_loop', T0['b1'], -15, 2.45, at=.3); ev('ro_dive', T0['c0'], -14, 1.35, at=1.6, fo=.08)
+    ev('ro_loop', T0['c1'], -15, .75, at=.5); ev('ro_rip', at('c1', 27), -13, 2.0); ev('ro_back', T0['d0'], -21, 1.7, at=.2); ev('ro_smash', at('d1', 7), -12, 2.35, fo=.3); ev('ro_rip', T0['d1'] + .7, -18, 1.7, at=.8)
     ev('ro_climb', T0['e0'], -24, 2.4, lp=900); ev('ro_loop', T0['f0'] + .1, -20, 1.7, lp=3000, fi=.3); ev('ro_loop', T0['f1'], -18, 2.3, at=.6); ev('ro_dive', T0['g0'], -14, 1.15, at=1.9, fo=.05); ev('ro_shop', at('g1', 7), -12, 1.45, fo=.2); ev('ro_shop', T0['g2'], -15, 1.6, at=.9, fo=.6); ev('ro_toys', T0['g2'] + .5, -17, 2.6, fo=.4); ev('ro_bell', E - .95, -20, .95, fo=.3)
     mix(C, E, 'out/rc/mix.wav')
 def sm_(t, a, b): x = np.clip((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)

@@ -15,10 +15,10 @@ def tall(H=8849.):      # the hill as high as Everest: from above, over the clou
     for p in Q:
         if p[2] < 60: continue
         for s in (-1, 1):
-            w = 40 + p[2] * .02; A.append((p[0], p[1] + s * (w + 12), max(0, p[2] - 2600))); D.append((p[0], p[1] + s * 1.2, p[2] - 1.)); W.append(1.6)
+            w = 40 + p[2] * .02; A.append((p[0], p[1] + s * (w + 12), max(0, p[2] - 2600))); D.append((p[0], p[1] + s * 4., p[2] - 3.)); W.append(1.4); A.append((p[0], p[1] - 4.5, p[2] - 3.)); D.append((p[0], p[1] + 4.5, p[2] - 3.)); W.append(.9); A.append((p[0], p[1] + s * 4., p[2] - 3.)); D.append((p[0], p[1], p[2] - .9)); W.append(.4)
             for i in range(24):
-                z0, z1 = p[2] - 1 - i * 100, p[2] - 1 - (i + 1) * 100
-                if z1 > 0: a, b = 1.2 + (w + 11) * i * 100 / 2600, 1.2 + (w + 11) * (i + 1) * 100 / 2600; A.append((p[0], p[1] - s * a, z0)); D.append((p[0], p[1] + s * b, z1)); W.append(.55)
+                z0, z1 = p[2] - 3 - i * 100, p[2] - 3 - (i + 1) * 100
+                if z1 > 0: a, b = 4. + (w + 8) * i * 100 / 2600, 4. + (w + 11) * (i + 1) * 100 / 2600; A.append((p[0], p[1] - s * a, z0)); D.append((p[0], p[1] + s * b, z1)); W.append(.55)
     legs('tw', A, D, W, wht); flat('far', mat('farc', (.80, .84, .90), .95, spec=0.)[0], -2e6, -2e6, 2e6, 2e6, 3900.); haze(60000., (.60, .70, .84), .85); return P, top
 def space(H=100000.):
     import worb; w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[1].default_value = 0.; l = bpy.data.lights.new('sun', 'SUN'); l.energy = 5.2; l.angle = .009; o = link(bpy.data.objects.new('sun', l)); o.rotation_euler = Vector((.55, .62, -.55)).to_track_quat('-Z', 'Y').to_euler(); RE = 6371e3; g, la, lo = worb.globe(); g.location = (0, 0, -RE); g.scale = (RE,) * 3; g.rotation_euler = tuple(math.radians(float(a)) for a in os.environ.get('ER', '-62,0,100').split(',')); m = g.data.materials[0]; t = m.node_tree; b = t.nodes['Principled BSDF']; src = b.inputs['Base Color'].links[0].from_socket; co = nd(t, 'ShaderNodeTexCoord')

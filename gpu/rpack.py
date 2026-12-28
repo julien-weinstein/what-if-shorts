@@ -10,5 +10,5 @@ for k, I in need.items():
         if on0 is not None:
             for j in np.nonzero(on0 & ~on & q)[0]: a, b = G['ja'][j], G['jb'][j]; u = .5 * (z['v'][a] + z['v'][b]); sp = 4 + .22 * np.linalg.norm(z['v'][a] - z['v'][b]) + .1 * np.linalg.norm(u); P['f'].append(f); P['p'].append(.5 * (z['x'][a] + z['x'][b]) + r.normal(0, .15, (34, 3))); P['v'].append(u * .7 + r.normal(0, sp, (34, 3))); P['l'].append(r.uniform(.15, .8, 34))
         on0 = on
-        if f in I: np.savez_compressed(f'{o}/{f:04d}.npz', x=z['x'].astype('f4'), q=z['q'].astype('f2'))
+        if f in I: np.savez_compressed(f'{o}/{f:04d}.npz', x=(np.round(z['x'] * 512) / 512).astype('f4'), q=(np.round(z['q'] * 1024) / 1024).astype('f2'))
     np.savez_compressed(o + '/sparks.npz', f=np.array(P['f'], 'i4'), **{c: np.concatenate(P[c]).astype('f4') if P[c] else np.zeros((0, 3), 'f4') for c in 'pvl'}); np.savez_compressed(o + '/geo.npz', nf=nf, **G); print(k, len(I), 'frames', nf, 'in all, sparks', len(P['f']), round(sum(os.path.getsize(x) for x in glob.glob(o + '/*')) / 1e6, 1), 'MB')
