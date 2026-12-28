@@ -1,0 +1,4 @@
+# when the last wind frames are in: encode the missing parts, join, checks.  bash gpu/wlast.sh
+cd "$(dirname "$0")/.."; while pgrep -f "wframes.sh f 100" >/dev/null; do sleep 5; done; n=$(ls out/wd/f/*.jpg | wc -l); echo frames $n; [ $n = 3911 ] || exit 1
+export OMP_NUM_THREADS=2; python3 gpu/wfinish.py part 6 12 & python3 gpu/wfinish.py part 9 12 & wait; unset OMP_NUM_THREADS; [ $(ls out/wd/p??.mp4 | wc -l) = 12 ] && python3 gpu/wfinish.py join; ls -la videos/long-10-wind.mp4
+bash blender/qa.sh videos/long-10-wind.mp4 out/wd/qa > out/wd/qa.txt 2>&1 & python3 blender/flash.py videos/long-10-wind.mp4 > out/wd/flash.txt 2>&1 & python3 cine/holes.py videos/long-10-wind.mp4 > out/wd/holes.txt 2>&1 & python3 gpu/wcheck.py 1955 2290 out/wd/ca.jpg 12 & python3 gpu/wcheck.py 2920 3265 out/wd/cb.jpg 12 & wait; tail -15 out/wd/qa.txt out/wd/flash.txt out/wd/holes.txt
