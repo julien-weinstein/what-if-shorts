@@ -2,21 +2,17 @@
 from yt_channels import *
 from yt_topic_util import sec
 NO=r'roblox|minecraft|gta|lego|song|vlog|tutorial|how to (make|fold|draw)|diy|craft'
-I={
-'giant paper plane':(['giant paper airplane simulation','what if a paper airplane was as big as a','world biggest paper airplane will it fly','paper airplane bigger and bigger'],r'paper (air)?plane'),
-'umbrella as parachute':(['umbrella as parachute','jumping off building with umbrella','how big an umbrella to survive falling','what if you jumped out of a plane with an umbrella'],r'umbrella'),
-'skipping bigger stones':(['skipping a giant rock across water','what if you skipped a car across a lake','stone skipping simulation','skipping bigger and bigger stones'],r'skip'),
-'slingshot':(['giant slingshot simulation','what if a slingshot kept getting bigger','giant slingshot launches car','slingshot into space'],r'sling ?shot'),
-'jenga tower':(['giant jenga simulation','what if jenga was as tall as a building','jenga tower world tallest','giant jenga tower falls'],r'jenga'),
-'too many balloons':(['how many balloons to lift a house','how many balloons to lift a car','balloons lift elephant simulation','what if you tied balloons to a'],r'balloon'),
-'shopping cart':(['shopping cart rocket engine','what if a shopping cart went 1000 mph','shopping cart vs jet engine','rocket shopping cart'],r'shopping (cart|trolley)'),
-'treadmill faster':(['what if a treadmill kept getting faster','treadmill 1000 mph','car on giant treadmill simulation','fastest treadmill simulation'],r'treadmill'),
-'wrecking ball':(['giant wrecking ball simulation','wrecking ball bigger and bigger','wrecking ball vs building simulation','biggest wrecking ball'],r'wrecking ball'),
-'seesaw launch':(['giant seesaw launch simulation','elephant on seesaw launch','car dropped on seesaw','seesaw bigger and bigger'],r'see-?saw|teeter'),
-'spiral slide / tallest slide':(['world tallest slide simulation','what if a slide was as tall as a skyscraper','slide from space','giant slide simulation'],r'slide'),
-'escalator / elevator':(['what if an escalator kept getting faster','fastest elevator simulation','elevator falling simulation','escalator 1000 mph'],r'escalator|elevator'),
-'bowling':(['giant bowling ball simulation','bowling ball 1000 mph','what if a bowling ball was as big as a house','bowling skyscrapers'],r'bowling'),
-'office chair / swing':(['what if a swing went all the way around','giant swing simulation','swing 360 simulation','world tallest swing physics'],r'swing'),
+I={      # last checked Dec 28, 2026 (crushing and smashing)
+'hydraulic press':(['giant hydraulic press simulation','hydraulic press vs car simulation','hydraulic press gets stronger','hydraulic press vs strongest'],r'press|crush'),
+'shredder':(['giant shredder simulation','shredder vs car simulation','shredder bigger and bigger','shredder vs everything simulation'],r'shred'),
+'giant hammer':(['giant hammer vs car simulation','hammer bigger and bigger simulation','giant hammer smash building simulation','hammer vs simulation'],r'hammer'),
+'steamroller':(['steamroller vs car simulation','giant steamroller simulation','giant road roller crush simulation','steamroller vs everything'],r'roller'),
+'bigger bullet / cannonball':(['bullet gets bigger simulation','bigger and bigger cannonball simulation','giant bullet vs building','cannonball vs wall simulation'],r'bullet|cannon ?ball'),
+'car crusher':(['car crusher simulation','giant crusher vs cars simulation','crushing bigger and bigger things simulation'],r'crush'),
+'stomp / giant foot':(['giant foot stomp simulation','giant boot crushes car simulation','giant boot stomp city'],r'foot|boot|stomp'),
+'giant fist / punch':(['giant fist vs building simulation','punch stronger and stronger simulation','what if you punched with','punch 1000 mph simulation'],r'punch|fist'),
+'baseball bat / golf':(['giant baseball bat hits car simulation','golf ball bigger and bigger','what if a baseball was thrown at','giant golf club hits car'],r'baseball|golf'),
+'giant blender':(['giant blender simulation','what if a blender was as big as a house','car in a giant blender','will it blend car simulation'],r'blend(er)? |blender$'),
 }
 P={'month':'EgYIBBABGAE%3D','all':'EgQQARgB'}
 def s(a):
