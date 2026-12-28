@@ -4,11 +4,11 @@ import numpy as np, cv2, bpost, rfilm as FM; from rfilm import sm, FPS, N, S, FR
 W, H = 1080, 1920; FD = os.environ.get('FD', 'out/rc/f'); WHT, YEL = '#ffffff', '#ffd23c'; DUR = {s[0]: s[3] for s in S}
 # shot, from, to (seconds after the shot starts), text, y, size, colour, [x]
 CAP = [('cold', -1, 1.7, 'HOW TALL CAN A', 200, 120, WHT), ('cold', -1, 1.7, 'ROLLER COASTER', 330, 120, WHT), ('cold', -1, 1.7, 'GET?', 520, 260, YEL),
- ('a1', 0, 1.5, '25 m HILL', 170, 170, YEL), ('a1', 1.4, 2.4, 'Too slow.', 1690, 140, WHT), ('a2', .3, 1.6, 'Ride it again!', 1690, 130, WHT),
- ('b1', 0, 1.4, '100 m HILL', 170, 170, YEL), ('b1', 1.5, 2.4, 'Perfect.', 1690, 150, WHT), ('c0', 0, 1.3, '400 m HILL', 170, 170, YEL), ('c1', .95, 2.3, 'Less perfect.', 1690, 140, WHT),
- ('d0', 0, 1.7, '8,849 m HILL', 170, 160, YEL), ('d0', .5, 1.7, 'As tall as Everest', 320, 100, WHT), ('d1', .8, 2.4, 'It took a shortcut.', 1690, 115, WHT),
- ('e0', 0, 2.4, 'FROM SPACE', 170, 170, YEL), ('e0', .9, 2.4, 'Top speed: 4,041 km/h', 1650, 100, WHT), ('f0', 0, 1.8, '2 km LOOP', 170, 170, YEL), ('f0', .35, 1.8, 'old loop', 1370, 62, WHT, 290),
- ('f1', .5, 2.3, 'IT MADE IT!', 1500, 180, YEL), ('g0', .1, 1.1, 'Now the brakes...', 1300, 120, WHT), ('g2', .75, 3.1, 'EXIT THROUGH', 200, 130, WHT), ('g2', .75, 3.1, 'THE GIFT SHOP.', 340, 150, YEL)]
+ ('a1', 0, 1.5, '25 m HILL', 170, 170, YEL), ('a1', 1.4, 2.4, 'Too slow.', 1450, 140, WHT), ('a2', .3, 1.6, 'Ride it again!', 1450, 130, WHT),
+ ('b1', 0, 1.4, '100 m HILL', 170, 170, YEL), ('b1', 1.5, 2.4, 'Perfect.', 1450, 150, WHT), ('c0', 0, 1.3, '400 m HILL', 170, 170, YEL), ('c1', .95, 2.3, 'Less perfect.', 1450, 140, WHT),
+ ('d0', 0, 1.7, '8,849 m HILL', 170, 160, YEL), ('d0', .5, 1.7, 'As tall as Everest', 320, 100, WHT), ('d1', .8, 2.4, 'It took a shortcut.', 1450, 115, WHT),
+ ('e0', 0, 2.4, 'FROM SPACE', 170, 155, YEL), ('e0', .9, 2.4, 'Top speed: 4,041 km/h', 1440, 96, WHT), ('f0', 0, 1.8, '2 km LOOP', 170, 170, YEL), ('f0', .35, 1.8, 'old loop', 1370, 62, WHT, 290),
+ ('f1', .5, 2.3, 'IT MADE IT!', 1400, 180, YEL), ('g0', .1, 1.1, 'Now the brakes...', 1300, 120, WHT), ('g2', .75, 3.1, 'EXIT THROUGH', 200, 130, WHT), ('g2', .75, 3.1, 'THE GIFT SHOP.', 340, 150, YEL)]
 def items(f):
     t = f / FPS; o = []
     for n, a, b, tx, y, z, c, *x in CAP:

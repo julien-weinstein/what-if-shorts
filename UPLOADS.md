@@ -3967,3 +3967,27 @@ Real numbers: the strongest gust ever measured at ground level was 408 km/h (Bar
 ```
 The pyramid survived 6,400 km/h and only lost its tip. What should face the wind next? 👇
 ```
+
+## #197. How tall can a roller coaster get? (Short)
+
+**File:** `videos/197-roller-coaster.mp4` (27.9 s) · **Thumbnail:** `out/thumbs/197-roller-coaster.png`
+
+**Title:** How Tall Can a Roller Coaster Get? 🎢
+
+**Description:**
+
+```
+One loop. One train. A first hill that keeps getting taller: 25 m, 100 m, 400 m, as high as Everest, then from space.
+
+Dropping from space is barely faster at the bottom than you'd think. The train hits 4,041 km/h high up, but the thick air near the ground slows it to about 1,229 km/h. That's just enough to coast over the top of a 2 km loop.
+
+How it was made: the loop, the train and the gift shop are computer physics simulations built from thousands of parts that bend and break. The big drops and the 2 km loop are calculated with gravity, friction and air drag. No riders were on board.
+
+#shorts #rollercoaster #physics
+```
+
+**Pinned comment:**
+
+```
+Would you ride the one from space? 🎢 (There are no brakes.)
+```
