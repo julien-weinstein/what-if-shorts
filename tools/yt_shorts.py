@@ -31,6 +31,20 @@ I4={     # roller coasters, Dec 28, 2026: python3 tools/yt_shorts.py 4
 'coaster jump / broken track':(['roller coaster jumps gap','roller coaster missing track simulation','roller coaster jump track','coaster broken track'],r'coaster|track'),
 'giant slide would you ride':(['would you ride this water slide','300m water slide skyscraper','impossible water slide simulation','world\'s tallest slide simulation'],r'slide'),
 }
+I5={     # after #197, Dec 28, 2026: python3 tools/yt_shorts.py 5
+'snowball':(['snowball rolling down hill gets bigger simulation','giant snowball vs house simulation','what if a snowball never stopped rolling','giant snowball vs city'],r'snow ?ball|avalanche'),
+'hail':(['giant hail simulation','hailstone gets bigger and bigger','what if hail was the size of','giant hail vs car'],r'hail'),
+'dominoes':(['domino gets bigger and bigger simulation','giant domino chain simulation','domino knocks down skyscraper','biggest domino simulation'],r'domino'),
+'bowling':(['giant bowling ball simulation','bowling ball bigger and bigger','bowling ball vs pins simulation giant','bowling with a wrecking ball'],r'bowling'),
+'rolling tyre / wheel':(['giant tire rolling down hill simulation','giant wheel rolls through city simulation','ferris wheel rolling simulation','wheel vs houses simulation'],r'tire|tyre|wheel'),
+'treadmill / escalator':(['treadmill faster and faster simulation','escalator too fast simulation','car on treadmill speed','treadmill 1000 mph'],r'treadmill|escalator'),
+'pinball / marble':(['giant pinball simulation','marble run giant simulation','giant marble vs','world\'s biggest pinball'],r'pinball|marble'),
+'boulder / ball vs stairs':(['giant ball rolling down stairs simulation','car falls down stairs simulation','longest stairs fall simulation','boulder rolling vs car simulation'],r'stair|boulder|ball'),
+'truck vs / ramps':(['truck vs giant pothole simulation','cars vs giant pit simulation','cars vs giant bulge simulation','cars vs deep water simulation'],r'cars? |truck'),
+'umbrella / parachute':(['jump with umbrella simulation','how big a parachute to land a car','parachute gets bigger simulation','tank parachute simulation'],r'umbrella|parachute'),
+'tornado':(['tornado vs simulation','tornado gets stronger simulation','inside a tornado car simulation','tornado size comparison'],r'tornado'),
+'tsunami / wave':(['tsunami vs simulation','wave gets bigger simulation','giant wave vs city simulation','tsunami height comparison'],r'tsunami|wave'),
+}
 I={      # last checked Dec 28, 2026 (crushing and smashing)
 'hydraulic press':(['giant hydraulic press simulation','hydraulic press vs car simulation','hydraulic press gets stronger','hydraulic press vs strongest'],r'press|crush'),
 'shredder':(['giant shredder simulation','shredder vs car simulation','shredder bigger and bigger','shredder vs everything simulation'],r'shred'),
@@ -53,7 +67,7 @@ def s(a):
     return o
 if __name__=='__main__':
     import sys
-    if len(sys.argv)>1: I={'2':I2,'3':I3,'4':I4}[sys.argv[1]]
+    if len(sys.argv)>1: I={'2':I2,'3':I3,'4':I4,'5':I5}[sys.argv[1]]
     with ThreadPoolExecutor(6) as ex:
         J=[(k,q,n) for k in I for q in I[k][0] for n in P]; R=list(ex.map(lambda j:s((j[1],P[j[2]])),J))
     for k in I:

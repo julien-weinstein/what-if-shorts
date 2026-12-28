@@ -28,6 +28,19 @@ I.update({      # Dec 28, 2026, after #9
  'FIRE':(['what if fire kept getting hotter','what if a fire kept getting hotter and couldn\'t stop','heat vs everything simulation','temperature comparison melting','what if the temperature doubled every second'],r"(hott|heat|temperature|melt|fire )",r'song|lyric|roblox|recipe|cooker|pokemon|wings|podcast'),
  'VOLCANO':(['what if a volcano erupted under a city simulation','volcano gets bigger comparison eruption','volcanic eruption size comparison'],r"volcan|erupt",r'song|roblox|minecraft|live'),
  'BOMB':(['explosion size comparison','explosion comparison 3d','bigger and bigger explosions simulation','what if dynamite kept getting bigger'],r"explo|dynamite|tnt",r'minecraft|roblox|song|lyric')})
+I.update({      # Dec 28, 2026, after #10
+ 'HAIL':(['what if hail kept getting bigger','giant hail simulation','hailstone size comparison','biggest hail ever what if'],r"hail",r'mary|song|roblox|dent|taylor|project|all hail|hail to|caesar'),
+ 'SNOWBALL':(['what if a snowball never stopped rolling','snowball rolling down hill keeps getting bigger','giant snowball vs city simulation','giant avalanche simulation'],r"snowball|avalanche",r'song|roblox|debt|minecraft|colorado|hockey|game \d|highlights'),
+ 'TORNADO':(['tornado vs simulation','what if a tornado kept getting stronger','what if a tornado hit','biggest tornado possible what if','tornado vs skyscraper simulation'],r"tornado",r'song|roblox|minecraft|live|siren|nursery'),
+ 'WAVE':(['what if a tsunami kept getting bigger','tsunami vs wall simulation','mega tsunami hits city simulation','tsunami height comparison','what if a wave hit'],r"tsunami|wave",r'song|roblox|microwave|heat wave|lofi|surf'),
+ 'GRAV':(['what if gravity kept doubling','what if gravity doubled every second','gravity gets stronger simulation','what if gravity kept increasing'],r"gravity",r'song|falls|lyric|roblox'),
+ 'DOMINO':(['what if dominoes kept getting bigger','giant domino simulation','biggest domino ever simulation','domino vs skyscraper'],r"domino",r'pizza|song|lyric|sugar'),
+ 'ELEV':(['falling elevator what if','what if an elevator went to space','elevator gets faster what if','deepest hole fall simulation'],r"elevator|hole|fall",r'song|lyric|roblox|horror|black hole'),
+ 'SPIN':(['what if a merry go round kept getting faster','what if a wheel kept spinning faster','spinning faster and faster until it breaks','what if a ferris wheel spun at'],r"spin|faster|wheel|merry",r'song|lyric|roblox|bike|fidget|fortune'),
+ 'CARVS':(['what if a car drove at the speed of','how many cars does it take to','car vs everything simulation','what if you drove a car into','car crash speed comparison simulation'],r"\bcars?\b",r'song|toy|roblox|gta|kids|review|minecraft|race highlights'),
+ 'WEIGHT':(['what if a ship kept getting heavier','how many cars to sink a ship','how many people to sink a cruise ship','how much weight to collapse a bridge simulation','what if a building had 1000 floors'],r"(how many|how much|heav|sink|floors|weight|collapse)",r'song|loss|gym|roblox|muscle|minecraft'),
+ 'JUMPY':(['what if a bouncy ball never lost energy','what if a ball bounced higher every time','bouncy ball keeps getting faster simulation'],r"bounc",r'song|roblox|castle|dribble|basketball'),
+ 'DRILL':(['what if you drilled through the earth','what if a drill never stopped','digging a hole through the earth simulation','deepest hole on earth what if'],r"drill|dig|hole",r'song|rap|black hole|uk drill|roblox|minecraft')})
 SH=len(sys.argv)>2      # any second word: count Shorts (under 65 s) instead of long videos
 k=sys.argv[1]; Q,r,no=I[k]; P={'last month':'EgYIBBABGAM%3D','this year':'EgYIBRABGAM%3D','all time':'EgQQARgD'}
 with ThreadPoolExecutor(4) as ex:
