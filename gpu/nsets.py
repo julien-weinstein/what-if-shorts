@@ -83,36 +83,36 @@ def suburb(K):      # three streets of timber houses, each house framing, boards
         for i in range(8): x = (i - 3.5) * 19. + r.uniform(-1.5, 1.5); shed(K, (x, y + r.uniform(-1, 1)), r.uniform(8.5, 11), r.uniform(9, 11), r.choice([2.9, 5.4]), 0, skin='board' if (i * 5 + j * 3) % 7 < 4 else 'white', roof='roof', bay=5., rise=r.uniform(2.2, 3.2), cw=.2)
     for i in range(18): prop(K, 'car', (r.uniform(-75, 75), r.choice([-38.6, -41.4, 22.6, 25.4]), .78), 4.4, 1.8, 1.45, 1450., r.choice([0, 180]) + r.uniform(-3, 3), 40., 1.)
     return dict(fix=lambda X: np.zeros(len(X), bool), r=.13, reach=.10, dt=2e-4, anchor=(.9, 2e4))
-def tower(K, x, y, W, D, H, mat, seg, split=2):      # tower as blocks of a few floors, each cut into split x split pieces, joined as strongly as real concrete and steel frames (rough: 3 MPa over a tenth of the plan)
+def tower(K, x, y, W, D, H, mat, seg, split=2):      # tower as blocks of a few floors, each cut into split x split pieces, joined as strongly as real concrete and steel frames 
     n = max(1, int(round(H / seg))); h = H / n; w, d = W / split, D / split; I = {}
     for k in range(n):
         s = 1 - .10 * (k > n * .55) - .18 * (k > n * .82)
         for a in range(split):
             for b in range(split): I[a, b, k] = K.box((x + (a + .5 - split / 2) * w * s, y + (b + .5 - split / 2) * d * s, (k + .5) * h), (w * s * .985, d * s * .985, h * .985), mat)
-    F = 3e6 * .1
+    F = 1.3e6      # Pa over the plan, pull or bend
     for (a, b, k), p in I.items():
         for q, ar, l in (((a, b, k + 1), w * d, w), ((a + 1, b, k), d * h * .5, d), ((a, b + 1, k), w * h * .5, w)):
-            if q in I: K.J.append((p, I[q], None, F * ar, F * ar * l * .22, .03))
+            if q in I: up = q[2] > k; K.J.append((p, I[q], None, F * ar * (3. if up else .5), F * ar * l * (.17 if up else .08), .03))
 def downtown(K):
     r = K.r
     for i in range(9):
         for j in range(6):
-            x, y = (i - 4) * 74. + r.uniform(-6, 6), (j - 1.5) * 74. + r.uniform(-6, 6); c = math.hypot(i - 4, j - 2.2); H = float(np.clip(r.lognormal(math.log(230 * math.exp(-c / 4.)), .35), 40, 380)); tower(K, x, y, r.uniform(34, 50), r.uniform(34, 50), H, ('slab', 'steel', 'brick')[int(r.integers(0, 3)) if H < 160 else int(r.integers(0, 2))], 11.)
-    return dict(fix=lambda X: np.zeros(len(X), bool), r=2.2, reach=-9., dt=1e-3, anchor=(12., 1.), rho=230., let=170.)
+            x, y = (i - 4) * 74. + r.uniform(-6, 6), (j - 1.5) * 74. + r.uniform(-6, 6); c = math.hypot(i - 4, j - 2.2); H = float(np.clip(r.lognormal(math.log(230 * math.exp(-c / 4.)), .35), 40, 380)); tower(K, x, y, r.uniform(34, 50), r.uniform(34, 50), H, ('slab', 'steel', 'brick')[int(r.integers(0, 3)) if H < 160 else int(r.integers(0, 2))], 5., 3)
+    return dict(fix=lambda X: np.zeros(len(X), bool), r=1.2, reach=-9., dt=6e-4, anchor=(7., 1.), rho=160., let=170.)
 def metro(K):      # a whole city, 9 km across: every building a few big pieces
     r = K.r; n = 0
     for x in np.arange(-4500, 4501, 150.):
         for y in np.arange(-4500, 4501, 150.):
             d = math.hypot(x, y)
             if d > 4500 or abs(y - 1500 - 300 * math.sin(x / 1300)) < 190 or r.random() < .06: continue
-            H = float(np.clip(r.lognormal(math.log(26 + 330 * math.exp(-(d / 1000.) ** 1.3)), .45), 14, 520)); W = r.uniform(48, 95) if H < 100 else r.uniform(52, 78); tower(K, x + r.uniform(-22, 22), y + r.uniform(-22, 22), W, r.uniform(48, 95) if H < 100 else W, H, ('slab', 'steel', 'brick')[int(r.integers(0, 3))], 48., 1 if H < 60 else 2); n += 1
-    print('buildings', n); return dict(fix=lambda X: np.zeros(len(X), bool), r=11., reach=-99., dt=4e-3, anchor=(60., 1.), rho=230., let=185.)
+            H = float(np.clip(r.lognormal(math.log(26 + 330 * math.exp(-(d / 1000.) ** 1.3)), .45), 14, 520)); W = r.uniform(48, 95) if H < 100 else r.uniform(52, 78); tower(K, x + r.uniform(-22, 22), y + r.uniform(-22, 22), W, r.uniform(48, 95) if H < 100 else W, H, ('slab', 'steel', 'brick')[int(r.integers(0, 3))], 14., 1 if H < 50 else 2 if H < 130 else 3); n += 1
+    print('buildings', n); return dict(fix=lambda X: np.zeros(len(X), bool), r=4., reach=-99., dt=2e-3, anchor=(18., 1.), rho=160., let=185.)
 SETS = dict(suburb=suburb, downtown=downtown, metro=metro, farm=farm, gas=gas, rail=rail, refinery=refinery)
 def make(name, seed=5):
     K = B.Kit(seed); K.props = []; K.big = []; c = SETS[name](K); P = K.props; ids = {p[0] for p in P}; z, F0 = c['anchor']
     def jf(a, b): s = {a, b}; k = (B.joint(a, b) if 'steel' not in s and 'sheet' not in s else (6e4, 4e3, .6) if s == {'steel'} else (5e3, 150., .8)); return k
     A = K.arrays(fix=c['fix'], r=c['r'], reach=c['reach'], jf=jf); ok = ~(np.isin(A['ja'], list(ids)) | np.isin(A['jb'], list(ids))); [A.__setitem__(k, A[k][ok]) for k in ('ja', 'jb', 'jp', 'js')]
-    if 'rho' in c: q = c['rho'] / 2400.; k = np.array([B.NAMES[m] in ('slab', 'steel', 'brick') for m in A['mat']]); f = np.array([c['rho'] / B.MAT[B.NAMES[m]][0] for m in A['mat']]); A['M'] *= f; A['I'] *= f[:, None]      # buildings are mostly air: 230 kg per cubic metre
+    if 'rho' in c: q = c['rho'] / 2400.; k = np.array([B.NAMES[m] in ('slab', 'steel', 'brick') for m in A['mat']]); f = np.array([c['rho'] / B.MAT[B.NAMES[m]][0] for m in A['mat']]); A['M'] *= f; A['I'] *= f[:, None]      # buildings are mostly air: about 160 kg per cubic metre for a steel tower
     for i, kd, L, W, H, m, fu, tn in P: A['M'][i] = m; A['I'][i] = m / 12 * np.array([W * W + H * H, L * L + H * H, L * L + W * W])
     return K, A, c
 def feet(A, K, z):      # parts standing on the ground (walls, posts), anchored until the wind beats the anchor: index and strength of each foot

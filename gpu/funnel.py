@@ -33,8 +33,8 @@ def fill(N: A3, M: A3, V: wp.float32, R: wp.float32, base: wp.float32, fire: wp.
     burn = fire * wp.clamp(z / hf, 0.0, 1.0); fi[i, j, k] = f * edge; te[i, j, k] = 1050.0 + 1150.0 * wp.clamp(f * (.55 + .9 * s2 + .3 * s1), 0.0, 1.0)
     so[i, j, k] = wp.clamp((top - z) / (.12 * top), 0.0, 1.0) * edge * fire * wp.exp(-((u - 1.15) / .8) * ((u - 1.15) / .8)) * wp.clamp(.35 + 1.2 * q, 0.0, 1.5) * (1.0 - .8 * f) * (.25 + .75 * burn); cl[i, j, k] = wp.clamp((top - z) / (.12 * top), 0.0, 1.0) * edge * e * e * (3.0 - 2.0 * e) * (1.0 - .75 * f)
 def volumes(F, R, t, fire=0., base=700., n=220, top=None, half=None, dev=None, fine=1., flare=0.):
-    dev = dev or ('cuda:0' if wp.is_cuda_available() else 'cpu'); V = fuj(F) / TOP; top = top or base; half = half or max(3.4 * R * (1 + .75 * flare), 1.35 * min(4.5 * R, float(cond_r(F, R, .8 * base, base)))); h = 2 * half / n; nz = max(24, int(top / h)); s = (n, n, nz); G = [wp.zeros(s, dtype=wp.float32, device=dev) for _ in range(5)]
-    wp.launch(fill, s, [cnoise(dev), cnoise(dev, seed=1), V, R, base, fire, t, h, half, top, F, min(.85 * half, (9. - 6.4 * fire) * R), fine, flare, *G], device=dev); G = dict(zip(('cloud', 'dust', 'fire', 'temp', 'soot'), [g.numpy() for g in G])); return G, h, np.array([-half, -half, 0.])
+    dev = dev or ('cuda:0' if wp.is_cuda_available() else 'cpu'); V = fuj(F) / TOP; top = top or base; half = half or (2.35 * R * (1 + .8 * flare) if fire > .7 else max(3.4 * R * (1 + .75 * flare), 1.35 * min(4.5 * R, float(cond_r(F, R, .8 * base, base))))); h = 2 * half / n; nz = max(24, int(top / h)); s = (n, n, nz); G = [wp.zeros(s, dtype=wp.float32, device=dev) for _ in range(5)]
+    wp.launch(fill, s, [cnoise(dev), cnoise(dev, seed=1), V, R, base, fire, t, h, half, top, F, min(.85 * half, (9. - 8.1 * fire) * R), fine, flare, *G], device=dev); G = dict(zip(('cloud', 'dust', 'fire', 'temp', 'soot'), [g.numpy() for g in G])); return G, h, np.array([-half, -half, 0.])
 @wp.kernel
 def ceil_(N: A3, V: wp.float32, R: wp.float32, t: wp.float32, h: wp.float32, half: wp.float32, z0: wp.float32, thick: wp.float32, d: A3):
     i, j, k = wp.tid(); x = (float(i) + .5) * h - half; y = (float(j) + .5) * h - half; z = (float(k) + .5) * h; r = wp.sqrt(x * x + y * y); th = wp.atan2(y, x); sp = th - .55 * wp.log(wp.max(r, .3 * R) / R) * 2.0 + t * V * .25 / (r + 3.0 * R); m = 2.0
@@ -44,19 +44,25 @@ def deck(F, R, t, n=260, wide=16., thick=1.6, dev=None):
 class Funnel:      # draws volumes() at a place
     def __init__(S, WV, dust=(.30, .22, .15)):
         import bpy; from bkit import nd; S.fog = WV.Fog(1., dust); m = S.fog.m; m['cloud'] = m['fog']
-        def vol(name): v = bpy.data.materials.new('dust' + name); v.use_nodes = True; t = v.node_tree; t.nodes.clear(); return v, t, nd(t, 'ShaderNodeOutputMaterial'), nd(t, 'ShaderNodeAttribute', attribute_name='density')
-        v, t, o, d = vol('soot'); p = nd(t, 'ShaderNodeVolumePrincipled'); p.inputs['Color'].default_value = (.16, .13, .11, 1); p.inputs['Density'].default_value = 1.; p.inputs['Density Attribute'].default_value = 'density'; p.inputs['Anisotropy'].default_value = .3; t.links.new(p.outputs[0], o.inputs['Volume']); m['soot'] = v; v = v.copy(); v.name = 'dustdeck'; v.node_tree.nodes['Principled Volume'].inputs['Color'].default_value = (.42, .42, .45, 1); m['deck'] = v
-        v, t, o, d = vol('flame'); a = nd(t, 'ShaderNodeAttribute', attribute_name='temperature'); mr = nd(t, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 1050.; mr.inputs['From Max'].default_value = 2200.; t.links.new(a.outputs['Fac'], mr.inputs[0]); c = nd(t, 'ShaderNodeValToRGB'); E = c.color_ramp.elements; E[0].color = (.16, .012, .0008, 1); E[1].color = (1., .52, .13, 1)
+        # one material and one volume for everything: Blender forgets volumes when the camera stands inside more than a few at once
+        v = bpy.data.materials.new('dustall'); v.use_nodes = True; t = v.node_tree; t.nodes.clear(); o = nd(t, 'ShaderNodeOutputMaterial'); A = lambda n: nd(t, 'ShaderNodeAttribute', attribute_name=n).outputs['Fac']; out = None
+        def add(x):
+            nonlocal out
+            if out is None: out = x
+            else: q = nd(t, 'ShaderNodeAddShader'); t.links.new(out, q.inputs[0]); t.links.new(x, q.inputs[1]); out = q.outputs[0]
+        for n, c, an in (('cloud', (.95, .96, .98), .5), ('dust', tuple(np.array(dust) ** .4), .3), ('soot', (.16, .13, .11), .3)): p = nd(t, 'ShaderNodeVolumePrincipled'); p.inputs['Color'].default_value = (*c, 1); p.inputs['Density'].default_value = 1.; p.inputs['Density Attribute'].default_value = n; p.inputs['Anisotropy'].default_value = an; add(p.outputs[0])
+        mr = nd(t, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 1050.; mr.inputs['From Max'].default_value = 2200.; t.links.new(A('temperature'), mr.inputs[0]); c = nd(t, 'ShaderNodeValToRGB'); E = c.color_ramp.elements; E[0].color = (.16, .012, .0008, 1); E[1].color = (1., .52, .13, 1)
         for x, k in ((.25, (.42, .055, .004)), (.55, (.85, .20, .02))): E.new(x).color = (*k, 1)
-        t.links.new(mr.outputs[0], c.inputs[0]); e = nd(t, 'ShaderNodeEmission'); t.links.new(c.outputs[0], e.inputs['Color']); S.pw = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); S.pw.inputs[1].default_value = 1.5; t.links.new(d.outputs['Fac'], S.pw.inputs[0]); t.links.new(S.pw.outputs[0], e.inputs['Strength'])
-        ab = nd(t, 'ShaderNodeVolumeAbsorption'); ab.inputs['Color'].default_value = (.1, .1, .1, 1); t.links.new(d.outputs['Fac'], ab.inputs['Density']); ad = nd(t, 'ShaderNodeAddShader'); t.links.new(e.outputs[0], ad.inputs[0]); t.links.new(ab.outputs[0], ad.inputs[1]); t.links.new(ad.outputs[0], o.inputs['Volume']); m['flame'] = v
+        t.links.new(mr.outputs[0], c.inputs[0]); e = nd(t, 'ShaderNodeEmission'); t.links.new(c.outputs[0], e.inputs['Color']); S.pw = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); S.pw.inputs[1].default_value = 1.5; t.links.new(A('fire'), S.pw.inputs[0]); t.links.new(S.pw.outputs[0], e.inputs['Strength']); add(e.outputs[0])
+        ab = nd(t, 'ShaderNodeVolumeAbsorption'); ab.inputs['Color'].default_value = (.1, .1, .1, 1); t.links.new(A('fire'), ab.inputs['Density']); add(ab.outputs[0]); t.links.new(out, o.inputs['Volume']); m['all'] = v
+        v = bpy.data.materials.new('dustdeck'); v.use_nodes = True; t = v.node_tree; t.nodes.clear(); o = nd(t, 'ShaderNodeOutputMaterial'); p = nd(t, 'ShaderNodeVolumePrincipled'); p.inputs['Color'].default_value = (.42, .42, .45, 1); p.inputs['Density'].default_value = 1.; p.inputs['Density Attribute'].default_value = 'density'; p.inputs['Anisotropy'].default_value = .3; t.links.new(p.outputs[0], o.inputs['Volume']); m['deck'] = v
     def put(S, F, R, t, fire, base, at=(0, 0, 0), n=220, keep=False, scale=1., only=None, roof=0., **k):      # one volume per kind, thickness per funnel radius
         if not keep: S.fog.clear()
         G, h, lo = volumes(F, R, t, fire, base, n, **k); h *= scale; lo = lo * scale + np.asarray(at, float); R = R * scale
-        for a, m, d in (('cloud', 'cloud', 10. * (1 - .88 * fire)), ('dust', 'dust', 2.6 * (1 - .6 * fire)), ('soot', 'soot', 5. * (1 - .55 * fire))):
-            if G[a].max() > 1e-3 and only is None: S.fog.put(dict(density=G[a] * d / R), m, h, lo)
         if roof: d, h2, lo2 = deck(F, R / scale, t); S.fog.put(dict(density=d * 3.5 / R), 'deck', h2 * scale, lo2 * scale + np.asarray(at, float) + [0, 0, roof * scale])
-        if fire > 0: S.fog.put(dict(density=G['fire'] * 9 / R, temperature=G['temp']), 'flame', h, lo)
+        D = dict(cloud=10. * (1 - .88 * fire), dust=2.6 * (1 - .6 * fire), soot=5. * (1 - .55 * fire), fire=9.); g = {n: G[n] * (k / R) for n, k in D.items() if G[n].max() > 1e-3 and (only is None or n == only)}
+        if 'fire' in g: g['temperature'] = np.where(G['fire'] > 0, G['temp'], 0)
+        S.fog.put(g, 'all', h, lo)
 if __name__ == '__main__':
     if sys.argv[1] == 'shape':
         for F, R, b, f in STAGE.values(): print(f'F{F} fastest wind at {R:.0f} m, cloud base {b:.0f} m: cloud radius ' + ', '.join(f'{int(b * u)} m up {float(cond_r(F, R, b * u, b)):.0f} m' for u in (0, .25, .5, .75)))

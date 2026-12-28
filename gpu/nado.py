@@ -4,7 +4,7 @@
 import sys, os, math, time; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 import numpy as np, warp as wp, build as B
 fuj = lambda F: 14.1 * (F + 2) ** 1.5 * .44704; TOP = math.sqrt(1.25)      # Fujita's number is the 'fastest quarter mile', a wind averaged over 400 m: that is the big vortex (spin and inflow); the small ones are the gusts on top
-NS = 4; SR, SV, SI, SH = .26, .19, 2.2, .35      # smaller whirls (suction vortices) going round at the radius of strongest wind: size, spin, inflow, inflow depth, compared with the big one
+SV, SI, SH = .19, 2.2, .35      # smaller whirls (suction vortices) going round at the radius of strongest wind: size, spin, inflow, inflow depth, compared with the big one. Their real width stays around 100 m however big the storm is, so big storms have more of them (4 to 14)
 @wp.func
 def cell(d: wp.vec3, z: wp.float32, V: wp.float32, R: wp.float32, vi: wp.float32, hf: wp.float32):      # one vortex: spin, inflow at the ground, and exactly the updraft that inflow feeds
     r = wp.max(wp.length(d), 1.0e-3); x = r / R; e = d / r; t = wp.vec3(-e[1], e[0], 0.0); h = hf * R; g = 2.0 * x / (1.0 + x * x); k = wp.exp(-z / h); s = 1.0 / (1.0 + x * x)
@@ -12,15 +12,16 @@ def cell(d: wp.vec3, z: wp.float32, V: wp.float32, R: wp.float32, vi: wp.float32
 @wp.func
 def air(p: wp.vec3, c: wp.vec3, V: wp.float32, R: wp.float32, fw: wp.vec3, ph: wp.float32):      # V = fastest wind of the big vortex alone; ph = angle of the first small one
     z = wp.max(p[2], 0.0); d = wp.vec3(p[0] - c[0], p[1] - c[1], 0.0); r = wp.length(d) / R; u = cell(d, z, V, R, .5, .5) + fw * (1.0 / (1.0 + r * r))
-    for i in range(NS):
-        a = ph + 6.2831853 * float(i) / float(NS); u = u + cell(d - wp.vec3(wp.cos(a) * R, wp.sin(a) * R, 0.0), z, SV * V, SR * R, SI, SH) * wp.exp(0.0)
+    sr = wp.clamp(70.0 / R, .06, .26); n = int(wp.clamp(1.04 / sr, 4.0, 14.0))
+    for i in range(n):
+        a = ph + 6.2831853 * float(i) / float(n); u = u + cell(d - wp.vec3(wp.cos(a) * R, wp.sin(a) * R, 0.0), z, SV * V, sr * R, SI, SH) * wp.exp(0.0)
     return u
 @wp.func
 def dip(p: wp.vec3, c: wp.vec3, V: wp.float32, R: wp.float32): x2 = ((p[0] - c[0]) ** 2.0 + (p[1] - c[1]) ** 2.0) / (R * R); return 101325.0 * (wp.exp(-2.0 * V * V / (82656.0 * (1.0 + x2))) - 1.0)      # Pa below normal (dp/dr = rho v^2/r with air that thins out as the pressure falls; 82656 = 287 * 288 K)
 @wp.kernel
 def pull(x: wp.array(dtype=wp.vec3), q: wp.array(dtype=wp.quat), v: wp.array(dtype=wp.vec3), m: wp.array(dtype=wp.float32), ar: wp.array(dtype=wp.vec3), out: wp.array(dtype=wp.vec3), pin: wp.array(dtype=wp.float32), hold: wp.array(dtype=wp.float32), c: wp.vec3, V: wp.float32, R: wp.float32, fw: wp.vec3, dt: wp.float32, vent: wp.float32, ph: wp.float32, F: wp.array(dtype=wp.vec3)):
     i = wp.tid(); u = air(x[i], c, V, R, fw, ph); r = wp.quat_rotate_inv(q[i], u - v[i]); a = ar[i]
-    D = wp.quat_rotate(q[i], wp.vec3(r[0] * wp.abs(r[0]) * a[0], r[1] * wp.abs(r[1]) * a[1], r[2] * wp.abs(r[2]) * a[2])) * (.6 * 1.2)      # each face feels the wind across it
+    D = wp.quat_rotate(q[i], wp.vec3(r[0] * wp.abs(r[0]) * a[0], r[1] * wp.abs(r[1]) * a[1], r[2] * wp.abs(r[2]) * a[2])) * (.6 * 1.2 * (1.0 + .25 * wp.min(wp.length_sq(r) / 115600.0, 1.5)))      # (air piles up as it nears the speed of sound) each face feels the wind across it
     n = wp.quat_rotate(q[i], wp.vec3(0.0, 0.0, 1.0)); po = dip(x[i], c, V, R); pin[i] = pin[i] + (po - pin[i]) * wp.min(1.0, dt / vent); s = 1.0
     if wp.dot(n, out[i]) < 0.0: s = -1.0
     P = n * (s * (pin[i] - po) * a[2] * wp.abs(wp.dot(n, out[i])) * wp.max(hold[i], 0.0)); lim = m[i] * 900.0; T = D + P; l = wp.length(T)      # air shut inside pushes walls and roof outwards until it has leaked out
@@ -51,11 +52,11 @@ def check():
         g = np.linspace(-2, 2, 301) * R; X, Y = np.meshgrid(g, g); o = []
         for z in (0., .03, .1, .3, 1.): u = field(np.c_[X.ravel(), Y.ravel(), np.full(X.size, z * R)], V, R); o.append((np.linalg.norm(u, axis=1).max(), u[:, 2].max()))
         m = max(q[0] for q in o); print(f'F{F}: fastest wind {m * 3.6:.0f} km/h in gusts, {fuj(F) * 3.6:.0f} averaged (Fujita), gust factor {m / fuj(F):.2f}; strongest updraft by height/R ' + ' '.join(f'{z}:{q[1]:.0f}' for z, q in zip((0, .03, .1, .3, 1), o)) + f' m/s; air made from nothing {np.abs(dv).max() * R / V:.3f} (want 0)'); assert 1.2 < m / fuj(F) < 1.75
-RUN = dict(farm=((1, 3.5), (22., 42.), 17., -85., 40., 240), gas=((3, 5.5), (42., 80.), 24., -120., 72., 240), rail=((5, 8), (75., 170.), 38., -230., 150., 270), refinery=((7, 9), (150., 330.), 45., -480., 360., 270), suburb=((9, 10), (330., 480.), 45., -560., 600., 240), downtown=((10, 11.4), (480., 900.), 45., -900., 1050., 270), metro=((11, 12), (1300., 2600.), 45., -2600., 300., 360))      # F from-to, radius from-to (it grows all the way through), forward speed, start x, side y, frames
+RUN = dict(farm=((1, 3.5), (22., 42.), 17., -85., 40., 240), gas=((3, 5), (42., 80.), 24., -120., 72., 240), suburb=((4.5, 7), (90., 250.), 40., -330., 300., 270), rail=((6, 8), (100., 180.), 38., -260., 170., 270), refinery=((8, 9.5), (180., 360.), 50., -640., 400., 270), downtown=((9.5, 11.2), (480., 1000.), 45., -950., 760., 300), metro=((11, 12), (1300., 2600.), 45., -2600., 300., 360))      # F from-to, radius from-to (it grows all the way through), forward speed, start x, side y, frames
 SLOW = dict(metro=1 / 4, downtown=1 / 1.5)      # shown faster than real by 1 / this: from kilometres away even 1,000 km/h looks like standing still
 def main(name, out, N=None):
     import nsets; fps = 30. * SLOW.get(name, 1.); os.makedirs(out, exist_ok=True); F, R, sp, x0, y0, n = RUN[name]; N = N or n; K, A, c = nsets.make(name); ft = nsets.feet(A, K, c['anchor'][0]); A['fix'][ft] = 1; W = B.World(A, dt=c['dt'], mu=.55); W.settle(.3); rng = np.random.default_rng(2); let = rng.lognormal(math.log(c.get('let', 78.)), .28, len(ft)); free = np.zeros(len(ft), bool); t0 = time.time()
-    grow = lambda ab: (lambda t: ab[0] + (ab[1] - ab[0]) * min(1., max(0., t * fps / n))); fF, fR = grow(F), grow(R); S = Storm(W, x0, y0, sp, fR, fF); ids = np.array([p[0] for p in K.props], int); PR = np.array([p[1:] for p in K.props], float).reshape(len(ids), 7); ar = W.ar.numpy(); hold = np.ones(W.n, 'f4'); hold[ids] = -PR[:, 3]
+    grow = lambda ab: (lambda t: ab[0] + (ab[1] - ab[0]) * min(1., max(0., t * fps / n))); fF, fR = grow(F), grow(R); S = Storm(W, x0, y0, sp, fR, fF); ids = np.array([p[0] for p in K.props], int); PR = np.array([p[1:] for p in K.props], float).reshape(len(ids), 7); ar = W.ar.numpy(); hold = np.ones(W.n, 'f4'); hold[ids] = -PR[:, 3]; bl = np.zeros(W.n, bool) if 'rho' not in c else np.ones(W.n, bool); hold[bl] = -A['T'][bl]
     for i, p in zip(ids, PR): L, w, H = p[1:4]; ar[i] = np.array([w * H, L * H, L * w]) * (1. if p[0] in (1, 3, 7, 2) else .6)
     W.ar.assign(ar); S.hold.assign(hold); np.savez(out + '/geo.npz', f0=0, b=-1, U=fuj(F[1]), props=PR, pid=ids, big=np.array(K.big), storm=np.array([*F, *R, sp, x0, y0, n, fps]), **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')}); print(name, 'parts', W.n, 'joints', len(A['ja']), f'F{F[0]} to F{F[1]}, {fuj(F[1]) * 3.6:.0f} km/h', flush=True)
     nd = 40000; a = rng.uniform(0, 2 * np.pi, nd); r_ = R[0] * rng.uniform(.6, 3.2, nd); dx = wp.array(np.c_[x0 + r_ * np.cos(a), y0 + r_ * np.sin(a), np.full(nd, .05)].astype('f4'), dtype=wp.vec3, device=W.d); dv_ = wp.zeros(nd, dtype=wp.vec3, device=W.d); vt = wp.array(rng.lognormal(math.log(9.), .5, nd).astype('f4'), dtype=wp.float32, device=W.d)
@@ -76,7 +77,7 @@ def main(name, out, N=None):
                 k = np.where((A['mem'] == A['mem'][np.argmin(np.hypot(A['X'][:, 0] - b[0] - b[2], A['X'][:, 1] - b[1]) + A['X'][:, 2])]))[0]; m = np.linalg.norm(x[k] - A['X'][k], axis=1) > 2.
                 if m.mean() > .12: hit[j] = 1; v = bang(f, np.array([b[0], b[1], 6.]), min(b[4] * .12, 9e5), 900., 1); break
         v0 = v
-        if f % 15 == 0 or f == N - 1: s = np.linalg.norm(v, axis=1); print(f, f'{time.time() - t0:.0f}s funnel {cx:.0f} m, joints broken {(on == 0).mean():.2f}, moving {(s > 1).mean():.2f}, fastest {s.max():.0f} m/s, highest part {x[:, 2].max():.0f} m, props over 5 m up {(x[ids, 2] > 5 + PR[:, 3]).sum()}, highest {x[ids, 2].max():.0f} m, bursts {len(EV)}', flush=True)
+        if f % 15 == 0 or f == N - 1: s = np.linalg.norm(v, axis=1); print(f, f'{time.time() - t0:.0f}s funnel {cx:.0f} m, joints broken {(on == 0).mean():.2f}, moving {(s > 1).mean():.2f}, fastest {s.max():.0f} m/s, highest part {x[:, 2].max():.0f} m, props over 5 m up {(x[ids, 2] > 5 + PR[:, 3]).sum()}, highest {x[ids, 2].max(initial=0):.0f} m, bursts {len(EV)}', flush=True)
         W.run(1 / fps, act=S.act); debris(f / fps, 1 / fps)
     np.save(out + '/events.npy', np.array(EV)); print('events', [(int(e[0]), *map(round, e[1:5])) for e in EV][:14])
 if __name__ == '__main__': check() if sys.argv[1] == 'check' else main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)
