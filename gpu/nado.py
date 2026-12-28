@@ -28,6 +28,13 @@ def pull(x: wp.array(dtype=wp.vec3), q: wp.array(dtype=wp.quat), v: wp.array(dty
         U2 = (u[0] - v[i][0]) * (u[0] - v[i][0]) + (u[1] - v[i][1]) * (u[1] - v[i][1]); T = T + wp.vec3(0.0, 0.0, .7 * .5 * 1.2 * U2 * a[2] * wp.clamp(1.0 + (x[i][2] / hold[i] + .6) / 2.5, 0.0, 1.0))
     if l > lim: T = T * (lim / l)
     F[i] = T
+@wp.kernel
+def fly(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), vt: wp.array(dtype=wp.float32), c: wp.vec3, V: wp.float32, R: wp.float32, fw: wp.vec3, ph: wp.float32, dt: wp.float32, sd: wp.int32):      # leaves, boards, roofing torn up all along the way: drag against weight (vt = speed at which each falls)
+    i = wp.tid(); u = air(x[i], c, V, R, fw, ph); r = u - v[i]; l = wp.length(r); k = 9.81 / (vt[i] * vt[i]); f = 1.0 / (1.0 + k * l * dt); v[i] = u - r * f - wp.vec3(0.0, 0.0, 9.81 * dt * f); y = x[i] + v[i] * dt
+    if y[2] < .05: y = wp.vec3(y[0], y[1], .05); v[i] = wp.vec3(v[i][0] * .8, v[i][1] * .8, wp.max(0.0, v[i][2]))
+    d = wp.vec3(y[0] - c[0], y[1] - c[1], 0.0)
+    if wp.length(d) > 5.0 * R or y[2] > 9.0 * R: s = wp.rand_init(sd, i); a = 6.2831853 * wp.randf(s); q = R * (.8 + 2.4 * wp.randf(s)); y = wp.vec3(c[0] + q * wp.cos(a), c[1] + q * wp.sin(a), .05); v[i] = wp.vec3(0.0)
+    x[i] = y
 class Storm:
     def __init__(S, W, x0, y0, speed, R, F, centre=(0, 0, 0), vent=.8):
         S.ph = 0.; S.W = W; S.p0 = (x0, y0); S.sp = speed; S.R = R; S.F = F; S.vent = vent; S.ext = W.ext; o = W.x.numpy() - np.array(centre); o /= np.maximum(np.linalg.norm(o, axis=1), 1e-6)[:, None]; S.out = wp.array(o.astype('f4'), dtype=wp.vec3, device=W.d); S.pin = wp.zeros(W.n, dtype=wp.float32, device=W.d); S.hold = wp.ones(W.n, dtype=wp.float32, device=W.d); W.own = 0.; W.every = 5
@@ -47,14 +54,17 @@ def check():
 RUN = dict(farm=((1, 3.5), (22., 42.), 17., -85., -8., 240), gas=((3, 5.5), (42., 80.), 24., -120., 8., 240), rail=((5, 8), (75., 170.), 38., -230., -10., 270), refinery=((7, 10), (150., 380.), 60., -560., 20., 300))      # F from-to, radius from-to (it grows all the way through), forward speed, start x, side y, frames
 def main(name, out, N=None):
     import nsets; os.makedirs(out, exist_ok=True); F, R, sp, x0, y0, n = RUN[name]; N = N or n; K, A, c = nsets.make(name); ft = nsets.feet(A, K, c['anchor'][0]); A['fix'][ft] = 1; W = B.World(A, dt=c['dt'], mu=.55); W.settle(.3); rng = np.random.default_rng(2); let = rng.lognormal(math.log(78.), .28, len(ft)); free = np.zeros(len(ft), bool); t0 = time.time()
-    grow = lambda ab: (lambda t: ab[0] + (ab[1] - ab[0]) * min(1., t * 30 / n)); fF, fR = grow(F), grow(R); S = Storm(W, x0, y0, sp, fR, fF); ids = np.array([p[0] for p in K.props], int); PR = np.array([p[1:] for p in K.props], float).reshape(len(ids), 7); ar = W.ar.numpy(); hold = np.ones(W.n, 'f4'); hold[ids] = -PR[:, 3]
+    grow = lambda ab: (lambda t: ab[0] + (ab[1] - ab[0]) * min(1., max(0., t * 30 / n))); fF, fR = grow(F), grow(R); S = Storm(W, x0, y0, sp, fR, fF); ids = np.array([p[0] for p in K.props], int); PR = np.array([p[1:] for p in K.props], float).reshape(len(ids), 7); ar = W.ar.numpy(); hold = np.ones(W.n, 'f4'); hold[ids] = -PR[:, 3]
     for i, p in zip(ids, PR): L, w, H = p[1:4]; ar[i] = np.array([w * H, L * H, L * w]) * (1. if p[0] in (1, 3, 7, 2) else .6)
     W.ar.assign(ar); S.hold.assign(hold); np.savez(out + '/geo.npz', f0=0, b=-1, U=fuj(F[1]), props=PR, pid=ids, big=np.array(K.big), storm=np.array([*F, *R, sp, x0, y0, n]), **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')}); print(name, 'parts', W.n, 'joints', len(A['ja']), f'F{F[0]} to F{F[1]}, {fuj(F[1]) * 3.6:.0f} km/h', flush=True)
+    nd = 40000; a = rng.uniform(0, 2 * np.pi, nd); r_ = R[0] * rng.uniform(.6, 3.2, nd); dx = wp.array(np.c_[x0 + r_ * np.cos(a), y0 + r_ * np.sin(a), np.full(nd, .05)].astype('f4'), dtype=wp.vec3, device=W.d); dv_ = wp.zeros(nd, dtype=wp.vec3, device=W.d); vt = wp.array(rng.lognormal(math.log(9.), .5, nd).astype('f4'), dtype=wp.float32, device=W.d)
+    def debris(t, T): [wp.launch(fly, nd, [dx, dv_, vt, wp.vec3(*S.at(t + k * T / 8), 0.), fuj(fF(t)) / TOP, fR(t), wp.vec3(sp, 0., 0.), S.ph, T / 8, int(t * 300) * 8 + k], device=W.d) for k in range(8)]
+    for k in range(90): debris(-3 + k / 30, 1 / 30)
     v0 = W.v.numpy(); gone = np.zeros(len(ids), bool); hit = np.zeros(len(K.big), bool); EV = []; top = np.array([p[-1] for p in K.big])
     def bang(f, p, m, W_, kind):      # push = 200 W^(2/3)/r per square metre facing the blast, never faster than 250 m/s
         EV.append([f, *p, m, W_, kind]); x = W.x.numpy(); v = W.v.numpy(); d = x - p; r = np.maximum(np.linalg.norm(d, axis=1), .6 * W_ ** (1 / 3)); dv = np.minimum(200 * W_ ** (2 / 3) / r * ar.max(1) * .6 / A['M'], 250.); d /= np.maximum(np.linalg.norm(d, axis=1), 1e-6)[:, None]; d[:, 2] = np.abs(d[:, 2]) + .15; k = W.fix.numpy() == 0; v[k] += (d * dv[:, None])[k]; W.v.assign(v.astype('f4')); return v
     for f in range(N):
-        x, q, on = W.state(); cx = S.at(f / 30)[0]; Fn, Rn = fF(f / 30), fR(f / 30); np.savez(f'{out}/{f:04d}.npz', x=x, q=q, on=np.packbits(on.astype(bool)), c=np.array([cx, y0, Rn, Fn, S.ph])); v = W.v.numpy()
+        x, q, on = W.state(); cx = S.at(f / 30)[0]; Fn, Rn = fF(f / 30), fR(f / 30); np.savez(f'{out}/{f:04d}.npz', x=x, q=q, on=np.packbits(on.astype(bool)), c=np.array([cx, y0, Rn, Fn, S.ph]), d=dx.numpy().astype('f4'), dv=dv_.numpy().astype('f2'), gone=gone); v = W.v.numpy()
         rr = np.hypot(x[ft, 0] - cx, x[ft, 1] - y0) / Rn; loose = ~free & ((fuj(Fn) / TOP * 2 * rr / (1 + rr * rr)) > let)
         if loose.any(): fx = W.fix.numpy(); fx[ft[loose]] = 0; W.fix.assign(fx); free |= loose
         if len(ids):
@@ -66,6 +76,6 @@ def main(name, out, N=None):
                 if m.mean() > .12: hit[j] = 1; v = bang(f, np.array([b[0], b[1], 6.]), min(b[4] * .12, 9e5), 900., 1); break
         v0 = v
         if f % 15 == 0 or f == N - 1: s = np.linalg.norm(v, axis=1); print(f, f'{time.time() - t0:.0f}s funnel {cx:.0f} m, joints broken {(on == 0).mean():.2f}, moving {(s > 1).mean():.2f}, fastest {s.max():.0f} m/s, highest part {x[:, 2].max():.0f} m, props over 5 m up {(x[ids, 2] > 5 + PR[:, 3]).sum()}, highest {x[ids, 2].max():.0f} m, bursts {len(EV)}', flush=True)
-        W.run(1 / 30, act=S.act)
+        W.run(1 / 30, act=S.act); debris(f / 30, 1 / 30)
     np.save(out + '/events.npy', np.array(EV)); print('events', [(int(e[0]), *map(round, e[1:5])) for e in EV][:14])
 if __name__ == '__main__': check() if sys.argv[1] == 'check' else main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)
