@@ -87,13 +87,17 @@ def building(K, x, y, W, D, H, mat, lev=6.):      # every level (two storeys): f
                     f = fl[0 if c[0] < x else 1]; J.append((p, f, tuple(c + [0, 0, h - .3]), 5e7, 4e8, .15)); g = last.get('fl'); g and J.append((p, g[0 if c[0] < x else 1], tuple(c), 5e7, 4e8, .15))
         last = dict(fl=fl, co=co)
     q = max(1., h / 6.2) ** 2; J[J0:] = [(a, b, p, F * q, T * q ** 1.5, e) for a, b, p, F, T, e in J[J0:]]
+WD = {}
 def pier(K):      # 20 km/h into the container terminal: a quay of concrete blocks with cranes on it
-    P = ship(K, -402.); q = blocks(K, (0, 96), (-120, 120), 0., 21., (8, 10, 5.25), F=3e6); feet = []; r = K.r
+    P = ship(K, -402.); r = K.r; blocks(K, (44, 96), (-120, 120), 0., 21., (13, 20, 21), F=8e6)
+    for x in np.arange(4., 44, 8):      # open wharf, as container quays are built: a deck 1.8 m thick on concrete piles
+        for y in np.arange(-115., 116, 10): d = K.box((x, y, 20.1), (7.9, 9.9, 1.75), 'slab'); a = K.box((x, y, .75), (1.5, 1.5, 1.4), 'slab'); b = K.box((x, y, 10.3), (1.5, 1.5, 17.6), 'slab'); K.J.append((a, b, (x, y, 1.5), 5e7, 9e7, .05)); K.J.append((b, d, (x, y, 19.15), 5e7, 9e7, .05)); WD[round(x), round(y)] = d
+    for (x, y), d in WD.items(): [K.J.append((d, WD[k], None, 2.5e7, 6e7, .06)) for k in ((x + 8, y), (x, y + 10)) if k in WD]
     for y in (-62., 8., 74.): crane(K, 3.4, y, 21.05)
     for i in range(4):
         for j in range(26):
             for k in range(int(r.integers(2, 6))): K.box((44 + i * 12.6 + 6.3, (j - 12.5) * 2.9 * 1.5 + 3, 21.1 + (k + .5) * 2.62), (12.2, 2.44, 2.6), CM[int(r.choice(5, p=[.3, .22, .2, .18, .1]))])
-    return dict(P=P, v=20 / 3.6, sea=16., dom=((-330, -132, 0), (9, 132, 48)), h=1.6, dt=8e-4, fixx=lambda X: (X[:, 0] > 72) & (X[:, 2] < 21), frames=270)
+    return dict(P=P, v=20 / 3.6, sea=16., dom=((-330, -132, 0), (47, 132, 48)), h=1.6, dt=8e-4, fixx=lambda X: ((X[:, 0] > 44) & (X[:, 2] < 21)) | (X[:, 2] < 1.4) & (X[:, 0] > 0), frames=270)
 def bridge(K):      # 100 km/h into a cable-stayed road bridge, deck 54 m above the seabed, pylon 175 m
     P = ship(K, -432.); r = K.r; xb = 20.; I = []
     for s in (-1, 1): I.append(blocks(K, (xb + s * 16 - 4, xb + s * 16 + 4), (-5, 5), 0., 176., (8, 10, 11), F=6e6))
@@ -164,7 +168,7 @@ def main(name, out, N=None):
     if len(sh): tm[tag == 2] = (MS - tm[(tag > 0) & (tag != 2)].sum()) / (tag == 2).sum()
     f = tm / M; A['M'] = tm; A['I'] = A['I'] * f[:, None]; A['I'] = np.maximum(A['I'], .35 * A['I'].max(1, keepdims=True));      # (long thin parts: joints take their stiffness from the smallest inertia, which made cables act like rubber)
     A['fix'] = c['fixx'](A['X']) & (tag == 0)
-    name in ('city', 'harbour', 'mega') and A.update(flex=(.04, .01)); W = B.World(A, dt=c['dt'], mu=.4, floor=c.get('floor', 0.)); W.gmu = dict(city=.12, harbour=.5, mega=.5).get(name, 0.); W.settle(.5); v = W.v.numpy(); v[sh] = [c['v'], 0, 0]; W.v.assign(v); print(name, 'parts', n, 'balls', len(A['s']), 'joints', len(A['ja']), 'ship %.0f t' % (tm[sh].sum() / 1e3), 'set', round(time.time() - t0), 's', flush=True)
+    name != 'bridge' and A.update(flex=(.04, .01)); W = B.World(A, dt=c['dt'], mu=.4, floor=c.get('floor', 0.)); W.gmu = dict(city=.12, harbour=.5, mega=.5).get(name, 0.); W.settle(.5); v = W.v.numpy(); v[sh] = [c['v'], 0, 0]; W.v.assign(v); print(name, 'parts', n, 'balls', len(A['s']), 'joints', len(A['ja']), 'ship %.0f t' % (tm[sh].sum() / 1e3), 'set', round(time.time() - t0), 's', flush=True)
     lo, hi = c['dom']; h = c['h']; F = FM.Foam(lo, hi, h, int(1.35 * np.prod([(b - a) / h for a, b in zip(lo[:2], hi[:2])]) * ((c['sea'] - lo[2]) / h) * 8 * (1.25 if 'sheet' in c else 1)), bodies=4); C = F.centres(); sd = c['bed'](C) if 'bed' in c else C[..., 2] - lo[2]; sd = np.minimum.reduce([sd] + [q for a in (0, 1) for q in (C[..., a] - lo[a] - 2 * h, hi[a] - 2 * h - C[..., a]) if not ('bed' in c and a == 0 and q[-1, 0, 0] < q[0, 0, 0])]); F.sd = wp.array(sd.astype('f4'), dtype=wp.float32, device=F.d); a, b = c.get('pour', ((lo[0] + h, lo[1] + h, lo[2]), (hi[0] - h, hi[1] - h, c['sea']))); a = np.maximum(a, np.array(lo) + [h * 2.1, h * 2.1, 0]); b = np.minimum(b, np.array(hi) - [h * 2.1, h * 2.1, 0]); 
     if 'sheet' in c:      # a sea whose top is not flat
         fl, tp, ve = c['sheet']; g = h / 2; xs, ys, zs = [np.arange(p + 2.1 * h + g / 2, q - 2.1 * h, g) for p, q in zip(lo, hi)]; zs = np.arange(lo[2] + g / 2, hi[2], g); XX, YY = np.meshgrid(xs, ys, indexing='ij'); T_, B_ = tp(XX, YY), fl(XX)
