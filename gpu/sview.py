@@ -42,9 +42,14 @@ def pier(): sky(32, 120, .11, turb=1.6); land(20.9, 96.); skyline_(420, 20.9); r
 def bridge(): sky(14, 215, .13, turb=2.5); [flat(f'bank{s}', solid2(f'bk{s}', (.10, .12, .05), 30.), -60000, min(s * 262, s * 60000), 60000, max(s * 262, s * 60000), 40.) for s in (-1, 1)]; return dict(haze=7000.)
 @place
 def city(): sky(24, 140, .12, turb=2.); flat('street', solid2('asph2', (.13, .13, .135), 12.), 0, -60000, 60000, 60000, -.05); skyline_(1050, 0, 300); return dict(land=0., haze=6500., mats=dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3), glass=NV.wins('w2', (.10, .15, .19), .03, em=.3), brick=NV.wins('w3', (.34, .16, .10), .03, em=.3)))
+CITYM = lambda: dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3), glass=NV.wins('w2', (.10, .15, .19), .03, em=.3), brick=NV.wins('w3', (.34, .16, .10), .03, em=.3))
+@place
+def harbour(): sky(17, 150, .12, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), 300, -60000, 60000, 60000, -.05); skyline_(860, 0, 300); return dict(land=300., haze=7500., mats=CITYM())
+@place
+def mega(): sky(11, 160, .13, turb=3.); flat('street', solid2('asph2', (.13, .13, .135), 12.), -20, -60000, 60000, 60000, -.05); skyline_(1000, 0, 420, spread=2600., far=3500.); return dict(land=-20., haze=11000., sc=3.2, wild=.6, mats=CITYM())
 class Scene:
     def __init__(S, root, name):
-        S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; S.K = PLACE[name](); M = mats(); M.update(S.K.get('mats', {})); S.sea = Sea(S.G, land=S.K.get('land')); S.parts = CV.Parts(S.G, M) if 'X' in S.G else None; S.eye = None; haze(S.K['haze'], (.55, .64, .76), .55)
+        S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; S.K = PLACE[name](); M = mats(); M.update(S.K.get('mats', {})); S.sea = Sea(S.G, land=S.K.get('land'), sc=S.K.get('sc', 1.), wild=S.K.get('wild', 1.), up=1 if name == 'mega' else 2); S.parts = CV.Parts(S.G, M) if 'X' in S.G else None; S.eye = None; haze(S.K['haze'], (.55, .64, .76), .55)
     def frame(S, f):
         z = np.load(f'{S.d}/{f:04d}.npz')
         if S.parts: p = f'{S.d}/{f + 1:04d}.npz'; y = np.load(p) if os.path.exists(p) else z; S.parts.set(z['x'], z['q'] / 32767., y['x'], y['q'] / 32767.)
