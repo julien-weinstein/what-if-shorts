@@ -23,7 +23,7 @@ def points(name, co, rad, mat, vel=None, tone=None):
     d.materials.append(mat); return link(bpy.data.objects.new(name, d))
 def drop(o):
     if o is None: return
-    d = o.data; k = type(d).__name__; bpy.data.objects.remove(o); (bpy.data.meshes if k == 'Mesh' else bpy.data.pointclouds).remove(d)
+    d = o.data; k = type(d).__name__; bpy.data.objects.remove(o); (bpy.data.meshes if k == 'Mesh' else bpy.data.volumes if k == 'Volume' else bpy.data.pointclouds).remove(d)
 # ---- shaders
 def mat(name, col=(.5, .5, .5), rough=.5, metal=0., spec=.5, coat=0., emit=0.):
     m = bpy.data.materials.new(name); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal; b.inputs['Specular IOR Level'].default_value = spec; b.inputs['Coat Weight'].default_value = coat; b.inputs['Coat Roughness'].default_value = .08
