@@ -3882,3 +3882,36 @@ How it was made: computer physics simulations. The metal bends, folds and tears 
 ```
 What should we feed the biggest shredder next? 👇
 ```
+
+---
+
+## Long-form #9. What if a bullet kept getting 10 times bigger?
+
+**File:** `videos/long-9-bullet.mp4` (16:9, 2:49) · **Thumbnail:** `out/thumbs/long-9-bullet.png`
+
+**Title:** What If a Bullet Kept Getting 10 Times Bigger?
+
+**Description:**
+
+```
+One rifle bullet. Same speed every time: 850 metres per second. But every shot, it's 10 times longer and 1,000 times heavier.
+
+It starts with a brick. It ends with Mount Everest.
+
+0:00 3 cm: a rifle bullet
+0:17 30 cm: a metre of concrete
+0:27 3 metres: a house, a temple, a street
+1:04 30 metres: skyscrapers and the Great Pyramid
+1:50 300 metres: a city
+2:24 3 kilometres: Everest
+
+How it was made: every impact is a computer physics simulation. The walls, towers and mountain are thousands of pieces glued together, and they crack and fall on their own. Mount Everest uses real height data. One cheat: our bullet can't bend or break, and a real one would. The impacts are slowed down so you can see them.
+
+#whatif #physics #simulation
+```
+
+**Pinned comment:**
+
+```
+The pyramid survived the 30 metre bullet. What should the 30 KILOMETRE one hit? 👇
+```
