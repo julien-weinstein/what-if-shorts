@@ -11,7 +11,7 @@ def voice():
     for a, b in zip(P, P[1:]): a[1] = min(a[1], b[0])
     return V, P
 FT = lru_cache(None)(lambda z: ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', int(z)))
-YL, WT, INK = (255, 214, 64), (255, 255, 255), (16, 16, 26); BIG = [('w50', 50, 2), ('w100', 100, 1), ('w200', 200, 2), ('w400', 400, 2), ('w800', 800, 2), ('w1600', 1600, 2), ('w3200', 3200, 3), ('w6400', 6400, 2), ('pyr', 6400, 2), ('w12800', 12800, 3), ('w25600', 25600, 2), ('w51200', 51200, 2)]; NAMES = [s[0] for s in F.S]
+YL, WT, INK = (255, 214, 64), (255, 255, 255), (16, 16, 26); BIG = [('w50', 50, 1), ('w100', 100, 1), ('w200', 200, 2), ('w400', 400, 2), ('w800', 800, 2), ('w1600', 1600, 2), ('w3200', 3200, 3), ('w6400', 6400, 2), ('pyr', 6400, 2), ('w12800', 12800, 3), ('w25600', 25600, 2), ('w51200', 51200, 2)]; NAMES = [s[0] for s in F.S]
 BIG = [(T0[a], v, T0[NAMES[NAMES.index(a) + n]] if NAMES.index(a) + n < len(NAMES) else F.TOTAL) for a, v, n in BIG]
 yy, xx = np.mgrid[0:H, 0:W].astype('f4'); VIG = (1 - .15 * np.clip(np.hypot((xx / W - .5) * 1.05, (yy / H - .5) * .95) * 1.55 - .35, 0, 1) ** 1.6)[..., None] * (1 - np.clip((yy / H - .82) / .18, 0, 1) ** 1.2 * .30)[..., None]
 def grade(im):
