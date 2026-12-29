@@ -10,4 +10,6 @@ def T(x, y, s, z, c, an='lt', rot=0):
 if st == 'num': T(60, 50, '400', 400, '#ffd23c'); T(75, 425, 'KM/H', 190, '#ffffff')
 if st == 'numr': T(1860, 50, '400', 400, '#ffd23c', 'rt'); T(1850, 425, 'KM/H', 190, '#ffffff', 'rt')
 if st == 'x2': T(60, 50, 'WIND', 250, '#ffffff'); T(60, 290, '×2 ×2 ×2', 250, '#ffd23c')
+if st == 'f5': T(1870, 60, 'NOT', 230, '#ffffff', 'rt'); T(1870, 290, 'AN F5', 270, '#ffd23c', 'rt')
+if st == 'f12': T(1870, 40, 'F12', 430, '#ffd23c', 'rt')
 im.convert('RGB').save(out)
