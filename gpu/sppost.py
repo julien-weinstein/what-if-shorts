@@ -20,7 +20,7 @@ def sound():
     from realmix import mix; at = lambda n, sim: T0[n] + (sim - next(s[2] for s in S if s[0] == n)) / (FPS * next(s[3] for s in S if s[0] == n)); o = dict; E = N / FPS; C = []
     def bed(n, a, b, rms, **k): C.append((T0[a], n, 1, o(len=(T0[b] if b else E) - T0[a] + .05, rms=rms, flat=1, fade_in=k.pop('fi', .02), fade_out=k.pop('fo', .06), **k)))
     def ev(n, t, rms, ln, fi=.02, fo=.3, **k): C.append((t, n, 1, o(len=ln, rms=rms, fade_in=fi, fade_out=fo, **k)))
-    ev('sp_hyper', 0, -13, 1.9, fi=.005, fo=.06); ev('sp_plough', .35, -15, 1.55, fo=.06)
+    ev('sp_wave', 0, -13, 1.95, at=3., fi=.005, fo=.06); ev('sp_blast', 0, -16, 1.95, at=.4, fi=.005, fo=.06)
     bed('sp_port', 'a1', 'b1', -22); ev('sp_crunch', at('a1', 25), -13, 3.6); ev('sp_crane', T0['a2'] + .1, -13, 1.75, fo=.1)
     bed('sp_port', 'b1', 'c1', -26, at=3); ev('sp_bridge', at('b1', 22), -13, 3.3, fo=.1)
     ev('sp_plough', T0['c1'], -13, 5.2, fi=.05, fo=.1); ev('sp_crunch', at('c1', 24), -15, 2.5, rate=.85)
