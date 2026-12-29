@@ -1,0 +1,3 @@
+# three pictures (start, middle, end) of each shot named, on the rented card: bash gpu/tkstills.sh OUTDIR shot shot ...   (P percent, S samples)
+cd "$(dirname "$0")/.."; o=$1; shift; C=""; for s in "$@"; do n=$(python3 -c "import sys; sys.path.insert(0,'gpu'); import tkfilm as T; print(round(T.ALL['$s'][3]*30)-1)"); for f in 2 $((n/2)) $n; do C="$C $(python3 gpu/tkfilm.py cmd $s $f $f ${P:-40} ${S:-16} /w/$o/$s) 2>&1 | grep 'drawn\|rror' | tail -2;"; done; done
+timeout 5000 python3 gpu/gpu.py run "rm -rf /w/$o; $PRE $C" --put 'gpu/*.py',blender/bkit.py --get "$o/*/*.jpg" --out out/bt --limit ${LIM:-1500}

@@ -29,7 +29,7 @@ def suburb(R=260., seed=3, keep=lambda x, y: True, lot=(17., 46.)):      # rows 
             for q in (-9., 9.) if lot[1] > 40 else (0.,):
                 if math.hypot(x, y) < R and r.random() > .04 and keep(x, y): house(K, x + q + r.uniform(-1, 1), y + r.uniform(-1, 1), r, r.uniform(8.5, 11), r.uniform(8, 11), r.integers(1, 3), 1.35 if abs(x) < 30 else 2.4)
     return K.out()
-def blocks(K, R, r, keep, core=1100., big=120., P=130.):      # flats and towers: concrete floors, window walls, roof gear (as in landing.pieces)
+def blocks(K, R, r, keep, core=1100., big=120., P=130., top=None):      # flats and towers: concrete floors, window walls, roof gear (as in landing.pieces)
     for i in range(-int(R / P) - 1, int(R / P) + 2):
         for j in range(-int(R / P) - 1, int(R / P) + 2):
             cx, cy = i * P, j * P; dd = math.hypot(cx, cy)
@@ -37,7 +37,7 @@ def blocks(K, R, r, keep, core=1100., big=120., P=130.):      # flats and towers
             for a, b in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
                 x, y = cx + a * 27, cy + b * 27; w = r.uniform(26, 44, 2)
                 if not keep(x, y): continue
-                H = min(420., r.lognormal(math.log(16 + big * math.exp(-(dd / core) ** 2)), .45) * (1 + 1.2 * (r.random() < .1) * (dd < core))); tower(K, x, y, w, H, r)
+                H = min(top or 420., r.lognormal(math.log(16 + big * math.exp(-(dd / core) ** 2)), .45) * (1 + 1.2 * (r.random() < .1) * (dd < core))); tower(K, x, y, w, H, r)
 def tower(K, x, y, w, H, r, g=13.):
     st = 5e3 * math.exp(r.uniform(0, 1.6)); m = max(1, int(round(H / g))); h = H / m; prev = [-1] * 8
     for s in range(m):
@@ -58,7 +58,7 @@ def stadium(R=1100., seed=5):      # 260 x 210 m bowl of raked concrete steps, o
         K.put((ax * math.cos(t0) + nx * 44, ay * math.sin(t0) + ny * 44, 41.), (30., W * .93, .5), below[i, 'w'], 90., 5, 6e3, (0, 0, ph))
     K.n += 1; blocks(K, R, r, lambda x, y: math.hypot(x / 1.1, y) > 205, core=600., big=25.); return K.out()
 def downtown(R=2600., seed=4): K = Kit(); r = np.random.default_rng(seed); blocks(K, R, r, lambda x, y: True, 900., 130.); return K.out()
-def flats(R=700., seed=11): K = Kit(); r = np.random.default_rng(seed); blocks(K, R, r, lambda x, y: True, 5000., 22., 118.); return K.out()
+def flats(R=700., seed=11): K = Kit(); r = np.random.default_rng(seed); blocks(K, R, r, lambda x, y: True, 5000., 14., 118., 58.); return K.out()
 def cooling(K, x, y, H=118., Rb=46., g=8.):      # concrete shell of a cooling tower: narrow waist, ring of slanting legs, thin wall in panels
     m = int((H - 8) / g); prev = {}; n = 56; rad = lambda z: 26. * math.sqrt(1 + ((z - .78 * H) / (.515 * H)) ** 2) * (Rb / 47.)
     for i in range(n): a = 2 * math.pi * (i + .5) / n; prev[i] = K.put((x + rad(4) * math.cos(a), y + rad(4) * math.sin(a), 4.), (1., 1., 8.), -1, 2400., 2, 6e4, (0, 0, a))
