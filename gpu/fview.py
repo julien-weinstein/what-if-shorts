@@ -55,12 +55,56 @@ class Show:
     def X(S, g): return S.x0 + S.v * float(np.interp(g, np.arange(len(S.tm)), S.tm)) if g >= 0 else S.x0 + S.v * g * S.tm[1]
     def frame(S, f):
         z = np.load(f'{S.d}/{f:04d}.npz'); p = f'{S.d}/{f + 1:04d}.npz'; y = np.load(p) if os.path.exists(p) else z; S.P.set(z['x'], z['q'], y['x'], y['q'])
-        S.dust(f)
+        S.dust(f); return S.roll(f)
+    def roll(S, f):
         for g in (f - 1, f, f + 1):
             x = S.X(g); S.car.location = (x, 0, S.z0); S.car.keyframe_insert('location', frame=g)
             for w in S.wh: w.rotation_euler.y = x / HC.WR; w.keyframe_insert('rotation_euler', frame=g)
         for o in [S.car, *S.wh]: lin(o)
         return S.X(f)
+class Parked(Show):      # car park: six sheet-metal cars (parked.py), more of the same standing around
+    def __init__(S, name='parked'):
+        import shview as SV; S.k = name; S.d = f'{ROOT}/{name}'; m = np.load(S.d + '/mesh.npz'); S.F, S.part, S.R0 = m['F'], m['part'], m['X']; S.v = float(m['kmh']) / 3.6; S.slow = float(m['slow']); S.x0 = float(m['x0']); S.z0 = 0.; S.tm = np.arange(400) / 30 / S.slow; r = np.random.default_rng(6)
+        ground((.052, .098, .018), 36, 215); flat('lot', solid2('road', (.075, .075, .08), .8), -70, -26, 70, 34, .004); b = np.arange(-60.375, 66, 2.75); w = mat('ln', (.72, .72, .68), .7)[0]; boxes('bays', [(x, y, .008) for x in b for y in (-20., 20.)] + [(x, -.35, .008) for x in b if -2 < x < 17], [(.11, 5., .006)] * (2 * len(b) + sum(-2 < x < 17 for x in b)), w); CV.neighbours([(x, y, 180 if y > 0 else 0, 9.) for x in range(-90, 110, 19) for y in (-48, 56)], 3); trees([(x + r.uniform(-2, 2), y + r.uniform(-1, 1), r.uniform(6, 10)) for x in range(-90, 110, 11) for y in (-31, 40)], r)
+        col = [(.02, .10, .42), (.66, .66, .65), (.60, .30, .02), (.05, .20, .08), (.12, .12, .13), (.42, .40, .36)]; S.pt = [SV.paint(f'c{i}', c, 1.) for i, c in enumerate(col)]; S.g, q = S.part // 10, S.part % 10; S.l0 = np.linalg.norm(S.R0[S.F[:, 0]] - S.R0[S.F[:, 1]], axis=1)
+        S.car, S.wh = HC.car(); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); V, F, I, S.ms, n = [], [], [], [], 0      # the detailed body as one mesh; it is bent by the simulated sheet metal it is tied to
+        for o in [o for o in bpy.data.objects if o.type == 'MESH' and any(m and m.name.startswith('hc_') for m in o.data.materials)]:
+            e = o.evaluated_get(dg); me = e.to_mesh(); me.calc_loop_triangles(); W = np.array(o.matrix_world); v = np.empty(3 * len(me.vertices), 'f4'); me.vertices.foreach_get('co', v); t = np.empty(3 * len(me.loop_triangles), 'i4'); me.loop_triangles.foreach_get('vertices', t); k = np.empty(len(me.loop_triangles), 'i4'); me.loop_triangles.foreach_get('material_index', k); L = [m for m in o.data.materials]; [S.ms.append(m) for m in L if m not in S.ms]; V.append(v.reshape(-1, 3) @ W[:3, :3].T + W[:3, 3]); F.append(t.reshape(-1, 3) + n); I.append(np.array([S.ms.index(m) for m in L])[np.minimum(k, len(L) - 1)]); n += len(V[-1]); e.to_mesh_clear()
+        S.HV, S.HF, S.HI = np.concatenate(V), np.concatenate(F), np.concatenate(I); S.pi = next(i for i, m in enumerate(S.ms) if m.name == 'hc_paint'); S.gi = next(i for i, m in enumerate(S.ms) if m.name == 'hc_glass'); print('car body', len(S.HV), 'points', len(S.HF), 'triangles', flush=True); from scipy.spatial import cKDTree; S.C = []
+        for k in range(6):
+            N = np.flatnonzero(S.g == k); X = S.R0[N]; c = (X.min(0) + X.max(0)) / 2; e = X[q[N] == 4].mean(0) - c; f = np.array([0, np.sign(e[1]), 0.]); l = np.cross([0, 0, 1.], f); Y = np.stack([f, l, [0, 0, 1.]]); P = S.HV @ Y + [c[0], c[1], 0]; d, j = cKDTree(X).query(P, k=36); w = np.exp(-(d / (d[:, 11:12] + .02)) ** 2); w /= w.sum(1, keepdims=True); cx = np.einsum('nk,nkd->nd', w, X[j]); D = X[j] - cx[:, None]; A = np.einsum('nk,nka,nkb->nab', w, D, D); A += np.eye(3) * (np.trace(A, axis1=1, axis2=2) * .02)[:, None, None]; S.C.append((N, j, w, D, np.linalg.inv(A), P - cx, P))
+        for k in range(6):      # the standing ones
+            o = S.body(f'still{k}', S.HV, S.HF, k); o.location = (-600, 0, 0)
+            for x in b[:-1] + 1.375:
+                for y in (-20., 20.):
+                    if r.integers(0, 6) == k: c = link(bpy.data.objects.new('p', o.data)); c.location = (x, y, 0); c.rotation_euler.z = math.pi / 2 * (1 if r.random() < .7 else -1)
+        S.o = []; haze(900.); S.cr = None; S.gm = mat('crumb', (.55, .72, .70), .1, 0., .8)[0]; S.pn = S.panes()
+        for o in [S.car, *S.wh]: o.rotation_mode = 'XYZ'
+    def body(S, n, x, F, k, I=None): o = mesh(n, x, F, S.pt[k], True); o.data.materials.clear(); [o.data.materials.append(S.pt[k] if i == S.pi else m) for i, m in enumerate(S.ms)]; o.data.polygons.foreach_set('material_index', (S.HI if I is None else I).astype('i4')); o.data.set_sharp_from_angle(angle=.6); return o
+    def bend(S, k, x): N, j, w, D, Ai, r, P = S.C[k]; y = x[N][j]; c = np.einsum('nk,nkd->nd', w, y); B = np.einsum('nk,nka,nkb->nab', w, y - c[:, None], D) @ Ai; return c + np.einsum('nab,nb->na', B, r)
+    def E(S, v): return np.stack([np.linalg.norm(v[S.HF[:, i]] - v[S.HF[:, i - 1]], axis=1) for i in range(3)], 1) + 1e-4
+    def panes(S):      # when each piece of window breaks: stretched 8 % beyond what it was before the crash; and what its crumbs start with
+        q = S.d + '/panes.npz'
+        if os.path.exists(q) and os.path.exists(S.d + '/0099.npz') and os.path.getmtime(q) > os.path.getmtime(S.d + '/0099.npz'): z = np.load(q); return z['t'], z['p'], z['v']
+        G = np.flatnonzero(S.HI == S.gi); n = 100
+        while not os.path.exists(f'{S.d}/{n - 1:04d}.npz'): n -= 1
+        t = np.full((6, len(G)), 9999); P, V = np.zeros((6, len(G), 3), 'f4'), np.zeros((6, len(G), 3), 'f4'); X = [np.load(f'{S.d}/{f:04d}.npz')['x'] for f in range(n)]
+        for k in range(6):
+            e0 = S.E(S.bend(k, X[2]))[G]; old = None
+            for f in range(3, n):
+                y = S.bend(k, X[f]); m = y[S.HF[G]].mean(1); b = (np.abs(S.E(y)[G] / e0 - 1).max(1) > .08) & (t[k] > 9000) & (f > 4); t[k][b] = f; P[k][b] = m[b]; V[k][b] = ((m - old) * 30 * S.slow)[b] if old is not None else 0; old = m
+        np.savez(S.d + f'/panes{os.getpid()}.npz', t=t, p=P, v=V); os.replace(S.d + f'/panes{os.getpid()}.npz', q); return t, P, V
+    def crumbs(S, f):
+        t, P, V = S.pn; r = np.random.default_rng(1); a, b = np.nonzero(t <= f); drop(S.cr) if S.cr else 0; S.cr = None
+        if not len(a): return
+        n = 3; R = r.normal(0, 1, (6, t.shape[1], n, 3)); s = ((f - t[a, b]) / 30 / S.slow)[:, None, None]; o = P[a, b][:, None] + R[a, b] * .05; v = (V[a, b] * .75)[:, None] + R[a, b] * [1.3, 1.3, 1.]; q = o + v * s - np.array([0, 0, 4.9]) * s * s; g = (v[..., 2] + np.sqrt(np.maximum(v[..., 2] ** 2 + 19.6 * np.maximum(o[..., 2], .01), 0))) / 9.8; h = np.minimum(s[..., 0], g); q = np.where((s[..., 0] > g)[..., None], np.concatenate([(o + v * h[..., None])[..., :2] + v[..., :2] * (.12 * (1 - np.exp(-(s[..., 0] - h) * 4)))[..., None], np.full(h.shape + (1,), .012)], -1), q)
+        S.cr = points('crumbs', q.reshape(-1, 3).astype('f4'), np.full(q.shape[0] * n, .0055, 'f4') * (.5 + r.random(q.shape[0] * n)).astype('f4'), S.gm)
+    def dust(S, f):      # the simulated cars themselves
+        S.crumbs(f)
+        x = np.load(f'{S.d}/{f:04d}.npz')['x']; p = f'{S.d}/{f + 1:04d}.npz'; x1 = np.load(p)['x'] if os.path.exists(p) else x; [drop(o) for o in S.o]; S.o = []
+        for k in range(6):
+            y, y1, P = S.bend(k, x), S.bend(k, x1), S.C[k][6]; e = np.abs(S.E(y) / S.E(P) - 1).max(1); keep = np.ones(len(S.HF), bool); keep[S.HI == S.gi] = S.pn[0][k] > f; w = np.zeros(len(y), 'f4'); np.maximum.at(w, S.HF.ravel(), np.repeat(np.clip(e * 1.0, 0, .8), 3).astype('f4')); o = S.body(f'c{k}', y, S.HF[keep], k, S.HI[keep]); attr(o, 'wear', w); attr(o, 'velocity', ((y1 - y) * 30.).astype('f4'), 'FLOAT_VECTOR'); S.o.append(o)
+    def frame(S, f): S.dust(f); return S.roll(f)
 def lin(o):
     a = o.animation_data.action
     for L in a.layers:
@@ -71,7 +115,7 @@ def lin(o):
 def aim(co, X, cam, g):      # X = how far the car has come
     e, t, fov, *fl = cam.split(':'); ft = float(fl[1]) if len(fl) > 1 else 1.; fl = float(fl[0]) if fl else 1.; e = np.array([float(q) for q in e.split(',')]); t = np.array([float(q) for q in t.split(',')]); e[0] += X * fl; t[0] += X * ft; co.location = e; co.rotation_euler = (Vector(t) - Vector(e)).to_track_quat('-Z', 'Y').to_euler(); co.data.sensor_fit = 'HORIZONTAL'; co.data.angle = math.radians(float(fov)); [co.keyframe_insert(k, frame=g) for k in ('location', 'rotation_euler')]
 if __name__ == '__main__':
-    name, out, fr, pct, spp = sys.argv[1:6]; sc, co = CV.start(pct, spp); sc.render.resolution_x, sc.render.resolution_y = 1920, 1080; S = Show(name); os.makedirs(out, exist_ok=True); import time
+    name, out, fr, pct, spp = sys.argv[1:6]; sc, co = CV.start(pct, spp); sc.render.resolution_x, sc.render.resolution_y = 1920, 1080; S = Parked() if name == 'parked' else Show(name); os.makedirs(out, exist_ok=True); import time
     for f in [int(q) for q in fr.split(',')]:
         t0 = time.time(); X = S.frame(f)
         for j, cam in enumerate(sys.argv[6:]):

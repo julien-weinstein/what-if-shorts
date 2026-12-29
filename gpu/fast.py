@@ -92,17 +92,17 @@ def street(K):      # shopping street 12 m wide; the car touches nothing, the ai
             if r.random() < .8: K.plank((x0 + .4, Y - s * .8, 2.95), (x0 + w - .4, Y - s * .8, 2.95), 1.5, .03, (0, -s * .35, 1.), 'soft', 9.)
     br = [B.NAMES.index('brick'), B.NAMES.index('plaster')]
     return dict(solid=br, boom=96., x0=-30., r=.05, reach=.06, plan=[(95, 12.), (90, 1.5)], dt2=1e-4)
-def towers(K): return dict(tower(K), hollow=.3, plan=[(110, 500.), (240, 1.)])
+def towers(K): return dict(tower(K), hollow=.3, core=20., share=.25, buckle=3.6, plan=[(110, 500.), (330, 1.)])
 SC = dict(towers=towers, house=house, market=market, tower=tower, train=train, wall=wall, street=street)
 @wp.kernel
-def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32, boom: wp.float32, core: wp.float32):      # push of the air the car shoves aside (plan.md)
+def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32, boom: wp.float32, core: wp.float32, share: wp.float32):      # push of the air the car shoves aside (plan.md)
     i = wp.tid()
     if hit[i] == 1 or fix[i] == 1 or i == c: return
     d = wp.vec3(0.0, x[i][1], x[i][2] - z); R = wp.max(1.0, wp.length(d)); k = wp.sqrt(E / 1.2); Rs = k / 680.0; ta = wp.where(R < Rs, R * R / k, Rs * Rs / k + (R - Rs) / 340.0)
     if t - (x[i][0] - x0) / vc < ta: return
     hit[i] = 1; J = .25 * wp.sqrt(E * 1.2) * wp.min(1.0, wp.pow(wp.min(Rs, cut) / R, .75)); J = wp.max(J, boom * wp.pow(6.0 / R, .75)); 
-    if core > 0.0 and A[i] / m[i] < .004:      # inside a building the floors soak it up: a tenth of the energy becomes motion of the storeys within `core` metres (300 kg per m3), momentum fading as a bell curve; only the glass skin feels the open-air wave
-        v[i] = v[i] + d / R * (wp.sqrt(.2 * E / (300.0 * 1.5708 * core * core)) * wp.exp(-R * R / (core * core))); return
+    if core > 0.0 and A[i] / m[i] < .004:      # inside a building the floors soak it up: `share` of the energy (a tenth; a quarter for a big charge shut in by concrete) becomes motion of the storeys within `core` metres (300 kg per m3), momentum fading as a bell curve; only the glass skin feels the open-air wave
+        v[i] = v[i] + d / R * (wp.sqrt(2.0 * share * E / (300.0 * 1.5708 * core * core)) * wp.exp(-R * R / (core * core))); return
     v[i] = v[i] + d / R * (J * A[i] * .6 / m[i])
 def shift(W, A, dt, v):      # same state, other time step
     if abs(dt - W.dt) < 1e-9: return W
@@ -116,15 +116,30 @@ def main(sc, kmh, out, n, slow=1.):
     g = wp.zeros(1, dtype=wp.int32, device=W.d); os.makedirs(out, exist_ok=True)
     E = .5 * o.get('rho', 1.2) * 2.2 * v * v; W.gn = max(1, min(10, int(.3 * A['r'] / (v * dt)))); hit = wp.zeros(W.n, dtype=wp.int32, device=W.d); area = wp.array(A['A'].astype('f4'), dtype=wp.float32, device=W.d); pl = o.get('plan') or [(int(1e9), slow)]; ph = np.concatenate([np.full(min(a, n), b) for a, b in pl])[:n]; ph = np.r_[ph, np.full(n - len(ph), ph[-1])]
     np.savez(out + '/geo.npz', car=c, slow=slow, plan=ph, kmh=kmh, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')})
+    class Buckle:      # steel columns are rigid bars here, so one that lands on its end would carry the whole tower. In truth a falling building folds them: the lowest upright piece of each column that is being stopped while the storeys above still come down faster than 3 m/s goes over sideways (energy of the fall is far above what a buckling column takes)
+        def __init__(Z, H):
+            X = A['X']; i = np.flatnonzero((A['mat'] == B.NAMES.index('steel')) & (np.arange(len(X)) != c)); key = np.round(X[i][:, :2] * 2).astype(int); Z.L = [i[(key == u).all(1)] for u in np.unique(key, axis=0)]; Z.L = [l[np.argsort(X[l, 2])] for l in Z.L]; Z.gone = np.zeros(len(X), bool); Z.r = np.random.default_rng(9); Z.H = H; Z.n = 0; Z.last = -1.
+        def __call__(Z, S, t):
+            if t - Z.last < 1 / 240: return
+            Z.last = t; v, w, q = S.v.numpy(), S.w.numpy(), S.q.numpy(); q0 = Z.q0 = getattr(Z, 'q0', q.copy()); ch = False
+            for l in Z.L:
+                m = l[~Z.gone[l]]; m = m[np.abs((q[m] * q0[m]).sum(1)) > .97]
+                if len(m) < 5: continue
+                g = v[m[1:5], 2].mean()
+                if g < -3 and v[m[0], 2] > .5 * g: a = Z.r.uniform(0, 2 * np.pi); d = np.array([np.cos(a), np.sin(a), 0.]); w[m[0]] += np.cross([0, 0, 1.], d) * 5.; v[m[0]] += d * 2.5 * Z.H / 2; Z.gone[m[0]] = 1; Z.n += 1; ch = True
+            if ch: S.v.assign(v); S.w.assign(w)
+    bk = Buckle(o['buckle']) if 'buckle' in o else None
     def hold(S, t):
-        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c, float(o.get('cut', 1e9)), float(o.get('boom', 0.)), float(o.get('core', 0.))], device=S.d)
+        if bk and hold.free: bk(S, t)
+        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c, float(o.get('cut', 1e9)), float(o.get('boom', 0.)), float(o.get('core', 0.)), float(o.get('share', .1))], device=S.d)
         wp.launch(keep, 1, [S.x, S.q, S.v, S.w, c, wp.vec3(float(o['x0'] + v * t), 0., o.get('z', 0.)), wp.vec3(float(v), 0., 0.)], device=S.d)
+    hold.free = False
     L = np.array([np.ptp(A['poly'][i:j], axis=0).max() for i, j in zip(A['po'], A['po'][1:])]); top = 0
     for f in range(n):
         hold(W, W.t); x, q, on = W.state(); np.savez(f'{out}/{f:04d}.npz', x=x, q=q, on=np.packbits(on.astype(bool)), car=x[c]); u = np.linalg.norm(W.v.numpy(), axis=1); u[c] = 0; w = np.linalg.norm(W.w.numpy(), axis=1); w[c] = 0
-        if f % 10 == 0: m = W.on.numpy() == 0; fr = np.zeros(W.n, bool); fr[np.r_[A['ja'][m], A['jb'][m]]] = 1; print(f, f'{time.time() - t0:.0f}s car {x[c][0]:.1f} broken {m.mean():.3f} fastest {np.percentile(u, 99.5):.0f}/{u.max():.0f} m/s, turns/s of moving parts 95% {np.percentile(w[u > 1], 95) / 6.283 if (u > 1).any() else 0:.1f}', flush=True)
+        if f % 10 == 0: m = W.on.numpy() == 0; fr = np.zeros(W.n, bool); fr[np.r_[A['ja'][m], A['jb'][m]]] = 1; print(f, f'{time.time() - t0:.0f}s car {x[c][0]:.1f} broken {m.mean():.3f} fastest {np.percentile(u, 99.5):.0f}/{u.max():.0f} m/s, turns/s of moving parts 95% {np.percentile(w[u > 1], 95) / 6.283 if (u > 1).any() else 0:.1f}' + (f', columns folded {bk.n}' if bk else ''), flush=True)
         if o.get('dt2') and ph[f] <= 2 and W.dt < o['dt2']:      # car gone, everything slow now: bigger time steps, same state
-            W = shift(W, A, o['dt2'], v); W.gn = 10; print('time step now', W.dt, flush=True)
+            W = shift(W, A, o['dt2'], v); W.gn = 10; hold.free = True; print('time step now', W.dt, flush=True)
         W.run(1 / 30 / ph[f], act=hold)
 @wp.kernel
 def keep(x: B.V3, q: B.Q4, v: B.V3, w: B.V3, c: wp.int32, p: wp.vec3, u: wp.vec3): x[c] = p; v[c] = u; w[c] = wp.vec3(0.0); q[c] = wp.quat(0.0, 0.0, 0.0, 1.0)
