@@ -24,7 +24,7 @@ class Sea:
         D, dv = z['d'].astype('f4'), z['dv'].astype('f4'); q = D[:, 2] > S.sea - 40 * S.sc; D, dv = D[q], dv[q]
         if cam is not None and len(D): q = np.linalg.norm(D - cam, axis=1) > 22 * h; D, dv = D[q], dv[q]
         if len(D):
-            r = S.rng; m = int(np.clip(2.6e6 * (1.6 if S.dr < 1 else 1) / len(D), 2, 40)); Q = np.repeat(D, m, 0) + r.normal(0, 1, (len(D) * m, 3)) * h * (.4 + r.exponential(.7, (len(D) * m, 1))); rad = h * .055 * S.dr * np.exp(r.normal(-.2, .5, len(Q))); S.p = points('spray', Q.astype('f4'), rad, S.dm, np.repeat(dv, m, 0))
+            r = S.rng; m = int(np.clip(2.6e6 * (1.6 if S.dr < 1 else 1) / len(D), 2, 8 if S.mirror else 40)); Q = np.repeat(D, m, 0) + r.normal(0, 1, (len(D) * m, 3)) * h * (.4 + r.exponential(.7, (len(D) * m, 1))); rad = h * .055 * S.dr * np.exp(r.normal(-.2, .5, len(Q))); S.p = points('spray', Q.astype('f4'), rad, S.dm, np.repeat(dv, m, 0))
         if S.fog:
             S.fog.clear()
             if len(D) > 200:
