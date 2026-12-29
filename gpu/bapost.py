@@ -9,7 +9,7 @@ TX = [(0, T(1), 'CAN ANYTHING STOP', 88, WT, 250), (0, T(1), 'THIS STEEL BALL?',
       (T(3), T(5), 'CONCRETE BUNKER', 96, WT, 250), (T(3), T(5), '1,000 km/h', 96, YL, 360), (T(3), T(4), 'walls 3 metres thick', 56, WT, 1440), (T(4) + 1.2, T(5), 'Were 3 metres thick.', 60, WT, 1440),
       (T(5), T(7), 'THREE SKYSCRAPERS', 88, WT, 250), (T(5), T(7), '5,000 km/h', 96, YL, 360), (T(6) + 1.5, T(7) - .2, 'Zero for three.', 62, WT, 1440),
       (T(7), T(9), 'A WHOLE CITY', 104, WT, 250), (T(7), T(9), '40,000 km/h', 96, YL, 360), (T(9) + .3, TOTAL, 'NOPE.', 170, YL, 330)]
-SLOW = [(T(1), T(3), 'slowed 1.5 times'), (T(3), T(5), 'slowed 10 times'), (T(5), T(6), 'slowed 40 times'), (T(7), T(8), 'slowed 70 times'), (T(8) + 36 / 30, TOTAL, 'real time')]
+SLOW = [(T(1), T(3), 'slowed 1.5 times'), (T(3), T(5), 'slowed 10 times'), (T(5), T(6), 'slowed 40 times'), (T(7), T(8), 'slowed 80 times'), (T(8) + 36 / 30, TOTAL, 'real time')]
 SLOW += [(T(6), T(7), 'real time')]
 HIT = [(9 / 30, 14, .7), (T(1) + .7, 16, .6), (T(3) + .8, 18, .6), (T(5) + .55, 12, 1.), (T(6) + .1, 12, 3.), (T(8) + 1.25, 26, 1.8)]
 yy, xx = np.mgrid[0:H, 0:W].astype('f4'); VIG = (1 - .14 * np.clip(np.hypot((xx / W - .5) * .95, (yy / H - .5) * 1.05) * 1.55 - .35, 0, 1) ** 1.6)[..., None]

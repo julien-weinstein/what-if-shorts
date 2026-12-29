@@ -19,18 +19,24 @@ def brick():      # quiet street, the ball rolls over the front lawn
 def bunker():      # firing range in the hills
     r = np.random.default_rng(7); V.ground((.30, .24, .15), 32, 220); flat('road', solid2('road', (.11, .10, .09), .8), -900, -6, -1, 6, .012); c = solid2('conc', (.24, .255, .185), 2.2); trees([(x + r.uniform(-9, 9), s * r.uniform(70, 260), r.uniform(4, 9)) for x in range(-160, 420, 14) for s in (-1, 1)], r)
     boxes('blocks', [(-20 + 13 * k, s * 24, 1.1) for k in range(7) for s in (-1, 1)], [(3.4, 1.6, 2.2)] * 14, solid2('conc2', (.40, .385, .36), 1.6)); P = CV.palette(); P.update(slab=c, steel=mat('rebar', (.20, .09, .04), .7, .4)[0]); return dict(pal=P, haze=2200., dk=.010, dust=(.62, .58, .50))
+@V.sets
+def block():      # the same avenue, a paler building
+    V.OPEN[0] = 330; k = V.SETS['tower'](); k['pal'].update(slab=solid2('conc3', (.52, .40, .30), 1.6), glass=mat('skin3', (.10, .24, .30), .08, .7)[0]); return k
+def cap():      # air squeezed in front of the ball glows; brightest straight ahead, nothing behind
+    m = bpy.data.materials.new('cap'); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); g = nd(t, 'ShaderNodeNewGeometry'); s = nd(t, 'ShaderNodeSeparateXYZ'); t.links.new(g.outputs['Normal'], s.inputs[0]); r = nd(t, 'ShaderNodeMapRange'); r.inputs[1].default_value = -.15; r.inputs[2].default_value = .95; t.links.new(s.outputs[0], r.inputs[0]); e = nd(t, 'ShaderNodeEmission'); t.links.new(ramp(t, r.outputs[0], [(0, (.8, .10, .01)), (.5, (1., .38, .07)), (1, (1., .80, .48))]), e.inputs[0]); e.inputs[1].default_value = 6.; x = nd(t, 'ShaderNodeMixShader'); t.links.new(r.outputs[0], x.inputs[0]); t.links.new(nd(t, 'ShaderNodeBsdfTransparent').outputs[0], x.inputs[1]); t.links.new(e.outputs[0], x.inputs[2]); o = nd(t, 'ShaderNodeOutputMaterial'); t.links.new(x.outputs[0], o.inputs[0])
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=R * 1.05); q = bpy.context.object; q.data.materials.append(m); q.data.shade_smooth(); return q
 class Ball(V.Show):      # a fast.py run with the ball in place of the car
     def __init__(S, name, kind):
         keep = V.HC.car; V.HC.car = lambda: (ball(), []); V.SETS[name] = V.SETS[kind]
         try: V.Show.__init__(S, name)
         finally: V.HC.car = keep
-        n = len(S.tm) - 1; z = [np.load(f'{S.d}/{i:04d}.npz')['car'] for i in range(n) if os.path.exists(f'{S.d}/{i:04d}.npz')]; S.cx = np.array([q[0] for q in z]); S.z0 = R
+        n = len(S.tm) - 1; z = [np.load(f'{S.d}/{i:04d}.npz')['car'] for i in range(n) if os.path.exists(f'{S.d}/{i:04d}.npz')]; S.cx = np.array([q[0] for q in z]); S.z0 = R; S.cap = cap() if name == 'b_block' else None
     def X(S, g):
         n = len(S.cx) - 1
         if g < 0: return S.cx[0] + (S.cx[1] - S.cx[0]) * g
         if g > n: return S.cx[n] + (S.cx[n] - S.cx[n - 1]) * (g - n)
         return float(np.interp(g, np.arange(n + 1), S.cx))
-    def put(S, x, g): S.car.location = (x, 0, S.z0); S.car.rotation_euler = (0, x / R, 0); S.car.keyframe_insert('location', frame=g); S.car.keyframe_insert('rotation_euler', frame=g)
+    def put(S, x, g): S.car.location = (x, 0, S.z0); S.car.rotation_euler = (0, x / R, 0); S.car.keyframe_insert('location', frame=g); S.car.keyframe_insert('rotation_euler', frame=g); S.cap and (setattr(S.cap, 'location', (x, 0, S.z0)), S.cap.keyframe_insert('location', frame=g))
 class Towers:      # three towers in one line, each a run of its own; the ball reaches each one a little later
     GAP = 62.
     def __init__(S):
@@ -46,7 +52,7 @@ class Towers:      # three towers in one line, each a run of its own; the ball r
 class City:
     def __init__(S): import stripview as SV; S.V = SV; S.c = SV.City(f'{V.ROOT}/b_city'); S.c.back = 0; S.n = len([q for q in os.listdir(S.c.L) if q[:4].isdigit()])
     def draw(S, co, f, cam): S.c.back = max(0, -f); f = max(0, min(S.n - 2, int(f))); S.c.frame(f); e, g, fv = [[float(q) for q in p.split(',')] for p in cam.split(':')[:3]]; y = (S.c.y0 + S.c.v * (S.c.tt[f] - S.c.back * S.c.tt[0])) if cam.endswith(':b') else 0.; import fshoot as X; X.look(co, (np.array(e) + [0, y, 0]) * S.V.U, (np.array(g) + [0, y, 0]) * S.V.U, fv[0]); co.data.clip_end = 2e5; co.data.clip_start = .01
-KIND = dict(b_brick='brick', b_bunk='bunker')
+KIND = dict(b_brick='brick', b_bunk='bunker', b_block='block')
 def make(n): return City() if n == 'b_city' else Towers() if n == 'b_sky' else Ball(n, KIND[n])
 def cams(a, b, u): u = u * u * (3 - 2 * u) * .6 + u * .4; n = lambda c: [[float(q) for q in p.split(',')] for p in c.split(':')[:3]]; return ':'.join(','.join(f'{x + (y - x) * u:.5f}' for x, y in zip(p, q)) for p, q in zip(n(a), n(b)))
 if __name__ == '__main__':      # python gpu/ballview.py all | every15 | f0,f1  PCT SPP     frames of the film (bafilm.py); lock files, so that several can run at once

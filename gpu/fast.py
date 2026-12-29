@@ -68,6 +68,7 @@ def brick(K):      # two-storey brick house 10 m wide and 8 m deep, tiled roof, 
     return dict(fix=lambda X: X[:, 2] < .1, x0=-22., r=.08, reach=.05)
 def sky1(K):      # one of the towers in the ball's way
     import wsim; n = int(os.environ.get('FLOORS', 40)); wsim.tower(K, (17., 0.), 30., 30., n, 3.6, 4, 1, int(os.environ.get('SEED', 2))); return dict(fix=lambda X: X[:, 2] < 2.2, x0=-34., rho=75., core=20., share=.25, buckle=3.6, hollow=.3, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), path=[(2., 32., 300.)], plan=[(60, 25.), (400, 1.)], dt2=2e-4)
+def block(K): return dict(sky1(K), plan=[(70, 80.)], dt2=0)      # nine storeys at 40,000 km/h (FLOORS=9 SEED=5)
 def house(K): B.house(K, 8.4, 7.0, 2.7); return dict(fix=lambda X: X[:, 2] < .2, x0=-9., yaw=90.)
 def market(K):      # supermarket 48 x 24 m: steel frame, sheet roof and walls, glass front, eight aisles of shelves with boxes
     r = K.r; X0, X1, Y, H = 0., 48., 12., 5.2; up = (0, 0, 1.)
@@ -152,7 +153,7 @@ def eiffel(K):      # the real frame; the car goes through the two feet on one s
     return dict(fix=lambda X: X[:, 2] < 1.6, x0=-90., yc=float(os.environ.get('YC', -50)), r=.5, reach=.45, jf=o['jf'], flex=(.05, .02), plan=[(80, 60.), (300, 1.)], dt2=3e-4, cut=30.)
 def giza(K):      # 6 million tonnes of loose blocks; 2,400 kg per m3 of stone in the car's way
     import wsim; wsim.pyramid(K); return dict(fix=lambda X: X[:, 2] < -9., x0=-150., rho=2400., core=60., share=.25, dens=2400., r=1.45, reach=-9., jf=wsim.jt, plan=[(66, 100.), (330, 1.)], dt2=8e-4)
-SC = dict(brick=brick, bunker=bunker, sky1=sky1, eiffel=eiffel, giza=giza, towers=towers, house=house, market=market, tower=tower, train=train, wall=wall, street=street)
+SC = dict(block=block, brick=brick, bunker=bunker, sky1=sky1, eiffel=eiffel, giza=giza, towers=towers, house=house, market=market, tower=tower, train=train, wall=wall, street=street)
 @wp.kernel
 def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32, boom: wp.float32, core: wp.float32, share: wp.float32, dens: wp.float32, yc: wp.float32):      # push of the air the car shoves aside (plan.md)
     i = wp.tid()
