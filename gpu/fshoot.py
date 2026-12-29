@@ -4,9 +4,11 @@ import numpy as np, bpy; import cview as CV, fview as V, ffilm as F, herocar as 
 def nums(c): return [[float(q) for q in p.split(',')] for p in c.split(':')]
 def mixc(A, B, u): a, b = nums(A), nums(B); u = u * u * (3 - 2 * u) * .6 + u * .4; return ':'.join(','.join(f'{x + (y - x) * u:.5f}' for x, y in zip(p, q)) for p, q in zip(a, b))
 def look(co, e, g, fov, up=(0, 0, 1), roll=0.): e, g = Vector(e), Vector(g); z = (e - g).normalized(); x = Vector(up).cross(z).normalized(); co.location = e; co.rotation_mode = 'QUATERNION'; co.rotation_quaternion = Matrix((x, z.cross(x), z)).transposed().to_quaternion(); co.data.sensor_fit = 'HORIZONTAL'; co.data.angle = math.radians(fov)
+EXPO = {('tower', 0): 1.1, ('towers', 78): 1.}      # street level in the shade of the towers
 class Land:      # everything on the ground drawn by fview
-    def __init__(S, k): S.s = V.make(k); S.k = k; S.first = True
+    def __init__(S, k): S.s = V.make(k); S.k = k; S.first = True; S.ex = bpy.context.scene.view_settings.exposure
     def draw(S, sc, co, q, s):
+        sc.view_settings.exposure = EXPO.get((q['env'], q['f0']), S.ex)
         f = q['f0'] + s * q['rate']; S.s.film(f, q['rate']); n = max(1, q['n'] - 1); co.rotation_mode = 'XYZ'
         for d in (-1, 0, 1): V.aim(co, S.s.X(f + d * q['rate']), mixc(q['A'], q['B'], min(1, max(0, (s + d) / n))), 1 + d)
         V.lin(co); co.data.clip_start = .05; co.data.clip_end = 40000; sc.frame_set(1); sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .5
