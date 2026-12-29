@@ -4036,15 +4036,13 @@ It starts on a farm as an F1. Then it finds a gas station.
 
 From there the fire gets bigger, and so does the tornado: a street of houses, a freight train, an oil refinery, downtown, and finally an entire city going up into an F12.
 
-0:00 F12, for a moment
-0:08 F1: the barn
-0:19 The gas station
-0:24 F5: a street of houses
+0:00 F1: the barn
+0:19 F4: the gas station
+0:29 F6: a street of houses
 0:39 F7: the freight train
 0:50 F8: the oil refinery
 1:01 F10: downtown
 1:15 F12: the whole city
-1:38 From space
 
 How it was made: the wind, the flying wreckage and the exploding fuel are computer physics simulations. Buildings are made of separate parts that bend and break. The storm seen from space is an artist's view.
 
