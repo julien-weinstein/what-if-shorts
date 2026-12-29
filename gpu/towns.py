@@ -58,5 +58,23 @@ def stadium(R=1100., seed=5):      # 260 x 210 m bowl of raked concrete steps, o
         K.put((ax * math.cos(t0) + nx * 44, ay * math.sin(t0) + ny * 44, 41.), (30., W * .93, .5), below[i, 'w'], 90., 5, 6e3, (0, 0, ph))
     K.n += 1; blocks(K, R, r, lambda x, y: math.hypot(x / 1.1, y) > 205, core=600., big=25.); return K.out()
 def downtown(R=2600., seed=4): K = Kit(); r = np.random.default_rng(seed); blocks(K, R, r, lambda x, y: True, 900., 130.); return K.out()
-TOWN = dict(suburb=lambda: suburb(230.), hood=lambda: suburb(520.), stadium=stadium, downtown=downtown)
+def flats(R=700., seed=11): K = Kit(); r = np.random.default_rng(seed); blocks(K, R, r, lambda x, y: True, 5000., 22., 118.); return K.out()
+def cooling(K, x, y, H=118., Rb=46., g=8.):      # concrete shell of a cooling tower: narrow waist, ring of slanting legs, thin wall in panels
+    m = int((H - 8) / g); prev = {}; n = 56; rad = lambda z: 26. * math.sqrt(1 + ((z - .78 * H) / (.515 * H)) ** 2) * (Rb / 47.)
+    for i in range(n): a = 2 * math.pi * (i + .5) / n; prev[i] = K.put((x + rad(4) * math.cos(a), y + rad(4) * math.sin(a), 4.), (1., 1., 8.), -1, 2400., 2, 6e4, (0, 0, a))
+    for s in range(m):
+        z = 8 + (s + .5) * g; r0 = rad(z); sl = math.atan((rad(z + 1) - rad(z - 1)) / 2)
+        for i in range(n):
+            a = 2 * math.pi * (i + .5) / n; from_ = np.array([math.cos(a), math.sin(a), 0]); 
+            from scipy.spatial.transform import Rotation as Ro
+            prev[i] = K.put((x + r0 * math.cos(a), y + r0 * math.sin(a), z), (.45, 2 * math.pi * r0 / n * 1.01, g / math.cos(sl) * 1.01), prev[i], 700., 2, 9e3, (Ro.from_euler('z', a) * Ro.from_euler('y', sl)).as_rotvec())
+    K.n += 1
+def power(R=1500., seed=7):
+    K = Kit(); r = np.random.default_rng(seed); [cooling(K, x, y) for x, y in ((-75, -160), (70, -60), (-70, 110), (78, 220), (-68, 380), (80, 500))]
+    for x, y, w, d, h in ((190, -40, 60, 150, 48), (190, 160, 60, 150, 48), (190, 350, 60, 130, 60), (-200, 40, 50, 90, 30), (-200, 260, 60, 140, 36)): tower(K, x, y, np.array([w, d], float), h, r, 12.)
+    for i in range(9): house(K, 250 + r.uniform(0, 60), -100 + 70 * i, r, 14, 11, 2, 3.)
+    blocks(K, R, r, lambda x, y: abs(x) > 330, 5000., 4., 150.); return K.out()
+def mega(R=4300., seed=14):      # a whole city for the 1 km truck: buildings in storeys-high pieces, floors and walls near the path only
+    from landing import city, pieces; X, Z, B, U = city(R, seed); X, Z, B, U, MA, KD = pieces(X, Z, B, U, 420.); r = np.random.default_rng(2); return dict(X=X, Z=Z, A0=X * 0, B=B, U=U, MA=MA, KD=KD, ST=(5e3 * np.exp(r.uniform(0, 1.6, B.max() + 1)))[B])
+TOWN = dict(flats=flats, power=power, mega=mega, suburb=lambda: suburb(230.), hood=lambda: suburb(520.), stadium=stadium, downtown=downtown)
 if __name__ == '__main__': [print(n, len(q['X']), 'pieces', q['B'].max() + 1, 'buildings') for n, q in ((n, f()) for n, f in TOWN.items())]
