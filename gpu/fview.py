@@ -36,12 +36,16 @@ def tower():      # office tower at the end of a straight avenue, others around 
     L = [(x + r.uniform(-4, 4), s * (62 + 62 * j) + r.uniform(-3, 3), r.uniform(30, 46), r.uniform(28, 40), r.uniform(45, 170), r.integers(0, 2), 0.) for x in range(-330, 460, 62) for s in (-1, 1) for j in range(4) if not (s < 0 and j < 2 and -200 < x < 60)]; skyline(L, r); trees([(x, s * 11., r.uniform(5, 8)) for x in range(-200, 200, 13) if not -5 < x < 40 for s in (-1, 1)], r)
     P = CV.palette(); P.update(slab=solid2('conc', (.40, .385, .36), 1.6), steel=mat('col', (.16, .15, .15), .6, .5)[0], glass=mat('skin', (.05, .15, .20), .06, .75)[0]); return dict(pal=P, haze=2600., dust=(.55, .52, .47))
 @sets
+def eiffel(): import wview as WV; k = WV.SETS['eiffel'](); P = CV.palette(); P.update(k['mats']); boxes('streets', [(x, s * (150 + 60 * j), h / 2) for x in range(-600, 900, 46) for s in (-1, 1) for j, h in ((0, 22), (1, 25), (2, 21), (3, 26))], [(40, 34, h) for x in range(-600, 900, 46) for s in (-1, 1) for h in (22, 25, 21, 26)], solid2('hauss', (.55, .50, .41), 4.)); flat('road', solid2('road', (.075, .075, .08), .8), -900, -54, 3000, -46, .02); return dict(pal=P, haze=2600., dust=(.55, .52, .47))
+@sets
+def giza(): import wview as WV; k = WV.SETS['pyramid'](); P = CV.palette(); P.update(k['mats']); [n for n in bpy.context.scene.world.node_tree.nodes if n.type == 'TEX_SKY'][0].sun_elevation = math.radians(20); flat('road', solid2('road', (.10, .09, .08), .8), -3000, -5, 3000, 5, .03); return dict(pal=P, haze=5000., dust=(.60, .47, .30))
+@sets
 def towers(): return SETS['tower']()
 def recolour(G):      # every track its own colour: spare material names stand for paints
     k = np.clip(np.round((G['X'][:, 0] - 4.) / 5.2), 0, 4).astype(int); m = G['mat'] == B.NAMES.index('sheet'); G['mat'] = np.where(m, np.array([B.NAMES.index(q) for q in ('roof', 'brick', 'plaster', 'white', 'soft')])[k], G['mat'])
 class Show:
     def __init__(S, name):
-        S.k = name; S.d = f'{ROOT}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.c = int(S.G['car']); S.slow = float(S.G['slow']); S.v = float(S.G['kmh']) / 3.6; name == 'train' and recolour(S.G); pl = S.G['plan']; S.tm = np.r_[0, np.cumsum(1 / 30 / pl)]; S.K = SETS[name](); S.P = CV.Parts(S.G, S.K['pal'], skip=(S.c,)); S.car, S.wh = HC.car(); c0 = np.load(S.d + '/0000.npz')['car']; S.x0, S.z0 = float(c0[0]), float(c0[2]); S.K.get('haze') and haze(S.K['haze'])
+        S.k = name; S.d = f'{ROOT}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.c = int(S.G['car']); S.slow = float(S.G['slow']); S.v = float(S.G['kmh']) / 3.6; name == 'train' and recolour(S.G); pl = S.G['plan']; S.tm = np.r_[0, np.cumsum(1 / 30 / pl)]; S.K = SETS[name](); S.P = CV.Parts(S.G, S.K['pal'], skip=(S.c,)); S.car, S.wh = HC.car(); c0 = np.load(S.d + '/0000.npz')['car']; S.x0, S.z0 = float(c0[0]), float(c0[2]); S.G['cy'] = float(c0[1]); S.K.get('haze') and haze(S.K['haze'])
         for o in [S.car, *S.wh]: o.rotation_mode = 'XYZ'
         S.vo = None; S.nk = 0; v = S.dm = bpy.data.materials.new('dustv'); v.use_nodes = True; t = v.node_tree; t.nodes.clear(); o = nd(t, 'ShaderNodeOutputMaterial'); p = nd(t, 'ShaderNodeVolumePrincipled'); a = nd(t, 'ShaderNodeAttribute', attribute_name='density'); k = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); k.inputs[1].default_value = 57. * S.K.get('dk', 1.); t.links.new(a.outputs['Fac'], k.inputs[0]); t.links.new(k.outputs[0], p.inputs['Density']); p.inputs['Density Attribute'].default_value = ''; p.inputs['Color'].default_value = (*np.clip(np.array(S.K.get('dust', (.55, .52, .47))) ** .35, 0, .95), 1); p.inputs['Anisotropy'].default_value = .3; e = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); e.inputs[1].default_value = .05; t.links.new(k.outputs[0], e.inputs[0]); t.links.new(e.outputs[0], p.inputs['Emission Strength']); p.inputs['Emission Color'].default_value = (.50, .52, .56, 1); t.links.new(p.outputs[0], o.inputs['Volume'])
     def dust(S, f):
@@ -56,6 +60,18 @@ class Show:
     def frame(S, f):
         z = np.load(f'{S.d}/{f:04d}.npz'); p = f'{S.d}/{f + 1:04d}.npz'; y = np.load(p) if os.path.exists(p) else z; S.P.set(z['x'], z['q'], y['x'], y['q'])
         S.dust(f); return S.roll(f)
+    def way(S, x): return S.G['cy'], S.z0, 0.      # where the car is beside and above its line, and how it is tilted
+    def pose(S, f, rate):      # sim moment f (can lie between two saved ones, or before the first)
+        n = len(S.tm) - 2; L = lambda i: np.load(f'{S.d}/{min(max(i, 0), n + 1):04d}.npz')
+        def at(t): t = min(max(t, 0.), n + 1.); i = int(t); a, u = L(i), t - i; b = L(i + 1) if u > .001 else a; q = b['q'] * np.sign((a['q'] * b['q']).sum(1))[:, None]; q = a['q'] * (1 - u) + q * u; return a['x'] * (1 - u) + b['x'] * u, q / np.linalg.norm(q, axis=1)[:, None]
+        S.P.set(*at(f), *at(f + rate)); S.dust(int(round(min(max(f, 0), n))))
+    def film(S, f, rate, g=1):
+        S.pose(f, rate)
+        for d in (-1, 0, 1): x = S.X(f + d * rate); S.put(x, g + d)
+        for o in [S.car, *S.wh]: lin(o)
+    def put(S, x, g):
+        y, z, a = S.way(x); S.car.location = (x, y, z); S.car.rotation_euler.y = -a; S.car.keyframe_insert('location', frame=g); S.car.keyframe_insert('rotation_euler', frame=g)
+        for w in S.wh: w.rotation_euler.y = x / HC.WR; w.keyframe_insert('rotation_euler', frame=g)
     def roll(S, f):
         for g in (f - 1, f, f + 1):
             x = S.X(g); S.car.location = (x, 0, S.z0); S.car.keyframe_insert('location', frame=g)
@@ -100,11 +116,31 @@ class Parked(Show):      # car park: six sheet-metal cars (parked.py), more of t
         n = 3; R = r.normal(0, 1, (6, t.shape[1], n, 3)); s = ((f - t[a, b]) / 30 / S.slow)[:, None, None]; o = P[a, b][:, None] + R[a, b] * .05; v = (V[a, b] * .75)[:, None] + R[a, b] * [1.3, 1.3, 1.]; q = o + v * s - np.array([0, 0, 4.9]) * s * s; g = (v[..., 2] + np.sqrt(np.maximum(v[..., 2] ** 2 + 19.6 * np.maximum(o[..., 2], .01), 0))) / 9.8; h = np.minimum(s[..., 0], g); q = np.where((s[..., 0] > g)[..., None], np.concatenate([(o + v * h[..., None])[..., :2] + v[..., :2] * (.12 * (1 - np.exp(-(s[..., 0] - h) * 4)))[..., None], np.full(h.shape + (1,), .012)], -1), q)
         S.cr = points('crumbs', q.reshape(-1, 3).astype('f4'), np.full(q.shape[0] * n, .0055, 'f4') * (.5 + r.random(q.shape[0] * n)).astype('f4'), S.gm)
     def dust(S, f):      # the simulated cars themselves
-        S.crumbs(f)
-        x = np.load(f'{S.d}/{f:04d}.npz')['x']; p = f'{S.d}/{f + 1:04d}.npz'; x1 = np.load(p)['x'] if os.path.exists(p) else x; [drop(o) for o in S.o]; S.o = []
+        S.draw(S.nodes(f)[0], S.nodes(f + 1)[0], f)
+    def draw(S, x, x1, f):
+        S.crumbs(f); [drop(o) for o in S.o]; S.o = []
         for k in range(6):
             y, y1, P = S.bend(k, x), S.bend(k, x1), S.C[k][6]; e = np.abs(S.E(y) / S.E(P) - 1).max(1); keep = np.ones(len(S.HF), bool); keep[S.HI == S.gi] = S.pn[0][k] > f; w = np.zeros(len(y), 'f4'); np.maximum.at(w, S.HF.ravel(), np.repeat(np.clip(e * 1.0, 0, .8), 3).astype('f4')); o = S.body(f'c{k}', y, S.HF[keep], k, S.HI[keep]); attr(o, 'wear', w); attr(o, 'velocity', ((y1 - y) * 30.).astype('f4'), 'FLOAT_VECTOR'); S.o.append(o)
     def frame(S, f): S.dust(f); return S.roll(f)
+    def way(S, x): return 0., 0., 0.
+    def last(S):
+        if not hasattr(S, 'n_'): S.n_ = max(int(q[:4]) for q in os.listdir(S.d) if q[:4].isdigit() and q.endswith('.npz'))
+        return S.n_
+    def nodes(S, t): t = min(max(t, 0.), float(S.last())); i = int(t); u = t - i; a = np.load(f'{S.d}/{i:04d}.npz'); return (a['x'], a['al']) if u < .001 else (a['x'] * (1 - u) + np.load(f'{S.d}/{i + 1:04d}.npz')['x'] * u, a['al'])
+    def pose(S, f, rate): S.draw(S.nodes(f)[0], S.nodes(f + rate)[0], min(max(f, 0.), S.last()))
+class Jet(Parked):      # jumbo jet on a desert airfield; the car leaves a raised ramp and flies through it from nose to tail
+    def __init__(S, name='jet'):
+        import shview as SV; S.k = name; S.d = f'{ROOT}/{name}'; m = np.load(S.d + '/mesh.npz'); S.F, S.part, S.R0 = m['F'], m['part'], m['X']; S.v = float(m['kmh']) / 3.6; S.slow = float(m['slow']); S.x0 = float(m['x0']); S.zc = float(m['zc']); S.tm = np.arange(400) / 30 / S.slow; r = np.random.default_rng(6); S.xa, S.xb = float(S.R0[:, 0].min()), float(S.R0[:, 0].max())
+        ground((.42, .31, .19), 30, 215); c = solid2('apron', (.40, .385, .36), 3.); flat('apron', c, -500, -60, 500, 60, .01); flat('way', solid2('road', (.075, .075, .08), .8), -900, -4, S.xa - 60, 4, .02); x = np.linspace(S.xa - 64, S.xa - 5.5, 40); z = np.array([S.way(q)[1] for q in x]) - .02; n = len(x); V = np.concatenate([np.c_[x, np.full(n, y), z * k + (1 - k) * -.05] for y in (-2.4, 2.4) for k in (1, 0)]); i = np.arange(n - 1); Q = lambda a, b: np.c_[a * n + i, a * n + i + 1, b * n + i + 1, b * n + i]; mesh('ramp', V, np.r_[Q(0, 2), Q(1, 0), Q(2, 3), [[n - 1, 2 * n - 1, 4 * n - 1, 3 * n - 1]]], steel_ramp())
+        boxes('hangars', [(q, s * 170, 9.) for q in range(-330, 340, 95) for s in (-1, 1)], [(72, 60, 18)] * 14, solid2('shed', (.45, .47, .48), 3.)); S.M = SV.mats('jet', 1.); S.M = S.M + [S.M[2]] * (10 - len(S.M)); S.l0 = np.linalg.norm(S.R0[S.F[:, 0]] - S.R0[S.F[:, 1]], axis=1); S.o = None; S.al0 = None
+        for k, (q, y, a) in enumerate(((-70, -118, .3), (30, -112, -.2), (10, 118, 2.9), (120, 116, 3.3), (-130, 112, 2.7))): o = S.sheet(f'other{k}', S.R0, S.F); o.location = (q, y, 0); o.rotation_euler.z = a
+        S.car, S.wh = HC.car(); haze(1400., (.72, .62, .50), .6)
+        for o in [S.car, *S.wh]: o.rotation_mode = 'XYZ'
+    def way(S, x):
+        a, b = S.xa - 62, S.xa - 22; u = min(1., max(0., (x - a) / (b - a))); t = max(0., x - S.xb - 1) / S.v; z = S.zc * u * u * (3 - 2 * u) - 4.9 * t * t; return 0., max(0., z), math.atan(S.zc * 6 * u * (1 - u) / (b - a)) - (min(.06, 9.8 * t / S.v) if z > 0 else 0.)
+    def sheet(S, n, x, F): o = mesh(n, x, F, S.M[0], True); [o.data.materials.append(q) for q in S.M[1:]]; o.data.polygons.foreach_set('material_index', np.minimum(S.part[F].max(1) % 100, 9).astype('i4')); o.data.set_sharp_from_angle(angle=.6); return o
+    def draw(S, x, x1, f): al = np.unpackbits(np.load(f'{S.d}/{int(f):04d}.npz')['al'])[:len(S.F)] == 1; drop(S.o) if S.o else 0; S.o = S.sheet('jet', x, S.F[al]); w = np.zeros(len(x), 'f4'); d = abs(np.linalg.norm(x[S.F[:, 0]] - x[S.F[:, 1]], axis=1) / S.l0 - 1); np.maximum.at(w, S.F.ravel(), np.repeat(np.where(al, np.clip(d * 1.8, 0, 1), 1.), 3).astype('f4')); attr(S.o, 'wear', w); attr(S.o, 'velocity', ((x1 - x) * 30.).astype('f4'), 'FLOAT_VECTOR')
+def steel_ramp(): return mat('ramp', (.50, .36, .06), .5, .3)[0]
 def lin(o):
     a = o.animation_data.action
     for L in a.layers:
@@ -112,10 +148,11 @@ def lin(o):
             for b in s.channelbags:
                 for c in b.fcurves:
                     for k in c.keyframe_points: k.interpolation = 'LINEAR'
+def make(name): return dict(parked=Parked, jet=Jet).get(name, Show)(name)
 def aim(co, X, cam, g):      # X = how far the car has come
     e, t, fov, *fl = cam.split(':'); ft = float(fl[1]) if len(fl) > 1 else 1.; fl = float(fl[0]) if fl else 1.; e = np.array([float(q) for q in e.split(',')]); t = np.array([float(q) for q in t.split(',')]); e[0] += X * fl; t[0] += X * ft; co.location = e; co.rotation_euler = (Vector(t) - Vector(e)).to_track_quat('-Z', 'Y').to_euler(); co.data.sensor_fit = 'HORIZONTAL'; co.data.angle = math.radians(float(fov)); [co.keyframe_insert(k, frame=g) for k in ('location', 'rotation_euler')]
 if __name__ == '__main__':
-    name, out, fr, pct, spp = sys.argv[1:6]; sc, co = CV.start(pct, spp); sc.render.resolution_x, sc.render.resolution_y = 1920, 1080; S = Parked() if name == 'parked' else Show(name); os.makedirs(out, exist_ok=True); import time
+    name, out, fr, pct, spp = sys.argv[1:6]; sc, co = CV.start(pct, spp); sc.render.resolution_x, sc.render.resolution_y = 1920, 1080; S = make(name); os.makedirs(out, exist_ok=True); import time
     for f in [int(q) for q in fr.split(',')]:
         t0 = time.time(); X = S.frame(f)
         for j, cam in enumerate(sys.argv[6:]):

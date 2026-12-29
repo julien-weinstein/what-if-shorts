@@ -2,12 +2,12 @@
 import sys, os, math, time; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, H_ + '/../blender']
 import numpy as np, bpy; from bkit import *; from bview import start; import worb as WO; from mathutils import Matrix
 # fire = half width of burning ground at the end (km), fast = seconds of real time per second of film, eye/target/fov, sun direction, lon/lat under the track
-ST = {'p1': dict(fire=45, fast=30, e=(-.16, -.17, 1.11), g=(.02, .015, 1.0), fov=50, sun=(.55, .45, -.70), at=(-96, 40), night=0),
+ST = {'p1': dict(fire=45, fast=30, e=(-.16, -.17, 1.11), g=(.02, .015, 1.0), fov=50, e2=(.02, -.62, 1.42), g2=(.0, .02, .98), fov2=46, sun=(.55, .45, -.70), at=(-96, 40), night=0),
       'p10': dict(fire=160, fast=120, e=(.20, -.42, 1.26), g=(.0, .03, .985), fov=48, sun=(-.65, .35, -.65), at=(10, 48), night=1),
       'p50': dict(fire=620, fast=400, e=(-.55, -.75, 1.50), g=(.0, .05, .93), fov=46, sun=(.5, .35, -.75), at=(78, 26), night=0),
       'p90': dict(fire=1900, fast=1500, e=(.5, -1.75, 2.35), g=(0, -.05, .62), fov=44, sun=(-.70, .30, -.62), at=(-100, 38), night=1),
       'p99': dict(fire=5000, fast=4000, e=(1.5, -1.9, 2.7), g=(0, 0, .30), fov=46, sun=(.70, .45, -.55), at=(20, 30), night=0),
-      'p9999': dict(fire=21000, fast=5400, e=(-1.3, -2.5, 2.9), g=(0, 0, .02), fov=46, sun=(.75, -.10, -.65), at=(-60, 20), night=1)}
+      'p9999': dict(fire=21000, fast=5400, e=(-1.3, -2.5, 2.9), g=(0, 0, .02), fov=46, e2=(2.4, -2.6, 1.9), g2=(0, 0, .0), fov2=46, sun=(.75, -.10, -.65), at=(-60, 20), night=1)}
 R = 6371.; TR = .056      # half length of the track that is inside thick air (357 km)
 def globe2(lon, lat):      # worb's Earth, on a mesh that is fine near the track: rows run along the car's way
     o, la, lo = WO.globe(); m = o.data.materials[0]; bpy.data.objects.remove(o); s = np.linspace(-1, 1, 361); a = np.sign(s) * (np.abs(s) ** 3.2) * math.pi / 2; b = np.sign(s) * (np.abs(s) ** 2.6) * math.pi; A, B = np.meshgrid(a, b, indexing='ij'); V = np.stack([np.cos(A) * np.sin(B), np.sin(A), np.cos(A) * np.cos(B)], -1).reshape(-1, 3)
