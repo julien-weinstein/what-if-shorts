@@ -4,7 +4,7 @@ import numpy as np; from crush import *; from bigtruck import truck; import thin
 def scene(h, n=5):
     P = [truck(h, 1.)]; T = P[0]; body = [np.zeros(len(T['X']), 'i4')]; r = np.random.default_rng(2)
     for i in range(n):
-        a = things.car(h); a['k'] = a['k'] / h; X = a['X'].copy(); s = 1 if i % 2 else -1; q = r.normal(0, .03); a['X'] = np.stack([s * X[:, 1] * math.cos(q) + X[:, 0] * math.sin(q) + r.uniform(-.25, .25), -s * X[:, 0] + X[:, 1] * math.sin(q) + 2.15 * i, X[:, 2] - X[:, 2].min() + .01], 1); a['part'] = a['part'] + 10 * (i + 1); P.append(a); body.append(np.full(len(X), i + 1, 'i4'))
+        a = things.car(h); a['k'] = a['k'] / h * float(os.environ.get('SOFT', 1)); X = a['X'].copy(); s = 1 if i % 2 else -1; q = r.normal(0, .03); a['X'] = np.stack([s * X[:, 1] * math.cos(q) + X[:, 0] * math.sin(q) + r.uniform(-.25, .25), -s * X[:, 0] + X[:, 1] * math.sin(q) + 2.15 * i, X[:, 2] - X[:, 2].min() + .01], 1); a['part'] = a['part'] + 10 * (i + 1); P.append(a); body.append(np.full(len(X), i + 1, 'i4'))
     o = np.cumsum([0] + [len(p['X']) for p in P]); A = {k: np.concatenate([p[k] for p in P]) for k in ('X', 'M', 'part', 'k', 'y', 'b', 'T')}
     for k in ('F', 'I', 'J'): A[k] = np.concatenate([p[k] + b for p, b in zip(P, o)]).astype('i4')
     return A, np.concatenate(body), o[1]
