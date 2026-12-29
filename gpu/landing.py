@@ -27,9 +27,26 @@ def pieces(X, Z, B, U, xm=750.):      # buildings within xm of the rock's path b
             prev = new
         for _ in range(r.integers(1, 4)): q = r.uniform(3, 8, 3); put([c[0] + r.uniform(-.28, .28) * w[0], c[1] + r.uniform(-.28, .28) * w[1], H + q[2] / 2], [q[0], q[1], q[2]], 500., 3, prev[0])
     return np.array(x, 'f4'), np.array(z, 'f4'), np.array(b, 'i4'), np.array(u, 'i4'), np.array(ma, 'f4'), np.array(kd, 'i4')
+@wp.func
+def capped(new: wp.vec3, old: wp.vec3, most: wp.float32):      # a push can't make the edge of a piece move faster than whatever pushed it
+    l = wp.length(new); return new * (wp.min(l, wp.max(most, wp.length(old))) / wp.max(l, 1.0e-6))
+@wp.func
+def quat(a: wp.vec3): l = wp.length(a); return wp.quat_from_axis_angle(a / wp.max(l, 1.0e-9), l)
+@wp.func
+def turned(a: wp.vec3, d: wp.vec3):      # turns must be chained, never added
+    if wp.length(d) < 1.0e-9: return a
+    q = wp.normalize(quat(d) * quat(a)); c = wp.vec3(q[0], q[1], q[2]); g = q[3]
+    if g < 0.0: c = -c; g = -g
+    l = wp.length(c); return c * (2.0 * wp.atan2(l, g) / wp.max(l, 1.0e-9))
+@wp.func
+def settle(w: wp.vec3, a: wp.vec3, s: wp.vec3, L: wp.float32, dt: wp.float32):      # on the ground: gravity tips a piece onto its widest side
+    e = wp.vec3(0.0, 0.0, 1.0)
+    if s[0] <= s[1] and s[0] <= s[2]: e = wp.vec3(1.0, 0.0, 0.0)
+    elif s[1] <= s[2]: e = wp.vec3(0.0, 1.0, 0.0)
+    n = wp.quat_rotate(quat(a), e); u = wp.vec3(0.0, 0.0, wp.sign(n[2] + 1.0e-6)); return (w + wp.cross(n, u) * (14.7 / L * dt)) * wp.exp(-2.5 * wp.sqrt(9.81 / L) * dt)
 @wp.kernel
 def lumps(x: V3, v: V3, w: V3, ang: V3, z: V3, up: I1, st: F1, off: F1, u: F3, vv: F3, ww: F3, lo: wp.vec3, h: wp.float32, g: wp.uint64, tx: V3, tv: V3, reach: wp.float32, dt: wp.float32, t: wp.float32, src: F1, ma: F1, heap: F1):
-    i = wp.tid(); p = (x[i] - lo) / h; a = vel(u, vv, ww, p); s = z[i]; src[i] = 0.0; a = a * wp.min(1.0, 400.0 / (wp.length(a) + 1.0)); q = .6 * wp.length_sq(a)
+    i = wp.tid(); p = (x[i] - lo) / h; a = vel(u, vv, ww, p); s = z[i]; L = wp.max(s[0], wp.max(s[1], s[2])); src[i] = 0.0; a = a * wp.min(1.0, 400.0 / (wp.length(a) + 1.0)); q = .6 * wp.length_sq(a)
     hit = wp.int32(-1); best = reach; it = wp.hash_grid_query(g, x[i], reach); j = wp.int32(0)
     while wp.hash_grid_query_next(it, j):
         d = wp.length(tx[j] - x[i])
@@ -41,9 +58,10 @@ def lumps(x: V3, v: V3, w: V3, ang: V3, z: V3, up: I1, st: F1, off: F1, u: F3, v
         else: return
     m = ma[i]; r = a - v[i]; f = .5 * 1.2 * 1.3 * wp.length(r) / m; v[i] = v[i] + r * (f * dt / (1.0 + f * dt)) - wp.vec3(0.0, 0.0, 9.81 * dt)
     if hit >= 0:      # pushed out of the way, not glued on: it takes over the speed into the surface and is only dragged a little along it
-        e = v[i] - tv[hit]; nn = wp.normalize(x[i] - tx[hit]); c = wp.dot(e, nn); tn = e - nn * c; c1 = wp.max(c, .12 * (reach - best) / wp.max(dt, .004) * .2); l = wp.length(tn) + 1.0e-6; v[i] = tv[hit] + nn * c1 + tn * wp.max(0.0, 1.0 - .8 * (c1 - c + 9.81 * dt * .5) / l); w[i] = w[i] + wp.cross(nn, tn) * (-.12 / wp.max(s[2], 1.5))
-    n = wp.vec3(-a[1], a[0], 0.0) * (.6 * 1.2 * wp.length(a) / m / wp.max(s[2], 8.0) * .6 * dt); w[i] = (w[i] + n) * (1.0 - .1 * dt); y = x[i] + v[i] * dt; ang[i] = ang[i] + w[i] * dt; fl = heap[i]
-    if y[2] < fl: src[i] = src[i] + ma[i] * s[0] * s[2] * 2.0e-5 * wp.length(v[i]) * dt; y = wp.vec3(y[0], y[1], fl); v[i] = wp.vec3(v[i][0], v[i][1], 0.0) * wp.exp(-.8 * dt); w[i] = w[i] * wp.exp(-2.0 * dt)
+        e = v[i] - tv[hit]; nn = wp.normalize(x[i] - tx[hit]); c = wp.dot(e, nn); tn = e - nn * c; c1 = wp.max(c, .12 * (reach - best) / wp.max(dt, .004) * .2); l = wp.length(tn) + 1.0e-6; v[i] = tv[hit] + nn * c1 + tn * wp.max(0.0, 1.0 - .8 * (c1 - c + 9.81 * dt * .5) / l); w[i] = capped(w[i] + wp.cross(nn, tn) * (-.12 / wp.max(L, 1.5)), w[i], wp.length(e) / L)
+    n = wp.vec3(-a[1], a[0], 0.0) * (.6 * 1.2 * wp.length(a) / m / wp.max(s[2], 8.0) * .6 * dt); w[i] = capped(w[i] + n, w[i], wp.length(r) / L); w[i] = w[i] / (1.0 + (.1 + .22 * L / m * wp.length(w[i])) * dt); y = x[i] + v[i] * dt; fl = heap[i]      # air brakes the tumbling of a flat piece
+    if y[2] < fl: src[i] = src[i] + ma[i] * s[0] * s[2] * 2.0e-5 * wp.length(v[i]) * dt; y = wp.vec3(y[0], y[1], fl); v[i] = wp.vec3(v[i][0], v[i][1], 0.0) * wp.exp(-.8 * dt); w[i] = settle(w[i], ang[i], s, L, dt)
+    ang[i] = turned(ang[i], w[i] * dt)
     x[i] = y
 @wp.kernel
 def scour(u: F3, vv: F3, den: F3, h: wp.float32, dt: wp.float32):      # wind over about 40 m/s lifts soil and rubble: flux grows with the square of the excess
