@@ -47,7 +47,7 @@ CITYM = lambda: dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3, panel=True
 @place
 def harbour(): sky(17, 150, .12, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), 300, -60000, 60000, 60000, -.05); skyline_(860, 0, 300); return dict(land=300., haze=7500., mats=CITYM())
 @place
-def mega(): sky(26, 118, .125, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), -20, -60000, 60000, 60000, -.05); skyline_(985, 0, 900, spread=3200., far=3800.); return dict(land=-20., haze=11000., sc=3.2, wild=.22, mats=CITYM())
+def mega(): sky(26, 118, .125, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), -20, -60000, 60000, 60000, -.05); skyline_(985, 0, 2600, spread=3200., far=3800.); return dict(land=-20., haze=11000., sc=3.2, wild=.4, mats=CITYM())
 class Scene:
     def __init__(S, root, name):
         S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; S.K = PLACE[name](); M = mats(); M.update(S.K.get('mats', {})); S.sea = Sea(S.G, land=S.K.get('land'), sc=S.K.get('sc', 1.), wild=S.K.get('wild', 1.), up=1 if name == 'mega' else 2, mirror=name == 'mega', drop_=.4 if name == 'mega' else .75); S.parts = CV.Parts(S.G, M) if 'X' in S.G else None; S.eye = None; haze(S.K['haze'], (.55, .64, .76), .55)
