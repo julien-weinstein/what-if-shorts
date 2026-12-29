@@ -4059,7 +4059,7 @@ F12 is where the scale ends. What should the tornado have eaten first? 🌪️�
 
 ## Long-form #12. What if a monster truck kept getting bigger?
 
-**File:** `videos/long-12-monster-truck.mp4` (16:9, 1:41) · **Thumbnail:** `out/thumbs/long-12-monster-truck.png`
+**File:** `videos/long-12-monster-truck.mp4` (16:9, 1:41) · **Thumbnail:** `out/thumbs/long-12-monster-truck.jpg`
 
 **Title:** What If a Monster Truck Kept Getting Bigger?
 
@@ -4096,7 +4096,7 @@ Which size would you drive to work? 🛻👇
 
 ## #199. What if a boulder kept getting bigger? (Short)
 
-**File:** `videos/199-boulder.mp4` (32 s) · **Thumbnail:** `out/thumbs/199-boulder.png`
+**File:** `videos/199-boulder.mp4` (32 s) · **Thumbnail:** `out/thumbs/199-boulder.jpg`
 
 **Title:** What If a Boulder Kept Getting Bigger? 🪨
 

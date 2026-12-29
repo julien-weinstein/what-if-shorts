@@ -58,7 +58,7 @@ def sound():
         bed('s7a', 's8a', 'bg_engine2', -22, rate=.75); shot('s7a', 'bg_sky', -12); shot('s7b', 'bg_sky', -12, at=4., rate=.95); shot('s7c', 'bg_sky', -11, at=7.2, rate=.9)
         bed('s8a', 's9a', 'bg_engine2', -22, rate=.65); shot('s8a', 'bg_sky', -12, rate=.8, at=1.); shot('s8b', 'bg_block', -13, rate=.65); shot('s8b', 'bg_sky', -13, rate=.75, at=5.); shot('s8c', 'bg_sky', -12, rate=.72, at=2.)
         hit = T0['s9c'] + (270 - 246) / FPS; both(T0['s9a'], 'bt_fall', -18, hit - T0['s9a'], flat=1, fade_in=.6, fade_out=.05); both(T0['s9b'], 'bt_fall', -16, hit - T0['s9b'], at=1.0, rate=.85, fade_in=.8, fade_out=.1)
-        both(hit, 'bt_blast', -12, 6., fade_out=2.); both(hit + .05, 'bt_hit', -11, 6., fade_out=2.); both(hit + .8, 'bg_sky', -13, 9., rate=.7, fade_in=1., fade_out=2.); both(T0['s9d'] + .3, 'bt_metal', -14, 2.4, fade_in=.2, fade_out=.7); both(T0['s9d'] + 3.0, 'bt_metal', -13, 2.6, at=4.3, fade_in=.2, fade_out=.8); both(T0['s9d'] + 1., 'bt_city', -16, 6.5, flat=1, fade_in=1., fade_out=1.5)
+        both(hit, 'bt_blast', -12, 6., fade_out=2.); both(hit + .8, 'bt_hit', -11, 6., fade_out=2.); both(hit + 1.3, 'bg_sky', -13, 9., rate=.7, fade_in=1., fade_out=2.); both(T0['s9d'] + .3, 'bt_metal', -14, 2.4, fade_in=.2, fade_out=.7); both(T0['s9d'] + 3.0, 'bt_metal', -13, 2.6, at=4.3, fade_in=.2, fade_out=.8); both(T0['s9d'] + 1., 'bt_city', -16, 6.5, flat=1, fade_in=1., fade_out=1.5)
         bed('end', None, 'bg_dust', -21, fade_in=.8, fade_out=.3); both(T0['end'], 'bt_after', -21, DUR['end'], flat=1, fade_out=.3)
     else:
         def roll(a, db, r): both(T0[a], 'bg_rock', db, DUR[a] + .08, flat=1, rate=r)
