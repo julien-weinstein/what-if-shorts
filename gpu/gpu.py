@@ -18,7 +18,7 @@ def vol():
     if not os.path.exists(VOL): r = call('POST', API + '/network-volumes', dict(name='whatif', dataCenter=DC, size=50)); open(VOL, 'w').write(r['id'])
     return open(VOL).read().strip()
 def eid(): return open(ID).read().strip()
-def up(workers=3, pools=('ADA_24',)):
+def up(workers=10, pools=('ADA_24',)):
     w = base64.b64encode(open(HERE + '/worker.py', 'rb').read()).decode()
     sh = 'set -e; apt-get update -qq; apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libxext6 libgl1 libegl1 libgomp1 libxfixes3 libxxf86vm1 ffmpeg >/dev/null; V=/runpod-volume; mkdir -p $V /w; ln -sfn $V /w/v; pip install -q --root-user-action=ignore uv; uv pip install -q --system runpod bpy==5.3.1 warp-lang numba scipy opencv-python-headless OpenEXR pillow mujoco; echo $WORKER | base64 -d > /worker.py; exec python -u /worker.py'
     r = call('POST', API + '/serverless', dict(name=f'{NAME}-{int(time.time())}', image='python:3.13-slim-bookworm', args="bash -c '" + sh + "'", env=dict(WORKER=w, NVIDIA_DRIVER_CAPABILITIES='all', NVIDIA_VISIBLE_DEVICES='all'), disk=30, mounts=dict(network=[dict(volumeId=vol())]), type='QUEUE', gpu=dict(pools=list(pools), count=1), workers=dict(min=0, max=workers, idleTimeout=IDLE), scaling=dict(type='QUEUE_DELAY', queueDelay=4), flashboot='FLASHBOOT', timeout=3600000))
