@@ -87,7 +87,7 @@ def building(K, x, y, W, D, H, mat, lev=6.):      # every level (two storeys): f
                     f = fl[0 if c[0] < x else 1]; J.append((p, f, tuple(c + [0, 0, h - .3]), 5e7, 4e8, .15)); g = last.get('fl'); g and J.append((p, g[0 if c[0] < x else 1], tuple(c), 5e7, 4e8, .15))
         last = dict(fl=fl, co=co)
     if lev > 10: b0 = K.box((x, y, -2.2), (W * .24, D * .24, 4.2), 'slab'); J.append((b0, first, (x, y, 0.), 2.2e9 * W * D / 1300, 1.6e10 * (W * D / 1300) ** 1.5, .06))      # foundation
-    q = max(1., h / 6.2); J[J0:] = [(a, b, p, F * q * (1. if F < 6e7 else q), T * q * q * (1. if F < 6e7 else q), e) for a, b, p, F, T, e in J[J0:]]
+    q = max(1., h / 6.2); wk = .6 if lev > 10 else 1.; J[J0:] = [(a, b, p, F * q * (1. if F < 6e7 else q) * wk, T * q * q * (1. if F < 6e7 else q) * wk, e) for a, b, p, F, T, e in J[J0:]]
 WD = {}
 def pier(K):      # 40 km/h, cruising speed, into the container terminal: a quay of concrete blocks with cranes on it
     P = ship(K, -408.); r = K.r; blocks(K, (44, 96), (-120, 120), 0., 21., (13, 20, 21), F=8e6)

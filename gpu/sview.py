@@ -20,7 +20,7 @@ class Sea:
         k = (X < S.land)[:, None, None] if S.land is not None else 1.; c = gaussian_filter(np.minimum(c, 1.3), .75); c = c * w + flat0 * k * (1 - w); fo = gaussian_filter(fo, 1.) * w; u = S.up
         if u > 1: c, fo = zoom(c, u, order=1, grid_mode=True, mode='nearest'), zoom(fo, u, order=1, grid_mode=True, mode='nearest'); c = gaussian_filter(c, .9)
         d = 'cuda:0' if wp.is_cuda_available() else 'cpu'; g = h / u; mc = wp.MarchingCubes(*c.shape); mc.surface(wp.array(c.astype('f4'), dtype=wp.float32, device=d), .48); V = mc.verts.numpy(); F = mc.indices.numpy().reshape(-1, 3)[:, ::-1]
-        if len(V): i = np.clip(np.round(V).astype(int), 0, np.array(c.shape) - 1); f = fo[i[:, 0], i[:, 1], i[:, 2]]; V = V * g + S.lo + g / 2; S.o = mesh('water', V, F, S.m, True); attr(S.o, 'foam', np.clip(f * 1.4, 0, 1))
+        if len(V): i = np.clip(np.round(V).astype(int), 0, np.array(c.shape) - 1); f = fo[i[:, 0], i[:, 1], i[:, 2]]; V = V * g + S.lo + g / 2; S.o = mesh('water', V, F, S.m, True); attr(S.o, 'foam', np.clip(f * (.72 if S.dr < .7 else 1.4), 0, 1))
         D, dv = z['d'].astype('f4'), z['dv'].astype('f4'); q = D[:, 2] > S.sea - 40 * S.sc; D, dv = D[q], dv[q]
         if cam is not None and len(D): q = np.linalg.norm(D - cam, axis=1) > 22 * h; D, dv = D[q], dv[q]
         if len(D):
@@ -47,10 +47,10 @@ CITYM = lambda: dict(white=NV.wins('w1', (.46, .45, .42), .03, em=.3, panel=True
 @place
 def harbour(): sky(17, 150, .12, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), 300, -60000, 60000, 60000, -.05); skyline_(860, 0, 300); return dict(land=300., haze=7500., mats=CITYM())
 @place
-def mega(): sky(26, 118, .125, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), -20, -60000, 60000, 60000, -.05); skyline_(985, 0, 2600, spread=3200., far=3800.); return dict(land=-20., haze=11000., sc=3.2, wild=.4, mats=CITYM())
+def mega(): sky(26, 118, .125, turb=2.2); flat('street', solid2('asph2', (.13, .13, .135), 12.), -20, -60000, 60000, 60000, -.05); skyline_(985, 0, 2600, spread=3200., far=3800.); return dict(land=-20., haze=11000., sc=3.2, wild=1., mats=CITYM())
 class Scene:
     def __init__(S, root, name):
-        S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; S.K = PLACE[name](); M = mats(); M.update(S.K.get('mats', {})); S.sea = Sea(S.G, land=S.K.get('land'), sc=S.K.get('sc', 1.), wild=S.K.get('wild', 1.), up=1 if name == 'mega' else 2, mirror=name == 'mega', drop_=.4 if name == 'mega' else .75); S.parts = CV.Parts(S.G, M) if 'X' in S.G else None; S.eye = None; haze(S.K['haze'], (.55, .64, .76), .55)
+        S.d = f'{root}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.name = name; S.K = PLACE[name](); M = mats(); M.update(S.K.get('mats', {})); S.sea = Sea(S.G, land=S.K.get('land'), sc=S.K.get('sc', 1.), wild=S.K.get('wild', 1.), up=1 if name == 'mega' else 2, mirror=name == 'mega', drop_=.55 if name == 'mega' else .75); S.parts = CV.Parts(S.G, M) if 'X' in S.G else None; S.eye = None; haze(S.K['haze'], (.55, .64, .76), .55)
     def frame(S, f):
         z = np.load(f'{S.d}/{f:04d}.npz')
         if S.parts: p = f'{S.d}/{f + 1:04d}.npz'; y = np.load(p) if os.path.exists(p) else z; S.parts.set(z['x'], z['q'] / 32767., y['x'], y['q'] / 32767.)
