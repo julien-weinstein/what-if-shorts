@@ -20,6 +20,8 @@ def house(K, x, y, r, w=11., d=9., n=2, cut=1.35):      # timber house: wall pan
     for g in (-1, 1):
         for i in range(m):
             for j in range(2): u = (j + .5) / 2 * l; K.put((x + ((i + .5) / m - .5) * (w + .8), y + g * (d / 2 + .5 - u * math.cos(p)), n * h + u * math.sin(p)), ((w + .8) / m, l / 2, .14), prev[1, g, min(i, int(round(w / cut)) - 1)], 35., 5, st * .7, (-g * p, 0, 0))
+    for g in (-1, 1):      # gable walls: two right-angled triangles at each end of the attic
+        for q in (-1, 1): H = d / 2 * math.tan(p); K.put((x + g * w / 2, y + q * d / 4, n * h + H / 2), (t, d / 2, H), prev[0, g, max(3, int(round(d / cut))) // 2], 45., 7 if q < 0 else 8, st)
     K.put((x + w * .28, y, n * h + 2.6), (.9, .9, 3.6), prev[0, 1, 0], 700., 3, 4e4); K.n += 1
 def suburb(R=260., seed=3, keep=lambda x, y: True, lot=(17., 46.)):      # rows of houses along streets that run in y; the middle street is x = 0
     K = Kit(); r = np.random.default_rng(seed)

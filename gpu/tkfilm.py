@@ -3,8 +3,8 @@
 import sys, json
 FPS = 30
 def cam(e, g, fov, e2=None, g2=None, fov2=None, follow=1., tf=1., shake=.010): return dict(e=e, g=g, fov=fov, e2=e2 or e, g2=g2 or g, fov2=fov2 or fov, follow=follow, tf=tf, shake=shake)
-STAGE = dict(k1=('lot', 1, 'kf', 'x'), h4=('suburb', 4, 'h4/s', 'h4/L'), h12=('hood', 12, 'h12/s', 'h12/L'), fl=('flats', 22, 'fl/s', 'fl/L'), st=('stadium', 38, 'st/s', 'st/L'), pw=('power', 62, 'pw/s', 'pw/L'), dt=('downtown', 125, 'dt/s', 'dt/L'), mg=('mega', 300, 'mg/s', 'mg/L'), land=('', 0, 'g4/s', 'g4/L'),
-    r1=('lot', 1, 'r1', 'x'), r2=('suburb', 14 / 3.4, 'r2/s', 'r2/L'), r3=('hood', 60 / 3.4, 'r3/s', 'r3/L'), r4=('stadium', 150 / 3.4, 'r4/s', 'r4/L'), r5=('downtown', 360 / 3.4, 'r5/s', 'r5/L'), r6=('mega', 900 / 3.4, 'r6/s', 'r6/L'))
+STAGE = dict(k1=('lot', 1, 'kf', 'x'), h4=('suburb', 4, 'h4g/s', 'h4g/L'), h12=('hood', 12, 'h12g/s', 'h12g/L'), fl=('flats', 22, 'fl/s', 'fl/L'), st=('stadium', 38, 'st/s', 'st/L'), pw=('power', 62, 'pw/s', 'pw/L'), dt=('downtown', 125, 'dt/s', 'dt/L'), mg=('mega', 300, 'mg/s', 'mg/L'), land=('', 0, 'g4/s', 'g4/L'),
+    r1=('lot', 1, 'r1', 'x'), r2=('suburb', 14 / 3.4, 'r2g/s', 'r2g/L'), r3=('hood', 60 / 3.4, 'r3g/s', 'r3g/L'), r4=('stadium', 150 / 3.4, 'r4/s', 'r4/L'), r5=('downtown', 360 / 3.4, 'r5/s', 'r5/L'), r6=('mega', 900 / 3.4, 'r6/s', 'r6/L'))
 S = [  # name, stage, first step, seconds, camera, narration [(line, at)], share of the picture height the truck fills
  ('title', 'pw', 105, 4.6, cam((-6.6, 8.8, 3.4), (0, .4, 1.5), 44, (-5.8, 8.2, 3.0)), [('title', .15)], .60),
  ('s1a', 'k1', 10, 2.4, cam((3.6, 11.0, 2.3), (0, .3, 3.7), 54, (3.2, 9.2, 2.0), (0, .3, 1.4), follow=.85, shake=.004), [('s1', .1)], .45),

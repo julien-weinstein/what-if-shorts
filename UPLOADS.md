@@ -4056,3 +4056,64 @@ Real numbers: F5 is the strongest rating a tornado has ever been given. The orig
 ```
 F12 is where the scale ends. What should the tornado have eaten first? 🌪️🔥👇
 ```
+
+## Long-form #12. What if a monster truck kept getting bigger?
+
+**File:** `videos/long-12-monster-truck.mp4` (16:9, 1:41) · **Thumbnail:** `out/thumbs/long-12-monster-truck.png`
+
+**Title:** What If a Monster Truck Kept Getting Bigger?
+
+**Description:**
+
+```
+It starts as a normal monster truck landing on a row of parked cars. Then it grows.
+
+Houses. Apartment blocks. A stadium. Cooling towers. Skyscrapers. And finally a truck three kilometres tall drops onto a city.
+
+0:00 The question
+0:04 3.4 m: parked cars
+0:09 14 m: houses
+0:17 40 m: the neighbourhood
+0:27 75 m: apartment blocks
+0:36 130 m: the stadium
+0:44 210 m: the cooling towers
+0:53 425 m: downtown
+1:04 1 km: the whole city
+1:16 3 km: the drop
+
+Real numbers: the truck keeps the same shape and materials, so its weight grows with the cube of its size. At 14 metres tall it weighs about 350 tonnes. At 75 metres it is heavier than the Titanic. At 3 kilometres it weighs 3.7 billion tonnes, and falling its own height releases about as much energy as 26 megatons of TNT.
+
+How it was made: computer physics simulations. The first truck, the parked cars and the 3 km truck are sheet metal that bends and tears. Buildings are made of separate walls, floors and roofs that break apart, and the air and dust are simulated too. While it drives, the truck simply keeps a steady speed: nothing in its way is heavy enough to slow it down.
+
+#whatif #monstertruck #simulation
+```
+
+**Pinned comment:**
+
+```
+Which size would you drive to work? 🛻👇
+```
+
+## #199. What if a boulder kept getting bigger? (Short)
+
+**File:** `videos/199-boulder.mp4` (32 s) · **Thumbnail:** `out/thumbs/199-boulder.png`
+
+**Title:** What If a Boulder Kept Getting Bigger? 🪨
+
+**Description:**
+
+```
+2 metres: parked cars. 14 metres: houses. 60 metres: a neighbourhood. 150 metres: a stadium. 360 metres: skyscrapers. 900 metres: all of downtown.
+
+At 900 metres across, the boulder weighs about a billion tonnes and rolls through the city at over 500 km/h.
+
+How it was made: computer physics simulations. The cars are sheet metal that bends and tears, and the buildings are made of separate walls, floors and roofs that break apart. The boulder's speed comes from rolling down a hill: the bigger the boulder, the bigger the hill.
+
+#shorts #whatif #simulation
+```
+
+**Pinned comment:**
+
+```
+Which size would you try to outrun? 🪨🏃👇
+```

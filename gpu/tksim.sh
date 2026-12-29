@@ -8,4 +8,4 @@ esac; set -- $A; PG=drive; [ ${t:0:1} = r ] && PG=boulder
 S="python gpu/$PG.py \$D/s $2 $3 $4 .0333333 $5 $6 && TOWN=$1 REACH=$7 TOP=${10} SUB=${11} FT=.0333333 python gpu/landing.py \$D/s \$D/L $8 $9"
 [ $t = r1 ] && S="V0=9 Z0=6 Y0=-6 SOFT=.4 python gpu/rockcar.py \$D 3.4 .066 7"
 [ $t = land ] && t=g4 && S="NF=480 FT=.0333333 VY=70 python gpu/bigtruck.py \$D/s 880 16 .075 && PRET=9 VY=70 FT=.0333333 python gpu/landing.py \$D/s \$D/L 36 5500"
-timeout 5000 python3 gpu/gpu.py run "export GPU=1; D=/w/v/bt/$t; rm -rf \$D; ($S) 2>&1 | grep '^[tbkn0-9]\|rror' | cut -c1-190; du -sh \$D" --put 'gpu/*.py',blender/bkit.py --limit ${LIM:-2400}
+timeout 5000 python3 gpu/gpu.py run "export GPU=1; D=/w/v/bt/$t$SUF; rm -rf \$D; ($S) 2>&1 | grep '^[tbkn0-9]\|rror' | cut -c1-190; du -sh \$D" --put 'gpu/*.py',blender/bkit.py --limit ${LIM:-2400}
