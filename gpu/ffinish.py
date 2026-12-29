@@ -29,8 +29,8 @@ def pace(n):      # what the screen says about time
     if e[:2] == 'ct': return 'REAL TIME'
     if e[0] == 'p' and e[1:].isdigit(): return 'flash: real time  ·  fires: sped up'
     p = plan(e)
-    if p is None or q['sc'] == 'title': return ''
-    x = p[int(min(max(q['f0'] + s * q['rate'], 0), len(p) - 1))] / q['rate']; return 'REAL TIME' if x < 1.15 else f'slowed {x:.0f} times' if x >= 2.5 else f'slowed {x:.1f} times'
+    if p is None or q['sc'] == 'title' or q['sc'] == 'tower' and i > 0 and F.S[i - 1]['sc'] == 'tower' and F.S[i]['f0'] == 140 and s < 24: return ''      # the voice is still saying how much the shot before was slowed
+    x = p[int(min(max(q['f0'] + s * q['rate'], 0), len(p) - 1))] / q['rate']; return 'REAL TIME' if x < 1.15 else f'slowed {x:.0f} times' if x >= 2.5 or abs(x - round(x)) < .06 else f'slowed {x:.1f} times'
 yy, xx = np.mgrid[0:H, 0:W].astype('f4'); VIG = (1 - .15 * np.clip(np.hypot((xx / W - .5) * 1.05, (yy / H - .5) * .95) * 1.55 - .35, 0, 1) ** 1.6)[..., None] * (1 - np.clip((yy / H - .82) / .18, 0, 1) ** 1.2 * .30)[..., None]
 def hits():      # when something big happens, how hard the camera shakes, how long
     return [(at('title', 1, 9), 10, .5), (at('hundred', 1, 13), 9, .4), (at('hundred', 1, 30), 9, .4), (at('hundred', 1, 48), 9, .4), (at('twohundred', 1, 5), 12, .5), (at('fourhundred', 0, 11), 12, .8), (at('sixhundred', 1, 3), 12, 1.), (at('sixhundred', 2, 66), 10, .8), (at('eighthundred', 0, 6), 14, .8), (at('sound', 0, 24), 9, .5), (at('sound', 2, 66), 9, .5), (at('wall', 0, 27), 18, .6), (at('tower', 0, 27), 12, 1.), (at('tower', 1, 150), 14, 1.), (at('suburb', 0, 0), 14, .8), (at('towers', 1, 111), 16, 1.2), (at('towers', 1, 300), 10, 2.), (at('pyramid', 1, 66), 20, 1.6), (T0['city'] + .03, 20, 1.2), (T0['cooling'] + .1, 18, 1.4), (T0['million'] + .03, 24, 1.6), (T0['tencity'] + .8, 20, 2.)]
@@ -44,7 +44,7 @@ def letter(im, n, P):
     def T(x, y, s, z, c=WT, a=1., an='mm', st=.07): d.text((x, y), s, font=FT(round(z)), fill=(*c, int(255 * a)), anchor=an, stroke_width=max(1, int(z * st)), stroke_fill=(*INK, int(235 * a)))
     if sc == 'title': T(W / 2, 96, 'WHAT IF A CAR COULD NEVER BREAK', 76); T(W / 2, 200, 'AND NEVER STOPPED SPEEDING UP?', 92, YL)
     elif sc in KM or sc in LS:
-        s, u = (KM[sc], 'km/h') if sc in KM else (LS[sc], 'of light speed'); T(80, 66, s, 104, YL, 1, 'lt'); T(80 + FT(104).getlength(s) + 22, 66 + 104 * .74, u, 52, WT, 1, 'ls'); p = pace(n); p and T(82, 182, p, 36, WT, .92, 'lt')
+        s, u = (KM[sc], 'km/h') if sc in KM else (LS[sc], 'of light speed'); X = 80 if sc not in ('moon', 'end') else W - 102 - FT(104).getlength(s) - FT(52).getlength(u); T(X, 66, s, 104, YL, 1, 'lt'); T(X + FT(104).getlength(s) + 22, 66 + 104 * .74, u, 52, WT, 1, 'ls'); p = pace(n); p and T(82, 182, p, 36, WT, .92, 'lt')
     if sc != 'title':
         for a, b, x in P:
             if a <= t < b: T(W / 2, H - 88, x, 54 if len(x) < 52 else 46, st=.11)
