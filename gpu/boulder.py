@@ -1,0 +1,15 @@
+"""A rock rolling through the city, as input for landing.py.   python gpu/boulder.py OUT D(m) DROP(m) SECONDS FT [y0]
+Speed at the bottom of a slope of height DROP for a solid ball rolling without slipping: v = sqrt(10/7 g DROP); on the flat, granite on crushed city loses about c = .06 g (rolling resistance through soft rubble)."""
+import sys, os, math; import numpy as np; from scipy.spatial.transform import Rotation as Ro
+def rock(D, sub=6, seed=5):      # angular, not round: a ball cut by 38 random flat breaks, then roughened at every size
+    r = np.random.default_rng(seed); t = (1 + 5 ** .5) / 2; V = np.array([[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]], float); F = np.array([[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]]); V /= np.linalg.norm(V[0])
+    for _ in range(sub):
+        E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1); u, iv = np.unique(E, axis=0, return_inverse=True); iv = iv.ravel(); m = V[u].sum(1); m /= np.linalg.norm(m, axis=1)[:, None]; a, b, c = [iv[i * len(F):(i + 1) * len(F)] + len(V) for i in range(3)]; V = np.concatenate([V, m]); F = np.concatenate([np.stack(q, 1) for q in ((F[:, 0], a, c), (F[:, 1], b, a), (F[:, 2], c, b), (a, b, c))])
+    n = r.normal(size=(38, 3)); n /= np.linalg.norm(n, axis=1)[:, None]; d = r.uniform(.80, .97, 38); q = V @ n.T; R = np.min(np.where(q > .05, d / np.maximum(q, .05), 9.), 1); R = np.minimum(R, 1.02)
+    for k, a in ((3, .02), (7, .014), (16, .008), (34, .005), (70, .003)): w = r.normal(size=(24, 3)) * k * .6; p = r.uniform(0, 6.28, 24); R = R + a * np.abs(np.sin(V @ w.T + p)).mean(1) * 2 - a
+    return V * R[:, None] * D / 2, F
+if __name__ == '__main__':
+    out, D, H, T, ft = sys.argv[1], *map(float, sys.argv[2:6]); y0 = float(sys.argv[6]) if len(sys.argv) > 6 else -2600.; os.makedirs(out, exist_ok=True); V, F = rock(D); v0 = math.sqrt(10 / 7 * 9.81 * H); a = .06 * 9.81; g = np.arange(-D / 2, D / 2 + 1, D / 14.); G = np.stack(np.meshgrid(g, g, g, indexing='ij'), -1).reshape(-1, 3); G = G[np.linalg.norm(G, axis=1) < .84 * D / 2]; S = V[np.random.default_rng(0).choice(len(V), 1500, replace=False)]; N = np.concatenate([G, S]); m = 2700 * math.pi / 6 * D ** 3
+    print(f'{D:.0f} m, {m / 1e9:.3g} Mt, {v0:.0f} m/s = {v0 * 3.6:.0f} km/h, energy {.7 * m * v0 ** 2 / 4.184e15:.2f} Mt TNT, {.7 * m * v0 ** 2 / 6.28e13:.0f} Hiroshimas; inside points {len(G)}'); np.savez(out + '/mesh.npz', F=F, part=np.zeros(len(V), 'i2'), X=V.astype('f4')); n = int(round(T / ft)); P = []
+    for f in range(n + 1):
+        t = f * ft; s = v0 * t - a * t * t / 2; q = Ro.from_rotvec([-s / (D / 2 * .93), 0, 0]); c = np.array([0, y0 + s, D / 2 * .90]); X = q.apply(V); c[2] = -X[:, 2].min() - .035 * D; np.savez(f'{out}/{f:04d}.npz', x=(q.apply(N) + c).astype('f4'), al=np.packbits(np.ones(len(F), bool)), pose=np.r_[q.as_quat(), c])      # sinks 3.5 % of its size into the ground
