@@ -3,7 +3,7 @@ import sys, os, math, numpy as np; HERE = os.path.dirname(os.path.abspath(__file
 FPS = 30; V = lambda *a: np.array(a, float); sm = lambda x: (lambda y: y * y * (3 - 2 * y))(min(1., max(0., x)))
 def st(e, g, fov, e2=None, g2=None, sh=0.): return dict(e=V(*e), g=V(*g), fov=fov, e2=V(*(e2 or e)), g2=V(*(g2 or g)), sh=sh)
 S = [      # name, place, first simulation frame, simulation frames per film frame, seconds, camera
- ('cold', 'mega', 40, 1, 1.9, st((1500, -760, 700), (200, 0, 190), 58, (1440, -730, 670), (190, 0, 200), sh=2.)),
+  ('cold', 'mega', 62, 1, 1.9, st((560, -330, 190), (-60, 0, 285), 72, (568, -335, 190), (-55, 0, 310), sh=2.)),
  ('a1', 'pier', 22, 1, 2.6, st((-165, -245, 66), (-38, 0, 40), 52, (-140, -215, 58), (-18, 0, 42))),
  ('a2', 'pier', 100, 1, 2.4, st((95, -150, 52), (4, -2, 44), 54, (90, -140, 50), (8, 0, 42), sh=.3)),
  ('b1', 'bridge', 12, 1, 2.1, st((-190, -235, 34), (0, 0, 80), 62, (-165, -215, 34), (6, 0, 80), sh=.4)),
