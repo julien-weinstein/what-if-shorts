@@ -1,0 +1,62 @@
+"""Places for landing.py, made of real parts: every piece = centre, size, starting turn (rotation vector), building number, piece below (-1 ground), kg per m2, kind (0 lump, 1 wall, 2 floor/concrete, 3 roof gear, 4 house wall, 5 roof, 6 seats), wind pressure it stands (Pa)"""
+import numpy as np, math
+class Kit:
+    def __init__(S): S.P = []; S.n = 0
+    def put(S, c, z, on, ma, kind, st, a=(0, 0, 0)): S.P.append((*c, *z, *a, S.n, on, ma, kind, st)); return len(S.P) - 1
+    def out(S): A = np.array(S.P, float); return dict(X=A[:, :3], Z=A[:, 3:6], A0=A[:, 6:9], B=A[:, 9].astype('i4'), U=A[:, 10].astype('i4'), MA=A[:, 11], KD=A[:, 12].astype('i4'), ST=A[:, 13])
+def house(K, x, y, r, w=11., d=9., n=2, cut=1.35):      # timber house: wall panels, floors, two roof slopes in strips
+    st = 2500 * math.exp(r.uniform(0, .9)); prev = {}; h = 2.8; t = .16
+    for s in range(n):
+        new = {}
+        for a in (0, 1):
+            L = d if a == 0 else w; m = max(3, int(round(L / cut)))
+            for g in (-1, 1):
+                for i in range(m): e = (i + .5) / m - .5; c = (x + g * w / 2, y + e * L, (s + .5) * h) if a == 0 else (x + e * L, y + g * d / 2, (s + .5) * h); new[a, g, i] = K.put(c, (t, L / m, h) if a == 0 else (L / m, t, h), prev.get((a, g, i), -1), 45., 4, st)
+        m = max(3, int(round(w / 2.))); q = max(2, int(round(d / 2.4)))
+        for i in range(m):
+            for j in range(q): K.put((x + ((i + .5) / m - .5) * (w - .4), y + ((j + .5) / q - .5) * (d - .4), (s + 1) * h - .12), (w / m - .05, d / q - .05, .2), new[1, -1 if j < q / 2 else 1, min(i, int(round(w / cut)) - 1)], 60., 5 if False else 2, st)
+        prev = new
+    p = .62; l = (d / 2 + .5) / math.cos(p); m = max(4, int(round(w / 1.6)))      # roof
+    for g in (-1, 1):
+        for i in range(m):
+            for j in range(2): u = (j + .5) / 2 * l; K.put((x + ((i + .5) / m - .5) * (w + .8), y + g * (d / 2 + .5 - u * math.cos(p)), n * h + u * math.sin(p)), ((w + .8) / m, l / 2, .14), prev[1, g, min(i, int(round(w / cut)) - 1)], 35., 5, st * .7, (-g * p, 0, 0))
+    K.put((x + w * .28, y, n * h + 2.6), (.9, .9, 3.6), prev[0, 1, 0], 700., 3, 4e4); K.n += 1
+def suburb(R=260., seed=3, keep=lambda x, y: True, lot=(17., 46.)):      # rows of houses along streets that run in y; the middle street is x = 0
+    K = Kit(); r = np.random.default_rng(seed)
+    for i in range(-int(R / lot[1]) - 1, int(R / lot[1]) + 1):
+        for j in range(-int(R / lot[0]), int(R / lot[0]) + 1):
+            x, y = (i + .5) * lot[1], (j + .5) * lot[0]
+            for q in (-9., 9.) if lot[1] > 40 else (0.,):
+                if math.hypot(x, y) < R and r.random() > .04 and keep(x, y): house(K, x + q + r.uniform(-1, 1), y + r.uniform(-1, 1), r, r.uniform(8.5, 11), r.uniform(8, 11), r.integers(1, 3), 1.35 if abs(x) < 30 else 2.4)
+    return K.out()
+def blocks(K, R, r, keep, core=1100., big=120., P=130.):      # flats and towers: concrete floors, window walls, roof gear (as in landing.pieces)
+    for i in range(-int(R / P) - 1, int(R / P) + 2):
+        for j in range(-int(R / P) - 1, int(R / P) + 2):
+            cx, cy = i * P, j * P; dd = math.hypot(cx, cy)
+            if dd > R or r.random() < .05: continue
+            for a, b in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+                x, y = cx + a * 27, cy + b * 27; w = r.uniform(26, 44, 2)
+                if not keep(x, y): continue
+                H = min(420., r.lognormal(math.log(16 + big * math.exp(-(dd / core) ** 2)), .45) * (1 + 1.2 * (r.random() < .1) * (dd < core))); tower(K, x, y, w, H, r)
+def tower(K, x, y, w, H, r, g=13.):
+    st = 5e3 * math.exp(r.uniform(0, 1.6)); m = max(1, int(round(H / g))); h = H / m; prev = [-1] * 8
+    for s in range(m):
+        new = []
+        for i in range(8): a = i // 4; q = (i // 2) % 2 * 2 - 1; e = (i % 2 - .5) / 2; L = w[1 - a]; new.append(K.put((x + (q * w[0] / 2 if a == 0 else e * w[0]), y + (e * w[1] if a == 0 else q * w[1] / 2), (s + .5) * h), (.5, w[1] / 2, h) if a == 0 else (w[0] / 2, .5, h), prev[i], 420., 1, st))
+        for f in (.5, 1.):
+            for i in (-.25, .25): K.put((x + i * w[0], y, (s + f) * h - .4), (w[0] / 2 - .3, w[1] - .6, .6), new[int(i > 0)], 1300., 2, st)
+        prev = new
+    for _ in range(r.integers(1, 4)): q = r.uniform(3, 8, 3); K.put((x + r.uniform(-.28, .28) * w[0], y + r.uniform(-.28, .28) * w[1], H + q[2] / 2), q, prev[0], 500., 3, st)
+    K.n += 1
+def stadium(R=1100., seed=5):      # 260 x 210 m bowl of raked concrete steps, outer wall, roof ring; flats around it
+    K = Kit(); r = np.random.default_rng(seed); N = 120; ax, ay = 78., 62.; below = {}
+    for i in range(N):
+        t0 = 2 * math.pi * i / N; ph = math.atan2(math.sin(t0) * ax, math.cos(t0) * ay); nx, ny = math.cos(ph), math.sin(ph)
+        for k in range(9): o = 6 + k * 5.4; z = 1.5 + 3.5 * k + .12 * k * k; W = 2 * math.pi * (math.hypot(ax * math.sin(t0), ay * math.cos(t0)) + o) / N; c = (ax * math.cos(t0) + nx * o, ay * math.sin(t0) + ny * o, z); q = K.put((c[0], c[1], z), (5.4, W * .985, 1.0), below.get((i, k - 1), -1), 2000., 6, 2e4, (0, 0, ph)); below[i, k] = q; K.put((c[0], c[1], z / 2 - .5), (1.2, 1.2, max(1., z - 1.)), -1, 1500., 2, 5e4, (0, 0, ph)) if k % 2 else None
+        o = 58.; W = 2 * math.pi * (ax * .5 + ay * .5 + o) / N * 1.12
+        for s in range(4): below[i, 'w'] = K.put((ax * math.cos(t0) + nx * o, ay * math.sin(t0) + ny * o, 5 + 10 * s), (.6, W * .97, 10.), below[i, 'w'] if s else -1, 500., 1, 1.2e4, (0, 0, ph))
+        K.put((ax * math.cos(t0) + nx * 44, ay * math.sin(t0) + ny * 44, 41.), (30., W * .93, .5), below[i, 'w'], 90., 5, 6e3, (0, 0, ph))
+    K.n += 1; blocks(K, R, r, lambda x, y: math.hypot(x / 1.1, y) > 205, core=600., big=25.); return K.out()
+def downtown(R=2600., seed=4): K = Kit(); r = np.random.default_rng(seed); blocks(K, R, r, lambda x, y: True, 900., 130.); return K.out()
+TOWN = dict(suburb=lambda: suburb(230.), hood=lambda: suburb(520.), stadium=stadium, downtown=downtown)
+if __name__ == '__main__': [print(n, len(q['X']), 'pieces', q['B'].max() + 1, 'buildings') for n, q in ((n, f()) for n, f in TOWN.items())]
