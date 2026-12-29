@@ -33,7 +33,7 @@ def letter(im, f, P):
     else:
         if n == 'r0': X(W / 2, 250, 'WHAT IF A BOULDER', 98); X(W / 2, 368, 'KEPT GETTING', 118, YL); X(W / 2, 505, 'BIGGER?', 178, YL)
         elif n in CAP: a = 1 + .14 * math.exp(-u * 12); X(W / 2, 270, CAP[n][0], 150 * a if len(CAP[n][0]) < 10 else 138 * a, YL); [X(W / 2, 400, q, 88) for q in CAP[n][1:] if u > .9]
-        elif n == 'r7' and u > .8: X(W / 2, 250, 'There was a', 100); X(W / 2, 370, 'downtown here.', 112, YL)
+        elif n == 'r7' and u > .8: X(W / 2, 1290, 'There was a', 100); X(W / 2, 1410, 'downtown here.', 112, YL)
     im.alpha_composite(l); return np.asarray(im.convert('RGB'))
 def act():
     z = np.load('out/bt/act.npz'); from scipy.ndimage import gaussian_filter1d as gf
