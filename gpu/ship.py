@@ -77,7 +77,7 @@ def crane(K, x, y, z):      # ship-to-shore gantry crane: 60 m to the boom, boom
 def building(K, x, y, W, D, H, mat, lev=6.):      # every level (two storeys): floor slab in two halves, four corner columns' worth of core, wall panels all round
     n = max(2, int(round(H / lev))); h = H / n; r = K.r; last = {}; t = .7; J = K.J; J0 = len(J)
     for k in range(n):
-        z = k * h; w, d = W * (1 - .16 * (k > n * .7)), D * (1 - .16 * (k > n * .7)); fl = [K.box((x + s * w / 4, y, z + h - t / 2), (w / 2 * .985, d * .98, t), 'stud') for s in (-1, 1)]; J.append((*fl, None, 4e7, 3e8, .15)); co = K.box((x, y, z + (h - t) / 2), (w * .24, d * .24, h - t - .05), 'slab')
+        z = k * h; w, d = W * (1 - .16 * (k > n * .7)), D * (1 - .16 * (k > n * .7)); fl = [K.box((x + s * w / 4, y, z + h - t / 2), (w / 2 * .985, d * .98, t), 'stud') for s in (-1, 1)]; J.append((*fl, None, 4e7, 3e8, .15)); co = K.box((x, y, z + (h - t) / 2), (w * .24, d * .24, h - t - .05), 'slab'); first = co if k == 0 else first
         [J.append((co, f, (x, y, z + h - t), 9e7, 8e8, .06)) for f in fl]; 'co' in last and J.append((co, last['co'], (x, y, z), 2.2e9 * W * D / 1300, 1.6e10 * (W * D / 1300) ** 1.5, .06)); P = []
         for s in (-1, 1):      # walls: upright panels, two or three to a side
             for u, (L, q) in enumerate(((w, d), (d, w))):
@@ -86,6 +86,7 @@ def building(K, x, y, W, D, H, mat, lev=6.):      # every level (two storeys): f
                     a = -L / 2 + i * L / m; o = np.array([x + a, y + s * q / 2, z]) if u == 0 else np.array([x + s * q / 2, y + a, z]); ex = np.array([1., 0, 0]) if u == 0 else np.array([0, 1., 0]); p = K.part([(0, 0), (L / m * .985, 0), (L / m * .985, h - .06), (0, h - .06)], .5, o, ex, (0, 0, 1.), mat); P.append(p); c = o + ex * L / m / 2
                     f = fl[0 if c[0] < x else 1]; J.append((p, f, tuple(c + [0, 0, h - .3]), 5e7, 4e8, .15)); g = last.get('fl'); g and J.append((p, g[0 if c[0] < x else 1], tuple(c), 5e7, 4e8, .15))
         last = dict(fl=fl, co=co)
+    if lev > 10: b0 = K.box((x, y, -2.2), (W * .24, D * .24, 4.2), 'slab'); J.append((b0, first, (x, y, 0.), 2.2e9 * W * D / 1300, 1.6e10 * (W * D / 1300) ** 1.5, .06))      # foundation
     q = max(1., h / 6.2); J[J0:] = [(a, b, p, F * q * (1. if F < 6e7 else q), T * q * q * (1. if F < 6e7 else q), e) for a, b, p, F, T, e in J[J0:]]
 WD = {}
 def pier(K):      # 40 km/h, cruising speed, into the container terminal: a quay of concrete blocks with cranes on it
@@ -139,18 +140,24 @@ def mega(K):      # 100,000 km/h = 18 Mt of TNT, 3.3 km offshore in 500 m of wat
     floor = lambda x: np.interp(x, [-900, -60, -20], [-500, -30, 0]); cx = -900 - math.sqrt(2) * Rc
     def top(x, y): q = np.hypot(x - cx, y); return np.where(q < math.sqrt(2) * Rc, -Dc * (1 - (q / Rc) ** 2), Dc * np.exp(-((q - math.sqrt(2) * Rc) / 130.) ** 2))
     def vel(X): q = np.hypot(X[:, 0] - cx, X[:, 1]); k = math.sqrt(9.81 * Dc) * np.clip((q - 1100) / 1100, 0, 1) * np.where(q < math.sqrt(2) * Rc, 1, np.exp(-((q - math.sqrt(2) * Rc) / 160.) ** 2)); return np.stack([(X[:, 0] - cx) / q * k, X[:, 1] / q * k, 0 * q], 1)
-    return dict(P=None, r=1.7, v=0., sea=-3., dom=((-1700, -720, -500), (980, 720, 700)), h=8.5, dt=1.2e-3, fixx=lambda X: np.zeros(len(X), bool), frames=400, bed=lambda c: c[..., 2] - floor(c[..., 0]), sheet=(floor, top, vel), floor=0.)
+    return dict(P=None, r=1.7, v=0., sea=-3., dom=((-1700, -720, -500), (980, 720, 700)), h=8.5, dt=1.2e-3, fixx=lambda X: X[:, 2] < -1, frames=400, bed=lambda c: c[..., 2] - floor(c[..., 0]), sheet=(floor, top, vel), floor=0.)
 SC = dict(pier=pier, bridge=bridge, city=city, harbour=harbour, mega=mega)
 V1 = wp.array(dtype=wp.vec3)
 @wp.kernel
-def soak(x: V1, v: V1, m: wp.array(dtype=wp.float32), vol: wp.array(dtype=wp.float32), ar: wp.array(dtype=wp.float32), q: wp.array(dtype=wp.quat), dry: wp.array(dtype=wp.int32), u0: FM.F3, u1: FM.F3, u2: FM.F3, n: FM.F3, lo: wp.vec3, h: wp.float32, rest: wp.float32, dt: wp.float32, F: V1):      # water on loose pieces: lift and drag, by how wet the place is
+def soak(x: V1, v: V1, m: wp.array(dtype=wp.float32), vol: wp.array(dtype=wp.float32), ar: wp.array(dtype=wp.float32), q: wp.array(dtype=wp.quat), dry: wp.array(dtype=wp.int32), u0: FM.F3, u1: FM.F3, u2: FM.F3, n: FM.F3, lo: wp.vec3, h: wp.float32, rest: wp.float32, dt: wp.float32, F: V1, att: wp.array(dtype=wp.int32)):      # water on loose pieces: lift and drag, by how wet the place is
     i = wp.tid(); F[i] = wp.vec3(0.0); p = (x[i] - lo) / h
     if dry[i] == 1 or p[0] < 1.0 or p[1] < 1.0 or p[2] < 0.0 or p[0] > float(n.shape[0]) - 2.0 or p[1] > float(n.shape[1]) - 2.0 or p[2] > float(n.shape[2]) - 2.0: return
     f = wp.min(1.0, FM.tri(n, p[0] - .5, p[1] - .5, p[2] - .5) / rest)
     if f < .03: return
-    a = FM.gat(u0, 0, x[i], lo, h); b = FM.gat(u1, 1, x[i], lo, h); c = FM.gat(u2, 2, x[i], lo, h); r = wp.vec3(a[0], b[0], c[0]) - v[i]; l = wp.length(r); D = r * (500.0 * 1.1 * ar[i] * l * f); lm = .9 * m[i] / dt * l; ld = wp.length(D)
+    a = FM.gat(u0, 0, x[i], lo, h); b = FM.gat(u1, 1, x[i], lo, h); c = FM.gat(u2, 2, x[i], lo, h); r = wp.vec3(a[0], b[0], c[0]) - v[i]; l = wp.length(r); D = r * (500.0 * 1.1 * ar[i] * l * f); lm = wp.where(att[i] > 0, 9.0, .9) * m[i] / dt * l;      # a piece still held by its building takes the full pressure
+    ld = wp.length(D)
     if ld > lm: D = D * (lm / ld)
     F[i] = D + wp.vec3(0.0, 0.0, 9810.0 * wp.min(vol[i], m[i] / 550.0) * f)
+@wp.kernel
+def churn(x: V1, v: V1, on: wp.array(dtype=wp.int32), foam: wp.array(dtype=wp.float32), n: FM.F3, lo: wp.vec3, h: wp.float32, rest: wp.float32, dt: wp.float32):      # fast water that is torn open takes in air and turns white
+    i = wp.tid()
+    if on[i] == 0: return
+    p = (x[i] - lo) / h; f = FM.tri(n, p[0] - .5, p[1] - .5, p[2] - .5) / rest; g = FM.tri(n, p[0] - .5, p[1] - .5, p[2] + 1.0) / rest; w = wp.clamp((wp.length(v[i]) - 25.0) / 40.0, 0.0, 1.0) * wp.clamp((1.0 - wp.min(f, g)) / .6, 0.0, 1.0); foam[i] = wp.min(1.0, foam[i] + w * dt * 1.5)
 @wp.kernel
 def shove(x: V1, v: V1, on: wp.array(dtype=wp.int32), foam: wp.array(dtype=wp.float32), g: wp.uint64, y: V1, so: wp.array(dtype=wp.int32), bx: V1, bv: V1, bw: V1, dry: wp.array(dtype=wp.int32), R: wp.float32):      # pieces falling in or sliding through push the water out of their way
     i = wp.tid()
@@ -169,14 +176,15 @@ def main(name, out, N=None):
     f = tm / M; A['M'] = tm; A['I'] = A['I'] * f[:, None]; A['I'] = np.maximum(A['I'], .35 * A['I'].max(1, keepdims=True));      # (long thin parts: joints take their stiffness from the smallest inertia, which made cables act like rubber)
     A['fix'] = c['fixx'](A['X']) & (tag == 0)
     name != 'bridge' and A.update(flex=(.04, .01)); W = B.World(A, dt=c['dt'], mu=.4, floor=c.get('floor', 0.)); W.gmu = dict(city=.12, harbour=.5, mega=.5).get(name, 0.); W.settle(.5); v = W.v.numpy(); v[sh] = [c['v'], 0, 0]; W.v.assign(v); print(name, 'parts', n, 'balls', len(A['s']), 'joints', len(A['ja']), 'ship %.0f t' % (tm[sh].sum() / 1e3), 'set', round(time.time() - t0), 's', flush=True)
-    lo, hi = c['dom']; h = c['h']; F = FM.Foam(lo, hi, h, int(1.35 * np.prod([(b - a) / h for a, b in zip(lo[:2], hi[:2])]) * ((c['sea'] - lo[2]) / h) * 8 * (1.25 if 'sheet' in c else 1)), bodies=4); C = F.centres(); sd = c['bed'](C) if 'bed' in c else C[..., 2] - lo[2]; sd = np.minimum.reduce([sd] + [q for a in (0, 1) for q in (C[..., a] - lo[a] - 2 * h, hi[a] - 2 * h - C[..., a]) if not ('bed' in c and a == 0 and q[-1, 0, 0] < q[0, 0, 0])]); F.sd = wp.array(sd.astype('f4'), dtype=wp.float32, device=F.d); a, b = c.get('pour', ((lo[0] + h, lo[1] + h, lo[2]), (hi[0] - h, hi[1] - h, c['sea']))); a = np.maximum(a, np.array(lo) + [h * 2.1, h * 2.1, 0]); b = np.minimum(b, np.array(hi) - [h * 2.1, h * 2.1, 0]); 
+    lo, hi = c['dom']; h = c['h']; F = FM.Foam(lo, hi, h, int(1.35 * np.prod([(b - a) / h for a, b in zip(lo[:2], hi[:2])]) * ((c['sea'] - lo[2]) / h) * 8 * (1.25 if 'sheet' in c else 1)), bodies=4, foamlife=45. if name == 'mega' else 6.); C = F.centres(); sd = c['bed'](C) if 'bed' in c else C[..., 2] - lo[2]; sd = np.minimum.reduce([sd] + [q for a in (0, 1) for q in (C[..., a] - lo[a] - 2 * h, hi[a] - 2 * h - C[..., a]) if not ('bed' in c and a == 0 and q[-1, 0, 0] < q[0, 0, 0])]); F.sd = wp.array(sd.astype('f4'), dtype=wp.float32, device=F.d); a, b = c.get('pour', ((lo[0] + h, lo[1] + h, lo[2]), (hi[0] - h, hi[1] - h, c['sea']))); a = np.maximum(a, np.array(lo) + [h * 2.1, h * 2.1, 0]); b = np.minimum(b, np.array(hi) - [h * 2.1, h * 2.1, 0]); 
     if 'sheet' in c:      # a sea whose top is not flat
         fl, tp, ve = c['sheet']; g = h / 2; xs, ys, zs = [np.arange(p + 2.1 * h + g / 2, q - 2.1 * h, g) for p, q in zip(lo, hi)]; zs = np.arange(lo[2] + g / 2, hi[2], g); XX, YY = np.meshgrid(xs, ys, indexing='ij'); T_, B_ = tp(XX, YY), fl(XX)
-        for z in zs: k = (z < np.where(XX < -20, T_, -1e9)) & (z > B_); q = np.stack([XX[k], YY[k], np.full(k.sum(), z)], 1); len(q) and F.add(q + F.rng.uniform(-.2, .2, q.shape) * g, ve(q), foam=0.)
+        for z in zs: k = (z < np.where(XX < -20, T_, -1e9)) & (z > B_); q = np.stack([XX[k], YY[k], np.full(k.sum(), z)], 1); fm = np.clip(1 - (T_[k] - z) / 45., 0, 1) * np.clip((T_[k] - 60) / 200., 0, 1) * .8; len(q) and F.add(q + F.rng.uniform(-.2, .2, q.shape) * g, ve(q), foam=fm)
     else: FM.fill(F, a, b)
     x = F.x.numpy()[:F.N]; X0 = A['X'][sh].min(0)[0] if len(sh) else 1e9; on = F.on.numpy(); on[:F.N][(x[:, 0] > X0) & (x[:, 0] < X0 + L_) & (np.abs(x[:, 1]) < 30 * np.minimum(1, (np.maximum(0, X0 + L_ - x[:, 0]) / 62) ** .62))] = 0; F.on.assign(on); print('water', F.N, 'cells', np.prod(F.n), flush=True)
     dry = wp.array(((tag == 1) | (tag == 2)).astype('i4') * (0 if c.get('wetship') else 1), dtype=wp.int32, device=W.d); vol = wp.array(V.astype('f4'), dtype=wp.float32, device=W.d); ar = wp.array((np.stack([A['A'], np.sqrt(A['A']) * A['T']], 1).mean(1)).astype('f4'), dtype=wp.float32, device=W.d); wm = wp.array(tm.astype('f4'), dtype=wp.float32, device=W.d)
     np.savez(out + '/geo.npz', f0=0, b=-1, U=c['v'], tag=tag, isc=isc, sea=c['sea'], lo=lo, hi=hi, h=h, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')}); N = N or c['frames']; keel = np.array(P['cargo']); hash_ = wp.HashGrid(128, 128, 32, W.d)
+    froth = name == 'mega'; ja_, jb_ = A['ja'], A['jb']; held = lambda: (lambda on: wp.array((np.bincount(ja_[on], minlength=n) + np.bincount(jb_[on], minlength=n)).astype('i4'), dtype=wp.int32, device=W.d))(W.on.numpy() > 0)
     def body():
         if not len(keel): return np.zeros(3), np.zeros(3)
         x, v = W.x.numpy()[keel], W.v.numpy()[keel]; p = np.median(x, 0) + [15., 0, 0]; u = np.median(v, 0); p[0] += 0.; q = np.sin(math.pi / 8), np.cos(math.pi / 8); zc = (W.floor + 15.) if name != 'harbour' else -4.
@@ -186,7 +194,7 @@ def main(name, out, N=None):
         body(); vm = max(8., float(np.quantile(np.linalg.norm(F.v.numpy()[:F.N][::97], axis=1), .999)), c['v'] * .7 if name != 'harbour' else float(np.linalg.norm(body()[1]))); ns = max(1, int(math.ceil(vm / 30 / (1.6 * h)))); T = 1 / 30 / ns
         for s in range(ns):
             if name == 'harbour': body()
-            F.step(T, its=36); wp.launch(soak, n, [W.x, W.v, wm, vol, ar, W.q, dry, *F.u, F.cnt, wp.vec3(*F.lo), h, float(F.ppc), T, W.ext], device=W.d); W.run(T); wp.launch(B.place, len(A['s']), [W.s, W.so, W.x, W.q, W.y], device=W.d); hash_.build(W.y, h * 1.3); wp.launch(shove, max(1, F.N), [F.x, F.v, F.on, F.foam, hash_.id, W.y, W.so, W.x, W.v, W.w, dry, h * 1.3], device=W.d)
+            F.step(T, its=36); wp.launch(soak, n, [W.x, W.v, wm, vol, ar, W.q, dry, *F.u, F.cnt, wp.vec3(*F.lo), h, float(F.ppc), T, W.ext, held()], device=W.d); froth and wp.launch(churn, max(1, F.N), [F.x, F.v, F.on, F.foam, F.cnt, wp.vec3(*F.lo), h, float(F.ppc), T], device=W.d); W.run(T); wp.launch(B.place, len(A['s']), [W.s, W.so, W.x, W.q, W.y], device=W.d); hash_.build(W.y, h * 1.3); wp.launch(shove, max(1, F.N), [F.x, F.v, F.on, F.foam, hash_.id, W.y, W.so, W.x, W.v, W.w, dry, h * 1.3], device=W.d)
         save(f'{out}/{f:04d}.npz', W, F, f)
         if f % 30 == 0 or f == N - 1: p, u = body(); x = W.x.numpy(); print(f, round(time.time() - t0), 's bow', round(float(p[0] + 187), 1), 'speed', round(float(u[0]) * 3.6, 1), 'joints broken', round(1 - W.on.numpy().mean(), 3), 'moved >2 m', round(float((np.linalg.norm(x - A['X'], axis=1)[tag == 0] > 2).mean()), 3), 'steps', ns, 'water', int(F.on.numpy()[:F.N].sum()), 'top drop %.0f m' % F.x.numpy()[:F.N][F.on.numpy()[:F.N] > 0][:, 2].max(), flush=True)
 def save(p, W, F, f, nd=260000):      # pieces, the filled share of each water cell, foam per cell, and lone drops
