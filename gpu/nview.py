@@ -61,19 +61,33 @@ def fold(T: FN.A3, so: FN.A3, A: FN.A3, B_: FN.A3, C: FN.A3, t: wp.float32, oT: 
     i, j, k = wp.tid(); p = wp.vec3(float(i), float(j), float(k)) * .5; d = wp.vec3(0.0)
     for q in range(3): s = wp.pow(2.0, float(q)); c = wp.vec3(p[0], p[1], p[2] - t * 8.0) * (.42 * s); d = d + wp.vec3(FN.look(A, c), FN.look(B_, c), FN.look(C, c)) * (3.4 / s)
     oT[i, j, k] = tri(T, p + d); oS[i, j, k] = tri(so, p + d) * wp.clamp(.75 + .5 * d[0], .25, 1.4)
+FSOFT, FDEN = float(os.environ.get('FSOFT', 1.)), float(os.environ.get('FDEN', 1.4))
+def turned(T, so, lo, h, k, fl):      # the same simulated fireball seen from another side, so a row of them is not a row of copies
+    n = np.array(T.shape); c = np.asarray(lo, float)[:2] + n[:2] * h / 2; T, so = np.rot90(T, k), np.rot90(so, k); T, so = (T[::-1], so[::-1]) if fl else (T, so); m = np.array(T.shape); mid = c if k % 2 == 0 else c[::-1]; return T.copy(), so.copy(), np.array([mid[0] - m[0] * h / 2, mid[1] - m[1] * h / 2, lo[2]])
+def torn(T, so, hot, h, D, seed, age):      # flames thin out in tongues towards the edge, where the storm tears at them, instead of ending in a skin
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    r = np.random.default_rng(seed); n = T.shape; N = 0.
+    for L, a in ((.22, .5), (.09, .3), (.04, .2)):
+        m = [max(2, int(np.ceil(q * h / (L * D))) + 3) for q in n]; g = r.random(m).astype('f4'); N = N + a * zoom_to(g, n)
+    d = gaussian_filter(distance_transform_edt(hot > .02).astype('f4'), 1.) * h / D; e = np.clip((d - .11 * FSOFT * N * 1.6) / (.10 * FSOFT), 0, 1); return so * (.35 + .65 * e), hot * e * (.55 + .9 * N), 900 + (T - 900) * (.75 + .45 * N)
+def zoom_to(g, n):
+    from scipy.ndimage import map_coordinates
+    G = np.meshgrid(*[np.linspace(.5, m - 1.5, k, dtype='f4') for m, k in zip(g.shape, n)], indexing='ij'); return map_coordinates(g, G, order=1)
 class Fires:      # simulated fireballs (blender/firesim.py ball), one per burst: right size and time for its fuel, carried by the storm's wind
     def __init__(S, d, EV, root): S.d, S.EV = d, EV; S.root = root; S.n = 90; S.D0 = float(os.environ.get('D0', 11.))
     def frame(S, f, fu, sf, wind):
-        for e in S.EV:
+        for ie, e in enumerate(S.EV):
             age = (f - e[0]) / 30.
             if age < 0: continue
             D = 5.8 * min(e[4], 60000. if e[6] == 1 else 1e9) ** (1 / 3); s = D / S.D0; t = age / math.sqrt(s) * 30; i = int(t)
             if i >= S.n - 1 or not os.path.exists(f'{S.d}/{i:04d}.npz'): continue
-            T0_, s0_, h0, lo0 = S.load(i); small = e[4] < 100; T, so = (T0_, s0_) if small else finer(T0_, s0_, i); h = h0 * s / (1 if small else 2); p = np.array(e[1:4]) * [1, 1, 0]; p = p + wind(p + [0, 0, .3 * D], age) * [1, 1, .4] + [0, 0, max(0., e[3] - 1.5 * s)]; lo = (lo0 * s + p) * sf; w = 1. if t < S.n * .7 else max(0., (S.n - 1 - t) / (S.n * .3)); q = sf * s
+            T0_, s0_, h0, lo0 = S.load(i); small = e[4] < 100; Rk = np.random.default_rng(100 + ie); kr, fl = int(Rk.integers(4)), bool(Rk.integers(2)); big = not small and FSOFT > 0
+            if big: T0_, s0_, lo0 = turned(T0_, s0_, lo0, h0, kr, fl)
+            T, so = (T0_, s0_) if small else finer(T0_, s0_, i if not big else i + 13 * kr + 57 * fl); h = h0 * s / (1 if small else 2); p = np.array(e[1:4]) * [1, 1, 0]; p = p + wind(p + [0, 0, .3 * D], age) * [1, 1, .4] + [0, 0, max(0., e[3] - 1.5 * s)]; lo = (lo0 * s + p) * sf; w = 1. if t < S.n * .7 else max(0., (S.n - 1 - t) / (S.n * .3)); q = sf * s
             k = (T > 900) | (so > so.max() * 3e-3); ax = [np.flatnonzero(k.any(tuple(j for j in range(3) if j != d))) for d in range(3)]
             if not all(len(j) for j in ax): continue
-            c = [slice(max(0, j[0] - 1), j[-1] + 2) for j in ax]; T, so = T[tuple(c)], so[tuple(c)]; lo = lo + np.array([j.start for j in c]) * h * sf; hot = np.clip((T - 900) / 900, 0, 1); z = np.zeros((2, 2, 2), 'f4'); z[0, 0, 0] = 1e-7      # (cropped; the grids it has no use for exist but are empty)
-            fu.fog.put(dict(fire=hot * 4. / q * w, temperature=np.where(hot > 0, np.clip(T, 1050, 2300), 0), soot=so * 9. / q * w, cloud=z, dust=z), 'all', h * sf, lo)
+            c = [slice(max(0, j[0] - 1), j[-1] + 2) for j in ax]; T, so = T[tuple(c)], so[tuple(c)]; lo = lo + np.array([j.start for j in c]) * h * sf; hot = np.clip((T - 900) / 900, 0, 1); so, hot, T = torn(T, so, hot, h, D, ie, age) if big else (so, hot, T); z = np.zeros((2, 2, 2), 'f4'); z[0, 0, 0] = 1e-7      # (cropped; the grids it has no use for exist but are empty)
+            fu.fog.put(dict(fire=hot * (FDEN if big else 4.) / q * w, temperature=np.where(hot > 0, np.clip(T, 1050, 2300), 0), soot=so * 9. / q * w, cloud=z, dust=z), 'all', h * sf, lo)
     def load(S, i):
         C = S.__dict__.setdefault('C', {})
         if i not in C: a = np.load(f'{S.d}/{i:04d}.npz'); C[i] = (a['T'].astype('f4'), a['so'].astype('f4'), float(a['h']), a['lo'])
