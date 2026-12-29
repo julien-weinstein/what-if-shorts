@@ -30,41 +30,98 @@ def market(K):      # supermarket 48 x 24 m: steel frame, sheet roof and walls, 
         K.plank((X0 - .14, y, 4.35), (X0 - .14, y + 2., 4.35), 1.6, .05, (1., 0, 0), 'sheet', 2.)
         c = (X0 - .14, y + 1., 1.75); K.pane((X0 - .14, y + .05, .05), (0, 1., 0), up, 1.9, 3.45, .012)
         K.plank((X0 - .14, y, 0), (X0 - .14, y, 3.6), .08, .08, (1., 0, 0), 'steel', 4.)
-    for y in (-10., -7.2, -1.4, 1.4, 7.2, 10.):      # shelves run along the car's way
-        for x in np.arange(6., 42., 2.4):
-            for e in (0, 2.3): K.plank((x + e, y - .45, 0), (x + e, y - .45, 2.1), .06, .05, (1., 0, 0), 'steel', 3.); K.plank((x + e, y + .45, 0), (x + e, y + .45, 2.1), .06, .05, (1., 0, 0), 'steel', 3.)
+    for x in np.arange(5.6, 44., 4.1):      # shelves stand across the car's way, a full one every 4 m
+        for y in np.arange(-8.4, 8.3, 2.4):
+            for e in (0, 2.3): K.plank((x - .45, y + e, 0), (x - .45, y + e, 2.1), .06, .05, (0, 1., 0), 'steel', 3.); K.plank((x + .45, y + e, 0), (x + .45, y + e, 2.1), .06, .05, (0, 1., 0), 'steel', 3.)
             for z in (.25, .85, 1.45, 2.05):
-                K.plank((x - .02, y, z), (x + 2.34, y, z), .96, .03, up, 'sheet', 3.)
-                for u in np.arange(x + .28, x + 2.2, .58): h = r.uniform(.26, .46); K.box((u, y + r.uniform(-.06, .06), z + .02 + h / 2), (.44, .66, h), 'light' if r.random() < .6 else 'soft')
+                K.plank((x, y - .02, z), (x, y + 2.34, z), .96, .03, up, 'sheet', 3.); big = abs(y + 1.2) > 5
+                for u in (np.arange(y + .4, y + 2.2, .78) if big else np.arange(y + .22, y + 2.25, .38)): h = r.uniform(.24, .46); K.box((x + r.uniform(-.06, .06), u, z + .02 + h / 2), (.66, .66 if big else .31, h), ('light', 'soft', 'white', 'floor')[r.choice(4, p=(.35, .3, .2, .15))])
     return dict(fix=lambda X: np.zeros(len(X), bool), foot=.3, x0=-16., r=.085, reach=.05, hollow=.12, thin=.05)
 def tower(K):
-    import wsim; wsim.tower(K, (17., 0.), 30., 30., 40, 3.6, 4, 1, 2); return dict(fix=lambda X: X[:, 2] < 2.2, x0=-24., r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), z=1.0, plan=[(70, 220.), (250, 1.)], dt2=2e-4)
-SC = dict(house=house, market=market, tower=tower)
+    import wsim; wsim.tower(K, (17., 0.), 30., 30., 40, 3.6, 4, 1, 2); return dict(fix=lambda X: X[:, 2] < 2.2, x0=-14., rho=75., r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), z=1.0, plan=[(150, 220.), (210, 1.)], dt2=2e-4)
+def train(K):      # goods yard: five tracks of box wagons standing across the car's way
+    r = K.r; up = (0, 0, 1.)
+    for k in range(5):
+        x = 4. + k * 5.2; off = r.uniform(-4, 4)
+        for w in (-1, 0, 1):
+            y0 = off + w * 15.2 - 7.; W, L, Z, H = 2.9, 14., 1.1, 4.1
+            for s in (-1, 1): K.plank((x + s * .9, y0, Z), (x + s * .9, y0 + L, Z), .30, .22, up, 'steel', 3.5)
+            for u in np.arange(0, L + .1, 2.): K.plank((x - 1.35, y0 + u, Z + .2), (x + 1.35, y0 + u, Z + .2), .18, .12, up, 'steel', 9.); [K.plank((x + s * 1.38, y0 + u, Z + .1), (x + s * 1.38, y0 + u, H), .12, .10, (s, 0, 0), 'steel', 9.) for s in (-1, 1)]; K.plank((x - 1.4, y0 + u, H), (x + 1.4, y0 + u, H), .12, .10, up, 'steel', 9.)
+            for u in np.arange(0, L, 2.):
+                K.box((x, y0 + u + 1., Z + .30), (2.7, 1.95, .06), 'floor'); K.box((x, y0 + u + 1., H + .09), (2.95, 1.98, .05), 'sheet')
+                for s in (-1, 1):
+                    for z in (1.98, 3.42): K.plank((x + s * 1.47, y0 + u + .01, z), (x + s * 1.47, y0 + u + 1.99, z), 1.42, .05, (s, 0, 0), 'sheet', 9.)
+            for e in (0, L):
+                for z in (1.98, 3.42): K.plank((x - 1.4, y0 + e, z), (x + 1.4, y0 + e, z), 1.42, .05, (0, 1., 0), 'sheet', 9.)
+            for b in (2.2, L - 2.2):      # bogies with four wheels
+                K.box((x, y0 + b, .74), (1.9, 2.4, .36), 'steel')
+                for a in (-.9, .9):
+                    for s in (-1, 1): t = np.linspace(0, 2 * np.pi, 13)[:-1]; K.part(np.c_[.46 * np.cos(t), .46 * np.sin(t)], .13, (x + s * .75, y0 + b + a, .46), (0, 1., 0), up, 'steel')
+            for u in np.arange(.75, L - .5, 1.25):
+                for q in (-.65, .65):
+                    for z in range(int(r.integers(1, 3))): K.box((x + q, y0 + u, Z + .36 + z * 1.02 + .5), (1.15, 1.12, .98), 'light' if r.random() < .5 else 'stud')
+    def tune(A): c = np.isin(A['mat'], [B.NAMES.index('stud')]); A['M'][c] *= .5; A['I'][c] *= .5
+    return dict(fix=lambda X: np.zeros(len(X), bool), x0=-14., r=.085, reach=.05, hollow=.25, thin=.07, tune=tune)
+def vor(r, y0, y1, z0, z1, n, near):      # irregular stones filling a rectangle, smaller where the car hits
+    from scipy.spatial import Voronoi; P = []
+    while len(P) < n:
+        p = np.array([r.uniform(y0, y1), r.uniform(z0, z1)]); d = np.hypot(p[0] - near[0], p[1] - near[1]); m = .42 + .16 * d
+        if all(np.hypot(*(p - q)) > min(m, 1.9) * .8 for q in P): P.append(p); miss = 0
+        else:
+            miss = locals().get('miss', 0) + 1
+            if miss > 1500: break
+    P = np.array(P); A = np.concatenate([P, [2 * y0, 0] + P * [-1, 1], [2 * y1, 0] + P * [-1, 1], [0, 2 * z0] + P * [1, -1], [0, 2 * z1] + P * [1, -1]]); V = Voronoi(A); return [V.vertices[V.regions[V.point_region[i]]] for i in range(len(P))]
+def wall(K):      # concrete wall 4 m thick, 26 m long, 9 m high, in five layers that crack along different lines, with steel bars between them
+    for k in range(5):
+        for p in vor(K.r, -13., 13., 0., 9., 420, (0, .8)):
+            a = np.arctan2(*(p - p.mean(0)).T[::-1]); p = p[np.argsort(a)]; c = p.mean(0); K.part((p - c) * .999, .8, (.4 + .8 * k, c[0], c[1]), (0, 1., 0), (0, 0, 1.), 'slab')
+        if k < 4:
+            for y in np.arange(-12.6, 12.7, 1.4): K.plank((.8 + .8 * k, y, .1), (.8 + .8 * k, y, 8.9), .03, .03, (1., 0, 0), 'steel', 2.2)
+    return dict(fix=lambda X: X[:, 2] < .35, x0=-26., rho=600., cut=6., r=.16, reach=.10, jf=lambda a, b: (3e5, 6e4, .02) if {a, b} == {'slab'} else (6e4, 1e4, .5), plan=[(55, 30.), (150, 1.5)], dt2=1.5e-4)
+def street(K):      # shopping street 12 m wide; the car touches nothing, the air does it
+    r = K.r; up = (0, 0, 1.)
+    for s in (-1, 1):
+        for i in range(9):
+            x0, w = i * 9., 8.9; Y = s * (6.2 + r.uniform(0, .25)); nf = int(r.integers(2, 4)); K.nm += 1
+            for f in range(nf):
+                z0 = f * 3.4; g = f == 0; hw = 2.7 if g else 1.7; sill = .35 if g else .95; n = 2 if g else 3; pw = w / n; ow = pw - (.5 if g else 1.3)
+                for u in range(n):
+                    a = x0 + u * pw; m = (pw - ow) / 2
+                    for xa, xb, za, zb in ((a, a + m, 0, 3.4), (a + pw - m, a + pw, 0, 3.4), (a + m, a + pw - m, 0, sill), (a + m, a + pw - m, sill + hw, 3.4)): K.part([(-(xb - xa) / 2, -(zb - za) / 2), ((xb - xa) / 2, -(zb - za) / 2), ((xb - xa) / 2, (zb - za) / 2), (-(xb - xa) / 2, (zb - za) / 2)], .3, ((xa + xb) / 2, Y + s * .15, z0 + (za + zb) / 2), (1., 0, 0), up, 'brick' if i % 2 else 'plaster')
+                    K.pane((a + m + .02, Y + s * .12, z0 + sill + .02), (1., 0, 0), up, ow - .04, hw - .04, .006, 14 if g else 10)
+            if r.random() < .8: K.plank((x0 + .4, Y - s * .8, 2.95), (x0 + w - .4, Y - s * .8, 2.95), 1.5, .03, (0, -s * .35, 1.), 'soft', 9.)
+    br = [B.NAMES.index('brick'), B.NAMES.index('plaster')]
+    return dict(solid=br, x0=-30., r=.05, reach=.06, plan=[(95, 12.), (90, 1.5)], dt2=1e-4)
+def towers(K): return dict(tower(K), hollow=.3, plan=[(110, 500.), (240, 1.)])
+SC = dict(towers=towers, house=house, market=market, tower=tower, train=train, wall=wall, street=street)
 @wp.kernel
-def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32):      # push of the air the car shoves aside (plan.md)
+def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32):      # push of the air the car shoves aside (plan.md)
     i = wp.tid()
     if hit[i] == 1 or fix[i] == 1 or i == c: return
     d = wp.vec3(0.0, x[i][1], x[i][2] - z); R = wp.max(1.0, wp.length(d)); k = wp.sqrt(E / 1.2); Rs = k / 680.0; ta = wp.where(R < Rs, R * R / k, Rs * Rs / k + (R - Rs) / 340.0)
     if t - (x[i][0] - x0) / vc < ta: return
-    hit[i] = 1; J = .25 * wp.sqrt(E * 1.2) * wp.min(1.0, wp.pow(Rs / R, .75)); v[i] = v[i] + d / R * (J * A[i] * .6 / m[i])
+    hit[i] = 1; J = .25 * wp.sqrt(E * 1.2) * wp.min(1.0, wp.pow(wp.min(Rs, cut) / R, .75)); v[i] = v[i] + d / R * (J * A[i] * .6 / m[i])
+def shift(W, A, dt, v):      # same state, other time step
+    if abs(dt - W.dt) < 1e-9: return W
+    N = B.World(A, dt=dt); N.tame(min(5., .15 * v)); N.vm = W.vm; N.every = 1; N.t = W.t; [getattr(N, k).assign(getattr(W, k)) for k in ('x', 'q', 'v', 'w', 'bent', 'used', 'on')]; return N
 def main(sc, kmh, out, n, slow=1.):
     t0 = time.time(); K = B.Kit(3); o = SC[sc](K); nb = len(K.X)
     if o.get('yaw'): a = math.radians(o['yaw']); R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); K.X = [R @ q for q in K.X]; K.Q = [R @ q for q in K.Q]; K.J = [(j[0], j[1], None if j[2] is None else R @ j[2], *j[3:]) for j in K.J]
-    c = K.box((-200., 0, 50.), (4.4, 1.7, 1.2), 'steel'); A = K.arrays(**{k: o[k] for k in ('r', 'reach', 'jf') if k in o}); ok = (A['ja'] != c) & (A['jb'] != c); [A.__setitem__(k, A[k][ok]) for k in ('ja', 'jb', 'jp', 'js')]; A['fix'] = o['fix'](A['X']); A['fix'][c] = False; lowz = np.array([(A['X'][i] + A['poly'][a:b] @ A['R'][i][:, :2].T)[:, 2].min() for i, (a, b) in enumerate(zip(A['po'], A['po'][1:]))]); o.get('foot') and A['fix'].__ior__((lowz < .02) & (A['mat'] == B.NAMES.index('steel')) & (np.arange(len(lowz)) != c) & ((np.abs(A['X'][:, 1]) > 2.) | True))
-    k = A['so'] != c; S = shell(); [A.__setitem__(u, A[u][k]) for u in ('s', 'so', 'w')]; A['s'] = np.r_[A['s'], S]; A['so'] = np.r_[A['so'], np.full(len(S), c)]; A['w'] = np.r_[A['w'], S + A['X'][c]]; A['rad'] = np.r_[np.full(k.sum(), A['r']), np.full(len(S), .085)]; A['M'][c] = 1.5e5; A['I'][c] = 1e9; A['flex'] = o.get('flex', (.012, .03)); st = A['mat'] == B.NAMES.index('steel'); hol = o.get('hollow', 1.); A['M'][st] *= hol; A['I'][st] *= hol; sh = A['mat'] == B.NAMES.index('sheet'); A['M'][sh] *= o.get('thin', 1.); A['I'][sh] *= o.get('thin', 1.); o.get('tune') and o['tune'](A)
-    v = kmh / 3.6; dt = min(1e-4, max(.012, .2 * o.get('r', .045)) / v); W = B.World(A, dt=dt); import collections; print(sc, 'parts', W.n, 'joints', len(A['ja']), 'balls', len(A['s']), 'mass t', round(A['M'][:c].sum() / 1000, 1), f'dt {dt:.1e} {time.time() - t0:.0f}s', flush=True); W.tame(min(5., .15 * v)); W.vm = max(12., 1.15 * v); W.settle(.15); W.run(.15); print('standing by itself: broken', round(float((W.on.numpy() == 0).mean()), 4), 'speed', round(float(np.percentile(np.linalg.norm(W.v.numpy(), axis=1), 99)), 2), 'moved', round(float(np.percentile(np.linalg.norm(W.x.numpy() - A['X'], axis=1), 99)), 3), flush=True); W.t = 0.; X = W.x.numpy(); X[c] = (o['x0'], 0, o.get('z', 0.)); W.x.assign(X); q0 = W.q.numpy(); q0[c] = (0, 0, 0, 1); W.q.assign(q0); V = W.v.numpy(); V[c] = (v, 0, 0); W.v.assign(V); zero = np.zeros((W.n, 3), 'f4'); W.every = 1
+    c = K.box((-200., 0, 50.), (4.4, 1.7, 1.2), 'steel'); A = K.arrays(**{k: o[k] for k in ('r', 'reach', 'jf') if k in o}); ok = (A['ja'] != c) & (A['jb'] != c); [A.__setitem__(k, A[k][ok]) for k in ('ja', 'jb', 'jp', 'js')]; A['fix'] = np.isin(A['mat'], o['solid']) if 'solid' in o else o['fix'](A['X']); A['fix'][c] = False; lowz = np.array([(A['X'][i] + A['poly'][a:b] @ A['R'][i][:, :2].T)[:, 2].min() for i, (a, b) in enumerate(zip(A['po'], A['po'][1:]))]); o.get('foot') and A['fix'].__ior__((lowz < .02) & (A['mat'] == B.NAMES.index('steel')) & (np.arange(len(lowz)) != c) & ((np.abs(A['X'][:, 1]) > 2.) | True))
+    k = A['so'] != c; S = shell(); [A.__setitem__(u, A[u][k]) for u in ('s', 'so', 'w')]; A['s'] = np.r_[A['s'], S]; A['so'] = np.r_[A['so'], np.full(len(S), c)]; A['w'] = np.r_[A['w'], S + A['X'][c]]; A['rad'] = np.r_[np.full(k.sum(), A['r']), np.full(len(S), .085)]; A['M'][c] = 1.5e5; A['I'][c] = 1e9; A['flex'] = o.get('flex', (.012, .03)); st = A['mat'] == B.NAMES.index('steel'); hol = o.get('hollow', 1.); A['M'][st] *= hol; A['I'][st] *= hol; sh = A['mat'] == B.NAMES.index('sheet'); A['M'][sh] *= o.get('thin', 1.); A['I'][sh] *= o.get('thin', 1.); lg = np.isin(A['mat'], [B.NAMES.index(q) for q in ('white', 'floor')]) if sc == 'market' else np.zeros(len(A['M']), bool); A['M'][lg] *= .25; A['I'][lg] *= .25; o.get('tune') and o['tune'](A)
+    v = kmh / 3.6; dt = min(1e-4, max(.012, .2 * o.get('r', .045)) / v); dtf = dt; dt = 1e-4 if dt < 6e-5 else dt; W = B.World(A, dt=dt); import collections; print(sc, 'parts', W.n, 'joints', len(A['ja']), 'balls', len(A['s']), 'mass t', round(A['M'][:c].sum() / 1000, 1), f'dt {dt:.1e} {time.time() - t0:.0f}s', flush=True); W.tame(min(5., .15 * v)); W.vm = max(12., 1.15 * v); W.settle(.15); W.run(.15); print('standing by itself: broken', round(float((W.on.numpy() == 0).mean()), 4), 'speed', round(float(np.percentile(np.linalg.norm(W.v.numpy(), axis=1), 99)), 2), 'moved', round(float(np.percentile(np.linalg.norm(W.x.numpy() - A['X'], axis=1), 99)), 3), flush=True); W.t = 0.; W = shift(W, A, dtf, v); dt = dtf; X = W.x.numpy(); X[c] = (o['x0'], 0, o.get('z', 0.)); W.x.assign(X); q0 = W.q.numpy(); q0[c] = (0, 0, 0, 1); W.q.assign(q0); V = W.v.numpy(); V[c] = (v, 0, 0); W.v.assign(V); zero = np.zeros((W.n, 3), 'f4'); W.every = 1
     g = wp.zeros(1, dtype=wp.int32, device=W.d); os.makedirs(out, exist_ok=True)
-    E = .5 * 1.2 * 2.2 * v * v; hit = wp.zeros(W.n, dtype=wp.int32, device=W.d); area = wp.array(A['A'].astype('f4'), dtype=wp.float32, device=W.d); pl = o.get('plan') or [(int(1e9), slow)]; ph = np.concatenate([np.full(min(a, n), b) for a, b in pl])[:n]; ph = np.r_[ph, np.full(n - len(ph), ph[-1])]
+    E = .5 * o.get('rho', 1.2) * 2.2 * v * v; W.gn = max(1, min(10, int(.3 * A['r'] / (v * dt)))); hit = wp.zeros(W.n, dtype=wp.int32, device=W.d); area = wp.array(A['A'].astype('f4'), dtype=wp.float32, device=W.d); pl = o.get('plan') or [(int(1e9), slow)]; ph = np.concatenate([np.full(min(a, n), b) for a, b in pl])[:n]; ph = np.r_[ph, np.full(n - len(ph), ph[-1])]
     np.savez(out + '/geo.npz', car=c, slow=slow, plan=ph, kmh=kmh, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')})
     def hold(S, t):
-        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c], device=S.d)
+        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c, float(o.get('cut', 1e9))], device=S.d)
         wp.launch(keep, 1, [S.x, S.q, S.v, S.w, c, wp.vec3(float(o['x0'] + v * t), 0., o.get('z', 0.)), wp.vec3(float(v), 0., 0.)], device=S.d)
     L = np.array([np.ptp(A['poly'][i:j], axis=0).max() for i, j in zip(A['po'], A['po'][1:])]); top = 0
     for f in range(n):
         hold(W, W.t); x, q, on = W.state(); np.savez(f'{out}/{f:04d}.npz', x=x, q=q, on=np.packbits(on.astype(bool)), car=x[c]); u = np.linalg.norm(W.v.numpy(), axis=1); u[c] = 0; w = np.linalg.norm(W.w.numpy(), axis=1); w[c] = 0
         if f % 10 == 0: m = W.on.numpy() == 0; fr = np.zeros(W.n, bool); fr[np.r_[A['ja'][m], A['jb'][m]]] = 1; print(f, f'{time.time() - t0:.0f}s car {x[c][0]:.1f} broken {m.mean():.3f} fastest {np.percentile(u, 99.5):.0f}/{u.max():.0f} m/s, turns/s of moving parts 95% {np.percentile(w[u > 1], 95) / 6.283 if (u > 1).any() else 0:.1f}', flush=True)
         if o.get('dt2') and ph[f] <= 2 and W.dt < o['dt2']:      # car gone, everything slow now: bigger time steps, same state
-            N = B.World(A, dt=o['dt2']); N.tame(5.); N.vm = W.vm; N.every = 1; N.t = W.t; [getattr(N, k).assign(getattr(W, k)) for k in ('x', 'q', 'v', 'w', 'bent', 'used', 'on')]; W = N; print('time step now', W.dt, flush=True)
+            W = shift(W, A, o['dt2'], v); W.gn = 10; print('time step now', W.dt, flush=True)
         W.run(1 / 30 / ph[f], act=hold)
 @wp.kernel
 def keep(x: B.V3, q: B.Q4, v: B.V3, w: B.V3, c: wp.int32, p: wp.vec3, u: wp.vec3): x[c] = p; v[c] = u; w[c] = wp.vec3(0.0); q[c] = wp.quat(0.0, 0.0, 0.0, 1.0)

@@ -129,7 +129,7 @@ class World:
         for i in range(n):
             if act and i % getattr(S, "every", 5) == 0: act(S, S.t + i * S.dt)
             L(joints, len(S.J[0]), [*S.J, S.x, S.q, S.v, S.w, S.bent, S.used, S.on, S.f, S.tq, soft]); L(place, len(S.s), [S.s, S.so, S.x, S.q, S.y])
-            if i % 10 == 0: S.g.build(S.y, 2.05 * S.rm)
+            if i % getattr(S, 'gn', 10) == 0: S.g.build(S.y, 2.05 * S.rm)
             L(touch, len(S.s), [S.g.id, S.y, S.y0, S.so, S.rad, S.rm, S.x, S.v, S.w, S.m, S.ns, S.ck, S.dt, S.mu, S.floor, S.f, S.tq, getattr(S, 'gmu', .65)]); L(move, S.n, [S.x, S.q, S.v, S.w, S.m, S.I, S.fix, S.ext, S.ar, W, S.f, S.tq, S.dt, g, calm, S.etq, S.own, S.wl, S.wd, getattr(S, 'vm', 1e9)])
         S.t += T
     def tame(S, edge):      # no edge turns faster than `edge` m/s, and turning plates are braked by the air (torque = .6 rho Cd A r^3 w^2 / 2)
