@@ -64,7 +64,7 @@ def fold(T: FN.A3, so: FN.A3, A: FN.A3, B_: FN.A3, C: FN.A3, t: wp.float32, oT: 
 FSOFT, FDEN = float(os.environ.get('FSOFT', 1.)), float(os.environ.get('FDEN', 5.)); FT = float(os.environ.get('FT', .15)); FSOOT = float(os.environ.get('FSOOT', .3))
 def turned(T, so, lo, h, k, fl):      # the same simulated fireball seen from another side, so a row of them is not a row of copies
     n = np.array(T.shape); c = np.asarray(lo, float)[:2] + n[:2] * h / 2; T, so = np.rot90(T, k), np.rot90(so, k); T, so = (T[::-1], so[::-1]) if fl else (T, so); m = np.array(T.shape); mid = c if k % 2 == 0 else c[::-1]; return T.copy(), so.copy(), np.array([mid[0] - m[0] * h / 2, mid[1] - m[1] * h / 2, lo[2]])
-def torn(T, so, hot, h, D, seed, age):      # flames thin out in tongues towards the edge, where the storm tears at them, instead of ending in a skin
+def torn_slow(T, so, hot, h, D, seed, age):      # flames thin out in tongues towards the edge, where the storm tears at them, instead of ending in a skin
     from scipy.ndimage import distance_transform_edt, gaussian_filter
     r = np.random.default_rng(seed); n = T.shape; N = 0.
     for L, a in ((.22, .5), (.09, .3), (.04, .2)):
@@ -74,6 +74,19 @@ def torn(T, so, hot, h, D, seed, age):      # flames thin out in tongues towards
 def zoom_to(g, n):
     from scipy.ndimage import map_coordinates
     G = np.meshgrid(*[np.linspace(.5, m - 1.5, k, dtype='f4') for m, k in zip(g.shape, n)], indexing='ij'); return map_coordinates(g, G, order=1)
+@wp.kernel
+def tear(T: FN.A3, so: FN.A3, hot: FN.A3, dh: FN.A3, g0: FN.A3, g1: FN.A3, g2: FN.A3, D: wp.float32, h: wp.float32, soft: wp.float32, fs: wp.float32, ft: wp.float32, old: wp.float32, oT: FN.A3, oS: FN.A3, oH: FN.A3):
+    i, j, k = wp.tid(); u = wp.vec3(float(i) / float(T.shape[0] - 1), float(j) / float(T.shape[1] - 1), float(k) / float(T.shape[2] - 1)); t = T[i, j, k]; H = hot[i, j, k]; m = 0.0
+    if H > 0.02: m = 1.0
+    a = wp.vec3(float(g0.shape[0]) - 2.0, float(g0.shape[1]) - 2.0, float(g0.shape[2]) - 2.0); b = wp.vec3(float(g1.shape[0]) - 2.0, float(g1.shape[1]) - 2.0, float(g1.shape[2]) - 2.0); c = wp.vec3(float(g2.shape[0]) - 2.0, float(g2.shape[1]) - 2.0, float(g2.shape[2]) - 2.0); o = wp.vec3(0.5, 0.5, 0.5)
+    N = 0.5 * tri(g0, wp.cw_mul(u, a) + o) + 0.3 * tri(g1, wp.cw_mul(u, b) + o) + 0.2 * tri(g2, wp.cw_mul(u, c) + o); d = wp.max(0.0, tri(dh, wp.vec3(float(i) * 0.5, float(j) * 0.5, float(k) * 0.5)) - h / D)
+    e = wp.clamp((d - 0.05 * soft * N) / (0.05 * soft), 0.0, 1.0); dark = wp.clamp((0.52 - N) / 0.16, 0.0, 1.0)
+    oS[i, j, k] = so[i, j, k] * fs * (0.10 + 0.9 * dark * (0.25 + 0.75 * old)) * wp.clamp(d / 0.03 + (1.0 - m) * 0.25, 0.0, 1.0); oH[i, j, k] = wp.max(H, 0.25 * m) * e * (0.35 + 1.1 * N) * (1.0 - 0.7 * dark); oT[i, j, k] = 900.0 + wp.max(t - 900.0, 260.0 * m) * (ft + 0.55 * N)
+def torn(T, so, hot, h, D, seed, age):      # the same as torn_slow, on the graphics card; only the distance to the edge is worked out here, at half the resolution
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    dv = 'cuda:0' if wp.is_cuda_available() else 'cpu'; A = lambda a: wp.array(np.ascontiguousarray(a, dtype='f4'), dtype=wp.float32, device=dv); r = np.random.default_rng(seed); n = T.shape; G = [A(r.random([max(2, int(np.ceil(q * h / (L * D))) + 3) for q in n]).astype('f4')) for L in (.22, .09, .04)]
+    d = gaussian_filter(distance_transform_edt(np.pad(hot[::2, ::2, ::2] > .02, ((0, 0), (0, 0), (1, 0))))[:, :, 1:].astype('f4'), .5) * 2 * h / D; O = [wp.zeros(n, dtype=wp.float32, device=dv) for _ in range(3)]
+    wp.launch(tear, n, [A(T), A(so), A(hot), A(d), *G, D, h, FSOFT, FSOOT, FT, min(1., age / 2.5), *O], device=dv); return O[1].numpy(), O[2].numpy(), O[0].numpy()
 class Fires:      # simulated fireballs (blender/firesim.py ball), one per burst: right size and time for its fuel, carried by the storm's wind
     def __init__(S, d, EV, root): S.d, S.EV = d, EV; S.root = root; S.n = 90; S.D0 = float(os.environ.get('D0', 11.))
     def frame(S, f, fu, sf, wind):
