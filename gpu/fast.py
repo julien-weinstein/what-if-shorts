@@ -38,7 +38,7 @@ def market(K):      # supermarket 48 x 24 m: steel frame, sheet roof and walls, 
                 for u in (np.arange(y + .4, y + 2.2, .78) if big else np.arange(y + .22, y + 2.25, .38)): h = r.uniform(.24, .46); K.box((x + r.uniform(-.06, .06), u, z + .02 + h / 2), (.66, .66 if big else .31, h), ('light', 'soft', 'white', 'floor')[r.choice(4, p=(.35, .3, .2, .15))])
     return dict(fix=lambda X: np.zeros(len(X), bool), foot=.3, x0=-16., r=.085, reach=.05, hollow=.12, thin=.05)
 def tower(K):
-    import wsim; wsim.tower(K, (17., 0.), 30., 30., 40, 3.6, 4, 1, 2); return dict(fix=lambda X: X[:, 2] < 2.2, x0=-14., rho=75., r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), z=1.0, plan=[(150, 220.), (210, 1.)], dt2=2e-4)
+    import wsim; wsim.tower(K, (17., 0.), 30., 30., 40, 3.6, 4, 1, 2); return dict(fix=lambda X: X[:, 2] < 2.2, x0=-14., rho=75., core=13., hollow=.3, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), z=1.0, plan=[(150, 220.), (210, 1.)], dt2=2e-4)
 def train(K):      # goods yard: five tracks of box wagons standing across the car's way
     r = K.r; up = (0, 0, 1.)
     for k in range(5):
@@ -95,12 +95,15 @@ def street(K):      # shopping street 12 m wide; the car touches nothing, the ai
 def towers(K): return dict(tower(K), hollow=.3, plan=[(110, 500.), (240, 1.)])
 SC = dict(towers=towers, house=house, market=market, tower=tower, train=train, wall=wall, street=street)
 @wp.kernel
-def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32, boom: wp.float32):      # push of the air the car shoves aside (plan.md)
+def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32, boom: wp.float32, core: wp.float32):      # push of the air the car shoves aside (plan.md)
     i = wp.tid()
     if hit[i] == 1 or fix[i] == 1 or i == c: return
     d = wp.vec3(0.0, x[i][1], x[i][2] - z); R = wp.max(1.0, wp.length(d)); k = wp.sqrt(E / 1.2); Rs = k / 680.0; ta = wp.where(R < Rs, R * R / k, Rs * Rs / k + (R - Rs) / 340.0)
     if t - (x[i][0] - x0) / vc < ta: return
-    hit[i] = 1; J = .25 * wp.sqrt(E * 1.2) * wp.min(1.0, wp.pow(wp.min(Rs, cut) / R, .75)); J = wp.max(J, boom * wp.pow(6.0 / R, .75)); v[i] = v[i] + d / R * (J * A[i] * .6 / m[i])
+    hit[i] = 1; J = .25 * wp.sqrt(E * 1.2) * wp.min(1.0, wp.pow(wp.min(Rs, cut) / R, .75)); J = wp.max(J, boom * wp.pow(6.0 / R, .75)); 
+    if core > 0.0 and A[i] / m[i] < .004:      # inside a building the floors soak it up: a tenth of the energy becomes motion of the storeys within `core` metres (300 kg per m3), momentum fading as a bell curve; only the glass skin feels the open-air wave
+        v[i] = v[i] + d / R * (wp.sqrt(.2 * E / (300.0 * 1.5708 * core * core)) * wp.exp(-R * R / (core * core))); return
+    v[i] = v[i] + d / R * (J * A[i] * .6 / m[i])
 def shift(W, A, dt, v):      # same state, other time step
     if abs(dt - W.dt) < 1e-9: return W
     N = B.World(A, dt=dt); N.tame(min(5., .15 * v)); N.vm = W.vm; N.every = 1; N.t = W.t; [getattr(N, k).assign(getattr(W, k)) for k in ('x', 'q', 'v', 'w', 'bent', 'used', 'on')]; return N
@@ -114,7 +117,7 @@ def main(sc, kmh, out, n, slow=1.):
     E = .5 * o.get('rho', 1.2) * 2.2 * v * v; W.gn = max(1, min(10, int(.3 * A['r'] / (v * dt)))); hit = wp.zeros(W.n, dtype=wp.int32, device=W.d); area = wp.array(A['A'].astype('f4'), dtype=wp.float32, device=W.d); pl = o.get('plan') or [(int(1e9), slow)]; ph = np.concatenate([np.full(min(a, n), b) for a, b in pl])[:n]; ph = np.r_[ph, np.full(n - len(ph), ph[-1])]
     np.savez(out + '/geo.npz', car=c, slow=slow, plan=ph, kmh=kmh, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')})
     def hold(S, t):
-        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c, float(o.get('cut', 1e9)), float(o.get('boom', 0.))], device=S.d)
+        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c, float(o.get('cut', 1e9)), float(o.get('boom', 0.)), float(o.get('core', 0.))], device=S.d)
         wp.launch(keep, 1, [S.x, S.q, S.v, S.w, c, wp.vec3(float(o['x0'] + v * t), 0., o.get('z', 0.)), wp.vec3(float(v), 0., 0.)], device=S.d)
     L = np.array([np.ptp(A['poly'][i:j], axis=0).max() for i, j in zip(A['po'], A['po'][1:])]); top = 0
     for f in range(n):

@@ -35,6 +35,8 @@ def tower():      # office tower at the end of a straight avenue, others around 
     import wview as WV; sky(30, 215, .085, turb=1.6); flat('g', solid2('asph', (.20, .195, .18), 30.), -30000, -30000, 30000, 30000, -.02); flat('road', solid2('road', (.075, .075, .08), .8), -3000, -7, 3000, 7, .012); boxes('dash', [(x, y, .016) for x in np.arange(-300, 300, 9.) for y in (-3.5, 3.5)], [(4., .16, .006)] * (2 * len(np.arange(-300, 300, 9.))), mat('ln', (.72, .72, .68), .7)[0]); r = np.random.default_rng(11)
     L = [(x + r.uniform(-4, 4), s * (62 + 62 * j) + r.uniform(-3, 3), r.uniform(30, 46), r.uniform(28, 40), r.uniform(45, 170), r.integers(0, 2), 0.) for x in range(-330, 460, 62) for s in (-1, 1) for j in range(4) if not (s < 0 and j < 2 and -200 < x < 60)]; skyline(L, r); trees([(x, s * 11., r.uniform(5, 8)) for x in range(-200, 200, 13) if not -5 < x < 40 for s in (-1, 1)], r)
     P = CV.palette(); P.update(slab=solid2('conc', (.40, .385, .36), 1.6), steel=mat('col', (.16, .15, .15), .6, .5)[0], glass=mat('skin', (.05, .15, .20), .06, .75)[0]); return dict(pal=P, haze=2600., dust=(.55, .52, .47))
+@sets
+def towers(): return SETS['tower']()
 def recolour(G):      # every track its own colour: spare material names stand for paints
     k = np.clip(np.round((G['X'][:, 0] - 4.) / 5.2), 0, 4).astype(int); m = G['mat'] == B.NAMES.index('sheet'); G['mat'] = np.where(m, np.array([B.NAMES.index(q) for q in ('roof', 'brick', 'plaster', 'white', 'soft')])[k], G['mat'])
 class Show:

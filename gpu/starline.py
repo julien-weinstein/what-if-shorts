@@ -21,8 +21,8 @@ class Line:
         c = S.c; t = (f - hit) / 30.; drop(S.g) if S.g else 0; S.g = None
         if t < 0: attr(S.o, 'heat', np.zeros(len(S.d), 'f4')); return
         T = t * c['fast']; w = c['fire'] * (1 - math.exp(-t / 1.6)) + 4; z = S.d / w * (1 - .30 * S.n); q = np.clip((1 - z) / .16, 0, 1); front = np.exp(-((z - .9) / .10) ** 2); core = np.exp(-(z / (.28 + .2 * math.exp(-t))) ** 2); attr(S.o, 'heat', (q * q * (3 - 2 * q) * np.clip(.30 + .55 * front + 1.0 * core * (.35 + .9 * math.exp(-t / 1.5)) + .25 * S.n, .05, 1.5)).astype('f4'))
-        n = 160; s = np.linspace(-1, 1, n) * TR * 14; hh = np.sqrt(1 + s ** 2) - 1; dens = np.exp(-hh * R / 8.5); k = (.0012 + c['fire'] / R * .10 * (1 - math.exp(-t / .5))) * np.clip(dens, .02, 1) ** .35; th = np.arange(14) * 2 * np.pi / 14; P = np.stack([np.repeat(s, 14), (np.cos(th)[None] * k[:, None]).ravel(), 1. + (np.sin(th)[None] * k[:, None]).ravel()], 1); i = np.arange(n * 14).reshape(n, 14); F = np.stack([i[:-1], np.roll(i, -1, 1)[:-1], np.roll(i, -1, 1)[1:], i[1:]], -1).reshape(-1, 4)
-        b = 60 * math.exp(-t / .28) + 1.5 * math.exp(-t / 1.4)
+        n = 160; s = np.linspace(-1, 1, n) * TR * 14; hh = np.sqrt(1 + s ** 2) - 1; dens = np.exp(-hh * R / 8.5); k = (.0012 + min(.016, c['fire'] / R * .10) * (1 - math.exp(-t / .5))) * np.clip(dens, .02, 1) ** .35; th = np.arange(14) * 2 * np.pi / 14; P = np.stack([np.repeat(s, 14), (np.cos(th)[None] * k[:, None]).ravel(), 1. + (np.sin(th)[None] * k[:, None]).ravel()], 1); i = np.arange(n * 14).reshape(n, 14); F = np.stack([i[:-1], np.roll(i, -1, 1)[:-1], np.roll(i, -1, 1)[1:], i[1:]], -1).reshape(-1, 4)
+        b = 60 * math.exp(-t / .28) + 1.2 * math.exp(-t / .5)
         if b > .05: S.g = mesh('track', P, F, S.m, True); S.g.visible_shadow = False; attr(S.g, 'tone', (np.repeat(np.clip(dens, .0, 1) ** .5, 14) * b).astype('f4'))
 if __name__ == '__main__':
     k, out, fr, pct, spp = sys.argv[1:6]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); sc.render.resolution_x, sc.render.resolution_y = 1920, 1080; S = Line(k); c = S.c; fr = [int(q) for q in fr.split(',')] if '-' not in fr else range(int(fr.split('-')[0]), int(fr.split('-')[1]) + 1)
