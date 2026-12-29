@@ -46,7 +46,7 @@ def sound():
     bed('nd_fire', 'f8', 'f10', -16, rate=.85); ev('nd_tank', T0['f8'] + .2, -13, 7.); ev('nd_tank', T0['f8b'] + 2., -14, 5.6, rate=.85, fi=.2); ev('nd_col', T0['f8b'] + .6, -16, 5.4); ev('nd_col', T0['f9'] + .2, -17, 3., rate=.8)
     bed('nd_f12', 'f10', 'f12', -15, fi=.02, fo=.4); ev('nd_blast', T0['f10'], -17, 3., rate=.8); ev('nd_tower', T0['f11b'] + .8, -14, 3.4, rate=.75); ev('nd_tower', sim('f10', 45), -13, 5.6); ev('nd_tower', T0['f10b'] + .5, -12, 6.4, rate=.9); ev('nd_tower', T0['f11'] + .3, -13, 6., rate=.8)
     bed('nd_f12', 'f12', 'f12c', -14, rate=.9, fi=.2); bed('nd_f12', 'f12c', 'space', -13, rate=.82, fi=.4, fo=.03); [ev('nd_tower', T0[k] + .4, d, 5., rate=r, fi=.2) for k, d, r in (('f12', -15, .85), ('f12b', -14, .75), ('f12c', -13, .8), ('f12d', -12, .7), ('f12e', -13, .65))]
-    bed('nd_orbit', 'space', None, -25, fi=.02, fo=.6); ev('nd_f12', T0['space'], -18, F.TOTAL - T0['space'], lp=2600, fi=.02, fo=.5)
+    bed('nd_orbit', 'space', None, -22, fi=.02, fo=.3); ev('nd_f12', T0['space'], -18, F.TOTAL - T0['space'], lp=5200, fi=.02, fo=.3)
     for n, f, w in I: ev('nd_blast', sim(n, f), -11 - 2.5 * w, 3.6 - .5 * w, rate=(1., .92, .84, 1.07)[f % 4])
     BED = ('nd_calm', 'nd_f1', 'nd_f3', 'nd_fire', 'nd_f12', 'nd_orbit'); [c[3].update(flat=1) for c in C if c[1] in BED]
     mix(C, F.TOTAL, 'out/nd/mix.wav')
