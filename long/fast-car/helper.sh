@@ -1,6 +1,6 @@
 #!/bin/bash
 # Extra cloud machine: draws one share of the fast-car film and pushes the frames as it goes. Safe to run again after a stop.   bash long/fast-car/helper.sh a|b|..
-set -u; R=/home/user/what-if-shorts; HERE=$(cd "$(dirname "$0")/../.." && pwd); [ -e $R ] || ln -s "$HERE" $R; cd $R; n=$1; B=claude/fc-frames-$n; DRAW=gpu/fshoot.py; FD=out/fc/f; case $n in x*) DRAW=gpu/ballview.py; FD=out/fc/bf;; esac; W=/home/user/fc-push-$n; PY=/home/user/blender-env/bin/python; U=$(git remote get-url origin); S=long/fast-car/share_$n.txt
+set -u; R=/home/user/what-if-shorts; HERE=$(cd "$(dirname "$0")/../.." && pwd); [ -e $R ] || ln -s "$HERE" $R; cd $R; n=$1; B=claude/fc-frames-$n; DRAW=gpu/fshoot.py; FD=out/fc/f; case $n in x*) DRAW=gpu/ballview.py; FD=out/fc/bf;; r*|s*) FD=out/fc/redo;; esac; W=/home/user/fc-push-$n; PY=/home/user/blender-env/bin/python; U=$(git remote get-url origin); S=long/fast-car/share_$n.txt
 if ! $PY -c "import bpy, cv2, scipy, numba, OpenEXR, PIL, mujoco, skimage, warp" 2>/dev/null; then
   command -v uv >/dev/null || pip install -q uv
   uv venv -q --clear --python 3.13 /home/user/blender-env && uv pip install -q --python $PY bpy==5.3.1 numpy==2.5.5 scipy==1.18.1 numba==0.68.1 opencv-python-headless==5.1.0.95 OpenEXR==3.5.5 pillow==13.0.0 mujoco==4.2.0 scikit-image==0.26.0 warp-lang==1.20.1 || { echo FAILED installing; exit 1; }
