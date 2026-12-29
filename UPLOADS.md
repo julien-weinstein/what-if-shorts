@@ -4117,3 +4117,75 @@ How it was made: computer physics simulations. The cars are sheet metal that ben
 ```
 Which size would you try to outrun? 🪨🏃👇
 ```
+
+## Long-form #13. What if a car could never break, and never stopped speeding up?
+
+**File:** `videos/long-13-fast-car.mp4` (3:33) · **Thumbnail:** `out/thumbs/13-fast-car.jpg`
+
+**Title:** What If a Car Never Stopped Speeding Up? (To 99.99% Light Speed)
+
+**Description:**
+
+```
+One indestructible car. It starts at 100 km/h and never stops speeding up: through a house, a jumbo jet, a concrete wall, a skyscraper, the Great Pyramid and whole cities, all the way to 99.99 % of the speed of light.
+
+0:00 What if a car never stopped speeding up?
+0:04 100 km/h: parked cars
+0:14 200: a house
+0:21 400: a supermarket
+0:28 600: a jumbo jet
+0:36 800: freight trains
+0:43 1,500: faster than sound
+0:54 3,000: solid concrete
+1:02 10,000: a skyscraper
+1:15 20,000: one street
+1:22 28,000: into orbit
+1:38 50,000: the Great Pyramid
+1:49 100,000: a whole city
+2:04 300,000: a power station
+2:09 1,000,000 km/h
+2:18 1 % of light speed
+2:30 10 %
+2:42 50 %
+2:51 90 %
+2:56 99 %
+3:02 99.99 %
+
+Real numbers: above the speed of sound, the air the car shoves aside does most of the damage. At 100,000 km/h it crosses 20 km of city in 0.7 seconds. At 1 % of light speed, the energy it leaves in the air equals about 33 of the biggest bombs ever tested. At 99.99 %, it is more than 1,600 times the asteroid that killed the dinosaurs.
+
+What nobody knows for sure: how air would spread that much energy at close to light speed. The energy itself is straightforward physics.
+
+How it was made: computer physics simulations. The buildings, trains, jet and pyramid are made of thousands of separate parts that break apart, and the car simply never slows down. Fast scenes are slowed down, and the screen says by how much. Narration: AI voice.
+
+#whatif #physics #simulation
+```
+
+**Pinned comment:**
+
+```
+What should it hit next? 🚗💥👇
+```
+
+## #200. Can anything stop this steel ball? (Short)
+
+**File:** `videos/200-steel-ball.mp4` (31 s) · **Thumbnail:** `out/thumbs/200-steel-ball.jpg`
+
+**Title:** Can ANYTHING Stop This Steel Ball? 🏢💥
+
+**Description:**
+
+```
+A solid steel ball, 10 metres wide, 4,100 tonnes. A brick house at 100 km/h. A concrete bunker with 3-metre walls at 1,000 km/h. Three skyscrapers at 5,000 km/h. A whole city at 40,000 km/h.
+
+The bunker did the best: it cost the ball about a quarter of its speed. In the city, the ball mostly flies down one street, and the shock wave in the air does the rest.
+
+How it was made: computer physics simulations. The buildings are made of separate bricks, beams, floors and glass that break apart. Fast scenes are slowed down, and the screen says by how much.
+
+#shorts #whatif #simulation
+```
+
+**Pinned comment:**
+
+```
+What WOULD stop it? Wrong answers only 👇
+```
