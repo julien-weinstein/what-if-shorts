@@ -14,6 +14,60 @@ def shell(step=.13):      # balls on the outside of the car: x forward, z up
         e = w * .915 - .235 * max(0, r - t) / .5; P += [(x, y, r) for y in np.arange(-e, e + .01, step)] + [(x, y, b + .03) for y in np.arange(-w * .8, w * .8, step * 1.5)]
         if abs(x) > 2.05: P += [(x, y, z) for y in np.arange(-w, w, step) for z in np.arange(b, t, step)]
     return np.array(P)
+BALL = float(os.environ.get('BALL', 0))      # radius in metres: a solid steel ball rolls instead of the car driving
+if BALL:
+    def shell(step=None):
+        n = int(4 * math.pi * BALL ** 2 / .40 ** 2); k = np.arange(n) + .5; z = 1 - 2 * k / n; a = k * math.pi * (1 + 5 ** .5); e = np.sqrt(1 - z * z); return np.stack([e * np.cos(a), e * np.sin(a), z], 1) * (BALL - .3)
+def bunker(K):      # bunker 26 x 22 m, 11 m high: front and back 3.2 m of reinforced concrete, sides and roof 1.6 m
+    r = K.r; T = .8
+    from shapely.geometry import Polygon, box as rect
+    def slab(o, u, v, n, W, H, layers, near, slits=()):
+        for k in range(layers):
+            for p in vor(r, 0., W, 0., H, 500, near, 1.6):
+                p = p[np.argsort(np.arctan2(*(p - p.mean(0)).T[::-1]))]; g = Polygon(p)
+                for a in slits: g = g.difference(rect(*a))      # firing slits and the door are real holes
+                for g in getattr(g, 'geoms', [g]):
+                    if g.area < .06: continue
+                    p = np.array(g.exterior.coords)[:-1]; c = p.mean(0); K.part((p - c) * .999, T, np.array(o) + np.array(u) * c[0] + np.array(v) * c[1] + np.array(n) * (T * (k + .5)), u, v, 'slab')
+            if k < layers - 1:
+                for y in np.arange(.7, W, 1.4): a = np.array(o) + np.array(u) * y + np.array(n) * T * (k + 1); K.plank(a + np.array(v) * .15, a + np.array(v) * (H - .15), .035, .035, n, 'steel', 2.2)
+    slab((0, -13, 0), (0, 1., 0), (0, 0, 1.), (1., 0, 0), 26., 9.4, 4, (13, 4), [(2.5, 5.2, 7., 6.1), (19., 5.2, 23.5, 6.1)]); slab((18.8, -13, 0), (0, 1., 0), (0, 0, 1.), (1., 0, 0), 26., 9.4, 4, (13, 4))
+    for s in (-1, 1): slab((3.2, s * 12.2 - .8, 0), (1., 0, 0), (0, 0, 1.), (0, 1., 0), 15.6, 9.4, 2, (0, 4), [(1.5, 5.2, 5., 6.1), (6.6, 5.2, 10.1, 6.1), (12., -1., 14., 2.6)])
+    slab((0, -13, 9.4), (1., 0, 0), (0, 1., 0), (0, 0, 1.), 22., 26., 2, (0, 13))
+    return dict(fix=lambda X: X[:, 2] < .35, x0=-26., rho=600., cut=8., r=.16, reach=.10, jf=lambda a, b: (6e5, 1.2e5, .02) if {a, b} == {'slab'} else (6e4, 1e4, .5), path=[(0., 3.2, 2400.), (18.8, 22., 2400.)], plan=[(70, 8.), (300, 2.)], dt2=1.5e-4)
+def brick(K):      # two-storey brick house 10 m wide and 8 m deep, tiled roof, timber floors, rooms with things in them; front towards the ball
+    r = K.r; up = np.array([0, 0, 1.]); Wy, Dx, H, T = 5., 4., 5.5, .22; rise = 3.; wins = [(a, b, z0, z1) for a, b in ((-3.9, -2.4), (2.4, 3.9)) for z0, z1 in ((.9, 2.25), (3.65, 5.))] + [(-.55, .55, 0., 2.25), (-.75, .75, 3.65, 5.)]
+    for s in (-1, 1):      # front and back
+        inn = lambda u, z: any(a - .1 < u - Wy < b + .1 and c - .05 < z < d + .05 for a, b, c, d in wins)
+        K.tiles((s * (Dx - T / 2), -Wy, 0), (0, 1., 0), up, 2 * Wy, H, .5, .25, T * .98, 'brick', lambda u, z: not inn(u, z))
+        for a, b, c, d in wins:
+            n = (s, 0, 0); x = s * (Dx - T / 2); K.plank((x, a - .3, d + .12), (x, b + .3, d + .12), .24, T * .9, n, 'slab', 1.4)
+            for y in (a, b): K.plank((x, y, c + .02), (x, y, d - .02), .10, .10, n, 'white', 1.2)
+            K.plank((x, a, c + .04), (x, b, c + .04), .10, .10, n, 'white', 1.2)
+            if c > 0: m = (a + b) / 2; K.plank((x, m, c), (x, m, d), .06, .06, n, 'white', 1.2); [K.pane((x, q + .05, c + .08), (0, 1., 0), up, (b - a) / 2 - .1, d - c - .16, .006) for q in (a, m)]
+            else: K.plank((x, (a + b) / 2, .05), (x, (a + b) / 2, d - .05), b - a - .12, .05, n, 'soft', 1.1, .3)
+    for s in (-1, 1):      # sides with gables
+        K.tiles((-Dx + T, s * (Wy - T / 2), 0), (1., 0, 0), up, 2 * Dx - 2 * T, H, .5, .25, T * .98, 'brick', lambda u, z: not (2.9 < u < 4.7 and (.9 < z < 2.25 or 3.65 < z < 5.)))
+        K.tiles((-Dx, s * (Wy - T / 2), H), (1., 0, 0), up, 2 * Dx, rise, .5, .25, T * .98, 'brick', lambda u, z: z < rise * (1 - abs(u - Dx) / Dx) - .16)
+        for z0 in (.9, 3.65): [K.pane((-.95 + q, s * (Wy - T / 2), z0 + .05), (1., 0, 0), up, .8, 1.25, .006) for q in (0, .85)]
+    for z in (.12, 2.95, 5.55):
+        for y in np.arange(-Wy + .4, Wy - .3, .6): K.plank((-Dx + .24, y, z - .13), (Dx - .24, y, z - .13), .20, .06, (0, 1, 0), 'stud', 1.6)
+        for x in np.arange(-Dx + .36, Dx - .3, .3): K.plank((x, -Wy + .24, z), (x, Wy - .24, z), .295, .03, up, 'floor' if z < 5 else 'plaster', 1.3)
+    for z0 in (.15, 2.98):      # inner walls
+        for x, y0, y1 in ((0., -4.7, -1.), (0., .4, 4.7)):
+            for y in np.arange(y0, y1, 1.2): K.part([(0, 0), (min(1.18, y1 - y), 0), (min(1.18, y1 - y), 2.45), (0, 2.45)], .10, (x, y, z0), (0, 1., 0), up, 'plaster')
+    a = math.atan2(rise, Dx); ca, sa = math.cos(a), math.sin(a); L = (Dx + .45) / ca; o = np.array([0, 0, H + rise + .02])
+    for s in (-1, 1):
+        dn = np.array([s * ca, 0, -sa]); nn = np.array([s * sa, 0, ca])
+        for y in np.linspace(-Wy + .3, Wy - .3, 15): K.plank(o + [0, y, 0] + dn * .05, o + [0, y, 0] + dn * L, .07, .16, nn, 'stud', 1.3)
+        for q in np.arange(.12, L, .42): K.plank(o + [0, -Wy - .3, 0] + dn * q + nn * .10, o + [0, Wy + .3, 0] + dn * q + nn * .10, .10, .035, nn, 'board', 1.4)
+        K.tiles(o + [0, -Wy - .3, 0] + dn * L + nn * .135, (0, 1., 0), -dn, 2 * Wy + .6, L, .42, .42, .02, 'roof')
+    for z in np.arange(H + 1.2, H + rise + 1.3, .25): [K.box((dx, 3.4 + dy, z), sz, 'brick') for dx, dy, sz in ((-.25, .12, (.24, .5, .24)), (.25, -.12, (.24, .5, .24)), (.12, .25, (.5, .24, .24)), (-.12, -.25, (.5, .24, .24)))]
+    for z in (.15, 2.98):
+        for x, y, h, sz, m in ((-2.4, -3., .3, (.95, 2.2, .5), 'soft'), (2.2, 3., .3, (2.0, 1.6, .45), 'white'), (2.6, -3.2, .95, (.7, .7, 1.8), 'white'), (-2., 2.6, .74, (1., 1.7, .05), 'floor'), (-3., 3.9, .6, (.5, 1.2, 1.1), 'floor'), (2.4, -1.2, .45, (.65, .65, .85), 'white')): K.box((x, y, z + h), sz, m)
+    return dict(fix=lambda X: X[:, 2] < .1, x0=-22., r=.08, reach=.05)
+def sky1(K):      # one of the towers in the ball's way
+    import wsim; n = int(os.environ.get('FLOORS', 40)); wsim.tower(K, (17., 0.), 30., 30., n, 3.6, 4, 1, int(os.environ.get('SEED', 2))); return dict(fix=lambda X: X[:, 2] < 2.2, x0=-34., rho=75., core=20., share=.25, buckle=3.6, hollow=.3, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), path=[(2., 32., 300.)], plan=[(60, 25.), (400, 1.)], dt2=2e-4)
 def house(K): B.house(K, 8.4, 7.0, 2.7); return dict(fix=lambda X: X[:, 2] < .2, x0=-9., yaw=90.)
 def market(K):      # supermarket 48 x 24 m: steel frame, sheet roof and walls, glass front, eight aisles of shelves with boxes
     r = K.r; X0, X1, Y, H = 0., 48., 12., 5.2; up = (0, 0, 1.)
@@ -62,11 +116,11 @@ def train(K):      # goods yard: five tracks of box wagons standing across the c
                     for z in range(int(r.integers(1, 3))): K.box((x + q, y0 + u, Z + .36 + z * 1.02 + .5), (1.15, 1.12, .98), 'light' if r.random() < .5 else 'stud')
     def tune(A): c = np.isin(A['mat'], [B.NAMES.index('stud')]); A['M'][c] *= .5; A['I'][c] *= .5
     return dict(fix=lambda X: np.zeros(len(X), bool), x0=-14., r=.085, reach=.05, hollow=.25, thin=.07, tune=tune)
-def vor(r, y0, y1, z0, z1, n, near):      # irregular stones filling a rectangle, smaller where the car hits
+def vor(r, y0, y1, z0, z1, n, near, big=1.):      # irregular stones filling a rectangle, smaller where the car hits
     from scipy.spatial import Voronoi; P = []
     while len(P) < n:
-        p = np.array([r.uniform(y0, y1), r.uniform(z0, z1)]); d = np.hypot(p[0] - near[0], p[1] - near[1]); m = .42 + .16 * d
-        if all(np.hypot(*(p - q)) > min(m, 1.9) * .8 for q in P): P.append(p); miss = 0
+        p = np.array([r.uniform(y0, y1), r.uniform(z0, z1)]); d = np.hypot(p[0] - near[0], p[1] - near[1]); m = (.42 + .16 * d) * big
+        if all(np.hypot(*(p - q)) > min(m, 1.9 * big) * .8 for q in P): P.append(p); miss = 0
         else:
             miss = locals().get('miss', 0) + 1
             if miss > 1500: break
@@ -98,7 +152,7 @@ def eiffel(K):      # the real frame; the car goes through the two feet on one s
     return dict(fix=lambda X: X[:, 2] < 1.6, x0=-90., yc=float(os.environ.get('YC', -50)), r=.5, reach=.45, jf=o['jf'], flex=(.05, .02), plan=[(80, 60.), (300, 1.)], dt2=3e-4, cut=30.)
 def giza(K):      # 6 million tonnes of loose blocks; 2,400 kg per m3 of stone in the car's way
     import wsim; wsim.pyramid(K); return dict(fix=lambda X: X[:, 2] < -9., x0=-150., rho=2400., core=60., share=.25, dens=2400., r=1.45, reach=-9., jf=wsim.jt, plan=[(66, 100.), (330, 1.)], dt2=8e-4)
-SC = dict(eiffel=eiffel, giza=giza, towers=towers, house=house, market=market, tower=tower, train=train, wall=wall, street=street)
+SC = dict(brick=brick, bunker=bunker, sky1=sky1, eiffel=eiffel, giza=giza, towers=towers, house=house, market=market, tower=tower, train=train, wall=wall, street=street)
 @wp.kernel
 def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32, boom: wp.float32, core: wp.float32, share: wp.float32, dens: wp.float32, yc: wp.float32):      # push of the air the car shoves aside (plan.md)
     i = wp.tid()
@@ -115,11 +169,15 @@ def shift(W, A, dt, v):      # same state, other time step
 def main(sc, kmh, out, n, slow=1.):
     t0 = time.time(); K = B.Kit(3); o = SC[sc](K); nb = len(K.X)
     if o.get('yaw'): a = math.radians(o['yaw']); R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); K.X = [R @ q for q in K.X]; K.Q = [R @ q for q in K.Q]; K.J = [(j[0], j[1], None if j[2] is None else R @ j[2], *j[3:]) for j in K.J]
-    c = K.box((-200., 0, 50.), (4.4, 1.7, 1.2), 'steel'); A = K.arrays(**{k: o[k] for k in ('r', 'reach', 'jf') if k in o}); ok = (A['ja'] != c) & (A['jb'] != c); [A.__setitem__(k, A[k][ok]) for k in ('ja', 'jb', 'jp', 'js')]; A['fix'] = np.isin(A['mat'], o['solid']) if 'solid' in o else o['fix'](A['X']); A['fix'][c] = False; lowz = np.array([(A['X'][i] + A['poly'][a:b] @ A['R'][i][:, :2].T)[:, 2].min() for i, (a, b) in enumerate(zip(A['po'], A['po'][1:]))]); o.get('foot') and A['fix'].__ior__((lowz < .02) & (A['mat'] == B.NAMES.index('steel')) & (np.arange(len(lowz)) != c) & ((np.abs(A['X'][:, 1]) > 2.) | True))
-    k = A['so'] != c; S = shell(); [A.__setitem__(u, A[u][k]) for u in ('s', 'so', 'w')]; A['s'] = np.r_[A['s'], S]; A['so'] = np.r_[A['so'], np.full(len(S), c)]; A['w'] = np.r_[A['w'], S + A['X'][c]]; A['rad'] = np.r_[np.full(k.sum(), A['r']), np.full(len(S), .085)]; A['M'][c] = 1.5e5; A['I'][c] = 1e9; A['flex'] = o.get('flex', (.012, .03)); st = A['mat'] == B.NAMES.index('steel'); hol = o.get('hollow', 1.); A['M'][st] *= hol; A['I'][st] *= hol; sh = A['mat'] == B.NAMES.index('sheet'); A['M'][sh] *= o.get('thin', 1.); A['I'][sh] *= o.get('thin', 1.); lg = np.isin(A['mat'], [B.NAMES.index(q) for q in ('white', 'floor')]) if sc == 'market' else np.zeros(len(A['M']), bool); A['M'][lg] *= .25; A['I'][lg] *= .25; o.get('tune') and o['tune'](A)
-    v = kmh / 3.6; dt = min(1e-4, max(.012, .2 * o.get('r', .045)) / v); dtf = dt; dt = 1e-4 if dt < 6e-5 else dt; W = B.World(A, dt=dt); import collections; print(sc, 'parts', W.n, 'joints', len(A['ja']), 'balls', len(A['s']), 'mass t', round(A['M'][:c].sum() / 1000, 1), f'dt {dt:.1e} {time.time() - t0:.0f}s', flush=True); W.tame(min(5., .15 * v)); W.vm = max(12., 1.15 * v); W.settle(.15); W.run(.15); print('standing by itself: broken', round(float((W.on.numpy() == 0).mean()), 4), 'speed', round(float(np.percentile(np.linalg.norm(W.v.numpy(), axis=1), 99)), 2), 'moved', round(float(np.percentile(np.linalg.norm(W.x.numpy() - A['X'], axis=1), 99)), 3), flush=True); W.t = 0.; W = shift(W, A, dtf, v); dt = dtf; X = W.x.numpy(); X[c] = (o['x0'], 0, o.get('z', 0.)); W.x.assign(X); q0 = W.q.numpy(); q0[c] = (0, 0, 0, 1); W.q.assign(q0); V = W.v.numpy(); V[c] = (v, 0, 0); W.v.assign(V); zero = np.zeros((W.n, 3), 'f4'); W.every = 1
+    c = K.box((-200., 0, 50.), (4.4, 1.7, 1.2) if not BALL else (2 * BALL,) * 3, 'steel'); A = K.arrays(**{k: o[k] for k in ('r', 'reach', 'jf') if k in o}); ok = (A['ja'] != c) & (A['jb'] != c); [A.__setitem__(k, A[k][ok]) for k in ('ja', 'jb', 'jp', 'js')]; A['fix'] = np.isin(A['mat'], o['solid']) if 'solid' in o else o['fix'](A['X']); A['fix'][c] = False; lowz = np.array([(A['X'][i] + A['poly'][a:b] @ A['R'][i][:, :2].T)[:, 2].min() for i, (a, b) in enumerate(zip(A['po'], A['po'][1:]))]); o.get('foot') and A['fix'].__ior__((lowz < .02) & (A['mat'] == B.NAMES.index('steel')) & (np.arange(len(lowz)) != c) & ((np.abs(A['X'][:, 1]) > 2.) | True))
+    k = A['so'] != c; S = shell(); [A.__setitem__(u, A[u][k]) for u in ('s', 'so', 'w')]; A['s'] = np.r_[A['s'], S]; A['so'] = np.r_[A['so'], np.full(len(S), c)]; A['w'] = np.r_[A['w'], S + A['X'][c]]; A['rad'] = np.r_[np.full(k.sum(), A['r']), np.full(len(S), .3 if BALL else .085)]; A['M'][c] = 7850 * 4.18879 * BALL ** 3 if BALL else 1.5e5; o.setdefault('z', BALL + .2) if BALL else 0; A['I'][c] = 1e9; A['flex'] = o.get('flex', (.012, .03)); st = A['mat'] == B.NAMES.index('steel'); hol = o.get('hollow', 1.); A['M'][st] *= hol; A['I'][st] *= hol; sh = A['mat'] == B.NAMES.index('sheet'); A['M'][sh] *= o.get('thin', 1.); A['I'][sh] *= o.get('thin', 1.); lg = np.isin(A['mat'], [B.NAMES.index(q) for q in ('white', 'floor')]) if sc == 'market' else np.zeros(len(A['M']), bool); A['M'][lg] *= .25; A['I'][lg] *= .25; o.get('tune') and o['tune'](A)
+    v = kmh / 3.6; AREA = math.pi * BALL ** 2 if BALL else 2.2; pt = [0.]; px = [float(o['x0'])]; pv = [v]      # where the ball is: it gives up momentum to what stands in its way (kg per m3 x its cross-section)
+    while BALL and px[-1] < 300: q = sum(d for a, b, d in o.get('path', []) if a < px[-1] < b); h_ = .05; pt.append(pt[-1] + h_ / pv[-1]); px.append(px[-1] + h_); pv.append(pv[-1] * math.exp(-q * AREA * h_ / A['M'][c]))
+    if BALL: print('speed after it', round(pv[-1] * 3.6), 'km/h of', kmh)
+    way = lambda t: (float(np.interp(t, pt, px) + max(0., t - pt[-1]) * pv[-1]), float(np.interp(t, pt, pv))) if BALL else (float(o['x0'] + v * t), float(v))
+    dt = min(1e-4, max(.012, .2 * o.get('r', .045)) / v); dtf = dt; dt = 1e-4 if dt < 6e-5 else dt; W = B.World(A, dt=dt); import collections; print(sc, 'parts', W.n, 'joints', len(A['ja']), 'balls', len(A['s']), 'mass t', round(A['M'][:c].sum() / 1000, 1), f'dt {dt:.1e} {time.time() - t0:.0f}s', flush=True); W.tame(min(5., .15 * v)); W.vm = max(12., 1.15 * v); W.settle(.15); W.run(.15); print('standing by itself: broken', round(float((W.on.numpy() == 0).mean()), 4), 'speed', round(float(np.percentile(np.linalg.norm(W.v.numpy(), axis=1), 99)), 2), 'moved', round(float(np.percentile(np.linalg.norm(W.x.numpy() - A['X'], axis=1), 99)), 3), flush=True); W.t = 0.; W = shift(W, A, dtf, v); dt = dtf; X = W.x.numpy(); X[c] = (o['x0'], 0, o.get('z', 0.)); W.x.assign(X); q0 = W.q.numpy(); q0[c] = (0, 0, 0, 1); W.q.assign(q0); V = W.v.numpy(); V[c] = (v, 0, 0); W.v.assign(V); zero = np.zeros((W.n, 3), 'f4'); W.every = 1
     g = wp.zeros(1, dtype=wp.int32, device=W.d); os.makedirs(out, exist_ok=True)
-    E = .5 * o.get('rho', 1.2) * 2.2 * v * v; W.gn = max(1, min(10, int(.3 * A['r'] / (v * dt)))); hit = wp.zeros(W.n, dtype=wp.int32, device=W.d); area = wp.array(A['A'].astype('f4'), dtype=wp.float32, device=W.d); pl = o.get('plan') or [(int(1e9), slow)]; ph = np.concatenate([np.full(min(a, n), b) for a, b in pl])[:n]; ph = np.r_[ph, np.full(n - len(ph), ph[-1])]
+    E = .5 * o.get('rho', 1.2) * AREA * v * v; W.gn = max(1, min(10, int(.3 * A['r'] / (v * dt)))); hit = wp.zeros(W.n, dtype=wp.int32, device=W.d); area = wp.array(A['A'].astype('f4'), dtype=wp.float32, device=W.d); pl = o.get('plan') or [(int(1e9), slow)]; ph = np.concatenate([np.full(min(a, n), b) for a, b in pl])[:n]; ph = np.r_[ph, np.full(n - len(ph), ph[-1])]
     np.savez(out + '/geo.npz', car=c, slow=slow, plan=ph, kmh=kmh, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')})
     class Buckle:      # steel columns are rigid bars here, so one that lands on its end would carry the whole tower. In truth a falling building folds them: the lowest upright piece of each column that is being stopped while the storeys above still come down faster than 1.2 m/s goes over sideways (energy of the fall is far above what a buckling column takes)
         def __init__(Z, H):
@@ -138,8 +196,8 @@ def main(sc, kmh, out, n, slow=1.):
     bk = Buckle(o['buckle']) if 'buckle' in o else None
     def hold(S, t):
         if bk and hold.free: bk(S, t)
-        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c, float(o.get('cut', 1e9)), float(o.get('boom', 0.)), float(o.get('core', 0.)), float(o.get('share', .1)), float(o.get('dens', 300.)), float(o.get('yc', 0.))], device=S.d)
-        wp.launch(keep, 1, [S.x, S.q, S.v, S.w, c, wp.vec3(float(o['x0'] + v * t), float(o.get('yc', 0.)), o.get('z', 0.)), wp.vec3(float(v), 0., 0.)], device=S.d)
+        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + (0. if BALL else .7), float(v), float(E), c, float(o.get('cut', 1e9)), float(o.get('boom', 0.)), float(o.get('core', 0.)), float(o.get('share', .1)), float(o.get('dens', 300.)), float(o.get('yc', 0.))], device=S.d)
+        wp.launch(keep, 1, [S.x, S.q, S.v, S.w, c, wp.vec3(way(t)[0], float(o.get('yc', 0.)), o.get('z', 0.)), wp.vec3(way(t)[1], 0., 0.)], device=S.d)
     hold.free = False
     L = np.array([np.ptp(A['poly'][i:j], axis=0).max() for i, j in zip(A['po'], A['po'][1:])]); top = 0
     for f in range(n):
