@@ -3998,3 +3998,63 @@ How it was made: the loop, the train and the gift shop are computer physics simu
 ```
 Would you ride the one from space? 🎢 (There are no brakes.)
 ```
+
+## #198. What if a cargo ship didn't stop? (Short)
+
+**File:** `videos/198-cargo-ship.mp4` (29.1 s) · **Thumbnail:** `out/thumbs/198-cargo-ship.png`
+
+**Title:** What If a Cargo Ship Didn't Stop? 🚢
+
+**Description:**
+
+```
+One loaded container ship. First it hits the dock at 40 km/h. Then a bridge at 100. Then it gets much, much faster.
+
+At 100,000 km/h the ship carries as much energy as 18 megatons of TNT. It hits the sea off the coast, punches a crater in the water, and the wave leaving that crater is about 570 m tall.
+
+How it was made: computer physics simulations. The cranes, bridge and buildings are made of separate parts that bend and break, and the water is simulated too. The size of the last wave comes from formulas used for explosions and asteroid impacts at sea. The skyline far in the background is scenery. No crew were on board.
+
+#shorts #ship #tsunami
+```
+
+**Pinned comment:**
+
+```
+The dock never stood a chance. What should the ship hit next? 🚢👇
+```
+
+## Long-form #11. What if a tornado caught fire... and kept growing?
+
+**File:** `videos/long-11-fire-tornado.mp4` (16:9, 1:46) · **Thumbnail:** `out/thumbs/long-11-fire-tornado.png`
+
+**Title:** What If a Tornado Caught Fire and Kept Growing?
+
+**Description:**
+
+```
+It starts on a farm as an F1. Then it finds a gas station.
+
+From there the fire gets bigger, and so does the tornado: a street of houses, a freight train, an oil refinery, downtown, and finally an entire city going up into an F12.
+
+0:00 F12, for a moment
+0:08 F1: the barn
+0:19 The gas station
+0:24 F5: a street of houses
+0:39 F7: the freight train
+0:50 F8: the oil refinery
+1:01 F10: downtown
+1:15 F12: the whole city
+1:38 From space
+
+How it was made: the wind, the flying wreckage and the exploding fuel are computer physics simulations. Buildings are made of separate parts that bend and break. The storm seen from space is an artist's view.
+
+Real numbers: F5 is the strongest rating a tornado has ever been given. The original Fujita scale, published in 1971, continued on paper up to F12, the speed of sound. Fire tornadoes are real: the one near Redding, California, in 2018 had winds of about 230 km/h.
+
+#whatif #tornado #simulation
+```
+
+**Pinned comment:**
+
+```
+F12 is where the scale ends. What should the tornado have eaten first? 🌪️🔥👇
+```
