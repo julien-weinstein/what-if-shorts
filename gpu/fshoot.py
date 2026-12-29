@@ -38,6 +38,8 @@ class Space:      # the car itself in space; one unit is a metre beside the car 
             S.o.location = (-150000, 1500, 17000); S.o.rotation_euler = (.4, .2, .6 + .01 * t); u = t / 6.; S.m.location = (-1900 - 1150 * t, 3300 + 60 * t, 250); look(co, (9.4 - .25 * t, -3.5 + .05 * t, 1.75), (-1.2, .45, 1.15), 54)
         co.data.clip_start = .1; co.data.clip_end = 2e6; sc.frame_set(1); sc.render.use_motion_blur = False
 FPS_ = 30.
+def start(pct, spp):
+    bpy.ops.wm.read_factory_settings(use_empty=True); [getattr(m, 'MATS', {}).clear() for m in list(sys.modules.values()) if hasattr(m, 'MATS') and isinstance(getattr(m, 'MATS'), dict)]; sc, co = CV.start(pct, spp); r = sc.render; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; return sc, co, r
 def scene(env, pct, spp):
     bpy.ops.wm.read_factory_settings(use_empty=True); [getattr(m, 'MATS', {}).clear() for m in list(sys.modules.values()) if hasattr(m, 'MATS') and isinstance(getattr(m, 'MATS'), dict)]; sc, co = CV.start(pct, spp); r = sc.render; r.resolution_x, r.resolution_y = 1920, 1080; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96
     return sc, co, (Space if env in ('leave', 'dive', 'moon') else Star if env in SL.ST else Town if env[:2] == 'ct' else Land)(env)

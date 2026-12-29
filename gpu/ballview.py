@@ -13,12 +13,12 @@ def ball(scale=1., hot=0.):      # forged steel: dark scale, bright scratches, t
 @V.sets
 def brick():      # quiet street, the ball rolls over the front lawn
     r = np.random.default_rng(3); sky(36, 225, .085); flat('lawn', solid2('lawnm', (.052, .098, .018), 2.), -30000, -30000, 30000, 30000); flat('road', solid2('road', (.075, .075, .08), .8), -400, -6, -9., 6, .012); [flat(f'walk{s}', solid2('walk', (.42, .41, .39), .7), -400, s * 7.2 - .9, -9., s * 7.2 + .9, .02) for s in (-1, 1)]
-    N = [(x, s * (19 + r.uniform(0, 3)), 180 if s > 0 else 0, w) for x, w in ((-22, 9.), (-40, 8.4), (-58, 9.6), (-76, 9.), (2, 9.), (20, 8.4), (38, 9.)) for s in (-1, 1)]; CV.neighbours(N, 1); trees([(x + r.uniform(-2, 2), s * (30 + r.uniform(0, 6)), r.uniform(6, 10)) for x in range(-90, 90, 12) for s in (-1, 1)] + [(52 + r.uniform(-3, 3), y, r.uniform(7, 11)) for y in range(-40, 41, 11)], r); CV.lawn(40, lambda x, y: ~((x < -8.9) & (np.abs(y) < 8.2)) & ~((np.abs(x) < 4.) & (np.abs(y) < 5.)))
-    P = CV.palette((.80, .74, .58), (.20, .085, .055)); P['slab'] = solid2('lintel', (.52, .50, .46), .5); P['plaster'] = solid2('plast2', (.74, .72, .66), 1.); P['brick'] = solid2('brk', (.40, .135, .075), .22); return dict(pal=P, haze=900., dust=(.62, .52, .44), dk=1.)
+    N = [(x, s * (19 + r.uniform(0, 3)), 180 if s > 0 else 0, w) for x, w in ((-22, 9.), (-40, 8.4), (-58, 9.6), (-76, 9.), (2, 9.), (20, 8.4), (38, 9.)) for s in (-1, 1) if s > 0 or x < -30]; CV.neighbours(N, 1); trees([(x + r.uniform(-2, 2), s * (30 + r.uniform(0, 6)), r.uniform(6, 10)) for x in range(-90, 90, 12) for s in (-1, 1) if s > 0] + [(52 + r.uniform(-3, 3), y, r.uniform(7, 11)) for y in range(-40, 41, 11)], r); CV.lawn(40, lambda x, y: ~((x < -8.9) & (np.abs(y) < 8.2)) & ~((np.abs(x) < 4.) & (np.abs(y) < 5.)))
+    P = CV.palette((.80, .74, .58), (.20, .085, .055)); P['slab'] = solid2('lintel', (.52, .50, .46), .5); P['plaster'] = solid2('plast2', (.74, .72, .66), 1.); P['brick'] = solid2('brk', (.27, .085, .05), .22); return dict(pal=P, haze=900., dust=(.62, .52, .44), dk=1.)
 @V.sets
 def bunker():      # firing range in the hills
     r = np.random.default_rng(7); V.ground((.30, .24, .15), 32, 220); flat('road', solid2('road', (.11, .10, .09), .8), -900, -6, -1, 6, .012); c = solid2('conc', (.24, .255, .185), 2.2); trees([(x + r.uniform(-9, 9), s * r.uniform(70, 260), r.uniform(4, 9)) for x in range(-160, 420, 14) for s in (-1, 1)], r)
-    boxes('blocks', [(-20 + 13 * k, s * 24, 1.1) for k in range(7) for s in (-1, 1)], [(3.4, 1.6, 2.2)] * 14, solid2('conc2', (.40, .385, .36), 1.6)); P = CV.palette(); P.update(slab=c, steel=mat('rebar', (.20, .09, .04), .7, .4)[0]); return dict(pal=P, haze=2200.)
+    boxes('blocks', [(-20 + 13 * k, s * 24, 1.1) for k in range(7) for s in (-1, 1)], [(3.4, 1.6, 2.2)] * 14, solid2('conc2', (.40, .385, .36), 1.6)); P = CV.palette(); P.update(slab=c, steel=mat('rebar', (.20, .09, .04), .7, .4)[0]); return dict(pal=P, haze=2200., dk=.010, dust=(.62, .58, .50))
 class Ball(V.Show):      # a fast.py run with the ball in place of the car
     def __init__(S, name, kind):
         keep = V.HC.car; V.HC.car = lambda: (ball(), []); V.SETS[name] = V.SETS[kind]
@@ -48,11 +48,25 @@ class City:
     def draw(S, co, f, cam): f = min(S.n - 2, int(f)); S.c.frame(f); e, g, fv = [[float(q) for q in p.split(',')] for p in cam.split(':')[:3]]; y = (S.c.y0 + S.c.v * S.c.tt[f]) if cam.endswith(':b') else 0.; import fshoot as X; X.look(co, (np.array(e) + [0, y, 0]) * S.V.U, (np.array(g) + [0, y, 0]) * S.V.U, fv[0]); co.data.clip_end = 2e5; co.data.clip_start = .01
 KIND = dict(b_brick='brick', b_bunk='bunker')
 def make(n): return City() if n == 'b_city' else Towers() if n == 'b_sky' else Ball(n, KIND[n])
-if __name__ == '__main__':
-    name, out, fr, pct, spp = sys.argv[1:6]; sc, co = CV.start(pct, spp); sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; S = make(name); os.makedirs(out, exist_ok=True)
-    for f in [float(q) for q in fr.split(',')]:
-        [o.animation_data_clear() for o in bpy.data.objects if o.animation_data]; name != 'b_city' and S.film(f, 1.)
-        for j, cam in enumerate(sys.argv[6:]):
-            if name == 'b_city': S.draw(co, f, cam); sc.frame_set(1); sc.render.use_motion_blur = False; sc.render.filepath = f'{os.path.abspath(out)}/{int(f):04d}_{j}.jpg'; bpy.ops.render.render(write_still=True); print('done', f, j, flush=True); continue
-            for d in (-1, 0, 1): V.aim(co, S.X(f + d), cam, 1 + d)
-            V.lin(co); co.data.clip_start = .05; co.data.clip_end = 40000; sc.frame_set(1); sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .5; sc.render.filepath = f'{os.path.abspath(out)}/{int(f):04d}_{j}.jpg'; bpy.ops.render.render(write_still=True); print('done', f, j, flush=True)
+def cams(a, b, u): u = u * u * (3 - 2 * u) * .6 + u * .4; n = lambda c: [[float(q) for q in p.split(',')] for p in c.split(':')[:3]]; return ':'.join(','.join(f'{x + (y - x) * u:.5f}' for x, y in zip(p, q)) for p, q in zip(n(a), n(b)))
+if __name__ == '__main__':      # python gpu/ballview.py all | every15 | f0,f1  PCT SPP     frames of the film (bafilm.py); lock files, so that several can run at once
+    import bafilm as F, fshoot as X, time
+    a, pct, spp = sys.argv[1:4]; out = os.path.abspath(os.environ.get('OUT', 'out/fc/bf')); os.makedirs(out, exist_ok=True); L = range(F.TOT) if a == 'all' else range(int(os.environ.get('FROM', 0)), F.TOT, int(a[5:])) if a.startswith('every') else [int(q) for q in a.split(',')]; by = {}; ONLY = os.environ.get('ENVS', '').split(',') if os.environ.get('ENVS') else None
+    for f in L: i, k = F.FR[f]; q = F.S[i]; (ONLY is None or q['env'] in ONLY) and by.setdefault(q['env'], []).append((f, q, k))
+    for env, W in by.items():
+        S = None
+        for f, q, k in W:
+            fn = f'{out}/{f:05d}.jpg'
+            if os.path.exists(fn): continue
+            try: os.close(os.open(fn + '.lock', os.O_CREAT | os.O_EXCL))
+            except FileExistsError: continue
+            try:
+                if S is None: sc, co, _ = X.start(pct, spp); sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; S = make(env)
+                t0 = time.time(); [o.animation_data_clear() for o in bpy.data.objects if o.animation_data]; tm = np.arange(5000) / 30. if env == 'b_city' else (S.a if env == 'b_sky' else S).tm; at = lambda k: q['f0'] + k * q['rate'] if q['rate'] > 0 else (lambda t: float(np.interp(t, tm, np.arange(len(tm)))))(float(np.interp(q['f0'], np.arange(len(tm)), tm)) + k / 30 / -q['rate']); g = at(k); n = max(1, q['n'] - 1); C = lambda d: cams(q['A'], q['B'], min(1, max(0, (k + d) / n)))
+                if env == 'b_city': S.draw(co, round(g), C(0) + q['fol']); sc.frame_set(1); sc.render.use_motion_blur = False
+                else:
+                    S.film(g, at(k + 1) - g)
+                    for d in (-1, 0, 1): V.aim(co, S.X(at(k + d)) if q['fol'] else 0., C(d) + ':1:1', 1 + d)
+                    V.lin(co); co.data.clip_start = .05; co.data.clip_end = 40000; sc.frame_set(1); sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .5
+                sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print('FRAME', f, env, round(time.time() - t0, 1), flush=True)
+            finally: os.path.exists(fn + '.lock') and os.remove(fn + '.lock')
