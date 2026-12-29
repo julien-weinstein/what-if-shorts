@@ -133,7 +133,8 @@ def main(sc, kmh, out, n, slow=1.):
                 if len(m) < 5: continue
                 g = v[m[1:5], 2].mean()
                 if g < -1.2 and v[m[0], 2] > .5 * g: a = Z.r.uniform(0, 2 * np.pi); d = np.array([np.cos(a), np.sin(a), 0.]); w[m[0]] += np.cross([0, 0, 1.], d) * 5.; v[m[0]] += d * 2.5 * Z.H / 2; Z.gone[m[0]] = 1; Z.n += 1; ch = True
-            if ch: S.v.assign(v); S.w.assign(w)
+            if ch:      # a crushed column carries nothing any more: its joints are gone and nothing rests on it
+                S.v.assign(v); S.w.assign(w); on = S.on.numpy(); on[Z.gone[A['ja']] | Z.gone[A['jb']]] = 0; S.on.assign(on); rd = S.rad.numpy(); rd[Z.gone[A['so']]] = -A['r']; S.rad.assign(rd)
     bk = Buckle(o['buckle']) if 'buckle' in o else None
     def hold(S, t):
         if bk and hold.free: bk(S, t)

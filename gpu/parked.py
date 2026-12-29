@@ -3,7 +3,8 @@ import sys, os, math, time; os.environ.setdefault('CW', '650'); sys.path[:0] = [
 import numpy as np; from crush import *; import things, fast
 out, kmh, n, h, nc = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]); slow = float(sys.argv[6]) if len(sys.argv) > 6 else 1.; os.makedirs(out, exist_ok=True); r = np.random.default_rng(2); P, body = [], []
 JET = nc == 0; zc = 4.35 if JET else 0.
-if JET: a = things.jet(h); a['k'] = a['k'] / h; X = a['X']; a['X'] = np.stack([X[:, 1], -X[:, 0], X[:, 2]], 1); P.append(a); body.append(np.zeros(len(X), 'i4')); nc = 1; x_ = float(a['X'][:, 0].min()) - 5.      # nose first: its length lies along the car's way
+if JET: a = things.jet(h); a['k'] = a['k'] / h; a['b'] = np.where(a['b'] < 1., a['b'] * float(os.environ.get('BR', .22)), a['b']);      # aircraft skin cracks at a few per cent of stretch once a crack runs, unlike car steel
+if JET: X = a['X']; a['X'] = np.stack([X[:, 1], -X[:, 0], X[:, 2]], 1); P.append(a); body.append(np.zeros(len(X), 'i4')); nc = 1; x_ = float(a['X'][:, 0].min()) - 5.      # nose first: its length lies along the car's way
 else: x_ = -9.
 for i in range(0 if JET else nc):
     a = things.car(h); a['k'] = a['k'] / h * float(os.environ.get('SOFT', 1)); X = a['X']; s = 1 if i % 2 else -1; q = r.normal(0, .03); a['X'] = np.stack([s * X[:, 0] + X[:, 1] * math.sin(q) + 2.75 * i, s * X[:, 1] * math.cos(q) + r.uniform(-.3, .3) - .35, X[:, 2] - X[:, 2].min() + .01], 1); a['part'] = a['part'] + 10 * i; P.append(a); body.append(np.full(len(X), i, 'i4'))
