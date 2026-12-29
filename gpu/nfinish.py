@@ -27,7 +27,21 @@ def letter(im, n, P):
             if a <= t < b and not T0['title'] <= a < T0['title'] + DUR['title']: T(W / 2, H - 88, x, 54 if len(x) < 52 else 48, st=.11)
     im.alpha_composite(l); return np.asarray(im.convert('RGB'))
 LONG = {}      # shots that flicker get a longer exposure: name -> half width (gpu/flashmap.py)
+POPS = {139: 10, 745: 3, 755: 3, 1422: 8, 1455: 8, 1599: 4, 1616: 2, 1565: 4, 1572: 4, 1587: 4, 1592: 4, 1623: 6, 1630: 6, 1637: 3, 1650: 7, 1657: 3, 1803: 12}      # frames where the pattern of a fireball jumps (its noise grid changed size): the flames, and only they, cross over in a few frames
+raw = lambda n: cv2.imread(f'{IN}/{n:05d}.jpg').astype('f4')
+@lru_cache(4)
+def popmask(p): d = np.abs(cv2.GaussianBlur(raw(p) - raw(p - 1), (0, 0), 14)).max(2); return cv2.GaussianBlur(np.clip((d - 3) / 9, 0, 1), (0, 0), 22)[..., None]
+BURST = {647: (690, 660, 760), 665: (840, 820, 520)}      # the tanker: first frame with the fireball, middle and reach in a 1920 wide picture; it opens from the middle in 5 frames
+near = lambda n, p, w: p - w <= n < p + w and F.FR[n][0] == F.FR[p][0]
+def smooth(n, x):
+    for p, w in POPS.items():
+        if near(n, p, w): o = p if n < p else p - 1; q = .5 * (1 - ((p - n) if n < p else (n - p + 1)) / (w + 1)) / (1 - 1 / (w + 1)); m = popmask(p) * q; x = x * (1 - m) + raw(o) * m
+    for p, (cx, cy, R) in BURST.items():
+        if p <= n < p + 5 and F.FR[n][0] == F.FR[p][0]:
+            h, w = x.shape[:2]; k = w / 1920; Y, X = np.mgrid[0:h, 0:w].astype('f4'); an = np.arctan2(Y - cy * k, X - cx * k); r = np.hypot(X - cx * k, Y - cy * k) * (1 + .10 * np.sin(5 * an + 1) + .07 * np.sin(11 * an) + .04 * np.sin(23 * an + 2)); c = R * k * (.24, .46, .66, .84, 1.05)[n - p]; m = np.clip((c - r) / (.10 * R * k) + .5, 0, 1)[..., None]; x = x * m + raw(p - 1) * (1 - m)
+    return x
 def get(n):
+    if any(near(n, p, w) for p, w in POPS.items()) or any(p <= n < p + 5 for p in BURST): return smooth(n, raw(n)).round().astype('u1')
     i, k = F.FR[n]; h = LONG.get(F.S[i][0], 0); e = round(F.S[i][3] * 30)
     if not h: return cv2.imread(f'{IN}/{n:05d}.jpg')
     return np.mean([cv2.imread(f'{IN}/{n - k + j:05d}.jpg').astype('f4') for j in range(max(0, k - h), min(e, k + h + 1))], 0).round().astype('u1')
