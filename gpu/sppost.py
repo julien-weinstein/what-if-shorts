@@ -4,8 +4,8 @@ import numpy as np, cv2, bpost, spfilm as FM; from spfilm import sm, FPS, N, S, 
 W, H = 1080, 1920; FD = os.environ.get('FD', 'out/sp/f'); WHT, YEL = '#ffffff', '#ffd23c'; OUT = 'videos/198-cargo-ship.mp4'
 # shot, from, to (seconds after the shot starts), text, y, size, colour
 CAP = [('cold', -1, 1.9, "WHAT IF A CARGO SHIP", 210, 92, WHT), ('cold', -1, 1.9, "DIDN'T STOP?", 350, 158, YEL),
- ('a1', 0, 4.4, '40 km/h', 190, 190, YEL), ('b1', 0, 4.0, '100 km/h', 190, 190, YEL), ('c1', 0, 5.2, '1,000 km/h', 190, 180, YEL),
- ('h1', 0, 4.4, '10,000 km/h', 190, 165, YEL), ('m1', 0, 2.3, '100,000 km/h', 190, 150, YEL), ('m1', .5, 2.3, '= 18 megatons of TNT', 330, 84, WHT),
+ ('a1', 0, 4.4, '40 km/h', 190, 190, YEL), ('b1', 0, 4.0, '100 km/h', 190, 190, YEL), ('c1', 0, 5.2, '1,000 km/h', 190, 165, YEL),
+ ('h1', 0, 4.4, '10,000 km/h', 190, 150, YEL), ('m1', 0, 2.3, '100,000 km/h', 190, 138, YEL), ('m1', .5, 2.3, '= 18 megatons of TNT', 330, 84, WHT),
  ('m2', .4, 2.6, '490 m WAVE', 190, 170, YEL), ('m3', 2.0, 3.4, 'Still not stopping.', 1440, 104, WHT)]
 def items(f):
     t = f / FPS; o = []
