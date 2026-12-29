@@ -91,16 +91,16 @@ def street(K):      # shopping street 12 m wide; the car touches nothing, the ai
                     K.pane((a + m + .02, Y + s * .12, z0 + sill + .02), (1., 0, 0), up, ow - .04, hw - .04, .006, 14 if g else 10)
             if r.random() < .8: K.plank((x0 + .4, Y - s * .8, 2.95), (x0 + w - .4, Y - s * .8, 2.95), 1.5, .03, (0, -s * .35, 1.), 'soft', 9.)
     br = [B.NAMES.index('brick'), B.NAMES.index('plaster')]
-    return dict(solid=br, x0=-30., r=.05, reach=.06, plan=[(95, 12.), (90, 1.5)], dt2=1e-4)
+    return dict(solid=br, boom=96., x0=-30., r=.05, reach=.06, plan=[(95, 12.), (90, 1.5)], dt2=1e-4)
 def towers(K): return dict(tower(K), hollow=.3, plan=[(110, 500.), (240, 1.)])
 SC = dict(towers=towers, house=house, market=market, tower=tower, train=train, wall=wall, street=street)
 @wp.kernel
-def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32):      # push of the air the car shoves aside (plan.md)
+def blast(x: B.V3, v: B.V3, m: B.F1, A: B.F1, fix: B.I1, hit: B.I1, t: wp.float32, x0: wp.float32, z: wp.float32, vc: wp.float32, E: wp.float32, c: wp.int32, cut: wp.float32, boom: wp.float32):      # push of the air the car shoves aside (plan.md)
     i = wp.tid()
     if hit[i] == 1 or fix[i] == 1 or i == c: return
     d = wp.vec3(0.0, x[i][1], x[i][2] - z); R = wp.max(1.0, wp.length(d)); k = wp.sqrt(E / 1.2); Rs = k / 680.0; ta = wp.where(R < Rs, R * R / k, Rs * Rs / k + (R - Rs) / 340.0)
     if t - (x[i][0] - x0) / vc < ta: return
-    hit[i] = 1; J = .25 * wp.sqrt(E * 1.2) * wp.min(1.0, wp.pow(wp.min(Rs, cut) / R, .75)); v[i] = v[i] + d / R * (J * A[i] * .6 / m[i])
+    hit[i] = 1; J = .25 * wp.sqrt(E * 1.2) * wp.min(1.0, wp.pow(wp.min(Rs, cut) / R, .75)); J = wp.max(J, boom * wp.pow(6.0 / R, .75)); v[i] = v[i] + d / R * (J * A[i] * .6 / m[i])
 def shift(W, A, dt, v):      # same state, other time step
     if abs(dt - W.dt) < 1e-9: return W
     N = B.World(A, dt=dt); N.tame(min(5., .15 * v)); N.vm = W.vm; N.every = 1; N.t = W.t; [getattr(N, k).assign(getattr(W, k)) for k in ('x', 'q', 'v', 'w', 'bent', 'used', 'on')]; return N
@@ -114,7 +114,7 @@ def main(sc, kmh, out, n, slow=1.):
     E = .5 * o.get('rho', 1.2) * 2.2 * v * v; W.gn = max(1, min(10, int(.3 * A['r'] / (v * dt)))); hit = wp.zeros(W.n, dtype=wp.int32, device=W.d); area = wp.array(A['A'].astype('f4'), dtype=wp.float32, device=W.d); pl = o.get('plan') or [(int(1e9), slow)]; ph = np.concatenate([np.full(min(a, n), b) for a, b in pl])[:n]; ph = np.r_[ph, np.full(n - len(ph), ph[-1])]
     np.savez(out + '/geo.npz', car=c, slow=slow, plan=ph, kmh=kmh, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')})
     def hold(S, t):
-        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c, float(o.get('cut', 1e9))], device=S.d)
+        if v > 330: wp.launch(blast, S.n, [S.x, S.v, S.m, area, S.fix, hit, t, float(o['x0']), float(o.get('z', 0.)) + .7, float(v), float(E), c, float(o.get('cut', 1e9)), float(o.get('boom', 0.))], device=S.d)
         wp.launch(keep, 1, [S.x, S.q, S.v, S.w, c, wp.vec3(float(o['x0'] + v * t), 0., o.get('z', 0.)), wp.vec3(float(v), 0., 0.)], device=S.d)
     L = np.array([np.ptp(A['poly'][i:j], axis=0).max() for i, j in zip(A['po'], A['po'][1:])]); top = 0
     for f in range(n):

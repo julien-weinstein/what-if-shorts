@@ -18,7 +18,7 @@ def ground(kind=(.052, .098, .018), el=34, rot=215): sky(el, rot, .085); flat('l
 @sets
 def wall():      # test range: one straight road and a wall across it
     r = np.random.default_rng(7); ground((.33, .25, .15), 30, 220); flat('road', solid2('road', (.075, .075, .08), .8), -600, -4, 3000, 4, .012); boxes('dash', [(x, 0, .016) for x in np.arange(-200, 2000, 6.)], [(2.5, .14, .006)] * 367, mat('ln', (.72, .72, .68), .7)[0]); c = solid2('conc', (.40, .385, .36), 1.6)
-    boxes('ends', [(2., s * (13.6 + 40), 4.5) for s in (-1, 1)], [(4., 80., 9.)] * 2, c); trees([(x + r.uniform(-9, 9), s * r.uniform(60, 220), r.uniform(4, 8)) for x in range(-100, 400, 22) for s in (-1, 1)], r)
+    boxes('ends', [(2., s * (13.05 + 40), 4.5) for s in (-1, 1)], [(4., 80., 9.)] * 2, c); trees([(x + r.uniform(-9, 9), s * r.uniform(60, 220), r.uniform(4, 8)) for x in range(-100, 400, 22) for s in (-1, 1)], r)
     P = CV.palette(); P.update(slab=c, steel=mat('rebar', (.20, .09, .04), .7, .4)[0]); return dict(pal=P, haze=2200.)
 @sets
 def train():      # goods yard
