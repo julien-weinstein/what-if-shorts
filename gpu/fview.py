@@ -68,11 +68,12 @@ class Show:
         S.k = name; S.d = f'{ROOT}/{name}'; S.G = dict(np.load(S.d + '/geo.npz')); S.c = int(S.G['car']); S.slow = float(S.G['slow']); S.v = float(S.G['kmh']) / 3.6; name == 'train' and recolour(S.G); pl = S.G['plan']; S.tm = np.r_[0, np.cumsum(1 / 30 / pl)]; S.K = SETS[name](); S.P = Rubble(S.d, S.G, S.K['pal']['slab'], S.c) if name == 'giza' else CV.Parts(S.G, S.K['pal'], skip=(S.c,)); S.car, S.wh = HC.car(); c0 = np.load(S.d + '/0000.npz')['car']; S.x0, S.z0 = float(c0[0]), float(c0[2]); S.G['cy'] = float(c0[1]); S.K.get('haze') and haze(S.K['haze'])
         for o in [S.car, *S.wh]: o.rotation_mode = 'XYZ'
         S.vo = None; S.nk = 0; v = S.dm = bpy.data.materials.new('dustv'); v.use_nodes = True; t = v.node_tree; t.nodes.clear(); o = nd(t, 'ShaderNodeOutputMaterial'); p = nd(t, 'ShaderNodeVolumePrincipled'); a = nd(t, 'ShaderNodeAttribute', attribute_name='density'); k = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); k.inputs[1].default_value = 57. * S.K.get('dk', 1.); t.links.new(a.outputs['Fac'], k.inputs[0]); t.links.new(k.outputs[0], p.inputs['Density']); p.inputs['Density Attribute'].default_value = ''; p.inputs['Color'].default_value = (*np.clip(np.array(S.K.get('dust', (.55, .52, .47))) ** .35, 0, .95), 1); p.inputs['Anisotropy'].default_value = .3; e = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); e.inputs[1].default_value = S.K.get('lit', (.05, 0))[0]; t.links.new(k.outputs[0], e.inputs[0]); t.links.new(e.outputs[0], p.inputs['Emission Strength']); p.inputs['Emission Color'].default_value = (*(S.K.get('lit') or (0, (.50, .52, .56)))[1], 1); t.links.new(p.outputs[0], o.inputs['Volume'])
-    def dust(S, f):
+    def dust(S, f, u=0.):
         if S.vo: drop(S.vo); S.vo = None
         p = f'{S.d}/d{f:04d}.npz'
         if not os.path.exists(p): return
-        z = np.load(p); d = (z['d'].astype('f4') / 255) ** 2 * float(z['m']); h = float(z['h'])
+        z = np.load(p); D_ = lambda z: (z['d'].astype('f4') / 255) ** 2 * float(z['m']); d = D_(z); h = float(z['h']); p1 = f'{S.d}/d{f + 1:04d}.npz'
+        if u > .01 and os.path.exists(p1): d = d * (1 - u) + D_(np.load(p1)) * u      # between two saved moments
         if d.max() < 1e-6: return
         for ax in range(3): m = d.shape[ax]; i = np.arange(m); e = np.clip((np.minimum(i, m - 1 - i) if ax < 2 else m - 1 - i) / (.08 * m), 0, 1); d = d * (e * e * (3 - 2 * e)).reshape([-1 if q == ax else 1 for q in range(3)]).astype('f4')
         g = vdb.FloatGrid(); g.copyFromArray(d, tolerance=float(d.max()) * 1e-4); g.name = 'density'; g.transform = vdb.createLinearTransform(h); g.transform.postTranslate(tuple(z['lo'] + h / 2)); g.gridClass = vdb.GridClass.FOG_VOLUME; S.nk += 1; w = f'/tmp/fd{os.getpid()}_{S.k}_{f}_{S.nk}.vdb'; vdb.write(w, grids=[g]); v = bpy.data.volumes.new('d'); v.filepath = w; v.materials.append(S.dm); S.vo = link(bpy.data.objects.new('d', v)); [os.remove(o) for o in [getattr(S, 'old', '')] if o and os.path.exists(o)]; S.old = w
@@ -84,7 +85,7 @@ class Show:
     def pose(S, f, rate):      # sim moment f (can lie between two saved ones, or before the first)
         n = len(S.tm) - 2; L = lambda i: np.load(f'{S.d}/{min(max(i, 0), n + 1):04d}.npz')
         def at(t): t = min(max(t, 0.), n + 1.); i = int(t); a, u = L(i), t - i; b = L(i + 1) if u > .001 else a; q = b['q'] * np.sign((a['q'] * b['q']).sum(1))[:, None]; q = a['q'] * (1 - u) + q * u; return a['x'] * (1 - u) + b['x'] * u, q / np.linalg.norm(q, axis=1)[:, None]
-        S.P.set(*at(f), *at(f + rate), *((f, f + rate) if S.k == 'giza' else ())); S.dust(int(round(min(max(f, 0), n))))
+        S.P.set(*at(f), *at(f + rate), *((f, f + rate) if S.k == 'giza' else ())); g = min(max(f, 0), n); S.dust(int(g), g - int(g))
     def film(S, f, rate, g=1):
         S.pose(f, rate)
         for d in (-1, 0, 1): x = S.X(f + d * rate); S.put(x, g + d)
