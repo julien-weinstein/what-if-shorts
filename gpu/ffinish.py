@@ -49,7 +49,13 @@ def letter(im, n, P):
         for a, b, x in P:
             if a <= t < b: T(W / 2, H - 88, x, 54 if len(x) < 52 else 46, st=.11)
     im.alpha_composite(l); return np.asarray(im.convert('RGB'))
-def get(n): return cv2.imread(f'{IN}/{n:05d}.jpg')
+GAIN = {686: .82, 705: 1.62, 707: 1.6}      # single frames in the supermarket that the ceiling lamps left too dark or too bright
+def one(n): i = cv2.imread(f'{IN}/{n:05d}.jpg'); return i if n not in GAIN else np.clip(255 * np.clip(i / 255., 0, 1) ** (1 / 1.0) * GAIN[n], 0, 255).astype('u1')
+LONG = {q['a'] for q in F.S} & {0, 42, 198, 648, 4656}      # shots that flickered (gpu/flashmap.py): exposure three times as long, never across a cut
+def get(n):
+    q = F.S[F.FR[n][0]]
+    if q['a'] not in LONG: return one(n)
+    return np.mean([one(min(max(n + d, q['a']), q['a'] + q['n'] - 1)).astype('f4') for d in (-1, 0, 1)], 0).astype('u1')
 def sound():
     from realmix import mix; o = dict; C = []
     for v in F.V: C.append((v['at'] - .04, 'long/fast-car/' + v['file'], 1, o(at=max(0, v['s'] - .04), len=v['e'] - v['s'] + .16, fade_in=.02, fade_out=.06, rms=-16.5, voice=1)))
@@ -76,6 +82,7 @@ def sound():
     bed('co_wind', T0['tencity'], T0['tencity'] + 1., -24); ev('fc_shock', T0['tencity'] + .5, -10, 6.9, at=.6); ev('fc_collapse', T0['tencity'] + 1.4, -13, 6., at=3.)
     bed('fc_cabin', T0['closer'], S('closer', 1), -24, hp=60); bed('co_wind', T0['closer'], S('closer', 1), -30, lp=900); ev('fc_pass', S('closer', 1) + .2, -8, 5., rate=.55, at=3.35); bed('fc_sky', S('closer', 1), E('burn'), -18, hp=60); bed('fc_shock', S('closer', 1) + .6, E('burn'), -20, rate=.55, fo=.8)
     bed('fc_cabin', T0['moon'], TOTAL, -23, hp=60, fo=1.5); bed('co_wind', T0['moon'], TOTAL, -31, lp=900, fo=1.5)
+    bed('co_wind', 0, T0['one'], -28, hp=450); bed('fc_sky', T0['one'] - .1, TOTAL, -26, hp=450)      # always something a phone can play
     mix(C, TOTAL, 'out/fc/mix.wav')
 if __name__ == '__main__':
     m = sys.argv[1]; P = phrases()

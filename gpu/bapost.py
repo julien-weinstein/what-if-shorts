@@ -36,6 +36,7 @@ def sound():
     bed('co_wind', T(3), T(5), -27); ev('ba_bunk', T(3) + .78, -11, 2.2); ev('ba_bunk', T(4), -12, T(5) - T(4), rate=.8, at=.7, fi=.05)
     bed('co_city', T(5), T(7), -26); ev('fc_wall', T(5) + .5, -12, 2.4, rate=.6); ev('fc_windows', T(5) + .7, -23, 2.2, rate=.8); ev('fc_collapse', T(6), -11, 6.1, at=1.8); ev('fc_windows', T(6), -23, 3., rate=.8); ev('fc_glasstower', T(6) + 1.6, -15, 4., rate=.8)
     bed('co_wind', T(7), T(8), -22); bed('fc_fast', T(7), T(8) + 1.2, -17, lp=1800); ev('fc_pass', T(8) + 1.15, -9, 4.9, at=3.3, rate=.85); ev('fc_shock', T(8) + 1.6, -12, 4.4, at=1.); ev('fc_collapse', T(8) + 2.2, -14, TOTAL - T(8) - 2.2, at=3.); bed('co_wind', T(9), TOTAL, -26)
+    bed('co_wind', 0, TOTAL, -27, hp=450)
     mix(C, TOTAL, 'out/fc/bmix.wav')
 if __name__ == '__main__':
     m = sys.argv[1]
