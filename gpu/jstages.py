@@ -1,0 +1,79 @@
+"""The stages of long-form #14: size, town, terrain, length of the simulation. The plane flies along +y and touches down at y = 0."""
+import os, math, numpy as np; from towns import Kit, house, tower
+ROOT = os.path.dirname(os.path.abspath(__file__)) + '/../out/jj'
+def shed(K, x, y, w, d, H, r, s=6.):      # cargo shed: steel sheets on a frame, roof in panels
+    st = 9e3; P = {}
+    for a in (0, 1):
+        L = d if a == 0 else w; m = max(2, int(round(L / s)))
+        for g in (-1, 1):
+            for i in range(m): e = (i + .5) / m - .5; c = (x + g * w / 2, y + e * L) if a == 0 else (x + e * L, y + g * d / 2); q = K.put((*c, H / 4), (.25, L / m, H / 2) if a == 0 else (L / m, .25, H / 2), -1, 60., 4, st); P[a, g, i] = K.put((*c, H * .75), (.25, L / m, H / 2) if a == 0 else (L / m, .25, H / 2), q, 60., 4, st)
+    m, n = max(2, int(round(w / s))), max(2, int(round(d / s)))
+    for i in range(m):
+        for j in range(n): K.put((x + ((i + .5) / m - .5) * w, y + ((j + .5) / n - .5) * d, H + .1), (w / m, d / n, .25), P[1, -1 if j < n / 2 else 1, min(i, m - 1)], 50., 5, st * .6)
+    K.n += 1
+def lorry(K, x, y, r, a=0.): s = (2.5, 9., 2.8) if a == 0 else (9., 2.5, 2.8); K.put((x, y, 2.5), s, -1, 900., 9, 3e4); K.put((x + (0 if a == 0 else 6.), y + (6. if a == 0 else 0), 1.7), (2.4, 2.4, 2.8), -1, 900., 9, 3e4); K.n += 1
+def airport1():
+    K = Kit(); r = np.random.default_rng(3)
+    for i in range(-24, 25): K.put((i * 5., 405., 1.3), (4.9, .12, 2.6), -1, 12., 10, 4e3); K.n += 1
+    for x, y in ((-46, 500), (0, 500), (46, 500), (-46, 575), (0, 575), (46, 575), (-100, 520), (100, 520), (-100, 590), (100, 590)): shed(K, x, y, 38., 52., 13., r, 3.6)
+    for i in range(26): lorry(K, -90 + 15 * (i % 13) + r.uniform(-1, 1), 436. + 16 * (i // 13), r)
+    return K.out()
+def airport3():
+    K = Kit(); r = np.random.default_rng(5)
+    for i in range(-9, 10): tower(K, i * 34., 640. + 10 * abs(i), np.array([33.6, 26.]), 16., r, 8.)      # terminal, a third of a kilometre of glass and concrete
+    for x in (-190., 190.): tower(K, x, 560., np.array([14., 14.]), 58., r, 8.); tower(K, x, 560., np.array([22., 22.]), 9., r, 9.)
+    for x, y in [(i * 62., 760. + 78 * j) for i in range(-4, 5) for j in range(4)]: shed(K, x, y, 52., 60., 14., r, 8.)
+    for i in range(60): lorry(K, -300 + 20 * (i % 30) + r.uniform(-3, 3), 590. - 480 * 0 + 14 * (i // 30), r)
+    return K.out()
+flat = None
+ROAD = [(.3, (.05, .048, .045)), (.55, (.10, .095, .09)), (.75, (.20, .19, .175))]
+STAGE = dict(
+    k1=dict(sink=5.2, reach=2.3, grind=4e-2, scar=ROAD, box=([-150, -60, 0], [150, 840, 66]), cell=3., soil=lambda x, y: ((np.abs(x) > 31) | (y > 361)) * ((y < 412) | (np.abs(x) > 170)) * 1., scourq=8e-6, k=1., h=.40, T=11., FT=1 / 30, town=airport1, ground=(-60, 60, -160, 780), mu=.42, bear=(6e6, 0.), y0=60., lead=1.6),
+    k3=dict(sink=4.5, reach=4.2, grind=3e-2, scar=ROAD, box=([-360, -80, 0], [360, 1500, 150]), cell=6., soil=lambda x, y: ((np.abs(x) > 420) | (y < 200)) * .7, scourq=8e-6, k=3., h=.36, T=13., FT=1 / 30, town=airport3, ground=(-160, 160, -300, 1500), mu=.42, bear=(5e6, 0.), y0=150., lead=1.6, parked=[(-95, 540, 1.6), (-20, 535, 1.5), (60, 540, 1.65), (130, 545, 1.5)]))
+def lite(K, x, y, r, w, d, n=2):      # a house in seven pieces, for where the camera is far off
+    st = 2500 * math.exp(r.uniform(0, .9)); H = 2.8 * n; q = [K.put((x + a * w / 2, y + b * d / 2, H / 2), (.2, d, H) if a else (w, .2, H), -1, 60., 4, st) for a, b in ((-1, 0), (1, 0), (0, -1), (0, 1))]; p = .62; l = (d / 2 + .5) / math.cos(p)
+    for g in (-1, 1): K.put((x, y + g * (d / 2 + .5 - l / 2 * math.cos(p)), H + l / 2 * math.sin(p)), (w + .8, l, .2), q[2 + (g > 0)], 35., 5, st * .7, (-g * p, 0, 0))
+    K.put((x, y, H - .2), (w - .5, d - .5, .25), q[0], 60., 2, st); K.n += 1
+CLOSE10 = [(-60, 900, 260), (250, 1450, 230)]      # full houses here: x, y, radius
+def town10():
+    K = Kit(); r = np.random.default_rng(12)
+    for i in range(-15, 15):
+        for j in range(-12, 205):
+            x, y = (i + .5) * 46., (j + .5) * 17.
+            if abs(x) < 95 and 1560 < y < 1700: continue
+            if 1750 < y < 2350 and abs(x) < 420: continue
+            for q in (-9., 9.):
+                if r.random() < .05: continue
+                X, Y_ = x + q + r.uniform(-1, 1), y + r.uniform(-1, 1); w, d, n = r.uniform(8.5, 11), r.uniform(8, 11), int(r.integers(1, 3))
+                if any(math.hypot(X - a, Y_ - b) < c for a, b, c in CLOSE10) and abs(X) < 330: house(K, X, Y_, r, w, d, n, 2.4)
+                else: lite(K, X, Y_, r, w, d, n)
+    for i in range(-3, 4):
+        for j in range(5): (abs(i) + abs(j) > 0) and tower(K, i * 118. + r.uniform(-8, 8), 1800. + 118 * j, r.uniform(22, 40, 2), r.uniform(18, 62), r, 9.)
+    tower(K, 0, 1625., np.array([70., 40.]), 16., r, 8.); return K.out()
+def city30(X1=2050., Y0=-900., Y1=8600., yc=1900., seed=4, near=520.):
+    K = Kit(); r = np.random.default_rng(seed); P = 130.
+    for i in range(int(-X1 / P), int(X1 / P) + 1):
+        for j in range(int(Y0 / P), int(Y1 / P) + 1):
+            cx, cy = i * P, j * P
+            if r.random() < .05: continue
+            core = math.exp(-((cx / 1500.) ** 2 + ((cy - yc) / 1500.) ** 2))
+            for a, b in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+                x, y = cx + a * 27, cy + b * 27; w = r.uniform(26, 46, 2); H = min(430., r.lognormal(math.log(14 + 120 * core), .45) * (1 + 1.2 * (r.random() < .1) * core))
+                if abs(x) < near and abs(y - yc) < 1500: tower(K, x, y, w, H, r, 20.)
+                else:
+                    st = 5e3 * math.exp(r.uniform(0, 1.6)); m = max(1, int(round(H / 45))); h = H / m; q = -1
+                    for s in range(m): q = K.put((x, y, (s + .5) * h), (*w, h), q, 200. * min(w), 0, st)
+                    K.n += 1
+    return K.out()
+def city100(X1=7600., Y0=-4000., Y1=26000., yc=9000., seed=9):      # a whole city; every building one to four lumps
+    r = np.random.default_rng(seed); P = 130.; g = np.stack(np.meshgrid(np.arange(-X1, X1, P), np.arange(Y0, Y1, P), indexing='ij'), -1).reshape(-1, 2); g = g[r.random(len(g)) > .06]; c = np.concatenate([g + [a * 27, b * 27] for a in (-1, 1) for b in (-1, 1)]); n = len(c); core = np.exp(-((c[:, 0] / 2300) ** 2 + ((c[:, 1] - yc) / 3000) ** 2)) + .7 * np.exp(-(((c[:, 0] + 3800) / 1200) ** 2 + ((c[:, 1] - 17000) / 1500) ** 2)); w = r.uniform(28, 48, (n, 2)); H = np.minimum(r.lognormal(np.log(13 + 130 * core), .45) * (1 + 1.2 * (r.random(n) < .1) * core), 480.); m = np.clip(np.round(H / 80), 1, 5).astype(int); b = np.repeat(np.arange(n), m); s = np.arange(len(b)) - np.repeat(np.cumsum(m) - m, m); h = (H / m)[b]; X = np.c_[c[b], (s + .5) * h]; Z = np.c_[w[b], h]; U = np.where(s > 0, np.arange(len(b)) - 1, -1); st = (5e3 * np.exp(r.uniform(0, 1.6, n)))[b]; return dict(X=X, Z=Z, A0=X * 0, B=b, U=U, MA=200. * Z[:, :2].min(1), KD=np.zeros(len(b), int), ST=st)
+def ridge(X, Y, seed=12):      # three mountain ranges across the way, up to about 4 km: ridged noise
+    from scipy.ndimage import map_coordinates as mc; r = np.random.default_rng(seed); H = X * 0; a = 1.
+    for o in range(9):
+        q = 11000. / 2 ** o; g = r.normal(0, 1, (int(90000 / q) + 6, int(130000 / q) + 6)); n = mc(g, [(X + 45000) / q + 1, (Y + 30000) / q + 1], order=3, mode='wrap'); H += a * (1 - np.minimum(1, np.abs(n))) ** 1.7; a *= .52
+    s = np.clip((Y - 17000) / 9000, 0, 1); s = s * s * (3 - 2 * s) * (1 - .55 * np.exp(-((Y - 38000) / 3500) ** 2)); s = s + .75 * np.clip((np.abs(X) - 13500) / 6000, 0, 1) * np.clip((20000 - Y) / 8000, 0, 1); return (4600 * (H / 2.05) ** 1.35) * np.minimum(s, 1.) + 25 * H
+STAGE.update(
+    k10=dict(reach=8.5, k=10., h=.42, T=17., FT=1 / 30, town=town10, ground=(-520, 520, -900, 3900), mu=.45, bear=(1e6, 1.5e5), y0=0., lead=2.4, sink=4., box=([-800, -520, 0], [800, 3500, 330]), cell=14., U=.02, haze=130., dk=1.0, scourq=1.2e-5),
+    k30=dict(grind=2e-3, scourq=8e-6, rockdust=.01, k=30., h=.42, T=26., FT=1 / 15, town=city30, ground=(-1500, 1500, -2600, 9600), mu=.45, bear=(1.5e6, 1e5), y0=0., lead=4.5, sink=4., box=([-2100, -1500, 0], [2100, 8700, 1000]), cell=40., U=.02, haze=700., dk=1.3, reach=34.),
+    k100=dict(grind=6e-4, scourq=3e-6, rockdust=.004, k=100., h=.42, T=48., FT=1 / 10, town=city100, ground=(-4600, 4600, -8000, 29000), mu=.45, bear=(3e6, 1e5), y0=0., lead=7., sink=4., box=([-7800, -4200, 0], [7800, 26400, 3200]), cell=130., U=.004, haze=2600. * .2, dk=1.6, reach=90.),
+    k300=dict(grind=5e-5, scourq=4e-7, rockdust=.0008, k=300., h=.42, T=75., FT=1 / 6, terrain=ridge, ground=(-24000, 24000, -26000, 84000), gc=1.9, mu=.45, bear=(2.5e7, 2.2e4), y0=-9000., lead=10., sink=4., box=([-24000, -14000, 0], [24000, 72000, 11000]), cell=560., U=.002, haze=900., dk=1.6))

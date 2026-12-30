@@ -1,0 +1,103 @@
+"""Draw a landing.   blender-env python gpu/jview.py STAGE OUT f,f,.. PCT SPP CAM [CAM2 ..]     CAM = ex,ey,ez:tx,ty,tz:FOV[:follow] in plane lengths/70.7 (real metres of a normal jumbo) relative to the plane's middle; follow 0 = metres on the map"""
+import sys, os, math, time; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, H_ + '/../blender']
+import numpy as np, bpy; from bkit import *; import landview as LV, shview as SV, wview as WV; from bview import start, solid2, flat, haze; from landview import Place, setco, attr; from jstages import STAGE, ROOT
+from mathutils import Matrix
+def look(co, e, g, fov, up=(0, 0, 1)): e, g = Vector(e), Vector(g); z = (e - g).normalized(); x = Vector(up).cross(z).normalized(); co.location = e; co.rotation_mode = 'QUATERNION'; co.rotation_quaternion = Matrix((x, z.cross(x), z)).transposed().to_quaternion(); co.data.sensor_fit = 'HORIZONTAL'; co.data.angle = math.radians(fov)
+def dusty(M, k):      # scratches, seams and dirt: as big on a giant as they are on the real one, plus finer ones
+    for m in M:
+        t = m.node_tree; b = next((n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'), None); i = b.inputs['Base Color']; x = nd(t, 'ShaderNodeMix', data_type='RGBA'); x.inputs[7].default_value = (.30, .25, .19, 1)
+        if i.links: t.links.new(i.links[0].from_socket, x.inputs[6])
+        else: x.inputs[6].default_value = i.default_value
+        f = ramp(t, noise(t, .16 / (k * U), 14., .70), [(.42, (.0,) * 3), (.80, (.42,) * 3)]); t.links.new(f, x.inputs[0]); t.links.new(x.outputs[2], i); bump(t, b, noise(t, 1.2 / (k * U), 12., .7), .12, .10 * k * U)
+U = 1.
+def livery(k):      # white hull, blue band, rows of windows, doors, cockpit glass: painted on by position on the unbent plane ('rest', metres of a normal jumbo), so it bends and tears with the metal
+    m, t, b = SV.mat('liv', (.8, .8, .8), .28, 0., coat=.5); at = nd(t, 'ShaderNodeAttribute', attribute_name='rest'); sp = nd(t, 'ShaderNodeSeparateXYZ'); t.links.new(at.outputs['Vector'], sp.inputs[0]); x, y, z = sp.outputs
+    def M(op, a, c=None, d=None):
+        n = nd(t, 'ShaderNodeMath', operation=op)
+        for i, q in enumerate((a, c, d)):
+            if q is not None: t.links.new(q, n.inputs[i]) if not isinstance(q, (int, float)) else setattr(n.inputs[i], 'default_value', q)
+        return n.outputs[0]
+    box = lambda v, c, w, e: M('SMOOTHSTEP', w + e, w - e, M('ABSOLUTE', M('SUBTRACT', v, c))) if False else M('MULTIPLY_ADD', M('SUBTRACT', w, M('ABSOLUTE', M('SUBTRACT', v, c))), 1. / e, .5)
+    cl = lambda v: M('MINIMUM', M('MAXIMUM', v, 0.), 1.); both = lambda *a: a[0] if len(a) == 1 else M('MINIMUM', a[0], both(*a[1:])); side = M('GREATER_THAN', M('ABSOLUTE', x), 1.5); hull = M('LESS_THAN', M('ABSOLUTE', x), 3.4)
+    fy = M('FRACT', M('DIVIDE', y, .62)); win = lambda zc, y0, y1: both(cl(box(fy, .5, .23, .10)), cl(box(z, zc, .20, .05)), side, hull, M('GREATER_THAN', y, y0), M('LESS_THAN', y, y1))
+    glass = M('MAXIMUM', M('MAXIMUM', win(4.95, -27., 28.), win(7.1, 14., 26.)), both(cl(box(z, 7.05, .30, .05)), M('GREATER_THAN', y, 29.6), M('LESS_THAN', y, 31.6), cl(box(M('FRACT', M('MULTIPLY', x, .72)), .5, .43, .04))))
+    blue = both(cl(box(z, 3.75, .42, .03)), hull); tail = both(M('LESS_THAN', y, -22.), M('LESS_THAN', M('ABSOLUTE', x), .9), M('GREATER_THAN', z, M('MULTIPLY_ADD', M('SUBTRACT', M('MULTIPLY', y, -1.), 22.), .0, 8.6))); blue = M('MAXIMUM', blue, tail); seam = M('MAXIMUM', both(cl(box(M('FRACT', M('DIVIDE', y, 2.6)), .5, .006, .004)), 1.), cl(box(M('ABSOLUTE', z), 6.1, .015, .01)))
+    mx = lambda f, a, c: (lambda n: (t.links.new(f, n.inputs[0]), t.links.new(a, n.inputs[6]) if not isinstance(a, tuple) else setattr(n.inputs[6], 'default_value', (*a, 1)), setattr(n.inputs[7], 'default_value', (*c, 1)), n.outputs[2])[-1])(nd(t, 'ShaderNodeMix', data_type='RGBA'))
+    no = nd(t, 'ShaderNodeTexNoise', i_Scale=.35, i_Detail=13., i_Roughness=.68); t.links.new(at.outputs['Vector'], no.inputs['Vector']); dirt = ramp(t, no.outputs[0], [(.46, (.0,) * 3), (.85, (.40,) * 3)]); w = nd(t, 'ShaderNodeAttribute', attribute_name='wear').outputs['Fac']; n2 = nd(t, 'ShaderNodeTexNoise', i_Scale=6., i_Detail=8., i_Roughness=.7); t.links.new(at.outputs['Vector'], n2.inputs['Vector']); bare = M('MINIMUM', M('MAXIMUM', M('MULTIPLY', M('SUBTRACT', M('MULTIPLY_ADD', w, 1.5, n2.outputs[0]), .98), 9.), 0.), 1.)
+    c = mx(blue, (.80, .81, .83), (.015, .10, .46)); c = mx(M('MULTIPLY', seam, .35), c, (.25, .26, .28)); c = mx(dirt, c, (.30, .26, .21)); c = mx(bare, c, (.36, .36, .37)); c = mx(glass, c, (.012, .016, .022)); t.links.new(c, b.inputs['Base Color']); t.links.new(M('MULTIPLY', bare, .9), b.inputs['Metallic']); t.links.new(M('SUBTRACT', M('MULTIPLY_ADD', bare, .16, .30), M('MULTIPLY', glass, .22)), b.inputs['Roughness']); bump(t, b, n2.outputs[0], .10, .10 * k * U); return m
+class Stage:
+    def __init__(S, st):
+        global U
+        S.st, P = st, STAGE[st]; S.P = P; S.k = k = P['k']; S.d = f'{ROOT}/{st}/s'; S.L = f'{ROOT}/{st}/L'; U = S.U = P.get('U', 1. if k < 5 else .02); LV.U = U; m = np.load(S.d + '/mesh.npz'); S.F, S.part, S.X, S.n0, S.body, S.FT = m['F'], m['part'], m['X'], int(m['n0']), m['body'], float(m['FT']); S.gx, S.gy, S.G0 = m['gx'], m['gy'], m['G0']
+        S.M = SV.mats('jet', k * U); S.M += [S.M[2]] * (10 - len(S.M)); S.M[0] = S.M[1] = S.M[6] = livery(k); S.M[4] = S.M[2]; dusty([S.M[5]], k); R0 = np.concatenate([things_rest(S, m)]); S.R = R0; S.l0 = np.linalg.norm(S.X[S.F[:, 0]] - S.X[S.F[:, 1]], axis=1); S.o = None; S.fog = None; S.rk = S.ej = None; globals()['set_' + P.get('set', st)](S); S.T = Place(S.L, k > 20) if os.path.exists(S.L + '/city.npz') and 'town' in P else None; S.gr = None; haze(P.get('haze', 900.) , (.60, .65, .72), .75)
+    def xy(S, f): f = max(0., f); a = int(f); u = f - a; p = lambda i: np.load(f'{S.d}/{i:04d}.npz')['pose'][4:]; return p(a) * (1 - u) + (p(a + 1) * u if u else 0)
+    def frame(S, f, sh=1.):
+        U = S.U; f = int(f); z = np.load(f'{S.d}/{f:04d}.npz'); q = f'{S.d}/{f + 1:04d}.npz'; z1 = np.load(q) if os.path.exists(q) else z; al = np.unpackbits(z['al'])[:len(S.F)] == 1; x = z['full']; drop(S.o); S.o = o = mesh('jet', x * U, S.F[al], S.M[0], True); [o.data.materials.append(m) for m in S.M[1:]]; o.data.polygons.foreach_set('material_index', np.minimum(S.part[S.F[al]].max(1), 9).astype('i4')); o.data.set_sharp_from_angle(angle=.6)
+        e = abs(np.linalg.norm(x[S.F[:, 0]] - x[S.F[:, 1]], axis=1) / S.l0 - 1); w = np.zeros(len(x), 'f4'); np.maximum.at(w, S.F.ravel(), np.repeat(np.where(al, np.clip(e * 1.4, 0, .8), 1.), 3).astype('f4')); attr(o, 'wear', w); attr(o, 'rest', S.R, 'FLOAT_VECTOR'); attr(o, 'velocity', ((z1['full'] - x) * U * 30.).astype('f4'), 'FLOAT_VECTOR'); S.earth(z); S.rocks(f)
+        if os.path.exists(f'{S.L}/{f:04d}.npz'):
+            c, c1 = np.load(f'{S.L}/{f:04d}.npz'), np.load(f'{S.L}/{f + 1:04d}.npz') if os.path.exists(f'{S.L}/{f + 1:04d}.npz') else np.load(f'{S.L}/{f:04d}.npz'); S.T and S.T.pose(c, c1, 1 / 30.)
+            if 'den' in c.files: S.fog = S.fog or WV.Fog(bpy.context.scene, dust=S.P.get('dust', (.46, .41, .35))); S.fog.clear(); h, lo = float(c['h']), c['lo']; d = c['den'].astype('f4'); d.max() > 1e-6 and S.dust(d, h, lo)
+    def dust(S, d, h, lo):      # the simulated cloud, twice as fine, its edges broken up by billows fixed to the ground
+        from scipy.ndimage import zoom; U = S.U; q = np.argwhere(d > 2e-5 * d.max())
+        a, b = np.maximum(q.min(0) - 2, 0), np.minimum(q.max(0) + 3, d.shape); d = d[a[0]:b[0], a[1]:b[1], a[2]:b[2]]; m = [2 * n - 1 for n in d.shape]; D = zoom(d, [i / n for i, n in zip(m, d.shape)], order=1)
+        if not hasattr(S, 'bil'): r = np.random.default_rng(8); n = 128; f = [np.fft.fftfreq(n)] * 3; K = np.sqrt(sum(g ** 2 for g in np.meshgrid(*f, indexing='ij'))); K[0, 0, 0] = 1; w = np.fft.ifftn(np.fft.fftn(r.normal(size=(n,) * 3)) * K ** -1.55 * (K > .03)).real; S.bil = (w / w.std()).astype('f4')
+        i = [(2 * a[j] + np.arange(m[j])) % 128 for j in range(3)]; w = S.bil[np.ix_(*i)]; D = D * S.P.get('dk', 1.2) / U; t = D * S.k * U * .4; D = D * np.clip(.62 + .62 * w + .25 * np.minimum(t, 1.5), 0, 1.6)      # thin parts tear open, thick parts stay whole
+        S.fog.put(dict(density=np.clip(D, 0, 40. / (S.k * U))), 'dust', h * U / 2, (np.array(lo) + a * h + h * .25) * U)
+    def rocks(S, f):      # stones and slabs thrown up where the ground gave way: free flight from where the simulation broke them loose
+        p = S.L + '/ej.npz'; S.rk and drop(S.rk); S.rk = None
+        if not os.path.exists(p): return
+        if S.ej is None: S.ej = dict(np.load(p)); S.rm = solid2('rockm', (.20, .165, .13), .5 * S.k * U)
+        e = S.ej; t = (f - e['f']) * S.FT; k = t >= 0; t = t[k][:, None]; X = e['x'][k] + e['v'][k] * t - np.array([0, 0, 4.905]) * t * t; fl = e['x'][k][:, 2] - 40; g = X[:, 2] > fl; r = e['r'][k]; X, r = X[g], r[g]
+        if len(X): S.rk = points('rocks', (X * U).astype('f4'), (r * U).astype('f4'), S.rm)
+    def hills(S, z):      # finer than the simulation's ground: the same mountains, with what was torn out of them interpolated
+        from scipy.ndimage import zoom, gaussian_filter as gf; U = S.U; q = S.P.get('fine', 3); g = z['G'].astype('f4'); s = np.unpackbits(z['SC'])[:g.size].reshape(g.shape).astype('f4')
+        if S.gr is None:
+            n = [(a - 1) * q + 1 for a in g.shape]; S.fx, S.fy = np.linspace(S.gx[0], S.gx[-1], n[0]), np.linspace(S.gy[0], S.gy[-1], n[1]); X, Y = np.meshgrid(S.fx, S.fy, indexing='ij'); S.fz = S.P['terrain'](X, Y); gx, gy = np.gradient(S.fz, S.fx, S.fy); sl = np.hypot(gx, gy); wob = gf(np.random.default_rng(3).normal(size=n), 6) * 40
+            S.sn = np.clip((S.fz - 2050 - 260 * wob) / 350, 0, 1) * np.clip((1.15 - sl) / .3, 0, 1); S.gn = np.clip((1500 + 260 * wob - S.fz) / 450, 0, 1) * np.clip((.75 - sl) / .25, 0, 1); i = np.arange(n[0] * n[1]).reshape(n); S.gf = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); S.gm = S.rock(); S.nn = n; S.rg = np.random.default_rng(7).normal(size=n); S.gxy = np.c_[X.ravel(), Y.ravel()]; S.gr = mesh('soil', np.c_[S.gxy, S.fz.ravel()] * U, S.gf, S.gm, True); attr(S.gr, 'snow', S.sn.ravel().astype('f4')); attr(S.gr, 'green', S.gn.ravel().astype('f4')); attr(S.gr, 'scar', (S.sn * 0).ravel().astype('f4'))
+        d = zoom(g, [a / b for a, b in zip(S.nn, g.shape)], order=1); sc_ = zoom(np.maximum(s, np.clip(-g / 60, 0, 1)), [a / b for a, b in zip(S.nn, g.shape)], order=1); bk = np.maximum(0, gf(-d, 2.5 * q) - np.maximum(0, -d)) * 1.2; m = np.clip(-d / 200, 0, 1); Z = S.fz + gf(d, .7 * q) + bk + m * S.rg * .16 * (S.gx[1] - S.gx[0]) * .5; setco(S.gr, np.c_[S.gxy, Z.ravel()] * U); a = S.gr.data.attributes['scar'].data; a.foreach_set('value', np.clip(np.maximum(sc_, bk / 60), 0, 1).ravel().astype('f4')); S.gr.data.update()
+    def earth(S, z):      # the ruts, and the earth thrown up beside them
+        if 'terrain' in S.P: return S.hills(z)
+        U = S.U; g = z['G'].astype(float); s = np.unpackbits(z['SC'])[:g.size].reshape(g.shape).astype('f4')
+        if not s.any() and 'terrain' not in S.P: return
+        c = S.gx[1] - S.gx[0]; b = np.zeros_like(g); 
+        if g.min() < -.01 * S.k: from scipy.ndimage import gaussian_filter as gf; b = np.maximum(0, gf(-g, 3.5) * 1.6 + g) * (g > -.02 * S.k); b *= .55 + .9 * np.random.default_rng(2).random(g.shape)
+        Z = S.G0 + g + b + .012 * S.k * .3
+        if S.gr is None:
+            X, Y = np.meshgrid(S.gx, S.gy, indexing='ij'); S.gxy = np.stack([X, Y], -1); nx, ny = g.shape; i = np.arange(nx * ny).reshape(nx, ny); S.gf = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); S.gm = S.soil()
+        drop(S.gr); keep = np.ones(len(S.gf), bool) if 'terrain' in S.P else (np.maximum(s, b > .004 * S.k).ravel()[S.gf].max(1) > 0); S.gr = mesh('soil', np.concatenate([S.gxy, Z[..., None]], -1).reshape(-1, 3) * U, S.gf[keep], S.gm, True); attr(S.gr, 'scar', np.maximum(s, np.clip(b / (.02 * S.k), 0, 1)).ravel().astype('f4')) if len(S.gf[keep]) else 0
+    def rock(S):      # grass low down, rock on the steep faces, snow on top; torn ground is bare
+        q = 1. / (S.k * S.U); m, t, b = mat('range', (.2, .18, .16), .95, spec=.1); no = noise(t, .10 * q, 14., .7); rk = ramp(t, no, [(.3, (.085, .078, .07)), (.55, (.17, .15, .13)), (.75, (.26, .23, .20))]); X = lambda a, c, f: (lambda n: (t.links.new(a, n.inputs[6]), t.links.new(c, n.inputs[7]) if not isinstance(c, tuple) else setattr(n.inputs[7], 'default_value', (*c, 1)), t.links.new(f, n.inputs[0]), n.outputs[2])[-1])(nd(t, 'ShaderNodeMix', data_type='RGBA')); gr = ramp(t, no, [(.3, (.030, .055, .018)), (.6, (.065, .09, .03)), (.8, (.12, .12, .06))]); sc_ = ramp(t, no, [(.3, (.12, .085, .055)), (.55, (.22, .17, .12)), (.75, (.33, .27, .20))])
+        c = X(X(X(rk, gr, tone(t, 'green')), (.74, .77, .82), tone(t, 'snow')), sc_, tone(t, 'scar')); t.links.new(c, b.inputs['Base Color']); bump(t, b, noise(t, .5 * q, 13., .72), .8, .5 / q); return m
+    def soil(S):
+        if 'terrain' in S.P: return S.rock()
+        q = 1. / (S.k * S.U); m, t, b = mat('scarm', (.1, .1, .1), .95, spec=.1); c = S.P.get('scar', [(.3, (.10, .072, .045)), (.55, (.19, .14, .09)), (.75, (.28, .215, .145))]); t.links.new(ramp(t, noise(t, .25 * q, 14., .7), c), b.inputs['Base Color']); bump(t, b, noise(t, 1.1 * q, 12., .75), .9, .22 / q); return m
+def things_rest(S, m): return m['rest'].astype('f4')
+def set_k300(S): sky(27, 60, .09, turb=1.3); flat('land', LV.earth(), -400000 * S.U, -400000 * S.U, 400000 * S.U, 400000 * S.U, -60 * S.U)
+def lines(P, S_, col=(.75, .75, .72)): boxes('paint', P, S_, mat('paintw', col, .7)[0])
+def field(U_, R=9000.): g = solid2('grassm', (.095, .125, .045), 9.); flat('land', g, -R, -R, R, R, -.03)
+def set_k1(S):
+    sky(26, 118, .09, turb=1.6); field(1.); run = solid2('runm', (.085, .085, .088), 4.); flat('run', run, -30, -1600, 30, 360, .0); flat('apron', solid2('apr', (.25, .245, .23), 5.), -170, 412, 170, 760, .0); y = np.arange(-1500, 340, 60.); lines(np.c_[y * 0, y, y * 0 + .012], np.c_[y * 0 + .9, y * 0 + 30, y * 0 + .012]); lines([(s * 27.5, -620, .012) for s in (-1, 1)], [(.9, 1960., .012)] * 2); lines([(x, 335, .012) for x in np.arange(-24, 25, 4.)], [(1.8, 24, .012)] * 13)
+    r = np.random.default_rng(4); n = 420; tx, ty = r.uniform(-900, 900, n), r.uniform(-900, 2400, n); ok = np.abs(tx) > 210; airfield(S, r); wood(tx[ok], ty[ok], r, .9)
+def airfield(S, r):      # hangars and low offices far from the runway
+    n = 46; x = r.choice([-1, 1], n) * r.uniform(230, 620, n); y = r.uniform(-500, 1500, n); h = r.uniform(7, 19, n); boxes('far', np.c_[x, y, h / 2], np.c_[r.uniform(30, 70, (n, 2)), h], SV.mat('farw', (.46, .47, .46), .8)[0])
+def wood(tx, ty, r, q=1.): s = r.uniform(5, 11, len(tx)); m = 260; ix = np.repeat(np.arange(len(tx)), m); j = r.normal(0, 1, (len(ix), 3)); j *= (r.random(len(ix)) ** .4 * .40 / np.linalg.norm(j, axis=1))[:, None]; points('trees', (np.c_[tx[ix], ty[ix], s[ix] * .60] + j * s[ix, None] * [1, 1, 1.2]).astype('f4'), (s[ix] * .042).astype('f4'), solid2('leaf', (.045, .085, .025), .8))
+def set_k3(S):
+    sky(30, 235, .09, turb=1.6); field(1.); flat('apron', solid2('apr', (.24, .235, .225), 6.), -420, 200, 420, 1300, -.0); flat('run', solid2('runm', (.085, .085, .088), 5.), -45, -1800, 45, 330, .01); y = np.arange(-1700, 300, 60.); lines(np.c_[y * 0, y, y * 0 + .02], np.c_[y * 0 + 1.2, y * 0 + 30, y * 0 + .02]); lines([(x, 545, .02) for x in np.arange(-380, 381, 38.)], [(.35, 90, .02)] * 21, (.75, .55, .06))
+    r = np.random.default_rng(4); n = 500; tx, ty = r.uniform(-1500, 1500, n), r.uniform(-1200, 3000, n); ok = np.abs(tx) > 460; airfield(S, r); wood(tx[ok], ty[ok], r)
+def set_k10(S):
+    U = S.U; sky(31, 128, .09, turb=1.5); r = np.random.default_rng(4); flat('land', LV.earth(), -20000, -20000, 20000, 20000, -.02); flat('lawn', solid2('lawnm', (.075, .105, .035), .15), -9000 * U, -9000 * U, 9000 * U, 12000 * U, 0.); xs = np.arange(-1500, 1501, 46.); L = 9000.; one = xs * 0 + 1; boxes('road', np.c_[xs, one * 1500, one * .03] * U, np.c_[one * 8., one * L, one * .06] * U, solid2('roadm', (.06, .06, .063), .1)); w = np.r_[xs - 5.2, xs + 5.2]; o2 = w * 0 + 1; boxes('walk', np.c_[w, o2 * 1500, o2 * .06] * U, np.c_[o2 * 1.6, o2 * L, o2 * .12] * U, solid2('walkm', (.34, .33, .31), .1)); ys = np.arange(-3000, 6000, 238.); o3 = ys * 0 + 1; boxes('cross', np.c_[o3 * 0, ys, o3 * .05] * U, np.c_[o3 * 3000, o3 * 7, o3 * .06] * U, solid2('roadm', (.06, .06, .063), .1))
+    n = 9000; tx, ty = r.uniform(-1500, 1500, n), r.uniform(-1200, 5000, n); g = np.abs((tx + 23) % 46 - 23); ok = g > 6.4; tx, ty = tx[ok], ty[ok]; s = r.uniform(3.5, 8, len(tx)); near = np.minimum(np.hypot(tx + 60, ty - 900), np.hypot(tx - 250, ty - 1450)) < 260; m = np.where(near, 260, 45); ix = np.repeat(np.arange(len(tx)), m); j = r.normal(0, 1, (len(ix), 3)); j *= (r.random(len(ix)) ** .35 * .36 / np.linalg.norm(j, axis=1))[:, None]; S.tree = np.c_[tx, ty]; S.tix = ix; S.tp = np.c_[tx[ix], ty[ix], s[ix] * .72] + j * s[ix, None]; S.tr = s[ix] * np.where(near[ix], .035, .085); S.to = points('trees', (S.tp * U).astype('f4'), (S.tr * U).astype('f4'), solid2('leaf', (.05, .095, .025), .02))
+    X, Y = [q.ravel() for q in np.meshgrid(np.arange(-5037, 5037, 46.), np.arange(-4000, 9000, 17.))]; X, Y = np.r_[X - 9, X + 9], np.r_[Y, Y]; d = np.maximum(np.maximum(np.abs(X) - 700, np.maximum(-210 - Y, Y - 3480)), 0); q = (d > 0) & (r.random(len(X)) < .93 * np.exp(-np.maximum(0, d - 700) / 2600)) & (np.sin(X / 610. + 1) * np.sin(Y / 760.) < .72); X, Y = X[q] + r.uniform(-1, 1, q.sum()), Y[q]; n = len(X); boxes('sub', np.c_[X, Y, np.full(n, 3.)] * U, np.c_[r.uniform(8, 11, (n, 2)), np.full(n, 6.)] * U, LV.win('w9', (.55, .52, .46), w=.066, h=.056)); boxes('subr', np.c_[X, Y, np.full(n, 6.6)] * U, np.c_[np.full((n, 2), 9.), np.full(n, 1.4)] * U, solid2('roof2', (.13, .115, .11), .03))
+def ground_city(S, X1, Y0, Y1, far, pitch=130.):      # blocks, streets and parks around and under a city, drawn as one texture-like layer of slabs
+    U = S.U; r = np.random.default_rng(2); flat('land', LV.earth(), -far * U, -far * U, far * U, far * U, -.02 * U * 50); flat('asph', solid2('asphm', (.055, .055, .058), .5), -X1 * U, Y0 * U, X1 * U, Y1 * U, 0.); X, Y = [q.ravel() for q in np.meshgrid(np.arange(-X1, X1 + 1, pitch), np.arange(Y0, Y1 + 1, pitch))]; n = len(X); pk = r.random(n) < .10; A = lambda k, m, c, sc: boxes(m, np.c_[X[k], Y[k], np.full(k.sum(), .3)] * U, np.c_[np.full((k.sum(), 2), pitch - 18.), np.full(k.sum(), .6)] * U, solid2(m + 'm', c, sc)); A(~pk, 'pads', (.27, .26, .24), .6); A(pk, 'parks', (.07, .11, .035), .6)
+def outskirts(S, X1, Y0, Y1, R, den=1., pitch=130.):      # the rest of the city out to the horizon
+    U = S.U; r = np.random.default_rng(8); g = np.arange(-R, R, pitch); X, Y = [q.ravel() for q in np.meshgrid(g, g + (Y0 + Y1) / 2)]; d = np.maximum(np.maximum(np.abs(X) - X1, np.maximum(Y0 - Y, Y - Y1)), 0); k = (d > 0) & (r.random(len(X)) < den * np.exp(-d / (.35 * R))); X, Y = X[k], Y[k]; X, Y = np.concatenate([X + a * 27 for a in (-1, 1)]), np.concatenate([Y + r.uniform(-20, 20, len(Y)) for a in (-1, 1)]); n = len(X); H = r.lognormal(math.log(12), .5, n); boxes('sub', np.c_[X, Y, H / 2] * U, np.c_[r.uniform(24, 48, (n, 2)), H] * U, LV.win('w3', (.36, .33, .28)))
+def set_k30(S): sky(30, 128, .09, turb=1.4); ground_city(S, 2060, -900, 8600, 60000.); outskirts(S, 2060, -900, 8600, 14000.)
+def set_k100(S): sky(30, 128, .09, turb=1.4); ground_city(S, 7600, -4000, 26000, 200000.); outskirts(S, 7600, -4000, 26000, 34000., .8, 200.)
+def camera(S, co, c, f, back=0.):
+    p = [[float(q) for q in w.split(',')] for w in c.split(':')]; fl = p[3][0] if len(p) > 3 else 1.; k = S.k if fl else 1.; o = S.xy(f - back) if fl else np.zeros(3); o = np.array([0 if fl else 0, o[1], 0.]) ; look(co, (np.array(p[0]) * k + o) * S.U, (np.array(p[1]) * k + o) * S.U, p[2][0]); co.data.clip_start = .02 * S.k * S.U; co.data.clip_end = 60000 * max(1, S.k / 10) * S.U
+if __name__ == '__main__':
+    st, out, fr, pct, spp = sys.argv[1:6]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); t0 = time.time(); S = Stage(st); print('built', round(time.time() - t0, 1))
+    for f in [int(q) for q in fr.split(',')]:
+        S.frame(f)
+        for j, c in enumerate(sys.argv[6:]): camera(S, co, c, f); sc.frame_set(1); sc.render.use_motion_blur = False; sc.render.filepath = f'{os.path.abspath(out)}/{f:04d}_{j}.jpg'; t0 = time.time(); bpy.ops.render.render(write_still=True); print('drawn', f, j, round(time.time() - t0, 1), flush=True)
