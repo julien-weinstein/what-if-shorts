@@ -38,6 +38,8 @@ def sound():
     slide(T(3), T(4), 'jj_down', -20, .9); slide(T(3), T(4), 'jj_metal', -25, .85); boom(T(3) + .5, T(4), 'kf_burst2', -14.5, .85, 'kf_burst')
     slide(T(4), T(5), 'jj_plough', -20, .85); slide(T(4), T(5), 'jj_down', -23, .7); boom(T(4) + .5, T(5), 'kf_big', -13, .85)
     slide(T(5), TOTAL, 'jj_mount', -19, .8); boom(T(5) + .5, TOTAL, 'kf_huge', -12, 1.); ev('jj_impact', T(5) + .5, -13, TOTAL - T(5) - .5, rate=.9, fo=.3)
+    for a, n, db, r in ((T(4) + 2.1, 'kf_burst', -13, .8), (T(4) + 2.7, 'kf_burst2', -12, .8), (T(4) + 3.5, 'kf_big', -13, .95), (T(5) + 1.5, 'kf_burst2', -12, .75), (T(5) + 2.3, 'kf_big', -12, .8)):      # where the fire grows fastest
+        b = T(5) if a < T(5) else TOTAL; ev(n, a, db, b - a, rate=r, fo=.25); C.append((a, n, 1, o(rms=db - 2, len=b - a, hp=450, rate=r, fade_in=.005, fade_out=.25)))
     bed('co_wind', 0, TOTAL, -28, hp=300); bed('co_city', 0, T(4), -31, hp=400)
     mix(C, TOTAL, 'out/jj/kmix.wav')
 def comp(src='out/jj/kf'):      # lays the simulated fire into the drawn frames
@@ -53,4 +55,4 @@ if __name__ == '__main__':
     if m == 'comp': comp(*sys.argv[2:])
     if m == 'sound': sound()
     if m == 'still': I = [cv2.resize(letter(grade(get(int(n)), int(n)), int(n)), (360, 640), interpolation=cv2.INTER_AREA) for n in sys.argv[2].split(',')]; I += [I[0] * 0] * (-len(I) % 5); cv2.imwrite(sys.argv[3], np.vstack([np.hstack(I[k:k + 5]) for k in range(0, len(I), 5)])[..., ::-1], [1, 88])
-    if m == 'film': p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-i', 'out/jj/kmix.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE); [p.stdin.write(letter(grade(get(f), f), f).tobytes()) for f in range(F.TOT)]; p.stdin.close(); p.wait(); print(OUT, os.path.getsize(OUT) / 1e6, 'MB')
+    if m == 'film': p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-i', 'out/jj/kmix.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '14M', '-bufsize', '14M', '-g', '60', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE); [p.stdin.write(letter(grade(get(f), f), f).tobytes()) for f in range(F.TOT)]; p.stdin.close(); p.wait(); print(OUT, os.path.getsize(OUT) / 1e6, 'MB')
