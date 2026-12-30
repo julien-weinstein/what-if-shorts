@@ -33,7 +33,7 @@ def tile(fold=True):
     return np.clip((o - o.mean()) / o.std(), -2.4, 2.4).astype('f4')
 class Crash:      # numbers of one crash
     def __init__(s, i):
-        s.i = i; s.kmh = 50 * 2 ** (i - 1); v = s.kmh / 3.6; s.E = calc.energy(v); W = s.E / 4.184e12; s.Rc = calc.crater(s.E) / 2; s.Rf = min(.044 * W ** .4, 3 * .002 * s.E ** (1 / 3) / 1e3)      # km: fireball of a surface burst (Glasstone & Dolan), and from about a gigatonne three times the vapour plume of Collins et al.
+        s.i = i; s.kmh = 50 * 2 ** (i - 1); v = s.kmh / 3.6; s.E = calc.energy(v); W = s.E / 4.184e12; s.Rc = calc.crater(s.E) / 2; s.Rf = min(.044 * W ** .4, (3 if s.i < 21 else 2) * .002 * s.E ** (1 / 3) / 1e3)      # km: fireball of a surface burst (Glasstone & Dolan), and from about a gigatonne three times the vapour plume of Collins et al.
         r = np.geomspace(max(s.Rf * .5, 1e-3), 3000, 4000); x = r * 1e3 / W ** (1 / 3); p = 75000 * 290 / 4 / x * (1 + 3 * (290 / x) ** 1.3) / 101325; U = .343 * np.sqrt(1 + 6 / 7 * np.minimum(p, 3e4)); s.r, s.p = r, p * 101.325; s.t = np.r_[0, np.cumsum(np.diff(r) / (.5 * (U[1:] + U[:-1])))]
     def front(s, t): return float(np.interp(t, s.t, s.r)) if t > 0 else 0.
     def kpa(s, r): return float(np.interp(r, s.r, s.p))
@@ -46,7 +46,7 @@ class Crash:      # numbers of one crash
         d *= vol / (25 * m.sum() * .52) * nr * nz / (rm * zm) / (2 * np.pi * (rr[:, None] + .05 * Rt)) * 1.5 / frag; ed = np.clip((1 - np.arange(nz) / nz) / .25, 0, 1) * np.clip((1 - np.arange(nr) / nr) / .25, 0, 1)[:, None]; return (d * ed).astype('f4'), float(rm), float(zm)
     def done(s, t): Rt = s.Rc / 1.25; return min(1., max(0., t / (1.6 * math.sqrt(Rt / 9.81e-3))))      # how far the crater has opened
 @njit(fastmath=True, parallel=True, cache=True)
-def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, fl, fa, fd, WT, xb, rain, img, dep):
+def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, fl, fa, fd, WT, nt, rain, FL, CT, img, dep):
     RE = 6371.; t, Rs, Rc, Rf, op, hot, dust, white, glow, cloudy, veil, stem = P; nl = len(dim)
     for py in prange(H):
         for px in range(W):
@@ -80,25 +80,31 @@ def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, 
                         n2 = per(ti, mx / Rc * 11, my / Rc * 11, 7.) * .5 + per(ti, mx / Rc * 34, my / Rc * 34, 2.) * .35 + per(tn, math.cos(ang) * 14, math.sin(ang) * 14, s * 2.) * .4; e = 1 / math.sqrt(1 + hp * hp); sh2 = max(.10, (-ix * hp * e) * sun[0] + (-iy * hp * e) * sun[1] + e * sun[2] + .13 * n2); m = min(1., max(0., (1.75 + .30 * per(tn, math.cos(ang) * 9, math.sin(ang) * 9, 3.) - s) / .7)); w_ = 1 / (1 + math.exp(-(s - .86) * 16)); c0 = .12 + .035 * n2 + w_ * (.085 + .02 * n2); r = r * (1 - m) + m * c0 * 1.12; g = g * (1 - m) + m * c0 * .92; bl = bl * (1 - m) + m * c0 * .75; sh = sh * (1 - m) + m * sh2
                     if d < Rc * 1.15 * max(op, .15):
                         s = d / (Rc * max(op, .15)); f = max(0., 1.05 - s); n3 = per(ti, mx / Rc * 16 + 3, my / Rc * 16, 11.); G = glow * f ** .5 * max(0., .55 + .55 * n3); r += G * 3.; g += G * .85 * min(1., .35 + G * .3); bl += G * .10
-                    if Rs > 0: w = .006 * Rs + 1.2 * fp; e = math.exp(-((d - Rs) / w) ** 2) * white * .55 * min(1., max(.1, .75 + .45 * n1)); r += (.85 - r) * e; g += (.86 - g) * e; bl += (.88 - bl) * e
-                r *= 2.1 * sh; g *= 2.1 * sh; bl *= 1.8 * sh
+                    if Rs > 0: w = .006 * Rs + 1.2 * fp; e = math.exp(-((d - Rs) / w) ** 2) * white * (.55 - .50 * nt) * min(1., max(.1, .75 + .45 * n1)); r += (.85 - r) * e; g += (.86 - g) * e; bl += (.88 - bl) * e
+                v_ = (r + g + bl) / 3; ur = min(1., max(0., (v_ - .115) * 11)) * max(0., 1 - 9 * max(0., abs(r - bl) - .035)) * max(0., 1 - fp / .10) if nt > 0 else 0.
+                if nt > 0:
+                    for k in range(CT.shape[0]): q1 = ((mx - CT[k, 0]) ** 2 + (my - CT[k, 1]) ** 2) / CT[k, 2] ** 2; ur += .95 * math.exp(-q1 * 1.5) * max(0., .62 + .50 * per(tn, (mx * .83 + my * .56) * 9 / CT[k, 2], (my * .83 - mx * .56) * 9 / CT[k, 2], k * 3.7) + .55 * per(tn, (mx * .6 - my * .8) * 27 / CT[k, 2], (my * .6 + mx * .8) * 27 / CT[k, 2], k * 1.3)) if q1 < 6 else 0.
+                    ur += min(1., max(0., per(tn, mx * .93 + my * .37 + 3, my * .93 - mx * .37, 8.) * .8 + per(ti, mx * .071 - my * .052, my * .083 + mx * .031, 5.) * .9 - 1.85) * 2.2) * max(0., 1 - fp / .9) * max(0., 1 - bl * 1.6 / max(r + g, 1e-3)); ur = min(1.3, ur)      # villages
+                if ur > 0 and Rs > 0 and d < Rs: ur *= max(0., 1 - (Rs - d) / (.06 * Rs))      # the lights go out behind the front
+                q1 = ox + dx * tg; q2 = oy + dy * tg; q3 = oz + dz * tg - RE - FL[1]; q4 = q1 * q1 + q2 * q2 + q3 * q3 + .3 * FL[1] ** 2; fi = FL[0] * FL[1] ** 2 / q4 * max(.05, -(q1 * nx + q2 * ny + q3 * nz) / math.sqrt(q4)); dl = 1 - .982 * nt
+                r *= 2.1 * sh * dl + fi * 1.; g *= 2.1 * sh * dl + fi * .52; bl *= 1.8 * sh * dl + fi * .20; tw = .6 + .5 * per(tn, mx * 9, my * 9, 1.) if fp < .06 else .8; r += nt * ur * tw * 1.1; g += nt * ur * tw * .66; bl += nt * ur * tw * .26
             # through the air: blue haze, dust, thrown rock, fireball
             Lm = tg if hit else (-B + math.sqrt(max(0., B * B - (ox * ox + oy * oy + oz * oz - (RE + 90.) ** 2))) if B * B - (ox * ox + oy * oy + oz * oz - (RE + 90.) ** 2) > 0 else 0.); t0 = 0.; c2 = ox * ox + oy * oy + oz * oz - (RE + 90.) ** 2
             if c2 > 0: di = B * B - c2; t0 = -B - math.sqrt(di) if di > 0 else 1e9
             if t0 < Lm and t0 < 1e8:
                 tau = 0.; N = 24; st = (Lm - t0) / N
                 for k in range(N): s = t0 + (k + .5) * st; z = math.sqrt((ox + dx * s) ** 2 + (oy + dy * s) ** 2 + (oz + dz * s) ** 2) - RE; tau += math.exp(-max(z, 0.) / 7.) * st
-                mu = max(0., dx * sun[0] + dy * sun[1] + dz * sun[2]); ph = .75 * (1 + mu * mu); hz = .0010 * tau; R_, G_, B_ = 1 - math.exp(-tau * .0022 - hz), 1 - math.exp(-tau * .0046 - hz), 1 - math.exp(-tau * .0100 - hz); r = r * (1 - R_) + R_ * (.52 * ph + .10); g = g * (1 - G_) + G_ * (.58 * ph + .14); bl = bl * (1 - B_) + B_ * (.66 * ph + .22)
+                mu = max(0., dx * sun[0] + dy * sun[1] + dz * sun[2]); ph = .75 * (1 + mu * mu) * (1 - .97 * nt); amb = 1 - .97 * nt; hz = .0010 * tau; R_, G_, B_ = 1 - math.exp(-tau * .0022 - hz), 1 - math.exp(-tau * .0046 - hz), 1 - math.exp(-tau * .0100 - hz); r = r * (1 - R_) + R_ * (.52 * ph + .10 * amb); g = g * (1 - G_) + G_ * (.58 * ph + .14 * amb); bl = bl * (1 - B_) + B_ * (.66 * ph + .22 * amb)
             if t > 0:
                 Rm = max(cr if dust > 0 else 0., Rf * 3.2 if hot > 0 else 0., Rs * 1.05 if white > 0 else 0.); zt = max(cz if dust > 0 else 0., Rf * 3.2 if hot > 0 else 0., Rs * .05)
                 zx, zy, zz = ox, oy, oz - RE; bb = zx * dx + zy * dy + zz * dz; RR = math.sqrt(Rm * Rm + zt * zt) * 1.02; cc = zx * zx + zy * zy + zz * zz - RR * RR; di = bb * bb - cc
                 if di > 0:
-                    s0 = max(0., -bb - math.sqrt(di)); s1 = min(tg, -bb + math.sqrt(di)); tr = 1.; er = eg = eb = 0.; laid = fa[py, px] <= .002
+                    s0 = max(0., -bb - math.sqrt(di)); s1 = min(tg, -bb + math.sqrt(di)); tr = 1.; er = eg = eb = 0.; tf = 1.; f0 = f1 = f2 = 0.; far = 0
                     if s1 > s0:
                         N = 110; st = (s1 - s0) / N; jt = per(tn, px * 7.31, py * 5.77, 1.) * .22 + .5
                         for k in range(N):
                             s = s0 + (k + jt) * st
-                            if not laid and s > fd: laid = True; er += tr * fl[py, px, 0]; eg += tr * fl[py, px, 1]; eb += tr * fl[py, px, 2]; tr *= 1 - fa[py, px]
+                            if far == 0 and s > fd: far = 1; tf = tr; f0 = er; f1 = eg; f2 = eb; tr = 1.; er = 0.; eg = 0.; eb = 0.      # what follows lies behind the fireball
                             x, y, z_ = ox + dx * s, oy + dy * s, oz + dz * s; h = math.sqrt(x * x + y * y); rad = math.sqrt(h * h + z_ * z_); z = rad - RE; d = RE * math.atan2(h, z_)
                             if z < 0: continue
                             dn = 0.; em = 0.; alb = .30; lit = 1.
@@ -111,27 +117,29 @@ def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, 
                                 zc = stem; rr = math.sqrt(d * d + (z - zc) * (z - zc) * 1.15); n = per(ti, x / Rf * 13, y / Rf * 13, (z - t * 0) / Rf * 13) * .16 + per(ti, x / Rf * 37, y / Rf * 37, z / Rf * 37) * .09; e = (Rf * op ** 0 * (1. + n) - rr) / (.10 * Rf)
                                 if e > 0: e = min(1., e); dn += e * 7. / Rf; em = e * hot * max(.02, 1.15 + 1.0 * n * 3 - .75 * (rr / Rf) ** 3)
                             if dn > 0:
-                                a_ = 1 - math.exp(-dn * st); w = tr * a_; li = lit * (.55 + .5 * min(1., z / (.35 * max(cz, 1e-6)))); q_ = min(em, 6.); er += w * (alb * 1.05 * li + q_ * 1.9); eg += w * (alb * .88 * li + q_ * min(.86, .12 + .30 * q_)); eb += w * (alb * .74 * li + q_ * min(.62, .01 + .055 * q_ * q_)); tr *= 1 - a_
-                                if tr < .01: break
-                        if not laid: er += tr * fl[py, px, 0]; eg += tr * fl[py, px, 1]; eb += tr * fl[py, px, 2]; tr *= 1 - fa[py, px]
-                    r = r * tr + er; g = g * tr + eg; bl = bl * tr + eb
+                                a_ = 1 - math.exp(-dn * st); w = tr * a_; li = (1 - .93 * nt) * lit * (.55 + .5 * min(1., z / (.35 * max(cz, 1e-6)))); q_ = min(em, 6.); er += w * (alb * 1.05 * li + q_ * 1.9); eg += w * (alb * .88 * li + q_ * min(.86, .12 + .30 * q_)); eb += w * (alb * .74 * li + q_ * min(.62, .01 + .055 * q_ * q_)); tr *= 1 - a_
+                                if tr < .01 and far == 1: break
+                    if far == 0: tf = tr; f0 = er; f1 = eg; f2 = eb; tr = 1.; er = 0.; eg = 0.; eb = 0.
+                    A_ = 1 - fa[py, px]; r = f0 + tf * (fl[py, px, 0] + A_ * (r * tr + er)); g = f1 + tf * (fl[py, px, 1] + A_ * (g * tr + eg)); bl = f2 + tf * (fl[py, px, 2] + A_ * (bl * tr + eb))
+                else: A_ = 1 - fa[py, px]; r = fl[py, px, 0] + A_ * r; g = fl[py, px, 1] + A_ * g; bl = fl[py, px, 2] + A_ * bl
             img[py, px, 0] = r; img[py, px, 1] = g; img[py, px, 2] = bl; dep[py, px] = tg if hit else 1e6
 def cam(c): e, g, f = c if not isinstance(c, str) else [[float(v) for v in q.split(',')] for q in c.split(':')]; f = f[0] if hasattr(f, '__len__') else f; return np.array(e, float), np.array(g, float), float(f)
 def basis(e, g): F = g - e; F /= np.linalg.norm(F); X = np.cross(F, [0, 0, 1.]); X /= np.linalg.norm(X); return F, X, np.cross(X, F)
 def project(p, c, W, H):      # map km -> picture
     e, g, f = cam(c); F, X, Y = basis(e, g); d = math.hypot(p[0], p[1]); th = d / RE; q = np.array([p[0] / max(d, 1e-9) * math.sin(th), p[1] / max(d, 1e-9) * math.sin(th), math.cos(th)]) * (RE + (p[2] if len(p) > 2 else 0)) - [0, 0, RE] - e; k = math.tan(math.radians(f) / 2); z = q @ F; return W / 2 + q @ X / z / k * W / 2, H / 2 - q @ Y / z / k * W / 2, z
+_P = __import__('json').load(open(H_ + '/t2places.json')); CITY = np.array([[*_P[k], r] for k, r in dict(chicago=34, newyork=42, cleveland=17, pittsburgh=16, columbus=15, cincinnati=15, toledo=9, akron=9, youngstown=7, detroit=26, buffalo=12, erie=6, warren=4, indianapolis=16, washington=26, philadelphia=28, dayton=10, milwaukee=15, toronto=27, boston=26).items()] + [[-53, -78, 7], [-190, 5, 4], [175, 160, 5], [-280, -30, 5], [-370, 25, 6], [-290, 130, 8], [-330, 200, 8], [240, 180, 9], [360, 170, 9], [-120, -30, 4], [-30, 25, 3], [-135, -85, 4], [-260, 85, 6], [330, -110, 6], [430, -10, 7], [120, -190, 4], [-95, -260, 5], [560, -10, 9]], float)      # city lights: km, radius
 SUN = np.array([-.42, .38, .82]); SUN /= np.linalg.norm(SUN)
 BOOM = 'out/tt/boom'; import kview as KV
-def cloud(s, t, e, g, f, W, H, gain=None):      # the gas simulation, sized for this crash
+def cloud(s, t, e, g, f, W, H, gain=None, sun=None, nt=0.):      # the gas simulation, sized for this crash
     n = sum(q[0].isdigit() for q in os.listdir(BOOM)) if os.path.isdir(BOOM) else 0; k = s.Rf / 10; u = t / math.sqrt(k * 1e3)
     if not n or t <= 0: return None
     j = min(n - 1, int(round(u / .12))); F, X, Y = basis(e, g); q = math.tan(math.radians(f) / 2); y, x = np.mgrid[0:H, 0:W]; R = F + ((2 * (x + .5) / W - 1) * q)[..., None] * X + ((1 - 2 * (y + .5) / H) * q * H / W)[..., None] * Y; ln = np.linalg.norm(R, axis=2); R = R / ln[..., None]; o = e + [0, 0, RE]; B = R @ o; C = o @ o - RE * RE; d = B * B - C; tg = np.where((d > 0) & (B < 0), -B - np.sqrt(np.maximum(d, 0)), 1e9)
-    fn = f'{BOOM}/{j:04d}.npz'; o, a, cs = KV.view(fn, e / k, g / k, math.degrees(2 * math.atan(q * H / W)), W, H, .9, dep=(tg / k / ln).astype('f4'), gain=gain or 1.5 * (1 + 2.5 * math.exp(-u * 1.5)), sund=SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22 + .22 * min(1., u / 5), L=16., aT=.2, aS=.5, e0=.03); return o, a, cs
+    fn = f'{BOOM}/{j:04d}.npz'; o, a, cs = KV.view(fn, e / k, g / k, math.degrees(2 * math.atan(q * H / W)), W, H, .9, dep=(tg / k / ln).astype('f4'), gain=gain or 1.1 * (1 + 2.0 * math.exp(-u * 2.2)), sund=SUN if sun is None else sun, sun=tuple(v * (1 - .95 * nt) for v in ((2.1, 1.85, 1.55) if sun is None or sun[2] > .4 else (2.2, 1.35, .75))), sky=tuple(v * (1 - .95 * nt) for v in (.30, .34, .42)), alb=(.22 + .22 * min(1., u / 5)) * (1. if s.i < 20 else .55), L=16., aT=.2, aS=.5, e0=.03); return o, a, cs
 def render(i, t, c, W=1920, H=1080, **o):
     e, g, f = cam(c); F, X, Y = basis(e, g); D, off, dim, info = layers(); s = Crash(i); cur, cr, cz = s.curtain(t) if t > 0 else (np.zeros((8, 8), 'f4'), 1., 1.); img, dep = np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4'); op = s.done(t) if t > 0 else 0.; tf = 2.2 * math.sqrt(s.Rf / 9.81e-3); u = max(0., t) / tf
-    rain = float(o.pop('rain', 0)); cl = cloud(s, t, e, g, f, W, H) if o.pop('cloud', True) else None; fl, fa = (cl[0].astype('f4'), np.clip(cl[1], 0, 1).astype('f4')) if cl else (np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4')); fd = float(np.linalg.norm(e - [0, 0, s.Rf]))
-    d = dict(op=op, hot=0., dust=1. if t > 0 else 0., white=max(0., min(1., s.kpa(max(s.front(t), 1e-3)) / 12)) if t > 0 else 0., glow=1.2 * math.exp(-u * .25) * min(1., (s.Rc / 4) ** .5), veil=.85, stem=0.); d.update(o); P = (float(t), s.front(t), s.Rc, s.Rf, d['op'], d['hot'], d['dust'], d['white'], d['glow'], 0., d['veil'], d['stem'])
-    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, SUN, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, world(), 0., rain, img, dep)
+    rain = float(o.pop('rain', 0)); nt = float(o.pop('night', 0)); sun = o.pop('sun', None); sun = SUN if sun is None else np.array(sun, float) / np.linalg.norm(sun); cl = cloud(s, t, e, g, f, W, H, sun=sun, nt=nt) if o.pop('cloud', True) else None; fl, fa = (cl[0].astype('f4'), np.clip(cl[1], 0, 1).astype('f4')) if cl else (np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4')); fd = float(np.linalg.norm(e - [0, 0, s.Rf]))
+    uf = max(0., t) / math.sqrt(s.Rf * 100); FL = np.array([(7. * math.exp(-uf * 1.1) if cl and t > 0 else 0.) * (.35 + .65 * nt), s.Rf * (1.4 + 1.2 * uf)]); d = dict(op=op, hot=0., dust=1. if t > 0 else 0., white=max(0., min(1., s.kpa(max(s.front(t), 1e-3)) / 12)) if t > 0 else 0., glow=1.2 * math.exp(-u * .25) * min(1., (s.Rc / 4) ** .5), veil=.85, stem=0.); d.update(o); P = (float(t), s.front(t), s.Rc, s.Rf, d['op'], d['hot'], d['dust'], d['white'], d['glow'], 0., d['veil'], d['stem'])
+    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, sun, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, world(), nt, rain, FL, CITY, img, dep)
     if cl: hot = np.maximum(cl[0] - .8, 0); hot = cv2.resize(np.minimum(hot, 3), (W // 4, H // 4), interpolation=cv2.INTER_AREA); k = W / 1920; img += cv2.resize(cv2.GaussianBlur(hot, (0, 0), 6 * k) * .10 + cv2.GaussianBlur(hot, (0, 0), 40 * k) * .10, (W, H)) * np.float32([1, .7, .45])
     return img, dep, s
 def film(x, ex=1.): x = np.maximum(0, x) * ex; x = x * (1 + x / 9.) / (1 + x) * 1.32; return np.clip(x, 0, 1) ** (1 / 2.2)

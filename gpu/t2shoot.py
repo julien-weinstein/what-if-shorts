@@ -9,8 +9,8 @@ def picks(w, L):
     o = []
     for q in w.split(','): i, *u = q.split('@'); s = next(s for s in L if s['id'] == i); o += [(s, int(float(u[0]) * (s['n'] - 1)))] if u else [(s, k) for k in range(s['n'])]
     return o
-def lay(L, dep, eye, tgt, fov, fn, **k):      # a gas simulation over a linear picture
-    import kview as KV; H, W = L.shape[:2]; vf = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * H / W)); kap, gain = k.pop('kap', .5), k.pop('gain', 1.6); return KV.view(fn, eye, tgt, vf, W, H, kap, dep=dep, gain=gain, **k)
+def lay(pic, dep, eye, tgt, fov, fn, **k):      # a gas simulation over a linear picture
+    import kview as KV; H, W = pic.shape[:2]; vf = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * H / W)); kap, gain = k.pop('kap', .5), k.pop('gain', 1.6); return KV.view(fn, eye, tgt, vf, W, H, kap, dep=dep, gain=gain, **k)
 def merge(L, f, a, cs, glow=1.):
     import fireview as FV; H, W = L.shape[:2]; a = cv2.GaussianBlur(np.clip(a, 0, 1), (0, 0), .7)[..., None]; f = cv2.GaussianBlur(f, (0, 0), .7); s = W / 1920; hot = cv2.resize(np.minimum(np.maximum(f - .6, 0), 2.5), (W // 4, H // 4), interpolation=cv2.INTER_AREA); g = cv2.resize(cv2.GaussianBlur(hot, (0, 0), 5 * s) * .06 + cv2.GaussianBlur(hot, (0, 0), 34 * s) * .06, (W, H)) * glow; X = FV.film(f); sh = 1 if cs is None else .45 + .55 * cs[..., None]; return L * sh * (1 - a) + X + g * np.float32([1, .72, .45]) * (1 - .6 * np.minimum(X, 1))
 class Draw:
@@ -22,14 +22,15 @@ class Draw:
         if k[0] == 't' or k == 'sky':
             import t2view as T; D.sc, D.co = T.begin(D.pct, D.spp); T.setting(s['o']['day']); D.T = T; D.w = T.Wreck(k[1:]) if k != 'sky' else None; k == 'sky' and T.tracks(-290, 290)
         else:
-            import t2cview as C; n = dict(c='cle', h='chi', n='nyc').get(k[0], k) if k not in ('farm', 'orw', 'sub') else k; D.sc, D.co = C.begin(D.pct, D.spp); C.sky(33, 235 if n in ('cle', 'sub') else 215, .09, turb=1.4); D.w = C.City(n, k); C.haze(14000., (.60, .66, .74), .8); D.C = C
-            z = np.load(f'out/tt/{k}/city.npz'); 'near' in s['o'] and C.near(*s['o']['near']); D.at = np.array(PL[dict(cle='cleveland', orw='orwell', sub='cleveland').get(n, n)] if n != 'farm' else [0., 0.])      # km from the crash
+            import t2cview as C; n = dict(c='cle', h='chi', n='nyc').get(k[0], k) if k not in ('farm', 'orw', 'sub') else k; D.sc, D.co = C.begin(D.pct, D.spp); C.sky(*s['o'].get('sky', (33, 235 if n in ('cle', 'sub') else 215)), .09, turb=1.4); D.w = C.City(n, k); C.haze(14000., (.60, .66, .74), .8); D.C = C
+            z = np.load(f'out/tt/{k}/city.npz'); 'near' in s['o'] and C.near(*s['o']['near']); [D.w.clear(*F.cam(q, .5)[:2], 34) for q in F.shots() if q['set'] == k and n in ('farm', 'orw', 'sub')]; D.at = np.array(PL[dict(cle='cleveland', orw='orwell', sub='cleveland').get(n, n)] if n != 'farm' else [0., 0.])      # km from the crash
         print('built', key, round(time.time() - t0, 1), flush=True)
     def blender(D, out):      # picture and distances
         import bpy, OpenEXR; sc, r = D.sc, D.sc.render; r.filepath = os.path.abspath(out + '.b.jpg'); r.resolution_percentage = 100; r.resolution_x, r.resolution_y = D.W, D.H; bpy.ops.render.render(write_still=True); c = (r.use_motion_blur, sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces, sc.cycles.use_adaptive_sampling); im = r.image_settings; o_ = (im.media_type, im.file_format, im.quality); v = [o for o in bpy.data.objects if o.type == 'VOLUME' and not o.hide_render]; [setattr(o, 'hide_render', True) for o in v]; sc.view_layers[0].use_pass_z = True; r.use_motion_blur = False; sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 0; sc.cycles.use_adaptive_sampling = False; im.media_type = 'MULTI_LAYER_IMAGE'; im.file_format = 'OPEN_EXR_MULTILAYER'; r.filepath = os.path.abspath(out + '.tmp.exr'); bpy.ops.render.render(write_still=True)
         r.use_motion_blur, sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces, sc.cycles.use_adaptive_sampling = c; im.media_type, im.file_format, im.quality = o_; sc.view_layers[0].use_pass_z = False; [setattr(o, 'hide_render', False) for o in v]; z = next(p.pixels for p in [p for q_ in OpenEXR.File(out + '.tmp.exr').parts for n, p in q_.channels.items() if 'Depth' in n]); a = cv2.imread(out + '.b.jpg')[..., ::-1]; os.remove(out + '.tmp.exr'); os.remove(out + '.b.jpg'); return (a.astype('f4') / 255) ** 2.2, np.asarray(z, 'f4')
     def frame(D, s, k, out):
         u = k / max(1, s['n'] - 1); f = s['f0'] + s['rate'] * k; e, g, fov = F.cam(s, u); q, o = s['set'], s['o']
+        if o.get('rel'): f *= F.unit(s)[1]
         if q[0] == 'z' or q == 'map': return D.air(s, f, (e, g, fov), out)
         import fireview as FV; D.set(q + o.get('day', ''), s)
         if q[0] == 't' or q == 'sky':
@@ -42,7 +43,7 @@ class Draw:
         C = D.C; t = o.get('t0', 1.) + (k * o['tr'] if 'tr' in o else f / 30); D.w.frame(max(f, 0.), max(.5, s['rate'])); o.get('glass') and D.w.glass(f); C.look(D.co, e, g, fov); D.sc.frame_set(1); L, z = D.blender(out); z = z / C.U / 1e3; z[z > 40] = 1e5      # km
         import t2air as A; cr = A.Crash(o.get('crash', s['crash'] or 19)); k_ = cr.Rf / 10; n = len(os.listdir(A.BOOM)) if os.path.isdir(A.BOOM) else 0
         if n:
-            c_ = np.r_[D.at, 0.]; E, G = c_ + np.array(e) / 1e3, c_ + np.array(g) / 1e3; dk = np.linalg.norm(E); w = t / math.sqrt(k_ * 1e3); j = min(n - 1, max(0, int(round(w / .12)))); c, a, _ = lay(L, np.minimum(z / k_, 1e6).astype('f4'), E / k_, G / k_, fov, f'{A.BOOM}/{j:04d}.npz', kap=.9, gain=1.5 * (1 + 2.5 * math.exp(-w * 1.5)), sund=A.SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22 + .22 * min(1., w / 5), L=16., aT=.2, aS=.5, e0=.03); T = math.exp(-dk / 160.); hz = np.float32([.50, .56, .64]); L = merge(L, c * T + hz * (1 - T) * a[..., None] * .8, a, None, .8)
+            c_ = np.r_[D.at, 0.]; E, G = c_ + np.array(e) / 1e3, c_ + np.array(g) / 1e3; dk = np.linalg.norm(E); w = t / math.sqrt(k_ * 1e3); j = min(n - 1, max(0, int(round(w / .12)))); c, a, _ = lay(L, np.minimum(z / k_, 1e6).astype('f4'), E / k_, G / k_, fov, f'{A.BOOM}/{j:04d}.npz', kap=.9, gain=1.1 * (1 + 2.0 * math.exp(-w * 2.2)), sund=A.SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22 + .22 * min(1., w / 5), L=16., aT=.2, aS=.5, e0=.03); T = math.exp(-dk / 160.); hz = np.float32([.50, .56, .64]); L = merge(L, c * T + hz * (1 - T) * a[..., None] * .8, a, None, .8)
         D.save(L, out)
     def sund(D):      # towards the sun, read from the scene
         import bpy
@@ -69,7 +70,7 @@ class Draw:
             p = lambda s_: (W / 2 + (math.tan(az) * (.9 + .5 * s_) + .10 * s_) / q * W / 2, H / 2 - (h0 * (1.15 - .55 * s_) + .02 - Fw[2]) / q * W / 2); a, c = p(t), p(max(0, t - .22)); m = math.sin(math.pi * t) * b; cv2.line(ln, tuple(int(v * 16) for v in c), tuple(int(v * 16) for v in a), (1.0 * m, .55 * m, .22 * m), max(1, round(1.6 * sc)), cv2.LINE_AA, 4); cv2.circle(ln, tuple(int(v * 16) for v in a), int(2.2 * sc * 16), (2.2 * m, 1.6 * m, 1. * m), -1, cv2.LINE_AA, 4)
         ln = ln + cv2.GaussianBlur(ln, (0, 0), 7 * sc) * 1.3; gr = L * (np.float32([1.5, .42, .20]) * u + (1 - u)); n = L.mean(-1, keepdims=True); return gr * (1 - sky) + sky * (col * (.75 + .9 * n) + ln)
     def air(D, s, f, c, out):
-        import t2air as A; o = s['o']; p = {k: o[k] for k in ('dust', 'cloud') if k in o}
+        import t2air as A; o = s['o']; p = {k: o[k] for k in ('dust', 'cloud', 'night', 'sun') if k in o}
         if s['set'] == 'map': im, d, _ = A.render(25, 9e4, c, D.W, D.H, dust=0., cloud=False, white=0., glow=.15) if o.get('hole') else A.render(8, -1, c, D.W, D.H)
         else:
             if o.get('rain'): p['rain'] = f * 7.
