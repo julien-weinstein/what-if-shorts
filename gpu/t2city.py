@@ -2,12 +2,15 @@
 The wave is worked out, not drawn: front speed, wind behind it and its pressure follow from the overpressure (Rankine-Hugoniot); the pressure then stays for many seconds, because the explosion is that big.
 Outside walls let go at 7 to 20 kPa, house walls at 9 to 22, concrete frames at 45 to 95. What has let go is carried by the wind and falls. x east, y north, metres from the city's centre."""
 import sys, os, math, time; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
-import numpy as np, warp as wp, t2map as TM; from dust import Air, vel, F3; import landing as L; from towns import Kit
+import numpy as np, warp as wp, t2map as TM; from dust import Air, vel, F3; import landing as L; from towns import Kit; from scipy.spatial.transform import Rotation as Ro
 V3, F1, I1 = L.V3, L.F1, L.I1; C0 = 343.
 def front(k): p = k / 101.3; return C0 * math.sqrt(1 + 6 * p / 7), 5 * p / 7 * C0 / math.sqrt(1 + 6 * p / 7)      # speed of the front, wind behind it
-FOC = dict(cle=((-150, 150), 1300., 5200.), nyc=((100, -150), 1150., 4200.), chi=((0, 200), 1200., 4000.))      # centre of the detailed part, its radius, radius of everything
+FOC = dict(cle=((-150, 150), 1300., 5200.), nyc=((100, -150), 1150., 4200.), chi=((0, 200), 1200., 4000.), farm=((-261, 1104), 420., 3500.), orw=((1159, -170), 620., 2600.))
+MN = dict(farm='site'); FINE = ('farm', 'orw')      # centre of the detailed part, its radius, radius of everything
+def fine(K, x, y, w, d, a, H, r):      # timber house or barn: studs-and-boards panels, floors, rafters (towns.house), turned to its true direction
+    from towns import house; i0 = len(K.P); m = K.n; w, d, a = (w, d, a) if w >= d else (d, w, a + math.pi / 2); n = max(1, min(3, int(round((H - 2) / 2.8)))); house(K, 0., 0., r, w, d, n, 1.6 if max(w, d) < 16 else 2.6); K.n = m; Q = Ro.from_rotvec([0, 0, a]); P = np.array(K.P[i0:]); P[:, :3] = Q.apply(P[:, :3]) + [x, y, 0]; P[:, 6:9] = (Q * Ro.from_rotvec(P[:, 6:9])).as_rotvec(); P[:, 13] *= 3.2; K.P[i0:] = [tuple(q) for q in P]
 def rects(n):      # every building as a rectangle: centre, width, depth, turn, height
-    z = np.load(f'{TM.OUT}/{n}_b.npz'); P, O, H = z['P'].astype(float), z['O'], z['H'].astype(float); c0 = TM.xy(*TM.A[n][0]); R = np.zeros((len(H), 6)); r = np.random.default_rng(1)
+    z = np.load(f'{TM.OUT}/{MN.get(n, n)}_b.npz'); P, O, H = z['P'].astype(float), z['O'], z['H'].astype(float); c0 = TM.xy(*TM.A[MN.get(n, n)][0]); R = np.zeros((len(H), 6)); r = np.random.default_rng(1)
     for i in range(len(H)):
         p = P[O[i]:O[i + 1]]; e = np.roll(p, -1, 0) - p; l = np.hypot(*e.T); a = math.atan2(*e[l.argmax()][::-1]); c, s = math.cos(a), math.sin(a); q = p @ np.array([[c, -s], [s, c]]); lo, hi = q.min(0), q.max(0); m = (lo + hi) / 2; x, y = p[:, 0], p[:, 1]; A = abs((x * np.roll(y, -1) - y * np.roll(x, -1)).sum()) / 2; w = hi - lo; f = min(1., math.sqrt(A / max(1., w.prod()))) ** .7; R[i] = (*(np.array([[c, -s], [s, c]]) @ m - c0), w[0] * f, w[1] * f, a, H[i] or (5.5 + 2.5 * r.random() if A < 260 else 7 + 5 * r.random()))
     return R
@@ -15,7 +18,8 @@ def build(n):
     R = rects(n); (fx, fy), r0, r1 = FOC[n]; d = np.hypot(R[:, 0] - fx, R[:, 1] - fy); o = d < r1; R, d = R[o], d[o]; K = Kit(); r = np.random.default_rng(4); T = []
     for (x, y, w, dp, a, H), q in zip(R, d):
         c, s = math.cos(a), math.sin(a); at = lambda u, v: (x + c * u - s * v, y + s * u + c * v); tn = (0, 0, a); sm = w * dp < 300 and H < 13
-        if sm:
+        if n in FINE and q < r0 and H < 16 and max(w, dp) < 60: fine(K, x, y, w, dp, a, H, r)
+        elif sm:
             st = 9e3 * math.exp(r.uniform(0, .9))
             if q < r0 * 1.35:      # house: four walls and a roof of two halves
                 W = [K.put((*at(e * w / 2, 0), H * .36), (.25, dp, H * .72), -1, 60., 4, st, tn) for e in (-1, 1)] + [K.put((*at(0, e * dp / 2), H * .36), (w, .25, H * .72), -1, 60., 4, st, tn) for e in (-1, 1)]
@@ -75,10 +79,10 @@ def blow(x: V3, v: V3, w: V3, ang: V3, z: V3, up: I1, st: F1, off: F1, ma: F1, h
 def lift(den: F3, lo: wp.vec3, h: wp.float32, d: wp.vec2, s0: wp.float32, U: wp.float32, um: wp.float32, td: wp.float32, dt: wp.float32, t: wp.float32, soil: wp.array(dtype=wp.float32, ndim=2)):      # the wind behind the front picks up dirt and grit
     i, j = wp.tid(); p = lo + wp.vec3(float(i) + .5, float(j) + .5, .5) * h; a = wp.length(wind(p, d, s0, U, um, td, t, 3)); q = wp.max(0.0, a - 22.0); den[i, j, 0] = den[i, j, 0] + wp.min(2.6e-5 * q * q, .35) * dt / h * soil[i, j]
 if __name__ == '__main__':
-    n, kpa, out, N = sys.argv[1], float(sys.argv[2]), 'out/tt/' + sys.argv[3], int(sys.argv[4]); h = float(sys.argv[5]) if len(sys.argv) > 5 else 16.; os.makedirs(out, exist_ok=True); K, T = build(n); (fx, fy), r0, r1 = FOC[n]; c = TM.xy(*TM.A[n][0]); dr = c / np.hypot(*c); U, um = front(kpa); td = float(os.environ.get('TD', 14.)); FT = 1 / 30
-    X, Z, B, Up, MA, KD, A0, ST = [K[q] for q in ('X', 'Z', 'B', 'U', 'MA', 'KD', 'A0', 'ST')]; m = len(X); lead = float(os.environ.get('LEAD', 1700.)); s0 = fx * dr[0] + fy * dr[1] - lead; W = float(os.environ.get('BOX', 1700.)); A = Air([fx - W, fy - W, 0], [fx + W, fy + W, 420], h); d = A.d; f = lambda a, t=wp.float32: wp.array(a, dtype=t, device=d); r = np.random.default_rng(9)
+    n, kpa, out, N = sys.argv[1], float(sys.argv[2]), 'out/tt/' + sys.argv[3], int(sys.argv[4]); h = float(sys.argv[5]) if len(sys.argv) > 5 else 16.; os.makedirs(out, exist_ok=True); K, T = build(n); (fx, fy), r0, r1 = FOC[n]; n0 = MN.get(n, n); c = TM.xy(*TM.A[n0][0]) + ([fx, fy] if n in FINE else 0.); dr = c / np.hypot(*c); U, um = front(kpa); td = float(os.environ.get('TD', 14.)); FT = 1 / 30
+    X, Z, B, Up, MA, KD, A0, ST = [K[q] for q in ('X', 'Z', 'B', 'U', 'MA', 'KD', 'A0', 'ST')]; m = len(X); lead = float(os.environ.get('LEAD', 1700.)); s0 = fx * dr[0] + fy * dr[1] - lead; W = float(os.environ.get('BOX', 1700.)); A = Air([fx - W, fy - W, 0], [fx + W, fy + W, float(os.environ.get('TOP', 420))], h); d = A.d; f = lambda a, t=wp.float32: wp.array(a, dtype=t, device=d); r = np.random.default_rng(9)
     big = r.random(m); HP = np.where(KD == 0, .16 * np.minimum(Z[:, 2], 20.), .5 * Z.min(1) + np.where(KD >= 4, .8, 7.) * big ** 2); x, v, w, ang, z, up, st, off, src, ma, hp, kd = f(X.astype('f4'), wp.vec3), f(X.astype('f4') * 0, wp.vec3), f(X.astype('f4') * 0, wp.vec3), f(A0.astype('f4'), wp.vec3), f(Z.astype('f4'), wp.vec3), f(Up.astype('i4'), wp.int32), f(ST.astype('f4')), f(np.full(m, -1., 'f4')), f(np.zeros(m, 'f4')), f(MA.astype('f4')), f(HP.astype('f4')), f(KD.astype('i4'), wp.int32)
-    im = np.load(f'{TM.OUT}/{n}.npy').astype('f4'); px = TM.A[n][2]; HW = TM.A[n][1]; gx, gy = fx - W + (np.arange(A.n[0]) + .5) * h, fy - W + (np.arange(A.n[1]) + .5) * h; ii = np.clip(((HW - gy) / px).astype(int), 0, im.shape[1] - 1); jj = np.clip(((gx + HW) / px).astype(int), 0, im.shape[2] - 1); sea = (im[2][ii][:, jj] > 1.12 * im[0][ii][:, jj]) & (im[0][ii][:, jj] < 900); soil = f(np.where(sea, .15, 1.).T.astype('f4').copy())
+    im = np.load(f'{TM.OUT}/{n0}.npy').astype('f4'); px = TM.A[n0][2]; HW = TM.A[n0][1]; gx, gy = fx - W + (np.arange(A.n[0]) + .5) * h, fy - W + (np.arange(A.n[1]) + .5) * h; ii = np.clip(((HW - gy) / px).astype(int), 0, im.shape[1] - 1); jj = np.clip(((gx + HW) / px).astype(int), 0, im.shape[2] - 1); sea = (im[2][ii][:, jj] > 1.12 * im[0][ii][:, jj]) & (im[0][ii][:, jj] < 900); soil = f(np.where(sea, .15, 1.).T.astype('f4').copy())
     np.savez(out + '/city.npz', X=X.astype('f4'), Z=Z.astype('f4'), B=B, U=Up, KD=KD, A0=A0.astype('f4'), T=T, dir=dr, s0=s0, front=U, wind=um, kpa=kpa, lo=np.array([fx - W, fy - W, 0.]), h=h, FT=FT); sub = max(1, math.ceil(FT * max(um * 1.6, 40) / h * 1.2), 2); dt = FT / sub; t = 0.; t0 = time.time(); D2 = wp.vec2(*map(float, dr)); none = f(np.zeros(m, 'f4')); pre = 0
     print(f'{n} {kpa} kPa: front {U:.0f} m/s, wind {um:.0f} m/s; buildings {len(T)}, parts {m}, air {np.prod(A.n) / 1e6:.1f} M cells, {sub} steps a frame', flush=True)
     for q in range(N):

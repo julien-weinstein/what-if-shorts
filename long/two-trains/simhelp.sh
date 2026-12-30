@@ -8,6 +8,7 @@ case $n in
  2) J="1600|NC=22 python3 gpu/trains.py 1600 .9 .38 out/tt/1600";;
  3) map nyc 5000; map cle 6000; J="n79|python3 gpu/t2city.py nyc 79 n79 270 14;c18|python3 gpu/t2city.py cle 18 c18 240 14";;
  4) map chi 4500; map cle 6000; J="h32|python3 gpu/t2city.py chi 32 h32 270 14;c5|python3 gpu/t2city.py cle 6 c5 200 16";;
+ 5) map orw 5000; J="orw|LEAD=900 BOX=800 TOP=200 TD=5 python3 gpu/t2city.py orw 29 orw 240 7;boom|python3 gpu/t2boom.py .85 130";;
 esac
 IFS=';'; for j in $J; do k=${j%%|*}; c=${j#*|}; ( [ -f out/tt/$k.ok ] || bash -c "$c" > out/tt/$k.log 2>&1; grep -q ^DONE out/tt/$k.log && touch out/tt/$k.ok; tail -2 out/tt/$k.log ) & done; unset IFS
 while [ $(jobs -r | wc -l) -gt 0 ]; do sleep 50; for l in out/tt/*.log; do echo "$l $(tail -1 $l | cut -c1-150)"; done; done; wait
