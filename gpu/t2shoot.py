@@ -2,7 +2,16 @@
 Trains and cities are drawn by Blender, then dust, fire and the far-off fireball are laid in at their distance (gpu/kview.py); views from the air are drawn by gpu/t2air.py."""
 import sys, os, math, time, json; H_ = os.path.dirname(os.path.abspath(__file__)); R_ = H_ + '/../'; sys.path[:0] = [H_, R_ + 'blender', R_ + 'long/train']; os.chdir(R_)
 import numpy as np, cv2; import t2film as F; from tween import between; OUT = os.environ.get('OUT', 'out/tt/f'); PL = json.load(open(H_ + '/t2places.json')); SUN_T = dict()
+def share(P, S):
+    o = []
+    for q in S.split(','): a, _, b = q.partition(':'); i, m = [int(v) for v in b.split('/')] if b else (0, 1); X = [p for p in P if p[0]['set'] == a or a == 'air' and (p[0]['set'] == 'map' or p[0]['set'][0] == 'z')]; o += X[len(X) * i // m:len(X) * (i + 1) // m]
+    return o
+key = lambda q: (q[0]['set'] + q[0]['o'].get('day', ''), q[0]['i0'], q[1])
 def picks(w, L):
+    if w.startswith('tail='):      # tail=.35:5-9@0-4   the last 35 % of what helpers 5-9 draw, shared by helpers 1-4 and the main machine (0)
+        f, r = w[5:].split(':'); r, m = r.split('@'); a, b = map(int, m.split('-')); c, d = map(int, r.split('-')); T = {int(l.split()[0]): l.split('|')[-1].strip().replace(' ', '') for l in open('long/two-trains/share.txt')}; me = next((k for k, v in T.items() if v == os.environ.get('SETS')), 0); os.environ['SETS'] = ''; A = sorted([(s, k) for s in L for k in range(s['n'])], key=key); X = []
+        for h in range(c, d + 1): Y = sorted(share(A, T[h]), key=key); X += Y[int(len(Y) * (1 - float(f))):]
+        return X[len(X) * (me - a) // (b - a + 1):len(X) * (me - a + 1) // (b - a + 1)] if a <= me <= b else []
     if w == 'all': return [(s, k) for s in L for k in range(s['n'])]
     if w.startswith('sets='):      # a job shared by all helpers whatever their own sets are: sets=air:FIRST-LAST helper numbers
         import subprocess; q, _, r = w[5:].partition('@'); a, b = map(int, r.split('-')); me = next((int(l.split()[0]) for l in open('long/two-trains/share.txt') if l.split('|')[-1].strip().replace(' ', '') == os.environ.get('SETS')), 0); os.environ['SETS'] = ''; X = [(s, k) for s in L for k in range(s['n']) if s['set'] in q.split('+') or q == 'air' and (s['set'] == 'map' or s['set'][0] == 'z')]
@@ -26,6 +35,7 @@ class Draw:
         if k[0] == 't' or k == 'sky':
             import t2view as T; D.sc, D.co = T.begin(D.pct, D.spp); T.setting(s['o']['day']); D.T = T; D.w = T.Wreck(k[1:]) if k != 'sky' else None; k == 'sky' and T.tracks(-290, 290)
         else:
+            import subprocess; os.path.isdir('out/tt/' + k) or subprocess.run(['bash', 'long/two-trains/simget.sh', k])
             import t2cview as C; n = dict(c='cle', h='chi', n='nyc').get(k[0], k) if k not in ('farm', 'orw', 'sub') else k; D.sc, D.co = C.begin(D.pct, D.spp); C.sky(*s['o'].get('sky', (33, 235 if n in ('cle', 'sub') else 215)), .09, turb=1.4); D.w = C.City(n, k); C.haze(14000., (.60, .66, .74), .8); D.C = C
             z = np.load(f'out/tt/{k}/city.npz'); 'near' in s['o'] and C.near(*s['o']['near']); [D.w.clear(*F.cam(q, .5)[:2], 34) for q in F.shots() if q['set'] == k and n in ('farm', 'orw', 'sub')]; D.at = np.array(PL[dict(cle='cleveland', orw='orwell', sub='cleveland').get(n, n)] if n != 'farm' else [0., 0.])      # km from the crash
         if k[0] == 't' and not os.path.isdir(f'out/tt/gas{k[1:]}'): import subprocess; subprocess.run(['bash', 'long/two-trains/simget.sh', 'gas' + k[1:]])      # helpers fetch the fire here
@@ -83,12 +93,7 @@ class Draw:
             im, d, _ = A.render(int(s['set'][1:]), f, c, D.W, D.H, **p)
         D.save(A.film(im), out, False)
 if __name__ == '__main__':
-    pct, spp = int(sys.argv[2]), int(sys.argv[3]); job = [int(v) for v in sys.argv[4].split('/')] if len(sys.argv) > 4 else [0, 1]; P = picks(sys.argv[1], F.shots()); os.makedirs(OUT, exist_ok=True); D = Draw(pct, spp); P.sort(key=lambda q: (q[0]['set'] + q[0]['o'].get('day', ''), q[0]['i0'], q[1])); P = P[len(P) * job[0] // job[1]:len(P) * (job[0] + 1) // job[1]]; P = [q for q in P if q[0]['set'] in ('map', 'sky') or q[0]['set'][0] == 'z' or os.path.isdir('out/tt/' + q[0]['set'].lstrip('t'))]
-    if os.environ.get('SETS'):      # only these sets, or a part of one: t50,t800:0/2
-        o = []
-        for q in os.environ['SETS'].split(','): a, _, b = q.partition(':'); i, m = [int(v) for v in b.split('/')] if b else (0, 1); X = [p for p in P if p[0]['set'] == a or a == 'air' and (p[0]['set'] == 'map' or p[0]['set'][0] == 'z')]; o += X[len(X) * i // m:len(X) * (i + 1) // m]
-        P = o
-    n = 0; t0 = time.time()
+    pct, spp = int(sys.argv[2]), int(sys.argv[3]); job = [int(v) for v in sys.argv[4].split('/')] if len(sys.argv) > 4 else [0, 1]; P = picks(sys.argv[1], F.shots()); os.makedirs(OUT, exist_ok=True); D = Draw(pct, spp); P.sort(key=key); P = P[len(P) * job[0] // job[1]:len(P) * (job[0] + 1) // job[1]]; P = P; t0 = time.time()
     for s, k in P:
         out = f"{OUT}/{s['i0'] + k:05d}"
         if os.path.exists(out + '.jpg'): continue
