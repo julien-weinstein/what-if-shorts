@@ -4,7 +4,7 @@ import numpy as np, cv2; from functools import lru_cache; from PIL import Image,
 FT = lru_cache(None)(lambda z: ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', int(z))); YL, WT, INK = (255, 214, 64), (255, 255, 255), (16, 16, 26); TOTAL = F.TOT / 30
 T = lambda i: F.S[i]['a'] / 30      # start of shot i
 # text on screen: from, to, line, size, colour, height
-TX = [(0, T(1), 'WHAT IF A FALLING SKYSCRAPER', 62, WT, 235), (0, T(1), 'KEPT GETTING', 118, YL, 330), (0, T(1), 'TALLER?', 160, YL, 465),
+TX = [(0, T(1), 'WHAT IF A FALLING SKYSCRAPER', 57, WT, 235), (0, T(1), 'KEPT GETTING', 118, YL, 330), (0, T(1), 'TALLER?', 160, YL, 465),
       (T(1), T(2), '200 METRES', 116, YL, 260), (T(1), T(2), 'a normal skyscraper', 56, WT, 362), (T(1) + .7, T(2), '10 buildings gone', 76, WT, 1420),
       (T(2), T(4), '828 METRES', 116, YL, 260), (T(2), T(4), "the world's tallest", 56, WT, 362), (T(3) + .8, T(4), '86 buildings gone', 76, WT, 1420),
       (T(4), T(6), '3 KILOMETRES', 112, YL, 260), (T(4), T(6), 'top hits at 900 km/h', 56, WT, 362), (T(5) + .9, T(6), '1,451 buildings gone', 76, WT, 1420),

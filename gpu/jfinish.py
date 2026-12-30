@@ -64,7 +64,7 @@ def sound():
     t = at('mount', 1, 92); bed('jj_glide', T0['mount'], t + .3, -18, rate=.7); run('jj_plough', t, at('mountb', 0, 236), -13); ev('jj_metal', t + .3, -17, 5., rate=.8); run('jj_mount', at('mountb', 0, 232), E('mountb'), -11); run('jj_metal', at('mountb', 0, 240), E('mountb'), -16, rate=.8, at=1.)
     t = at('thousand', 1, 36); bed('jj_glide', T0['thousand'], t + .3, -18, rate=.6); ev('jj_impact', t, -9, 7.5, rate=.8); run('jj_plough', t + .4, E('thousandb'), -13); run('jj_metal', t + 1.2, E('thousandb'), -16, rate=.7); run('jj_mount', t + 1., E('thousandb'), -19, rate=.8, lp=900)
     t = at('lastb', 0, 38); bed('fc_cabin', T0['last'], t + .3, -23, hp=60); bed('jj_glide', T0['last'], t + .3, -27, rate=.6, lp=700); ev('jj_impact', t, -9, 7.5, rate=.7); run('jj_plough', t + .4, T0['end'] + 4., -14); run('jj_metal', t + 1., E('lastc'), -19, rate=.6); bed('jj_impact', T0['sky'], TOTAL, -23, rate=.6, fo=2.); bed('fc_sky', T0['lastc'], TOTAL, -24, hp=60, fo=2.)
-    bed('co_wind', 0, T0['last'], -25, hp=450); bed('fc_sky', T0['last'] - .1, TOTAL, -23, hp=450)      # always something a phone can play
+    bed('co_wind', 0, T0['last'], -25, hp=450); bed('co_wind', 0, TOTAL, -29, hp=450, at=2.7, rate=.83); bed('fc_sky', T0['last'] - .1, TOTAL, -23, hp=450)      # always something a phone can play
     mix(C, TOTAL, 'out/jj/mix.wav')
 if __name__ == '__main__':
     m = sys.argv[1]; P = phrases()
