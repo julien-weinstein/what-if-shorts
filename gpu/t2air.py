@@ -61,7 +61,9 @@ def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, 
                     if s_ < fp * .75 and k + 1 < nl and info[k + 1, 1] > s_: continue
                     e = max(abs(mx), abs(my)) / Hh
                     if e >= 1: continue
-                    w = min(1., (1 - e) / .08) * (1 - wl); u, v = mx / Hh * .5 + .5, .5 - my / Hh * .5; r += w * smp(D, off[k], dim[k], u, v, 0); g += w * smp(D, off[k], dim[k], u, v, 1); bl += w * smp(D, off[k], dim[k], u, v, 2); wl += w
+                    if Hh > 800: e = math.sqrt(mx * mx + my * my) / Hh      # the widest map fades out in a ring, no corners
+                    if e >= 1: continue
+                    w = min(1., (1 - e) / (.32 if Hh > 800 else .08)) * (1 - wl); u, v = mx / Hh * .5 + .5, .5 - my / Hh * .5; r += w * smp(D, off[k], dim[k], u, v, 0); g += w * smp(D, off[k], dim[k], u, v, 1); bl += w * smp(D, off[k], dim[k], u, v, 2); wl += w
                     if wl > .995: break
                 if wl < 1:
                     LA, LO = .7246345, -1.4094581; ex, ny_ = gx / RE, gy / RE; up = gz / RE; sl = up * math.sin(LA) + ny_ * math.cos(LA); la = math.asin(min(1., max(-1., sl))); lo = LO + math.atan2(ex, up * math.cos(LA) - ny_ * math.sin(LA)); hh, ww = WT.shape[0], WT.shape[1]; wx = (lo / 6.2831853 + .5) % 1. * ww - .5; wy = min(max((.5 - la / 3.14159265) * hh - .5, 0.), hh - 1.001); wx = min(max(wx, 0.), ww - 1.001); ii, jj = int(wx), int(wy); ff, gg = wx - ii, wy - jj; c0 = 1 - wl
@@ -74,12 +76,13 @@ def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, 
                         s_ = d / Rs; ix, iy = mx / max(d, 1e-6), my / max(d, 1e-6); st_ = per(tn, ix * 26, iy * 26, s_ * 2.6) * .6 + per(tn, ix * 61, iy * 61, s_ * 5.) * .4; dz = max(0., s_ - .35) / .65; k_ = veil * min(1., (1 - s_) * 30) * (.16 + .50 * dz ** 1.8) * max(.1, 1 + .55 * st_ + .25 * n1); k_ = min(.95, max(0., k_)); bu = min(1., veil * 1.1 * max(0., 1 - s_ / .62)) * max(0., .85 + .3 * n1)      # burnt ground nearer in
                         q_ = 1 - .72 * bu; r = r * q_ + .012 * bu; g = g * q_ + .009 * bu; bl = bl * q_ + .007 * bu; r = r * (1 - k_) + k_ * .235; g = g * (1 - k_) + k_ * .190; bl = bl * (1 - k_) + k_ * .142
                     if rain > 0 and d < rain:      # rock coming back down through the air glows
-                        w = per(ti, gx / RE * 70, gy / RE * 70, gz / RE * 70); w2 = per(tn, gx / RE * 190, gy / RE * 190, gz / RE * 190); e = min(1., (rain - d) / (.18 * rain)) * max(0., .42 + .30 * w + .22 * w2); r += e * 1.5; g += e * .36; bl += e * .05
+                        w = per(ti, gx / RE * 70, gy / RE * 70, gz / RE * 70); w2 = per(tn, gx / RE * 190, gy / RE * 190, gz / RE * 190); e = min(1., (rain - d) / (.18 * rain)) * max(0., .34 + .26 * w + .24 * w2); r *= 1 - .75 * min(1., e * 2); g *= 1 - .8 * min(1., e * 2); bl *= 1 - .85 * min(1., e * 2); r += e * 1.15; g += e * e * .42; bl += e * e * .03
                     if d < Rc * 2.4 * op and op > 0:      # the crater itself: bowl, rim, thrown-out blanket
                         s = d / (Rc * op); hp = (4 * s ** 3 * .36 * (1 / (1 + math.exp((s - .93) * 13))) - .9 * math.exp(-((s - 1.12) / .16) ** 2) * (s - 1.12) / .16) * .9; ix, iy = mx / max(d, 1e-6), my / max(d, 1e-6); ang = math.atan2(my, mx); w = 5.
                         n2 = per(ti, mx / Rc * 11, my / Rc * 11, 7.) * .5 + per(ti, mx / Rc * 34, my / Rc * 34, 2.) * .35 + per(tn, math.cos(ang) * 14, math.sin(ang) * 14, s * 2.) * .4; e = 1 / math.sqrt(1 + hp * hp); sh2 = max(.10, (-ix * hp * e) * sun[0] + (-iy * hp * e) * sun[1] + e * sun[2] + .13 * n2); m = min(1., max(0., (1.75 + .30 * per(tn, math.cos(ang) * 9, math.sin(ang) * 9, 3.) - s) / .7)); w_ = 1 / (1 + math.exp(-(s - .86) * 16)); c0 = .12 + .035 * n2 + w_ * (.085 + .02 * n2); r = r * (1 - m) + m * c0 * 1.12; g = g * (1 - m) + m * c0 * .92; bl = bl * (1 - m) + m * c0 * .75; sh = sh * (1 - m) + m * sh2
                     if d < Rc * 1.15 * max(op, .15):
-                        s = d / (Rc * max(op, .15)); f = max(0., 1.05 - s); n3 = per(ti, mx / Rc * 16 + 3, my / Rc * 16, 11.); G = glow * f ** .5 * max(0., .55 + .55 * n3); r += G * 3.; g += G * .85 * min(1., .35 + G * .3); bl += G * .10
+                        s = d / (Rc * max(op, .15)); f = max(0., 1.05 - s); n3 = per(ti, mx / Rc * 16 + 3, my / Rc * 16, 11.); n4 = per(ti, mx / Rc * 43, my / Rc * 43, 3.); G = glow * f ** .4 * (.10 + .75 * math.exp(-7. * n3 * n3) + .50 * math.exp(-5. * n4 * n4) + 1.1 * max(0., f - .72));      # a crust with glowing cracks
+                        r += G * 3.; g += G * 1.0 * min(1., .30 + G * .3); bl += G * .02
                     if Rs > 0: w = .006 * Rs + 1.2 * fp; e = math.exp(-((d - Rs) / w) ** 2) * white * (.55 - .50 * nt) * min(1., max(.1, .75 + .45 * n1)); r += (.85 - r) * e; g += (.86 - g) * e; bl += (.88 - bl) * e
                 v_ = (r + g + bl) / 3; ur = min(1., max(0., (v_ - .115) * 11)) * max(0., 1 - 9 * max(0., abs(r - bl) - .035)) * max(0., 1 - fp / .10) if nt > 0 else 0.
                 if nt > 0:

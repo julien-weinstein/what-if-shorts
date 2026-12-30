@@ -1,1 +1,1 @@
-wait
+tiny every15 34 3

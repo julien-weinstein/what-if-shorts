@@ -22,6 +22,10 @@ def picture(n):
         k = f"N{a:02d}{'W' if o < 0 else 'E'}{abs(o):03d}"; u = f'https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N{a:02d}/ESA_WorldCover_10m_2021_v200_{k}_S2RGBNIR.tif'
         try:
             with rasterio.open(u) as s:
+                if m >= 500:      # coarse maps: take the small copy inside the file, then turn that
+                    f_ = int(m / 20); h_, w_ = s.height // f_, s.width // f_; q = s.read([1, 2, 3], out_shape=(3, h_, w_)).astype('f4'); d = np.zeros((3, N, N), 'f4'); reproject(q, d, src_transform=s.transform * s.transform.scale(s.width / w_, s.height / h_), src_crs=s.crs, dst_transform=T, dst_crs=AE, resampling=Resampling.average, src_nodata=0, dst_nodata=0)
+                    with lock: k_ = d.sum(0) > 0; acc[:, k_] = d[:, k_]; done.add(z); len(done) % 40 == 0 and print(len(done), flush=True)
+                    return
                 ov = max(1, int(m / 10)); w = [s.width // ov, s.height // ov]
                 from rasterio.vrt import WarpedVRT
                 with WarpedVRT(s, crs=AE, transform=T, width=N, height=N, resampling=Resampling.cubic if m < 15 else Resampling.average, nodata=0) as v: q = v.read([1, 2, 3], out_shape=(3, N, N)).astype('f4')
@@ -30,7 +34,7 @@ def picture(n):
                     done.add(z)
                     if len(done) % 40 == 0: np.savez(pk, a=acc, d=np.array(sorted(done)))
         except Exception as e: '404' in str(e) and done.add(z); print(k, "none", str(e)[:80], flush=True)
-    list(TP(5).map(one, t))
+    list(TP(8 if m >= 500 else 5).map(one, t))
     print('cover', float((acc[0] > 0).mean()))
     np.save(f'{OUT}/{n}.npy', acc.astype('f2')); x = np.clip(acc / 10000 / .26, 0, 1) ** (1 / 1.9); Image.fromarray((np.moveaxis(x, 0, -1) * 255).astype('u1')).save(f'{OUT}/{n}.jpg', quality=93)
 def bld(n):

@@ -62,11 +62,11 @@ def letter(im, n, P):
         if sc == 'lastb': T(W / 2, px([0, 0])[1] - 40, '', 60)
         if o.get('clock') and s['rate']: v = min(1, e) * o['clock']; T(W / 2, 214, f'{v:.0f} s' if o['clock'] > 9 else f'{v:.1f} s', 96, YL)
         if o.get('wait'):
-            T(W / 2, 214, '0.0000 s', 96, YL)
+            T(W / 2, 330, '0.0000 s', 96, YL)
     if o.get('names'):
-        for q, z in (('chicago', 'CHICAGO'), ('cleveland', 'CLEVELAND'), ('newyork', 'NEW YORK')):
+        for q, z in (('chicago', 'CHICAGO'), ('newyork', 'NEW YORK')):
             x, y, zc = px(PL[q]); zc > 0 and -50 < x < W + 50 and 60 < y < H - 160 and name(PL[q], z, 44, OR if q == 'chicago' else WT, -44, 9)
-    if s['set'] in ('z15', 'z18', 'z20', 'z21'):
+    if s['set'] in ('z15', 'z18', 'z20', 'z21', 'z22'):
         L = dict(z15=(('cleveland', 'Cleveland'),), z18=(('cleveland', 'Cleveland'), ('pittsburgh', 'Pittsburgh'), ('columbus', 'Columbus')), z20=(('cleveland', 'Cleveland'), ('columbus', 'Columbus'), ('detroit', 'Detroit'), ('pittsburgh', 'Pittsburgh'))).get(s['set'], (('cleveland', 'Cleveland'), ('columbus', 'Columbus'), ('cincinnati', 'Cincinnati'), ('toledo', 'Toledo'), ('pittsburgh', 'Pittsburgh'), ('detroit', 'Detroit')))
         cr = A.Crash(int(s['set'][1:])); fs = f * (F.unit(s)[1] if o.get('rel') else 1); fr = cr.front(fs) if fs > 0 else 0
         for q, z in L:
