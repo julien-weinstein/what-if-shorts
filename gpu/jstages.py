@@ -113,7 +113,7 @@ def highway5():      # ten lanes, three bridges over them, lorries and cars, war
     return merge(K.out(), A)
 STAGE['k5'] = dict(k=5., h=.42, T=14., FT=1 / 30, town=highway5, ground=(-260, 260, -500, 2000), mu=.42, bear=(5e6, 5e5), y0=0., lead=1.8, sink=4.4, reach=5.2, box=([-420, -160, 0], [420, 1680, 200]), cell=8., U=.05, haze=160., dk=.14, grind=1.2e-2, scourq=1e-5, scar=ROAD, soil=lambda x, y: (np.abs(x) > 30) * .7)
 
-STAGE['k30']['dk'] = .012; STAGE['k10']['dk'] = .16; STAGE['k100']['dk'] = .005; STAGE['k1']['dk'] = .2; STAGE['k3']['dk'] = .25
+STAGE['k30']['dk'] = .012; STAGE['k10']['dk'] = .022; STAGE['k100']['dk'] = .005; STAGE['k1']['dk'] = .2; STAGE['k3']['dk'] = .25
 # ---- Short #201: a skyscraper falls along +y across a city; k = height / 70, so its top is at 70 in camera units
 def clear(K, r, B=None):      # nothing stands where the tower stands
     b = K['B']; c = np.zeros((b.max() + 1, 3)); n = np.bincount(b, minlength=len(c)); [np.add.at(c[:, i], b, K['X'][:, i]) for i in (0, 1)]; c /= np.maximum(n, 1)[:, None]; bad = (np.abs(c[:, 0]) < r) & (np.abs(c[:, 1]) < r); K['X'][bad[b]] = K['X'][bad[b]] * [1, 1, 0] + [0, 0, -4000.]; return K

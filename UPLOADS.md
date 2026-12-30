@@ -4203,13 +4203,13 @@ No wheels. No fuel. One landing. First a normal jumbo jet, then 3 times bigger, 
 
 0:00 The question
 0:05 Normal size
-0:17 3x: the airport
-0:28 5x: the stadium
-0:42 10x: a town
+0:16 3x: the airport
+0:27 5x: the stadium
+0:41 10x: a town
 1:03 30x: downtown, faster than sound
 1:21 100x: a whole city
-1:42 300x: a mountain range
-2:00 1,000x: 70 km long
+1:41 300x: a mountain range
+1:59 1,000x: 70 km long
 2:24 10,000x: seen from orbit
 
 Real numbers: a bigger plane has to land faster, because weight grows faster than wing area. 30 times bigger means 1,300 km/h, faster than sound. 10,000 times bigger means 24,000 km/h, close to orbital speed. Crash energy grows with size to the fourth power: at 1,000x it is about 2,000 times the biggest bomb ever tested, and at 10,000x about ten times the asteroid that killed the dinosaurs.
