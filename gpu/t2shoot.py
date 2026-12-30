@@ -18,12 +18,13 @@ class Draw:
     def save(D, L, out, lin=True): im = np.clip(L, 0, 1) ** (1 / 2.2) if lin else L; im = cv2.resize(im.astype('f4'), (D.W, D.H)) if im.shape[1] != D.W else im; cv2.imwrite(out + '.tmp.jpg', (np.clip(im, 0, 1)[..., ::-1] * 255 + .5).astype('u1'), [1, 95]); os.replace(out + '.tmp.jpg', out + '.jpg')
     def set(D, key, s):
         if D.now == key: return
-        import bpy; D.now = key; k = s['set']; t0 = time.time()
+        import bpy; D.now = key; D.L_ = []; k = s['set']; t0 = time.time()
         if k[0] == 't' or k == 'sky':
             import t2view as T; D.sc, D.co = T.begin(D.pct, D.spp); T.setting(s['o']['day']); D.T = T; D.w = T.Wreck(k[1:]) if k != 'sky' else None; k == 'sky' and T.tracks(-290, 290)
         else:
             import t2cview as C; n = dict(c='cle', h='chi', n='nyc').get(k[0], k) if k not in ('farm', 'orw', 'sub') else k; D.sc, D.co = C.begin(D.pct, D.spp); C.sky(*s['o'].get('sky', (33, 235 if n in ('cle', 'sub') else 215)), .09, turb=1.4); D.w = C.City(n, k); C.haze(14000., (.60, .66, .74), .8); D.C = C
             z = np.load(f'out/tt/{k}/city.npz'); 'near' in s['o'] and C.near(*s['o']['near']); [D.w.clear(*F.cam(q, .5)[:2], 34) for q in F.shots() if q['set'] == k and n in ('farm', 'orw', 'sub')]; D.at = np.array(PL[dict(cle='cleveland', orw='orwell', sub='cleveland').get(n, n)] if n != 'farm' else [0., 0.])      # km from the crash
+        if k[0] == 't' and not os.path.isdir(f'out/tt/gas{k[1:]}'): import subprocess; subprocess.run(['bash', 'long/two-trains/simget.sh', 'gas' + k[1:]])      # helpers fetch the fire here
         print('built', key, round(time.time() - t0, 1), flush=True)
     def blender(D, out):      # picture and distances
         import bpy, OpenEXR; sc, r = D.sc, D.sc.render; r.filepath = os.path.abspath(out + '.b.jpg'); r.resolution_percentage = 100; r.resolution_x, r.resolution_y = D.W, D.H; bpy.ops.render.render(write_still=True); c = (r.use_motion_blur, sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces, sc.cycles.use_adaptive_sampling); im = r.image_settings; o_ = (im.media_type, im.file_format, im.quality); v = [o for o in bpy.data.objects if o.type == 'VOLUME' and not o.hide_render]; [setattr(o, 'hide_render', True) for o in v]; sc.view_layers[0].use_pass_z = True; r.use_motion_blur = False; sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 0; sc.cycles.use_adaptive_sampling = False; im.media_type = 'MULTI_LAYER_IMAGE'; im.file_format = 'OPEN_EXR_MULTILAYER'; r.filepath = os.path.abspath(out + '.tmp.exr'); bpy.ops.render.render(write_still=True)
