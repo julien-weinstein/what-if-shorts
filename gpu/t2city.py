@@ -20,7 +20,7 @@ def build(n):
             if q < r0 * 1.35:      # house: four walls and a roof of two halves
                 W = [K.put((*at(e * w / 2, 0), H * .36), (.25, dp, H * .72), -1, 60., 4, st, tn) for e in (-1, 1)] + [K.put((*at(0, e * dp / 2), H * .36), (w, .25, H * .72), -1, 60., 4, st, tn) for e in (-1, 1)]
                 for e in (-1, 1): K.put((*at(0, e * dp * .26), H * .80), (w + .6, dp * .53, .3), W[2 + (e > 0)], 40., 5, st * .8, tn)
-            else: K.put((*at(0, 0), H / 2), (w, dp, H), -1, 260., 0, st, tn)
+            else: K.put((*at(0, 0), H / 2), (w, dp, H), -1, 900., 0, st, tn)
         elif q < r0 and (H > 26 or q < r0 * .6):      # tower: concrete core and floors, wall panels hung on the floors
             fr = 45e3 * math.exp(r.uniform(0, .75)); g = 12. if H < 170 else 15.; m = max(1, int(round(H / g))); h = H / m; core = -1; wl = 7e3 * math.exp(r.uniform(0, .5))
             for k in range(m):
@@ -30,9 +30,22 @@ def build(n):
                     for i in range(nd): v = ((i + .5) / nd - .5) * dk; K.put((*at(e * wk / 2, v), (k + .5) * h), (.4, dk / nd, h), F[int(e > 0)], 160., 1, wl * r.uniform(.9, 1.5), tn)
                     for i in range(nw): u = ((i + .5) / nw - .5) * wk; K.put((*at(u, e * dk / 2), (k + .5) * h), (wk / nw, .4, h), F[int(u > 0)], 160., 1, wl * r.uniform(.9, 1.5), tn)
             if H > 60: q_ = r.uniform(.2, .4, 2); K.put((*at(0, 0), H + 3), (w * q_[0], dp * q_[1], 6.), core, 500., 3, fr * .5, tn)
-        else:
-            m = max(1, int(round(H / 22))) if q < r0 * 1.8 else 1; h = H / m; b = -1; st = (18e3 if H > 20 else 11e3) * math.exp(r.uniform(0, 1.2))
-            for k in range(m): b = K.put((*at(0, 0), (k + .5) * h), (w, dp, h), b, 380. if H > 15 else 240., 0, st, tn)
+        elif q < r0 * 1.7 and (max(w, dp) > 26 or H > 14):      # halls, blocks, the stadium: storeys of wall panels with roof plates on columns
+            hole = w * dp > 22000 and H > 20; g = 22. if H < 14 else 26.; nu, nv = max(1, int(round(w / g))), max(1, int(round(dp / g))); m = max(1, int(round(H / 14))); h = H / m; st = 9e3 * math.exp(r.uniform(0, .8)); fr = 28e3 * math.exp(r.uniform(0, 1.)); prev = {}
+            for k in range(m):
+                new = {}
+                for i in range(nu):
+                    for j in range(nv):
+                        u, v = ((i + .5) / nu - .5) * w, ((j + .5) / nv - .5) * dp; e_ = min(i, nu - 1 - i, j, nv - 1 - j)
+                        if hole and e_ >= max(2, int(42 / g)): continue
+                        if e_ > 0 and k < m - 1 and not hole: new[i, j] = prev.get((i, j), -1); continue
+                        o_ = K.put((*at(u, v), (k + .5) * h), (1.2, 1.2, h), prev.get((i, j), -1), 2600., 2, fr, tn); new[i, j] = K.put((*at(u, v), (k + 1) * h - .3), (w / nu - .1, dp / nv - .1, .5), o_, 420. if H < 20 else 900., 2, fr * .6, tn)
+                        for s_, on in ((-1, i == 0), (1, i == nu - 1)):
+                            if on: K.put((*at(s_ * w / 2, v), (k + .5) * h), (.4, dp / nv, h), new[i, j], 160., 1, st * r.uniform(.8, 1.5), tn)
+                        for s_, on in ((-1, j == 0), (1, j == nv - 1)):
+                            if on: K.put((*at(u, s_ * dp / 2), (k + .5) * h), (w / nu, .4, h), new[i, j], 160., 1, st * r.uniform(.8, 1.5), tn)
+                prev = new
+        else: K.put((*at(0, 0), H / 2), (w, dp, H), -1, 6000., 0, (18e3 if H > 20 else 11e3) * math.exp(r.uniform(0, 1.2)), tn)      # far off: it caves in where it stands
         K.n += 1; T.append((x, y, H))
     return K.out(), np.array(T)
 @wp.func

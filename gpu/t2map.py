@@ -7,7 +7,7 @@ from pyproj import Transformer; TO = Transformer.from_crs('EPSG:4326', AE, alway
 xy = lambda lat, lon: np.array(TO.transform(lon, lat))
 P = dict(chicago=(41.8789, -87.6359), newyork=(40.7527, -73.9772), cleveland=(41.4993, -81.6944), pittsburgh=(40.4406, -79.9959), columbus=(39.9612, -82.9988), cincinnati=(39.1031, -84.5120), toledo=(41.6528, -83.5379), akron=(41.0814, -81.5190), youngstown=(41.0998, -80.6495), detroit=(42.3314, -83.0458), buffalo=(42.8864, -78.8784), erie=(42.1292, -80.0851), warren=(41.2376, -80.8184), orwell=(41.5350, -80.8681))
 # centre (lat, lon), half width m, metres a pixel
-A = dict(site=((LAT, LON), 6000, 5), county=((LAT, LON), 40000, 20), region=((LAT, LON), 150000, 60), ohio=((LAT, LON), 520000, 240), cle=(P['cleveland'], 6000, 5), nyc=((40.752, -73.985), 6000, 5), chi=((41.880, -87.632), 6000, 5), clew=(P['cleveland'], 30000, 15))
+A = dict(site=((LAT, LON), 6000, 5), county=((LAT, LON), 40000, 20), region=((LAT, LON), 150000, 60), ohio=((LAT, LON), 520000, 240), cle=(P['cleveland'], 6000, 5), nyc=((40.752, -73.985), 6000, 5), chi=((41.880, -87.632), 6000, 5), clew=(P['cleveland'], 30000, 15), nycw=((40.752, -73.985), 30000, 15), chiw=((41.880, -87.632), 30000, 15))
 def picture(n):
     import rasterio; from rasterio.warp import reproject, Resampling; from rasterio.transform import from_origin; from PIL import Image
     c, H, m = A[n]; cx, cy = xy(*c); N = int(2 * H / m); T = from_origin(cx - H, cy + H, m, m); acc = np.zeros((3, N, N), 'f4'); g = np.linspace(-H, H, 60); X, Y = np.meshgrid(cx + g, cy + g); lo, la = BACK.transform(X, Y)
