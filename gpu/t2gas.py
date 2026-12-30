@@ -1,7 +1,7 @@
 """Dust, coal dust, diesel fire and smoke of the train crash, fed by the simulated wreck (gpu/trains.py).   python3 gpu/t2gas.py KMH [CELL FRAMES]   -> out/tt/gasKMH/NNNN.npz, one per saved step
 Picture axes: x along the track, y across, z up. Dust: where broken steel ploughs the ground. Black: spilled coal. Fire: a locomotive's 15,000 litres of diesel, let go when the locomotive has been crushed."""
 import sys, os, time, math; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, H_ + '/../blender']; import numpy as np; os.environ.setdefault('NUMBA_NUM_THREADS', '4'); import firesim as FS; from numba import njit
-SW = lambda X: np.stack([X[..., 1], -X[..., 0], X[..., 2]], -1); FUEL = {50: 0, 100: 0, 200: 60, 400: 260, 800: 420, 1600: 520, 3200: 560}
+SW = lambda X: np.stack([X[..., 1], -X[..., 0], X[..., 2]], -1); FUEL = {50: 0, 100: 0, 200: 25, 400: 90, 800: 140, 1600: 170, 3200: 190}
 @njit(cache=True)
 def put(F, W, I, w, v): 
     for k in range(len(I)):

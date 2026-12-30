@@ -6,6 +6,9 @@ import sys, os, math; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[
 import numpy as np, calc, cv2; from numba import njit, prange; from functools import lru_cache
 RE = 6371.; MAP = 'out/tt/map/'; LEV = [('site', 6., .005), ('county', 40., .02), ('region', 150., .06), ('ohio', 520., .24), ('east', 950., .42)]
 @lru_cache(None)
+def world():      # the rest of the planet (NASA Blue Marble)
+    a = (cv2.imread(MAP + 'world.jpg')[..., ::-1].astype('f4') / 255) ** 2.2; g = a.mean(-1, keepdims=True); return np.ascontiguousarray(np.clip(g + (a - g) * 1.1, 0, 1) * .75)
+@lru_cache(None)
 def layers():      # every level with its smaller copies, brightened alike; prepared once, then read from disk
     import json; fn = MAP + 'air'; have = [q for q in LEV if os.path.exists(MAP + q[0] + '.npy')]
     if not os.path.exists(fn + '.json') or len(json.load(open(fn + '.json'))['lev']) < len(have):
@@ -43,7 +46,7 @@ class Crash:      # numbers of one crash
         d *= vol / (25 * m.sum() * .52) * nr * nz / (rm * zm) / (2 * np.pi * (rr[:, None] + .05 * Rt)) * 1.5 / frag; ed = np.clip((1 - np.arange(nz) / nz) / .25, 0, 1) * np.clip((1 - np.arange(nr) / nr) / .25, 0, 1)[:, None]; return (d * ed).astype('f4'), float(rm), float(zm)
     def done(s, t): Rt = s.Rc / 1.25; return min(1., max(0., t / (1.6 * math.sqrt(Rt / 9.81e-3))))      # how far the crater has opened
 @njit(fastmath=True, parallel=True, cache=True)
-def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, fl, fa, fd, img, dep):
+def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, fl, fa, fd, WT, xb, rain, img, dep):
     RE = 6371.; t, Rs, Rc, Rf, op, hot, dust, white, glow, cloudy, veil, stem = P; nl = len(dim)
     for py in prange(H):
         for px in range(W):
@@ -60,15 +63,21 @@ def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, 
                     if e >= 1: continue
                     w = min(1., (1 - e) / .08) * (1 - wl); u, v = mx / Hh * .5 + .5, .5 - my / Hh * .5; r += w * smp(D, off[k], dim[k], u, v, 0); g += w * smp(D, off[k], dim[k], u, v, 1); bl += w * smp(D, off[k], dim[k], u, v, 2); wl += w
                     if wl > .995: break
-                if wl < 1: r += (1 - wl) * .05; g += (1 - wl) * .065; bl += (1 - wl) * .05
+                if wl < 1:
+                    LA, LO = .7246345, -1.4094581; ex, ny_ = gx / RE, gy / RE; up = gz / RE; sl = up * math.sin(LA) + ny_ * math.cos(LA); la = math.asin(min(1., max(-1., sl))); lo = LO + math.atan2(ex, up * math.cos(LA) - ny_ * math.sin(LA)); hh, ww = WT.shape[0], WT.shape[1]; wx = (lo / 6.2831853 + .5) % 1. * ww - .5; wy = min(max((.5 - la / 3.14159265) * hh - .5, 0.), hh - 1.001); wx = min(max(wx, 0.), ww - 1.001); ii, jj = int(wx), int(wy); ff, gg = wx - ii, wy - jj; c0 = 1 - wl
+                    r += c0 * ((WT[jj, ii, 0] * (1 - ff) + WT[jj, ii + 1, 0] * ff) * (1 - gg) + (WT[jj + 1, ii, 0] * (1 - ff) + WT[jj + 1, ii + 1, 0] * ff) * gg); g += c0 * ((WT[jj, ii, 1] * (1 - ff) + WT[jj, ii + 1, 1] * ff) * (1 - gg) + (WT[jj + 1, ii, 1] * (1 - ff) + WT[jj + 1, ii + 1, 1] * ff) * gg); bl += c0 * ((WT[jj, ii, 2] * (1 - ff) + WT[jj, ii + 1, 2] * ff) * (1 - gg) + (WT[jj + 1, ii, 2] * (1 - ff) + WT[jj + 1, ii + 1, 2] * ff) * gg)
+                if fp < .004: q_ = min(1., (.004 - fp) / .003); dt_ = 1 + q_ * (.26 * per(ti, mx * 95, my * 95, 1.) + .20 * per(tn, mx * 330, my * 330, 5.)); dt_ = max(.35, dt_); r *= dt_; g *= dt_; bl *= dt_      # hedges, furrows: finer than the satellite sees
                 nx, ny, nz = gx / RE, gy / RE, gz / RE; sh = max(0., nx * sun[0] + ny * sun[1] + nz * sun[2])
                 if t > 0:
                     n1 = per(ti, mx / Rs * 40 + 9, my / Rs * 40, 3.) if Rs > 0 else 0.
                     if d < Rs:      # behind the front: flattened, burnt, dusty
-                        ag = (Rs - d) / Rs; k_ = min(1., ag * 9) * veil * min(1., max(0., 1.25 - .55 * d / Rs)) * (.82 + .14 * n1); k_ = min(.97, max(0., k_)); r = r * (1 - k_) + k_ * (.235 + .03 * n1); g = g * (1 - k_) + k_ * (.185 + .025 * n1); bl = bl * (1 - k_) + k_ * (.135 + .02 * n1)
-                    if d < Rc * 1.9 * op and op > 0:      # the crater itself: bowl, rim, thrown-out blanket
-                        s = d / (Rc * op); hp = (4 * s ** 3 * .36 * (1 / (1 + math.exp((s - .92) * 22))) - .9 * math.exp(-((s - 1.12) / .16) ** 2) * (s - 1.12) / .16) * .9; ix, iy = mx / max(d, 1e-6), my / max(d, 1e-6); ang = math.atan2(my, mx); w = 5.
-                        n2 = per(ti, mx / Rc * 11, my / Rc * 11, 7.) * .5 + per(ti, mx / Rc * 34, my / Rc * 34, 2.) * .35 + per(tn, math.cos(ang) * 14, math.sin(ang) * 14, s * 2.) * .4; e = 1 / math.sqrt(1 + hp * hp); sh2 = max(.10, (-ix * hp * e) * sun[0] + (-iy * hp * e) * sun[1] + e * sun[2] + .13 * n2); m = min(1., max(0., (1.75 - s) / .5)); c0 = .13 + .035 * n2 if s < .95 else .21 + .04 * n2; r = r * (1 - m) + m * c0 * 1.12; g = g * (1 - m) + m * c0 * .92; bl = bl * (1 - m) + m * c0 * .75; sh = sh * (1 - m) + m * sh2
+                        s_ = d / Rs; ix, iy = mx / max(d, 1e-6), my / max(d, 1e-6); st_ = per(tn, ix * 26, iy * 26, s_ * 2.6) * .6 + per(tn, ix * 61, iy * 61, s_ * 5.) * .4; dz = max(0., s_ - .35) / .65; k_ = veil * min(1., (1 - s_) * 30) * (.20 + .55 * dz ** 1.5) * max(.1, 1 + .55 * st_ + .25 * n1); k_ = min(.95, max(0., k_)); bu = min(1., veil * 1.1 * max(0., 1 - s_ / .62)) * max(0., .85 + .3 * n1)      # burnt ground nearer in
+                        q_ = 1 - .72 * bu; r = r * q_ + .012 * bu; g = g * q_ + .009 * bu; bl = bl * q_ + .007 * bu; r = r * (1 - k_) + k_ * .235; g = g * (1 - k_) + k_ * .190; bl = bl * (1 - k_) + k_ * .142
+                    if rain > 0 and d < rain:      # rock coming back down through the air glows
+                        w = per(ti, gx / RE * 70, gy / RE * 70, gz / RE * 70); w2 = per(tn, gx / RE * 190, gy / RE * 190, gz / RE * 190); e = min(1., (rain - d) / (.18 * rain)) * max(0., .42 + .30 * w + .22 * w2); r += e * 1.5; g += e * .36; bl += e * .05
+                    if d < Rc * 2.4 * op and op > 0:      # the crater itself: bowl, rim, thrown-out blanket
+                        s = d / (Rc * op); hp = (4 * s ** 3 * .36 * (1 / (1 + math.exp((s - .93) * 13))) - .9 * math.exp(-((s - 1.12) / .16) ** 2) * (s - 1.12) / .16) * .9; ix, iy = mx / max(d, 1e-6), my / max(d, 1e-6); ang = math.atan2(my, mx); w = 5.
+                        n2 = per(ti, mx / Rc * 11, my / Rc * 11, 7.) * .5 + per(ti, mx / Rc * 34, my / Rc * 34, 2.) * .35 + per(tn, math.cos(ang) * 14, math.sin(ang) * 14, s * 2.) * .4; e = 1 / math.sqrt(1 + hp * hp); sh2 = max(.10, (-ix * hp * e) * sun[0] + (-iy * hp * e) * sun[1] + e * sun[2] + .13 * n2); m = min(1., max(0., (1.75 + .30 * per(tn, math.cos(ang) * 9, math.sin(ang) * 9, 3.) - s) / .7)); w_ = 1 / (1 + math.exp(-(s - .86) * 16)); c0 = .12 + .035 * n2 + w_ * (.085 + .02 * n2); r = r * (1 - m) + m * c0 * 1.12; g = g * (1 - m) + m * c0 * .92; bl = bl * (1 - m) + m * c0 * .75; sh = sh * (1 - m) + m * sh2
                     if d < Rc * 1.15 * max(op, .15):
                         s = d / (Rc * max(op, .15)); f = max(0., 1.05 - s); n3 = per(ti, mx / Rc * 16 + 3, my / Rc * 16, 11.); G = glow * f ** .5 * max(0., .55 + .55 * n3); r += G * 3.; g += G * .85 * min(1., .35 + G * .3); bl += G * .10
                     if Rs > 0: w = .006 * Rs + 1.2 * fp; e = math.exp(-((d - Rs) / w) ** 2) * white * .55 * min(1., max(.1, .75 + .45 * n1)); r += (.85 - r) * e; g += (.86 - g) * e; bl += (.88 - bl) * e
@@ -120,9 +129,9 @@ def cloud(s, t, e, g, f, W, H, gain=None):      # the gas simulation, sized for 
     fn = f'{BOOM}/{j:04d}.npz'; o, a, cs = KV.view(fn, e / k, g / k, math.degrees(2 * math.atan(q * H / W)), W, H, .5, dep=(tg / k / ln).astype('f4'), gain=gain or 1.5 * (1 + 2.5 * math.exp(-u * 1.5)), sund=SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22, L=16., aT=.2, aS=.5); return o, a, cs
 def render(i, t, c, W=1920, H=1080, **o):
     e, g, f = cam(c); F, X, Y = basis(e, g); D, off, dim, info = layers(); s = Crash(i); cur, cr, cz = s.curtain(t) if t > 0 else (np.zeros((8, 8), 'f4'), 1., 1.); img, dep = np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4'); op = s.done(t) if t > 0 else 0.; tf = 2.2 * math.sqrt(s.Rf / 9.81e-3); u = max(0., t) / tf
-    cl = cloud(s, t, e, g, f, W, H) if o.pop('cloud', True) else None; fl, fa = (cl[0].astype('f4'), np.clip(cl[1], 0, 1).astype('f4')) if cl else (np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4')); fd = float(np.linalg.norm(e - [0, 0, s.Rf]))
+    rain = float(o.pop('rain', 0)); cl = cloud(s, t, e, g, f, W, H) if o.pop('cloud', True) else None; fl, fa = (cl[0].astype('f4'), np.clip(cl[1], 0, 1).astype('f4')) if cl else (np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4')); fd = float(np.linalg.norm(e - [0, 0, s.Rf]))
     d = dict(op=op, hot=0., dust=1. if t > 0 else 0., white=max(0., min(1., s.kpa(max(s.front(t), 1e-3)) / 12)) if t > 0 else 0., glow=1.2 * math.exp(-u * .25) * min(1., (s.Rc / 4) ** .5), veil=.85, stem=0.); d.update(o); P = (float(t), s.front(t), s.Rc, s.Rf, d['op'], d['hot'], d['dust'], d['white'], d['glow'], 0., d['veil'], d['stem'])
-    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, SUN, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, img, dep)
+    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, SUN, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, world(), 0., rain, img, dep)
     if cl: hot = np.maximum(cl[0] - .8, 0); hot = cv2.resize(np.minimum(hot, 3), (W // 4, H // 4), interpolation=cv2.INTER_AREA); k = W / 1920; img += cv2.resize(cv2.GaussianBlur(hot, (0, 0), 6 * k) * .10 + cv2.GaussianBlur(hot, (0, 0), 40 * k) * .10, (W, H)) * np.float32([1, .7, .45])
     return img, dep, s
 def film(x, ex=1.): x = np.maximum(0, x) * ex; x = x * (1 + x / 9.) / (1 + x) * 1.32; return np.clip(x, 0, 1) ** (1 / 2.2)

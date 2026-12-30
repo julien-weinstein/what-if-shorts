@@ -5,8 +5,8 @@ import sys, os, math, time; sys.path[:0] = [os.path.dirname(os.path.abspath(__fi
 import numpy as np, warp as wp, t2map as TM; from dust import Air, vel, F3; import landing as L; from towns import Kit; from scipy.spatial.transform import Rotation as Ro
 V3, F1, I1 = L.V3, L.F1, L.I1; C0 = 343.
 def front(k): p = k / 101.3; return C0 * math.sqrt(1 + 6 * p / 7), 5 * p / 7 * C0 / math.sqrt(1 + 6 * p / 7)      # speed of the front, wind behind it
-FOC = dict(cle=((-150, 150), 1300., 5200.), nyc=((100, -150), 1150., 4200.), chi=((0, 200), 1200., 4000.), farm=((-261, 1104), 420., 3500.), orw=((1159, -170), 620., 2600.))
-MN = dict(farm='site'); FINE = ('farm', 'orw')      # centre of the detailed part, its radius, radius of everything
+FOC = dict(cle=((-150, 150), 1300., 5200.), nyc=((100, -150), 1150., 4200.), chi=((0, 200), 1200., 4000.), farm=((-261, 1104), 420., 3500.), orw=((1159, -170), 620., 2600.), sub=((680, -1830), 400., 2400.))
+MN = dict(farm='site', sub='cle'); FINE = ('farm', 'orw', 'sub')      # centre of the detailed part, its radius, radius of everything
 def fine(K, x, y, w, d, a, H, r):      # timber house or barn: studs-and-boards panels, floors, rafters (towns.house), turned to its true direction
     from towns import house; i0 = len(K.P); m = K.n; w, d, a = (w, d, a) if w >= d else (d, w, a + math.pi / 2); n = max(1, min(3, int(round((H - 2) / 2.8)))); house(K, 0., 0., r, w, d, n, 1.6 if max(w, d) < 16 else 2.6); K.n = m; Q = Ro.from_rotvec([0, 0, a]); P = np.array(K.P[i0:]); P[:, :3] = Q.apply(P[:, :3]) + [x, y, 0]; P[:, 6:9] = (Q * Ro.from_rotvec(P[:, 6:9])).as_rotvec(); P[:, 13] *= 3.2; K.P[i0:] = [tuple(q) for q in P]
 def rects(n):      # every building as a rectangle: centre, width, depth, turn, height
