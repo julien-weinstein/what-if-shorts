@@ -137,8 +137,10 @@ def set_k30(S): sky(30, 128, .09, turb=1.4); ground_city(S, 5980, -5070, 12480, 
 def set_k100(S): sky(30, 128, .09, turb=1.4); ground_city(S, 15600, -13000, 33800, 200000., fr=7500.); outskirts(S, 7670, -4030, 26000, 34000., .95)
 def camera(S, co, c, f, back=0.):
     p = [[float(q) for q in w.split(',')] for w in c.split(':')]; fl = p[3][0] if len(p) > 3 else 1.; k = S.k if fl else 1.; o = S.xy(f - back) if fl else np.zeros(3); o = np.array([0 if fl else 0, o[1], 0.]) ; look(co, (np.array(p[0]) * k + o) * S.U, (np.array(p[1]) * k + o) * S.U, p[2][0]); co.data.clip_start = .02 * S.k * S.U; co.data.clip_end = 60000 * max(1, S.k / 10) * S.U
+def port(sc, co):      # a Short is upright
+    if os.environ.get('PORT'): sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; co.data.sensor_fit = 'VERTICAL'
 if __name__ == '__main__':
-    st, out, fr, pct, spp = sys.argv[1:6]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); t0 = time.time(); S = Stage(st); print('built', round(time.time() - t0, 1))
+    st, out, fr, pct, spp = sys.argv[1:6]; os.makedirs(out, exist_ok=True); sc, co = start(pct, spp); port(sc, co); t0 = time.time(); S = Stage(st); print('built', round(time.time() - t0, 1))
     for f in [int(q) for q in fr.split(',')]:
         S.frame(f)
         for j, c in enumerate(sys.argv[6:]): camera(S, co, c, f); sc.frame_set(1); sc.render.use_motion_blur = False; sc.render.filepath = f'{os.path.abspath(out)}/{f:04d}_{j}.jpg'; t0 = time.time(); bpy.ops.render.render(write_still=True); print('drawn', f, j, round(time.time() - t0, 1), flush=True)
