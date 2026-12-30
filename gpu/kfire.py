@@ -4,7 +4,7 @@ import numpy as np, cv2, fireview as V, kview as KV
 KAP, GAIN = float(os.environ.get('KAP', .6)), float(os.environ.get('GAIN', 1.6))
 def fire(im, c, p):      # im: picture (RGB 0-255), c: its .npz with distance and camera
     if not p: return im
-    H, W = im.shape[:2]; L = (im.astype('f4') / 255) ** 2.2; z = cv2.resize(c['z'].astype('f4'), (W, H), interpolation=cv2.INTER_NEAREST); q = np.load(p)
+    H, W = im.shape[:2]; L = (im.astype('f4') / 255) ** 2.2; z = cv2.resize(cv2.medianBlur(c['z'].astype('f4'), 5), (W, H), interpolation=cv2.INTER_NEAREST); q = np.load(p)
     if min(q['T'].shape) < 8: return im
     f, a, cs = KV.view(p, c['eye'], c['tgt'], float(c['fov']), W, H, KAP, dep=z, gain=GAIN, aT=float(os.environ.get('AT', .2)), aS=float(os.environ.get('AS', .45))); cs = cv2.GaussianBlur(cs, (0, 0), 5); a = cv2.GaussianBlur(a, (0, 0), .7)[..., None]; f = cv2.GaussianBlur(f, (0, 0), .7)
     hot = cv2.resize(np.minimum(np.maximum(f - .6, 0), 2.5), (W // 4, H // 4), interpolation=cv2.INTER_AREA); s = W / 1080; gl = cv2.resize(cv2.GaussianBlur(hot, (0, 0), 5 * s) * .06 + cv2.GaussianBlur(hot, (0, 0), 30 * s) * .05, (W, H))

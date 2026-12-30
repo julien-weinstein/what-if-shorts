@@ -2,7 +2,7 @@
    or a free test: kshoot.py test ENV f PCT SPP OUTNAME CAMERA"""
 import sys, os, math, time; os.environ['PORT'] = '1'; os.environ.setdefault('FILM', 'kfilm'); H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, H_ + '/../blender']
 import numpy as np, bpy, jshoot as J, kfilm as F; from bkit import *; import fireview as FV
-os.chdir(H_ + '/..'); LP = float(os.environ.get('LP', .02)); L_ = []
+from jstages import STAGE; STAGE['k100']['dk'], STAGE['k30']['dk'], STAGE['k300']['dk'], STAGE['k10']['dk'] = .0010, .0025, .0005, .010; os.chdir(H_ + '/..'); LP = float(os.environ.get('LP', .06)); L_ = []
 def lights(p, k, U):      # the glowing gas as up to 10 soft lamps
     [bpy.data.objects.remove(o) for o in L_]; L_.clear()
     if not p: return
