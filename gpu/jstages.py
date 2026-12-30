@@ -77,3 +77,9 @@ STAGE.update(
     k30=dict(grind=2e-3, scourq=8e-6, rockdust=.01, k=30., h=.42, T=26., FT=1 / 15, town=city30, ground=(-1500, 1500, -2600, 9600), mu=.45, bear=(1.5e6, 1e5), y0=0., lead=4.5, sink=4., box=([-2100, -1500, 0], [2100, 8700, 1000]), cell=40., U=.02, haze=700., dk=1.3, reach=34.),
     k100=dict(grind=6e-4, scourq=3e-6, rockdust=.004, k=100., h=.42, T=48., FT=1 / 10, town=city100, ground=(-4600, 4600, -8000, 29000), mu=.45, bear=(3e6, 1e5), y0=0., lead=7., sink=4., box=([-7800, -4200, 0], [7800, 26400, 3200]), cell=130., U=.004, haze=2600. * .2, dk=1.6, reach=90.),
     k300=dict(grind=5e-5, scourq=4e-7, rockdust=.0008, k=300., h=.42, T=75., FT=1 / 6, terrain=ridge, ground=(-24000, 24000, -26000, 84000), gc=1.9, mu=.45, bear=(2.5e7, 2.2e4), y0=-9000., lead=10., sink=4., box=([-24000, -14000, 0], [24000, 72000, 11000]), cell=560., U=.002, haze=900., dk=1.6))
+def lowland(X, Y, seed=5):      # rolling country, up to 300 m; the 70 km plane never notices it
+    from scipy.ndimage import map_coordinates as mc; r = np.random.default_rng(seed); H = X * 0
+    for q, a in ((40000., 90.), (17000., 45.), (7000., 22.), (3000., 9.)): g = r.normal(0, 1, (64, 64)); H += a * mc(g, [X / q + 20, Y / q + 20], order=3, mode='wrap')
+    return H * np.clip((61000 - np.abs(X)) / 12000, 0, 1) * np.clip((Y + 89000) / 12000, 0, 1) * np.clip((289000 - Y) / 12000, 0, 1)
+STAGE['k1000'] = dict(k=1000., h=.42, T=140., FT=.32, terrain=lowland, ground=(-62000, 62000, -90000, 290000), gc=1.9, mu=.45, bear=(5e7, 2.7e4), y0=0., lead=12., sink=4., box=([-70000, -50000, 0], [70000, 260000, 34000]), cell=2000., U=.0006, haze=1500., dk=.0006, grind=1.5e-5, scourq=1e-7, rockdust=.0003, set='k1000')
+STAGE['k300']['dk'] = .0012; STAGE['k100']['dk'] = .05; STAGE['k30']['dk'] = .45; STAGE['k10']['dk'] = .6
