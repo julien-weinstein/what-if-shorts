@@ -7,5 +7,5 @@ im = Image.fromarray((a * 255).astype('u1')).convert('RGBA'); F = lambda s: Imag
 def T(x, y, s, z, c, an='lt'):
     l = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(l).text((x, y), s, font=F(z), fill=c, anchor=an, stroke_width=z // 13, stroke_fill='#14121a'); sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(l.getchannel('A').filter(ImageFilter.GaussianBlur(18)).point(lambda v: v * .6)); im.alpha_composite(sh); im.alpha_composite(l)
 if st == 'film': T(55, 45, '30×', 340, '#ffd23c'); T(60, 385, 'BIGGER', 185, '#ffffff')
-else: T(W // 2, 250, '10 KM', 300, '#ffd23c', 'mt'); T(W // 2, 545, 'SKYSCRAPER', 142, '#ffffff', 'mt')
+else: T(W // 2, 250, '3 KM', 340, '#ffd23c', 'mt'); T(W // 2, 545, 'SKYSCRAPER', 142, '#ffffff', 'mt')
 im.convert('RGB').save(out, quality=92)
