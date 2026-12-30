@@ -35,14 +35,15 @@ class Crash:      # numbers of one crash
     def front(s, t): return float(np.interp(t, s.t, s.r)) if t > 0 else 0.
     def kpa(s, r): return float(np.interp(r, s.r, s.p))
     def curtain(s, t, nr=360, nz=200):      # rock in the air at time t, as density over distance and height
-        Rt = s.Rc / 1.25; g = 9.81e-3; x = np.linspace(.06, 1., 1500) * Rt; v = 1.05 * np.sqrt(g * Rt) * (x / Rt) ** -1.9 * np.clip((1 - x / Rt) / .12, .15, 1) ** .3; v = np.minimum(v, 11.); m = x ** 1.; T0 = .8 * np.sqrt(Rt / g); t0 = T0 * (x / Rt) ** 2.2; rng = np.random.default_rng(3); S = []
-        for a in np.radians(np.linspace(38, 58, 15)): tt = np.maximum(0, t - t0); gz = g; r = x + v * np.cos(a) * tt; z = v * np.sin(a) * tt - .5 * gz * tt * tt / (1 + np.maximum(0, v * tt * .35 / RE)); ok = (z > 0) & (t > t0); S.append(np.c_[r, z, m][ok])
-        S = np.concatenate(S) if S else np.zeros((0, 3))
+        Rt = s.Rc / 1.25; g = 9.81e-3; x = np.linspace(.10, 1., 1500) * Rt; v = np.minimum(1.05 * np.sqrt(g * Rt) * (x / Rt) ** -1.9 * np.clip((1 - x / Rt) / .12, .15, 1) ** .3, 11.); m = x ** 2; T0 = .8 * np.sqrt(Rt / g); t0 = T0 * (x / Rt) ** 2.2; S = []
+        for a, wa in zip(np.radians(np.linspace(36, 60, 25)), np.hanning(27)[1:-1]): tt = np.maximum(0, t - t0); r = x + v * np.cos(a) * tt; z = v * np.sin(a) * tt - .5 * g * tt * tt / (1 + np.maximum(0, v * tt * .35 / RE)); ok = (z > 0) & (t > t0); S.append(np.c_[r, z, m * wa][ok])
+        S = np.concatenate(S)
         if len(S) < 5: return np.zeros((8, 8), 'f4'), 1., 1.
-        rm, zm = np.percentile(S[:, 0], 99) * 1.1 + .1 * Rt, np.percentile(S[:, 1], 99) * 1.12 + .05 * Rt; d, _, _ = np.histogram2d(S[:, 0], S[:, 1], (nr, nz), ((0, rm), (0, zm)), weights=S[:, 2]); rr = (np.arange(nr) + .5) / nr * rm; from scipy.ndimage import gaussian_filter as gf; d = gf(d, 2.2) / (rr[:, None] + .15 * Rt); return (d / (np.percentile(d[d > 0], 97) + 1e-12)).astype('f4'), float(rm), float(zm)
+        far = Rt * (3. + 3.5 * min(1., t / T0 / 3)); rm, zm = min(np.max(S[:, 0]) * 1.05, far) + .1 * Rt, min(np.max(S[:, 1]) * 1.05, far) + .1 * Rt; from scipy.ndimage import gaussian_filter as gf; d, _, _ = np.histogram2d(S[:, 0], S[:, 1], (nr, nz), ((0, rm), (0, zm)), weights=S[:, 2]); rr = (np.arange(nr) + .5) / nr * rm; d = gf(d, 1.6); vol = .45 * Rt ** 3; frag = .035 * Rt      # km3 thrown out; blocks and streamers stand for this size
+        d *= vol / (25 * m.sum() * .52) * nr * nz / (rm * zm) / (2 * np.pi * (rr[:, None] + .05 * Rt)) * 1.5 / frag; ed = np.clip((1 - np.arange(nz) / nz) / .25, 0, 1) * np.clip((1 - np.arange(nr) / nr) / .25, 0, 1)[:, None]; return (d * ed).astype('f4'), float(rm), float(zm)
     def done(s, t): Rt = s.Rc / 1.25; return min(1., max(0., t / (1.6 * math.sqrt(Rt / 9.81e-3))))      # how far the crater has opened
 @njit(fastmath=True, parallel=True, cache=True)
-def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, img, dep):
+def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, fl, fa, fd, img, dep):
     RE = 6371.; t, Rs, Rc, Rf, op, hot, dust, white, glow, cloudy, veil, stem = P; nl = len(dim)
     for py in prange(H):
         for px in range(W):
@@ -70,36 +71,40 @@ def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, 
                         n2 = per(ti, mx / Rc * 11, my / Rc * 11, 7.) * .5 + per(ti, mx / Rc * 34, my / Rc * 34, 2.) * .35 + per(tn, math.cos(ang) * 14, math.sin(ang) * 14, s * 2.) * .4; e = 1 / math.sqrt(1 + hp * hp); sh2 = max(.10, (-ix * hp * e) * sun[0] + (-iy * hp * e) * sun[1] + e * sun[2] + .13 * n2); m = min(1., max(0., (1.75 - s) / .5)); c0 = .13 + .035 * n2 if s < .95 else .21 + .04 * n2; r = r * (1 - m) + m * c0 * 1.12; g = g * (1 - m) + m * c0 * .92; bl = bl * (1 - m) + m * c0 * .75; sh = sh * (1 - m) + m * sh2
                     if d < Rc * 1.15 * max(op, .15):
                         s = d / (Rc * max(op, .15)); f = max(0., 1.05 - s); n3 = per(ti, mx / Rc * 16 + 3, my / Rc * 16, 11.); G = glow * f ** .5 * max(0., .55 + .55 * n3); r += G * 3.; g += G * .85 * min(1., .35 + G * .3); bl += G * .10
-                    if Rs > 0: w = .012 * Rs + 2 * fp; e = math.exp(-((d - Rs) / w) ** 2) * white; r += (.85 - r) * e; g += (.86 - g) * e; bl += (.88 - bl) * e
-                r *= 1.55 * sh; g *= 1.52 * sh; bl *= 1.45 * sh
+                    if Rs > 0: w = .006 * Rs + 1.2 * fp; e = math.exp(-((d - Rs) / w) ** 2) * white * .55 * min(1., max(.1, .75 + .45 * n1)); r += (.85 - r) * e; g += (.86 - g) * e; bl += (.88 - bl) * e
+                r *= 2.1 * sh; g *= 2.1 * sh; bl *= 1.8 * sh
             # through the air: blue haze, dust, thrown rock, fireball
             Lm = tg if hit else (-B + math.sqrt(max(0., B * B - (ox * ox + oy * oy + oz * oz - (RE + 90.) ** 2))) if B * B - (ox * ox + oy * oy + oz * oz - (RE + 90.) ** 2) > 0 else 0.); t0 = 0.; c2 = ox * ox + oy * oy + oz * oz - (RE + 90.) ** 2
             if c2 > 0: di = B * B - c2; t0 = -B - math.sqrt(di) if di > 0 else 1e9
             if t0 < Lm and t0 < 1e8:
                 tau = 0.; N = 24; st = (Lm - t0) / N
                 for k in range(N): s = t0 + (k + .5) * st; z = math.sqrt((ox + dx * s) ** 2 + (oy + dy * s) ** 2 + (oz + dz * s) ** 2) - RE; tau += math.exp(-max(z, 0.) / 7.) * st
-                mu = max(0., dx * sun[0] + dy * sun[1] + dz * sun[2]); ph = .75 * (1 + mu * mu); hz = .0022 * tau; R_, G_, B_ = 1 - math.exp(-tau * .0032 - hz), 1 - math.exp(-tau * .0068 - hz), 1 - math.exp(-tau * .0150 - hz); r = r * (1 - R_) + R_ * (.52 * ph + .10); g = g * (1 - G_) + G_ * (.58 * ph + .14); bl = bl * (1 - B_) + B_ * (.66 * ph + .22)
+                mu = max(0., dx * sun[0] + dy * sun[1] + dz * sun[2]); ph = .75 * (1 + mu * mu); hz = .0010 * tau; R_, G_, B_ = 1 - math.exp(-tau * .0022 - hz), 1 - math.exp(-tau * .0046 - hz), 1 - math.exp(-tau * .0100 - hz); r = r * (1 - R_) + R_ * (.52 * ph + .10); g = g * (1 - G_) + G_ * (.58 * ph + .14); bl = bl * (1 - B_) + B_ * (.66 * ph + .22)
             if t > 0:
                 Rm = max(cr if dust > 0 else 0., Rf * 3.2 if hot > 0 else 0., Rs * 1.05 if white > 0 else 0.); zt = max(cz if dust > 0 else 0., Rf * 3.2 if hot > 0 else 0., Rs * .05)
                 zx, zy, zz = ox, oy, oz - RE; bb = zx * dx + zy * dy + zz * dz; RR = math.sqrt(Rm * Rm + zt * zt) * 1.02; cc = zx * zx + zy * zy + zz * zz - RR * RR; di = bb * bb - cc
                 if di > 0:
-                    s0 = max(0., -bb - math.sqrt(di)); s1 = min(tg, -bb + math.sqrt(di)); tr = 1.; er = eg = eb = 0.
+                    s0 = max(0., -bb - math.sqrt(di)); s1 = min(tg, -bb + math.sqrt(di)); tr = 1.; er = eg = eb = 0.; laid = fa[py, px] <= .002
                     if s1 > s0:
                         N = 110; st = (s1 - s0) / N; jt = per(tn, px * 7.31, py * 5.77, 1.) * .22 + .5
                         for k in range(N):
-                            s = s0 + (k + jt) * st; x, y, z_ = ox + dx * s, oy + dy * s, oz + dz * s; h = math.sqrt(x * x + y * y); rad = math.sqrt(h * h + z_ * z_); z = rad - RE; d = RE * math.atan2(h, z_)
+                            s = s0 + (k + jt) * st
+                            if not laid and s > fd: laid = True; er += tr * fl[py, px, 0]; eg += tr * fl[py, px, 1]; eb += tr * fl[py, px, 2]; tr *= 1 - fa[py, px]
+                            x, y, z_ = ox + dx * s, oy + dy * s, oz + dz * s; h = math.sqrt(x * x + y * y); rad = math.sqrt(h * h + z_ * z_); z = rad - RE; d = RE * math.atan2(h, z_)
                             if z < 0: continue
-                            dn = 0.; em = 0.; alb = .30
+                            dn = 0.; em = 0.; alb = .30; lit = 1.
                             if dust > 0 and d < cr and z < cz:      # rays and clumps in the curtain of rock
                                 i, j = int(d / cr * (cur.shape[0] - 1)), int(z / cz * (cur.shape[1] - 1)); c = cur[i, j]
-                                if c > .004: u, v = x / h, y / h; n = per(ti, u * 21, v * 21, d / cr * 5) * .6 + per(tn, u * 47 + 5, v * 47, z / cz * 12 + d / cr * 9) * .55 + per(ti, x / cr * 60, y / cr * 60, z / cr * 60) * .35; k_ = max(0., .75 + .75 * n); dn += dust * c * k_ * 26. / cr
-                            if white > 0 and abs(d - Rs * .985) < .035 * Rs and z < .045 * Rs: n = per(ti, x / Rs * 90, y / Rs * 90, z / Rs * 90); dn += 9. * white / Rs * max(0., .7 + .6 * n) * math.exp(-z / (.018 * Rs)) * math.exp(-((d - Rs * .985) / (.014 * Rs)) ** 2); alb = .55
+                                if c * cr > .02:
+                                    u, v = x / h, y / h; n = per(tn, u * 19, v * 19, d / cr * 3.) * .55 + per(tn, u * 47 + 5, v * 47, z / cz * 9 + d / cr * 7) * .45; q1 = 75. / cr; b1 = per(ti, x * q1, y * q1, z * q1); b2 = per(ti, (x + sun[0] * .02 * cr) * q1, (y + sun[1] * .02 * cr) * q1, (z + sun[2] * .02 * cr) * q1); k_ = max(0., .55 + .95 * n + .55 * b1); dn += dust * c * k_ * k_ * 1.6; lit = min(1.5, max(.25, .85 + .55 * (b1 - b2) + .35 * (x * sun[0] + y * sun[1]) / d))
+                            if white > 0 and abs(d - Rs * .985) < .035 * Rs and z < .045 * Rs: n = per(ti, x / Rs * 90, y / Rs * 90, z / Rs * 90); dn += 5. * white / Rs * max(0., .7 + .6 * n) * math.exp(-z / (.018 * Rs)) * math.exp(-((d - Rs * .985) / (.014 * Rs)) ** 2); alb = .55
                             if hot > 0:
                                 zc = stem; rr = math.sqrt(d * d + (z - zc) * (z - zc) * 1.15); n = per(ti, x / Rf * 13, y / Rf * 13, (z - t * 0) / Rf * 13) * .16 + per(ti, x / Rf * 37, y / Rf * 37, z / Rf * 37) * .09; e = (Rf * op ** 0 * (1. + n) - rr) / (.10 * Rf)
                                 if e > 0: e = min(1., e); dn += e * 7. / Rf; em = e * hot * max(.02, 1.15 + 1.0 * n * 3 - .75 * (rr / Rf) ** 3)
                             if dn > 0:
-                                a_ = 1 - math.exp(-dn * st); w = tr * a_; li = .85 + .30 * min(1., z / (.4 * max(cz, 1e-6))); q_ = min(em, 6.); er += w * (alb * 1.05 * li + q_ * 1.9); eg += w * (alb * .88 * li + q_ * min(.86, .12 + .30 * q_)); eb += w * (alb * .74 * li + q_ * min(.62, .01 + .055 * q_ * q_)); tr *= 1 - a_
+                                a_ = 1 - math.exp(-dn * st); w = tr * a_; li = lit * (.55 + .5 * min(1., z / (.35 * max(cz, 1e-6)))); q_ = min(em, 6.); er += w * (alb * 1.05 * li + q_ * 1.9); eg += w * (alb * .88 * li + q_ * min(.86, .12 + .30 * q_)); eb += w * (alb * .74 * li + q_ * min(.62, .01 + .055 * q_ * q_)); tr *= 1 - a_
                                 if tr < .01: break
+                        if not laid: er += tr * fl[py, px, 0]; eg += tr * fl[py, px, 1]; eb += tr * fl[py, px, 2]; tr *= 1 - fa[py, px]
                     r = r * tr + er; g = g * tr + eg; bl = bl * tr + eb
             img[py, px, 0] = r; img[py, px, 1] = g; img[py, px, 2] = bl; dep[py, px] = tg if hit else 1e6
 def cam(c): e, g, f = c if not isinstance(c, str) else [[float(v) for v in q.split(',')] for q in c.split(':')]; f = f[0] if hasattr(f, '__len__') else f; return np.array(e, float), np.array(g, float), float(f)
@@ -107,10 +112,19 @@ def basis(e, g): F = g - e; F /= np.linalg.norm(F); X = np.cross(F, [0, 0, 1.]);
 def project(p, c, W, H):      # map km -> picture
     e, g, f = cam(c); F, X, Y = basis(e, g); d = math.hypot(p[0], p[1]); th = d / RE; q = np.array([p[0] / max(d, 1e-9) * math.sin(th), p[1] / max(d, 1e-9) * math.sin(th), math.cos(th)]) * (RE + (p[2] if len(p) > 2 else 0)) - [0, 0, RE] - e; k = math.tan(math.radians(f) / 2); z = q @ F; return W / 2 + q @ X / z / k * W / 2, H / 2 - q @ Y / z / k * W / 2, z
 SUN = np.array([-.42, .38, .82]); SUN /= np.linalg.norm(SUN)
+BOOM = 'out/tt/boom'; import kview as KV
+def cloud(s, t, e, g, f, W, H, gain=None):      # the gas simulation, sized for this crash
+    n = sum(q[0].isdigit() for q in os.listdir(BOOM)) if os.path.isdir(BOOM) else 0; k = s.Rf / 10; u = t / math.sqrt(k * 1e3)
+    if not n or t <= 0: return None
+    j = min(n - 1, int(round(u / .10))); F, X, Y = basis(e, g); q = math.tan(math.radians(f) / 2); y, x = np.mgrid[0:H, 0:W]; R = F + ((2 * (x + .5) / W - 1) * q)[..., None] * X + ((1 - 2 * (y + .5) / H) * q * H / W)[..., None] * Y; ln = np.linalg.norm(R, axis=2); R = R / ln[..., None]; o = e + [0, 0, RE]; B = R @ o; C = o @ o - RE * RE; d = B * B - C; tg = np.where((d > 0) & (B < 0), -B - np.sqrt(np.maximum(d, 0)), 1e9)
+    fn = f'{BOOM}/{j:04d}.npz'; o, a, cs = KV.view(fn, e / k, g / k, math.degrees(2 * math.atan(q * H / W)), W, H, .5, dep=(tg / k / ln).astype('f4'), gain=gain or 1.5 * (1 + 2.5 * math.exp(-u * 1.5)), sund=SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22, L=16., aT=.2, aS=.5); return o, a, cs
 def render(i, t, c, W=1920, H=1080, **o):
-    e, g, f = cam(c); F, X, Y = basis(e, g); D, off, dim, info = layers(); s = Crash(i); cur, cr, cz = s.curtain(t) if t > 0 else (np.zeros((8, 8), 'f4'), 1., 1.); img, dep = np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4'); op = s.done(t) if t > 0 else 0.; tf = 2.2 * math.sqrt(s.Rf / 9.81e-3); u = max(0., t) / tf; hot = 5. * math.exp(-3.2 * u) * (1 if t > 0 else 0); Rf = s.Rf * min(1., .35 + 1.1 * u ** .4) * (1 + .5 * u)
-    d = dict(op=op, hot=hot if hot > .03 else 0., dust=1. if t > 0 else 0., white=max(0., min(1., s.kpa(max(s.front(t), 1e-3)) / 12)) if t > 0 else 0., glow=1.2 * math.exp(-u * .25) * min(1., (s.Rc / 4) ** .5), veil=.85, stem=s.Rf * (.4 + 1.3 * u)); d.update(o); P = (float(t), s.front(t), s.Rc, Rf, d['op'], d['hot'], d['dust'], d['white'], d['glow'], 0., d['veil'], d['stem'])
-    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, SUN, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, img, dep); return img, dep, s
+    e, g, f = cam(c); F, X, Y = basis(e, g); D, off, dim, info = layers(); s = Crash(i); cur, cr, cz = s.curtain(t) if t > 0 else (np.zeros((8, 8), 'f4'), 1., 1.); img, dep = np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4'); op = s.done(t) if t > 0 else 0.; tf = 2.2 * math.sqrt(s.Rf / 9.81e-3); u = max(0., t) / tf
+    cl = cloud(s, t, e, g, f, W, H) if o.pop('cloud', True) else None; fl, fa = (cl[0].astype('f4'), np.clip(cl[1], 0, 1).astype('f4')) if cl else (np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4')); fd = float(np.linalg.norm(e - [0, 0, s.Rf]))
+    d = dict(op=op, hot=0., dust=1. if t > 0 else 0., white=max(0., min(1., s.kpa(max(s.front(t), 1e-3)) / 12)) if t > 0 else 0., glow=1.2 * math.exp(-u * .25) * min(1., (s.Rc / 4) ** .5), veil=.85, stem=0.); d.update(o); P = (float(t), s.front(t), s.Rc, s.Rf, d['op'], d['hot'], d['dust'], d['white'], d['glow'], 0., d['veil'], d['stem'])
+    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, SUN, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, img, dep)
+    if cl: hot = np.maximum(cl[0] - .8, 0); hot = cv2.resize(np.minimum(hot, 3), (W // 4, H // 4), interpolation=cv2.INTER_AREA); k = W / 1920; img += cv2.resize(cv2.GaussianBlur(hot, (0, 0), 6 * k) * .10 + cv2.GaussianBlur(hot, (0, 0), 40 * k) * .10, (W, H)) * np.float32([1, .7, .45])
+    return img, dep, s
 def film(x, ex=1.): x = np.maximum(0, x) * ex; x = x * (1 + x / 9.) / (1 + x) * 1.32; return np.clip(x, 0, 1) ** (1 / 2.2)
 if __name__ == '__main__':
     import time; i, t, out, c = int(sys.argv[1]), float(sys.argv[2]), sys.argv[3], sys.argv[4]; W = int(sys.argv[5]) if len(sys.argv) > 5 else 1280; render(i, t, c, 64, 36); t0 = time.time(); im, dep, s = render(i, t, c, W, W * 9 // 16); print(f'crash {i} t {t}: front {s.front(t):.1f} km, {s.kpa(max(1e-3, s.front(t))):.0f} kPa, crater radius {s.Rc:.2f}, fireball {s.Rf:.2f}; {time.time() - t0:.1f} s'); cv2.imwrite(out, (film(im)[..., ::-1] * 255).astype('u1'), [1, 92])
