@@ -4189,3 +4189,64 @@ How it was made: computer physics simulations. The buildings are made of separat
 ```
 What WOULD stop it? Wrong answers only 👇
 ```
+
+## Long-form #14. The jumbo jet that kept getting bigger
+
+**File:** `videos/long-14-jumbo-jet.mp4` (3:04) · **Thumbnail:** `out/thumbs/long-14-jumbo-jet.jpg`
+
+**Title:** What If a Jumbo Jet Kept Getting Bigger... and Had to Crash-Land? ✈️💥
+
+**Description:**
+
+```
+No wheels. No fuel. One landing. First a normal jumbo jet, then 3 times bigger, 5, 10, 30, 100, 300, 1,000 and 10,000 times bigger. A stadium, a town, a city, a mountain range, and finally most of northern Europe have to be the runway.
+
+0:00 The question
+0:05 Normal size
+0:17 3x: the airport
+0:28 5x: the stadium
+0:42 10x: a town
+1:03 30x: downtown, faster than sound
+1:21 100x: a whole city
+1:42 300x: a mountain range
+2:00 1,000x: 70 km long
+2:24 10,000x: seen from orbit
+
+Real numbers: a bigger plane has to land faster, because weight grows faster than wing area. 30 times bigger means 1,300 km/h, faster than sound. 10,000 times bigger means 24,000 km/h, close to orbital speed. Crash energy grows with size to the fourth power: at 1,000x it is about 2,000 times the biggest bomb ever tested, and at 10,000x about ten times the asteroid that killed the dinosaurs.
+
+What this ignores: a real plane this size would collapse under its own weight before it ever took off.
+
+How it was made: computer physics simulations. The planes are thin metal that bends, folds and tears, and the towns are made of thousands of separate pieces. The biggest scenes are sped up, and the screen says by how much. Narration: AI voice.
+
+#whatif #physics #simulation
+```
+
+**Pinned comment:**
+
+```
+What should crash-land next? 👇✈️
+```
+
+## #201. The falling skyscraper that kept getting taller (Short)
+
+**File:** `videos/201-falling-skyscraper.mp4` (23 s) · **Thumbnail:** `out/thumbs/201-falling-skyscraper.jpg`
+
+**Title:** What If a Falling Skyscraper Kept Getting TALLER? 🏙️💥
+
+**Description:**
+
+```
+A 200-metre skyscraper falls over: 10 buildings gone. The same tower at 828 metres, as tall as the tallest building in the world: 86. At 3 kilometres: 1,451. At 10 kilometres, taller than Everest: 17,956.
+
+We also tested whether one falling tower can knock over the next like dominoes. In our simulation it couldn't: the bigger tower it hit stayed standing. So we made the falling one bigger.
+
+How it was made: computer physics simulations. The building counts come from the simulated cities. The bigger falls are sped up, and the screen says by how much. In real life, most towers would crumble before they tipped this far.
+
+#shorts #whatif #simulation
+```
+
+**Pinned comment:**
+
+```
+How tall would it have to be to take out YOUR city? 👇
+```
