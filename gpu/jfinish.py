@@ -39,11 +39,11 @@ def letter(im, n, P):
             if a <= t < b: T(W / 2, H - 88, x, 54 if len(x) < 52 else 46, st=.11)
     im.alpha_composite(l); return np.asarray(im.convert('RGB'))
 def one(n): return cv2.imread(f'{IN}/{n:05d}.jpg')
-LONG = set()      # shots that flicker (gpu/flashmap.py)
+LONG = {F.S[i]['a']: (.4, 1, 1, 1, .4) if i in (5, 15, 19, 22) else (0, 1, 1, 1, 0) for i in (0, 1, 5, 14, 15, 16, 19, 21, 22, 24, 26, 27, 28)}      # shots that flicker (gpu/jscan.py): longer exposure
 def get(n):
     q = F.S[F.FR[n][0]]
     if q['a'] not in LONG: return one(n)
-    return np.mean([one(min(max(n + d, q['a']), q['a'] + q['n'] - 1)).astype('f4') for d in (-1, 0, 1)], 0).astype('u1')
+    w = LONG[q['a']]; return (sum(k * one(min(max(n + d, q['a']), q['a'] + q['n'] - 1)).astype('f4') for d, k in zip((-2, -1, 0, 1, 2), w) if k) / sum(w)).astype('u1')
 def sound():
     from realmix import mix; o = dict; C = []
     for v in F.V: C.append((v['at'] - .04, 'long/big-jet/' + v['file'], 1, o(at=max(0, v['s'] - .04), len=v['e'] - v['s'] + .16, fade_in=.02, fade_out=.06, rms=-16.5, voice=1)))
