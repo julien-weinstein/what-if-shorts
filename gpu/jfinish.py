@@ -38,7 +38,7 @@ def letter(im, n, P):
         for a, b, x in P:
             if a <= t < b: T(W / 2, H - 88, x, 54 if len(x) < 52 else 46, st=.11)
     im.alpha_composite(l); return np.asarray(im.convert('RGB'))
-def one(n): return cv2.imread(f'{IN}/{n:05d}.jpg')
+def one(n): a = cv2.imread(f'{IN}/{n:05d}.jpg'); return a if a.shape[1] == 1267 else cv2.resize(a, (1267, 712), interpolation=cv2.INTER_CUBIC)      # frames came in two sizes
 LONG = {F.S[i]['a']: (.4, 1, 1, 1, .4) if i in (5, 15, 19, 22) else (0, 1, 1, 1, 0) for i in (0, 1, 5, 14, 15, 16, 19, 21, 22, 24, 26, 27, 28)}      # shots that flicker (gpu/jscan.py): longer exposure
 def get(n):
     q = F.S[F.FR[n][0]]
