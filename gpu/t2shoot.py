@@ -23,7 +23,7 @@ class Draw:
             import t2view as T; D.sc, D.co = T.begin(D.pct, D.spp); T.setting(s['o']['day']); D.T = T; D.w = T.Wreck(k[1:]) if k != 'sky' else None; k == 'sky' and T.tracks(-290, 290)
         else:
             import t2cview as C; n = dict(c='cle', h='chi', n='nyc').get(k[0], k) if k not in ('farm', 'orw', 'sub') else k; D.sc, D.co = C.begin(D.pct, D.spp); C.sky(33, 235 if n in ('cle', 'sub') else 215, .09, turb=1.4); D.w = C.City(n, k); C.haze(14000., (.60, .66, .74), .8); D.C = C
-            z = np.load(f'out/tt/{k}/city.npz'); D.at = np.array(PL[dict(cle='cleveland', orw='orwell', sub='cleveland').get(n, n)] if n != 'farm' else [0., 0.])      # km from the crash
+            z = np.load(f'out/tt/{k}/city.npz'); 'near' in s['o'] and C.near(*s['o']['near']); D.at = np.array(PL[dict(cle='cleveland', orw='orwell', sub='cleveland').get(n, n)] if n != 'farm' else [0., 0.])      # km from the crash
         print('built', key, round(time.time() - t0, 1), flush=True)
     def blender(D, out):      # picture and distances
         import bpy, OpenEXR; sc, r = D.sc, D.sc.render; r.filepath = os.path.abspath(out + '.b.jpg'); r.resolution_percentage = 100; r.resolution_x, r.resolution_y = D.W, D.H; bpy.ops.render.render(write_still=True); c = (r.use_motion_blur, sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces, sc.cycles.use_adaptive_sampling); im = r.image_settings; o_ = (im.media_type, im.file_format, im.quality); v = [o for o in bpy.data.objects if o.type == 'VOLUME' and not o.hide_render]; [setattr(o, 'hide_render', True) for o in v]; sc.view_layers[0].use_pass_z = True; r.use_motion_blur = False; sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 0; sc.cycles.use_adaptive_sampling = False; im.media_type = 'MULTI_LAYER_IMAGE'; im.file_format = 'OPEN_EXR_MULTILAYER'; r.filepath = os.path.abspath(out + '.tmp.exr'); bpy.ops.render.render(write_still=True)
@@ -39,10 +39,10 @@ class Draw:
             if q == 'sky': return D.save(D.redsky(L, z, e, g, fov, k), out)
             if n and f > 0: sd = D.T.LOOK[o['day']]['sun']; az = math.radians(sd[1]); el = math.radians(sd[0]); c, a, cs = lay(L, np.minimum(z, 5e4), e, g, fov, fn, kap=.55, gain=1.7, sund=D.sund(), sun=(1.5, 1.35, 1.15) if sd[0] > 10 else (1.5, .85, .45), sky=(.22, .27, .35), L=9., aT=.2, aS=.5); L = merge(L, c, a, cs)
             return D.save(L, out)
-        C = D.C; t = o.get('t0', 1.) + (k * o['tr'] if 'tr' in o else f / 30); D.w.frame(max(f, 0.), max(.5, s['rate'])); hasattr(D.w, 'glass') and o.get('glass') and D.w.glass(f); C.look(D.co, e, g, fov); D.sc.frame_set(1); L, z = D.blender(out); z = z / C.U / 1e3; z[z > 40] = 1e5      # km
+        C = D.C; t = o.get('t0', 1.) + (k * o['tr'] if 'tr' in o else f / 30); D.w.frame(max(f, 0.), max(.5, s['rate'])); o.get('glass') and D.w.glass(f); C.look(D.co, e, g, fov); D.sc.frame_set(1); L, z = D.blender(out); z = z / C.U / 1e3; z[z > 40] = 1e5      # km
         import t2air as A; cr = A.Crash(o.get('crash', s['crash'] or 19)); k_ = cr.Rf / 10; n = len(os.listdir(A.BOOM)) if os.path.isdir(A.BOOM) else 0
         if n:
-            c_ = np.r_[D.at, 0.]; E, G = c_ + np.array(e) / 1e3, c_ + np.array(g) / 1e3; dk = np.linalg.norm(E); w = t / math.sqrt(k_ * 1e3); j = min(n - 1, max(0, int(round(w / .10)))); c, a, _ = lay(L, np.minimum(z / k_, 1e6).astype('f4'), E / k_, G / k_, fov, f'{A.BOOM}/{j:04d}.npz', gain=1.5 * (1 + 2.5 * math.exp(-w * 1.5)), sund=A.SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22, L=16., aT=.2, aS=.5); T = math.exp(-dk / 160.); hz = np.float32([.50, .56, .64]); L = merge(L, c * T + hz * (1 - T) * a[..., None] * .8, a, None, .8)
+            c_ = np.r_[D.at, 0.]; E, G = c_ + np.array(e) / 1e3, c_ + np.array(g) / 1e3; dk = np.linalg.norm(E); w = t / math.sqrt(k_ * 1e3); j = min(n - 1, max(0, int(round(w / .12)))); c, a, _ = lay(L, np.minimum(z / k_, 1e6).astype('f4'), E / k_, G / k_, fov, f'{A.BOOM}/{j:04d}.npz', kap=.9, gain=1.5 * (1 + 2.5 * math.exp(-w * 1.5)), sund=A.SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22 + .22 * min(1., w / 5), L=16., aT=.2, aS=.5, e0=.03); T = math.exp(-dk / 160.); hz = np.float32([.50, .56, .64]); L = merge(L, c * T + hz * (1 - T) * a[..., None] * .8, a, None, .8)
         D.save(L, out)
     def sund(D):      # towards the sun, read from the scene
         import bpy

@@ -33,7 +33,7 @@ def tile(fold=True):
     return np.clip((o - o.mean()) / o.std(), -2.4, 2.4).astype('f4')
 class Crash:      # numbers of one crash
     def __init__(s, i):
-        s.i = i; s.kmh = 50 * 2 ** (i - 1); v = s.kmh / 3.6; s.E = calc.energy(v); W = s.E / 4.184e12; s.Rc = calc.crater(s.E) / 2; s.Rf = .002 * s.E ** (1 / 3) / 1e3      # km
+        s.i = i; s.kmh = 50 * 2 ** (i - 1); v = s.kmh / 3.6; s.E = calc.energy(v); W = s.E / 4.184e12; s.Rc = calc.crater(s.E) / 2; s.Rf = min(.044 * W ** .4, 3 * .002 * s.E ** (1 / 3) / 1e3)      # km: fireball of a surface burst (Glasstone & Dolan), and from about a gigatonne three times the vapour plume of Collins et al.
         r = np.geomspace(max(s.Rf * .5, 1e-3), 3000, 4000); x = r * 1e3 / W ** (1 / 3); p = 75000 * 290 / 4 / x * (1 + 3 * (290 / x) ** 1.3) / 101325; U = .343 * np.sqrt(1 + 6 / 7 * np.minimum(p, 3e4)); s.r, s.p = r, p * 101.325; s.t = np.r_[0, np.cumsum(np.diff(r) / (.5 * (U[1:] + U[:-1])))]
     def front(s, t): return float(np.interp(t, s.t, s.r)) if t > 0 else 0.
     def kpa(s, r): return float(np.interp(r, s.r, s.p))
@@ -71,7 +71,7 @@ def draw(W, H, eye, F, X, Y, q, sun, D, off, dim, info, ti, tn, P, cur, cr, cz, 
                 if t > 0:
                     n1 = per(ti, mx / Rs * 40 + 9, my / Rs * 40, 3.) if Rs > 0 else 0.
                     if d < Rs:      # behind the front: flattened, burnt, dusty
-                        s_ = d / Rs; ix, iy = mx / max(d, 1e-6), my / max(d, 1e-6); st_ = per(tn, ix * 26, iy * 26, s_ * 2.6) * .6 + per(tn, ix * 61, iy * 61, s_ * 5.) * .4; dz = max(0., s_ - .35) / .65; k_ = veil * min(1., (1 - s_) * 30) * (.20 + .55 * dz ** 1.5) * max(.1, 1 + .55 * st_ + .25 * n1); k_ = min(.95, max(0., k_)); bu = min(1., veil * 1.1 * max(0., 1 - s_ / .62)) * max(0., .85 + .3 * n1)      # burnt ground nearer in
+                        s_ = d / Rs; ix, iy = mx / max(d, 1e-6), my / max(d, 1e-6); st_ = per(tn, ix * 26, iy * 26, s_ * 2.6) * .6 + per(tn, ix * 61, iy * 61, s_ * 5.) * .4; dz = max(0., s_ - .35) / .65; k_ = veil * min(1., (1 - s_) * 30) * (.16 + .50 * dz ** 1.8) * max(.1, 1 + .55 * st_ + .25 * n1); k_ = min(.95, max(0., k_)); bu = min(1., veil * 1.1 * max(0., 1 - s_ / .62)) * max(0., .85 + .3 * n1)      # burnt ground nearer in
                         q_ = 1 - .72 * bu; r = r * q_ + .012 * bu; g = g * q_ + .009 * bu; bl = bl * q_ + .007 * bu; r = r * (1 - k_) + k_ * .235; g = g * (1 - k_) + k_ * .190; bl = bl * (1 - k_) + k_ * .142
                     if rain > 0 and d < rain:      # rock coming back down through the air glows
                         w = per(ti, gx / RE * 70, gy / RE * 70, gz / RE * 70); w2 = per(tn, gx / RE * 190, gy / RE * 190, gz / RE * 190); e = min(1., (rain - d) / (.18 * rain)) * max(0., .42 + .30 * w + .22 * w2); r += e * 1.5; g += e * .36; bl += e * .05
@@ -125,8 +125,8 @@ BOOM = 'out/tt/boom'; import kview as KV
 def cloud(s, t, e, g, f, W, H, gain=None):      # the gas simulation, sized for this crash
     n = sum(q[0].isdigit() for q in os.listdir(BOOM)) if os.path.isdir(BOOM) else 0; k = s.Rf / 10; u = t / math.sqrt(k * 1e3)
     if not n or t <= 0: return None
-    j = min(n - 1, int(round(u / .10))); F, X, Y = basis(e, g); q = math.tan(math.radians(f) / 2); y, x = np.mgrid[0:H, 0:W]; R = F + ((2 * (x + .5) / W - 1) * q)[..., None] * X + ((1 - 2 * (y + .5) / H) * q * H / W)[..., None] * Y; ln = np.linalg.norm(R, axis=2); R = R / ln[..., None]; o = e + [0, 0, RE]; B = R @ o; C = o @ o - RE * RE; d = B * B - C; tg = np.where((d > 0) & (B < 0), -B - np.sqrt(np.maximum(d, 0)), 1e9)
-    fn = f'{BOOM}/{j:04d}.npz'; o, a, cs = KV.view(fn, e / k, g / k, math.degrees(2 * math.atan(q * H / W)), W, H, .5, dep=(tg / k / ln).astype('f4'), gain=gain or 1.5 * (1 + 2.5 * math.exp(-u * 1.5)), sund=SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22, L=16., aT=.2, aS=.5); return o, a, cs
+    j = min(n - 1, int(round(u / .12))); F, X, Y = basis(e, g); q = math.tan(math.radians(f) / 2); y, x = np.mgrid[0:H, 0:W]; R = F + ((2 * (x + .5) / W - 1) * q)[..., None] * X + ((1 - 2 * (y + .5) / H) * q * H / W)[..., None] * Y; ln = np.linalg.norm(R, axis=2); R = R / ln[..., None]; o = e + [0, 0, RE]; B = R @ o; C = o @ o - RE * RE; d = B * B - C; tg = np.where((d > 0) & (B < 0), -B - np.sqrt(np.maximum(d, 0)), 1e9)
+    fn = f'{BOOM}/{j:04d}.npz'; o, a, cs = KV.view(fn, e / k, g / k, math.degrees(2 * math.atan(q * H / W)), W, H, .9, dep=(tg / k / ln).astype('f4'), gain=gain or 1.5 * (1 + 2.5 * math.exp(-u * 1.5)), sund=SUN, sun=(2.1, 1.85, 1.55), sky=(.30, .34, .42), alb=.22 + .22 * min(1., u / 5), L=16., aT=.2, aS=.5, e0=.03); return o, a, cs
 def render(i, t, c, W=1920, H=1080, **o):
     e, g, f = cam(c); F, X, Y = basis(e, g); D, off, dim, info = layers(); s = Crash(i); cur, cr, cz = s.curtain(t) if t > 0 else (np.zeros((8, 8), 'f4'), 1., 1.); img, dep = np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4'); op = s.done(t) if t > 0 else 0.; tf = 2.2 * math.sqrt(s.Rf / 9.81e-3); u = max(0., t) / tf
     rain = float(o.pop('rain', 0)); cl = cloud(s, t, e, g, f, W, H) if o.pop('cloud', True) else None; fl, fa = (cl[0].astype('f4'), np.clip(cl[1], 0, 1).astype('f4')) if cl else (np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4')); fd = float(np.linalg.norm(e - [0, 0, s.Rf]))
