@@ -6,7 +6,7 @@ def picks(w, L):
     if w == 'all': return [(s, k) for s in L for k in range(s['n'])]
     if w.startswith('sets='):      # a job shared by all helpers whatever their own sets are: sets=air:FIRST-LAST helper numbers
         import subprocess; q, _, r = w[5:].partition('@'); a, b = map(int, r.split('-')); me = next((int(l.split()[0]) for l in open('long/two-trains/share.txt') if l.split('|')[-1].strip().replace(' ', '') == os.environ.get('SETS')), 0); os.environ['SETS'] = ''; X = [(s, k) for s in L for k in range(s['n']) if s['set'] in q.split('+') or q == 'air' and (s['set'] == 'map' or s['set'][0] == 'z')]
-        if q == 'air' and not os.path.exists('out/tt/map/air.json'): subprocess.run(['bash', 'long/two-trains/simget.sh', 'airmap'])
+        if (q[0] == 'z' or q == 'air') and not os.path.exists('out/tt/map/air.json'): subprocess.run(['bash', 'long/two-trains/simget.sh', 'airmap'])
         return X[len(X) * (me - a) // (b - a + 1):len(X) * (me - a + 1) // (b - a + 1)] if a <= me <= b else []
     if w.startswith('every'): e = int(w[5:]); return [(s, k) for s in L for k in range(s['n']) if (s['i0'] + k) % e == 0]
     if w[0].isdigit(): a, b = map(int, w.split('-')); return [(s, k) for s in L for k in range(s['n']) if a <= s['i0'] + k <= b]

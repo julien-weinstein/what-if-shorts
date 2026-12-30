@@ -1,2 +1,2 @@
 full all 66 4
-air sets=air@3-9 66 4
+air sets=z8+z7+z9+z10+z11+z12+z14+z15+z18+z20+z21+z22+z24@3-9 66 4
