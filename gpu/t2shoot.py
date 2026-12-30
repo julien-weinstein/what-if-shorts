@@ -8,16 +8,14 @@ def share(P, S):
     return o
 key = lambda q: (q[0]['set'] + q[0]['o'].get('day', ''), q[0]['i0'], q[1])
 def picks(w, L):
-    if w.startswith('tail='):      # tail=.35:5-9@0-4   the last 35 % of what helpers 5-9 draw, shared by helpers 1-4 and the main machine (0)
-        f, r = w[5:].split(':'); r, m = r.split('@'); a, b = map(int, m.split('-')); c, d = map(int, r.split('-')); T = {int(l.split()[0]): l.split('|')[-1].strip().replace(' ', '') for l in open('long/two-trains/share.txt')}; me = next((k for k, v in T.items() if v == os.environ.get('SETS')), 0); os.environ['SETS'] = ''; A = sorted([(s, k) for s in L for k in range(s['n'])], key=key); X = []
-        for h in range(c, d + 1): Y = sorted(share(A, T[h]), key=key); X += Y[int(len(Y) * (1 - float(f))):]
-        return X[len(X) * (me - a) // (b - a + 1):len(X) * (me - a + 1) // (b - a + 1)] if a <= me <= b else []
-    if w == 'all': return [(s, k) for s in L for k in range(s['n'])]
+    if w == 'trains' or w.startswith('tail='): return []      # replaced by plan=
+    if w.startswith('plan='):      # plan=NAME   exact frame ranges for each helper, from long/two-trains/plan_NAME.json (0 = main machine)
+        me = next((l.split()[0] for l in open('long/two-trains/share.txt') if l.split('|')[-1].strip().replace(' ', '') == os.environ.get('SETS')), '0'); R = json.load(open(f'long/two-trains/plan_{w[5:]}.json')).get(me, []); return [(s, k) for s in L for k in range(s['n']) if any(a <= s['i0'] + k <= b for a, b in R)]
+    if w == 'all': A = [(s, k) for s in L for k in range(s['n'])]; return share(A, os.environ['SETS']) if os.environ.get('SETS') else A
     if w.startswith('sets='):      # a job shared by all helpers whatever their own sets are: sets=air:FIRST-LAST helper numbers
         import subprocess; q, _, r = w[5:].partition('@'); a, b = map(int, r.split('-')); me = next((int(l.split()[0]) for l in open('long/two-trains/share.txt') if l.split('|')[-1].strip().replace(' ', '') == os.environ.get('SETS')), 0); os.environ['SETS'] = ''; X = [(s, k) for s in L for k in range(s['n']) if s['set'] in q.split('+') or q == 'air' and (s['set'] == 'map' or s['set'][0] == 'z')]
         if (q[0] == 'z' or q == 'air') and not os.path.exists('out/tt/map/air.json'): subprocess.run(['bash', 'long/two-trains/simget.sh', 'airmap'])
         return X[len(X) * (me - a) // (b - a + 1):len(X) * (me - a + 1) // (b - a + 1)] if a <= me <= b else []
-    if w == 'trains': return [(s, k) for s in L for k in range(s['n']) if s['set'][0] == 't' or s['set'] == 'sky']
     if w.startswith('every'): e = int(w[5:]); return [(s, k) for s in L for k in range(s['n']) if (s['i0'] + k) % e == 0]
     if w[0].isdigit(): a, b = map(int, w.split('-')); return [(s, k) for s in L for k in range(s['n']) if a <= s['i0'] + k <= b]
     o = []
@@ -36,6 +34,7 @@ class Draw:
         if D.now == key: return
         import bpy; D.now = key; D.L_ = []; k = s['set']; t0 = time.time()
         if k[0] == 't' or k == 'sky':
+            if k != 'sky' and not os.path.isdir('out/tt/' + k[1:]): import subprocess; subprocess.run(['bash', 'long/two-trains/simget.sh', k[1:]])
             import t2view as T; D.sc, D.co = T.begin(D.pct, D.spp); T.setting(s['o']['day']); D.T = T; D.w = T.Wreck(k[1:]) if k != 'sky' else None; k == 'sky' and T.tracks(-290, 290)
         else:
             import subprocess; os.path.isdir('out/tt/' + k) or subprocess.run(['bash', 'long/two-trains/simget.sh', k])
