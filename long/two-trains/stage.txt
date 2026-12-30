@@ -1,2 +1,3 @@
 full all 66 4
-xtra tail=.35:5-9@0-4 66 4
+trn trains 66 4
+xtr2 tail=.35:5-9@0-4 66 4

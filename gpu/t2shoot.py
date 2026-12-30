@@ -17,13 +17,16 @@ def picks(w, L):
         import subprocess; q, _, r = w[5:].partition('@'); a, b = map(int, r.split('-')); me = next((int(l.split()[0]) for l in open('long/two-trains/share.txt') if l.split('|')[-1].strip().replace(' ', '') == os.environ.get('SETS')), 0); os.environ['SETS'] = ''; X = [(s, k) for s in L for k in range(s['n']) if s['set'] in q.split('+') or q == 'air' and (s['set'] == 'map' or s['set'][0] == 'z')]
         if (q[0] == 'z' or q == 'air') and not os.path.exists('out/tt/map/air.json'): subprocess.run(['bash', 'long/two-trains/simget.sh', 'airmap'])
         return X[len(X) * (me - a) // (b - a + 1):len(X) * (me - a + 1) // (b - a + 1)] if a <= me <= b else []
+    if w == 'trains': return [(s, k) for s in L for k in range(s['n']) if s['set'][0] == 't' or s['set'] == 'sky']
     if w.startswith('every'): e = int(w[5:]); return [(s, k) for s in L for k in range(s['n']) if (s['i0'] + k) % e == 0]
     if w[0].isdigit(): a, b = map(int, w.split('-')); return [(s, k) for s in L for k in range(s['n']) if a <= s['i0'] + k <= b]
     o = []
     for q in w.split(','): i, *u = q.split('@'); s = next(s for s in L if s['id'] == i); o += [(s, int(float(u[0]) * (s['n'] - 1)))] if u else [(s, k) for k in range(s['n'])]
     return o
 def lay(pic, dep, eye, tgt, fov, fn, **k):      # a gas simulation over a linear picture
-    import kview as KV; H, W = pic.shape[:2]; vf = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * H / W)); kap, gain = k.pop('kap', .5), k.pop('gain', 1.6); return KV.view(fn, eye, tgt, vf, W, H, kap, dep=dep, gain=gain, **k)
+    import kview as KV; H, W = pic.shape[:2]
+    if 'd0' not in np.load(fn).files: return np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4'), np.ones((H, W), 'f4')      # nothing burns yet
+    vf = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * H / W)); kap, gain = k.pop('kap', .5), k.pop('gain', 1.6); return KV.view(fn, eye, tgt, vf, W, H, kap, dep=dep, gain=gain, **k)
 def merge(L, f, a, cs, glow=1.):
     import fireview as FV; H, W = L.shape[:2]; a = cv2.GaussianBlur(np.clip(a, 0, 1), (0, 0), .7)[..., None]; f = cv2.GaussianBlur(f, (0, 0), .7); s = W / 1920; hot = cv2.resize(np.minimum(np.maximum(f - .6, 0), 2.5), (W // 4, H // 4), interpolation=cv2.INTER_AREA); g = cv2.resize(cv2.GaussianBlur(hot, (0, 0), 5 * s) * .06 + cv2.GaussianBlur(hot, (0, 0), 34 * s) * .06, (W, H)) * glow; X = FV.film(f); sh = 1 if cs is None else .45 + .55 * cs[..., None]; return L * sh * (1 - a) + X + g * np.float32([1, .72, .45]) * (1 - .6 * np.minimum(X, 1))
 class Draw:
