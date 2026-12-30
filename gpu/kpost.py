@@ -7,9 +7,9 @@ T = lambda i: F.S[i]['a'] / 30      # start of shot i
 TX = [(0, T(1), 'WHAT IF A JUMBO JET', 74, WT, 225), (0, T(1), 'CRASHED WITH', 104, WT, 318), (0, T(1), 'FULL TANKS?', 146, YL, 440),
       (T(1), T(2), 'NORMAL SIZE', 112, YL, 250), (T(1), T(2), '180 tonnes of fuel', 60, WT, 350), (T(1) + 1., T(2), 'would fill up 4,500 cars', 62, WT, 1420),
       (T(2), T(3), '10x BIGGER', 124, YL, 250), (T(2), T(3), '180,000 tonnes of fuel', 60, WT, 350), (T(2) + 1.3, T(3), 'nearly a day of US jet fuel', 62, WT, 1420),
-      (T(3), T(4), '30x BIGGER', 124, YL, 250), (T(3), T(4), '4.9 million tonnes of fuel', 60, WT, 350), (T(3) + 1.3, T(4), "10 hours of the world's oil", 62, WT, 1420),
+      (T(3), T(4), '30x BIGGER', 124, YL, 250), (T(3), T(4), '4.9 million tonnes of fuel', 60, WT, 350), (T(3) + 1.3, T(4), "9 hours of the world's oil", 62, WT, 1420),
       (T(4), T(5), '100x BIGGER', 124, YL, 250), (T(4), T(5), '180 million tonnes of fuel', 60, WT, 350), (T(4) + 1.3, T(5), "2 weeks of the world's oil", 62, WT, 1420),
-      (T(5), TOTAL, '300x BIGGER', 124, YL, 250), (T(5), TOTAL, '4.9 billion tonnes of fuel', 60, WT, 350), (T(5) + 1.3, TOTAL, "OVER A YEAR", 118, YL, 1370), (T(5) + 1.3, TOTAL, "of the world's oil", 70, WT, 1465)]
+      (T(5), TOTAL, '300x BIGGER', 124, YL, 250), (T(5), TOTAL, '4.9 billion tonnes of fuel', 60, WT, 350), (T(5) + 1.3, TOTAL, "A WHOLE YEAR", 112, YL, 1310), (T(5) + 1.3, TOTAL, "of the world's oil", 70, WT, 1405)]
 SLOW = [(T(1), T(2), 'real time'), (T(2), T(3), 'sped up 2 times'), (T(3), T(4), 'sped up 4 times'), (T(4), T(5), 'sped up 6 times'), (T(5), TOTAL, 'sped up 10 times')]
 HIT = [(T(1) + .9, 8, .8), (T(2) + .6, 10, 1.), (T(3) + .5, 13, 1.3), (T(4) + .5, 17, 1.6), (T(5) + .5, 22, 2.)]
 yy, xx = np.mgrid[0:H, 0:W].astype('f4'); VIG = (1 - .14 * np.clip(np.hypot((xx / W - .5) * .95, (yy / H - .5) * 1.05) * 1.55 - .35, 0, 1) ** 1.6)[..., None]

@@ -4250,3 +4250,27 @@ How it was made: computer physics simulations. The building counts come from the
 ```
 How tall would it have to be to take out YOUR city? 👇
 ```
+
+## #202. The jumbo jet with full tanks (Short)
+
+**File:** `videos/202-jumbo-full-tanks.mp4` (23 s) · **Thumbnail:** `out/thumbs/202-jumbo-full-tanks.jpg`
+
+**Title:** What If a Jumbo Jet Crashed With FULL TANKS? ✈️🔥
+
+**Description:**
+
+```
+A jumbo jet with full tanks carries about 180 tonnes of fuel, enough to fill up roughly 4,500 cars. We crash-landed one, then made it 10, 30, 100 and 300 times bigger.
+
+Fuel fills space, so a jet 10 times longer carries 1,000 times more. At 30x that's about 9 hours of all the oil the world uses. At 100x, about 2 weeks. At 300x, a whole year, going up at once.
+
+How it was made: computer physics simulations of the crash, the metal and the burning fuel. The colour and shape of the fire were matched by eye to photos of NASA's 1984 test, when a real airliner was crashed on purpose. The bigger crashes are sped up, and the screen says by how much. Real giant jets would collapse under their own weight.
+
+#shorts #whatif #simulation
+```
+
+**Pinned comment:**
+
+```
+What should crash with full tanks next? 👇🔥
+```
