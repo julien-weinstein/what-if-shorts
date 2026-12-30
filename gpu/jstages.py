@@ -111,4 +111,25 @@ def highway5():      # ten lanes, three bridges over them, lorries and cars, war
             x, y = i * 66. + math.copysign(12., i), -30 + j * 70.; shed(K, x, y, 46. + r.uniform(-6, 6), 58. + r.uniform(-8, 8), r.uniform(8, 15), r, 6.)
     for i in range(70): lorry(K, r.choice([-1, 1]) * r.uniform(33, 44), r.uniform(-60, 600), r)
     return merge(K.out(), A)
-STAGE['k5'] = dict(k=5., h=.42, T=14., FT=1 / 30, town=highway5, ground=(-260, 260, -500, 2000), mu=.42, bear=(5e6, 5e5), y0=0., lead=1.8, sink=4.4, reach=5.2, box=([-420, -160, 0], [420, 1680, 200]), cell=8., U=.05, haze=160., dk=.8, grind=1.2e-2, scourq=1e-5, scar=ROAD, soil=lambda x, y: (np.abs(x) > 30) * .7)
+STAGE['k5'] = dict(k=5., h=.42, T=14., FT=1 / 30, town=highway5, ground=(-260, 260, -500, 2000), mu=.42, bear=(5e6, 5e5), y0=0., lead=1.8, sink=4.4, reach=5.2, box=([-420, -160, 0], [420, 1680, 200]), cell=8., U=.05, haze=160., dk=.14, grind=1.2e-2, scourq=1e-5, scar=ROAD, soil=lambda x, y: (np.abs(x) > 30) * .7)
+
+STAGE['k30']['dk'] = .045; STAGE['k10']['dk'] = .16; STAGE['k100']['dk'] = .02; STAGE['k1']['dk'] = .2; STAGE['k3']['dk'] = .25
+# ---- Short #201: a skyscraper falls along +y across a city; k = height / 70, so its top is at 70 in camera units
+def clear(K, r, B=None):      # nothing stands where the tower stands
+    b = K['B']; c = np.zeros((b.max() + 1, 3)); n = np.bincount(b, minlength=len(c)); [np.add.at(c[:, i], b, K['X'][:, i]) for i in (0, 1)]; c /= np.maximum(n, 1)[:, None]; bad = (np.abs(c[:, 0]) < r) & (np.abs(c[:, 1]) < r); K['X'][bad[b]] = K['X'][bad[b]] * [1, 1, 0] + [0, 0, -4000.]; return K
+def town200():
+    K = Kit(); r = np.random.default_rng(31)
+    for i in range(-5, 6):
+        for j in range(-3, 10):
+            for a, b in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+                x, y = i * 78. + a * 17, 22 + j * 78. + b * 17; w = r.uniform(23, 30, 2); H = float(np.clip(r.lognormal(math.log(36), .5), 14, 120))
+                if abs(x) < 34 and abs(y) < 48: continue
+                if abs(x) < 70 and -30 < y < 330: tower(K, x, y, w, min(H, 85.), r, 7.5)
+                else: tower(K, x, y, w, H, r, 15.)
+    return K.out()
+def town828(): return clear(city30(620., -420., 1500., 500., 41, 175.), 110.)
+def town3k(): return clear(city30(1700., -1000., 4700., 1500., 42, 60.), 330.)
+def town10k(): return clear(city100(4600., -3000., 14500., 6000., 43), 1000.)
+_T = dict(skin=1, nolift=1, set='tower', mu=.5, soil=None)
+for n_, S_, tw, b_, c_, dk_ in (('t200', 200., town200, ([-300, -150, 0], [300, 560, 260]), 6., .35), ('t828', 828., town828, ([-620, -420, 0], [620, 1500, 1000]), 21., .25), ('t3k', 3000., town3k, ([-1700, -1000, 0], [1700, 4700, 3500]), 70., .12), ('t10k', 10000., town10k, ([-4600, -3000, 0], [4600, 14500, 11500]), 230., .05)):
+    STAGE[n_] = dict(k=S_ / 70., town=tw, box=b_, cell=c_, dk=dk_, reach=1.25 * S_ / 65., U=.05 if S_ < 300 else .02 if S_ < 3000 else .004, haze=(160. if S_ < 300 else 500. if S_ < 1000 else 700. if S_ < 3500 else 520.), skin=1, nolift=1, set='tower', grind=3e-4, scourq=0., T=1., FT=dict(t200=1 / 30, t828=1 / 15, t3k=1 / 8, t10k=1 / 5)[n_], ground=(0, 0, 0, 0))
