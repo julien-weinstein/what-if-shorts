@@ -93,7 +93,7 @@ class Draw:
             im, d, _ = A.render(int(s['set'][1:]), f, c, D.W, D.H, **p)
         D.save(A.film(im), out, False)
 if __name__ == '__main__':
-    pct, spp = int(sys.argv[2]), int(sys.argv[3]); job = [int(v) for v in sys.argv[4].split('/')] if len(sys.argv) > 4 else [0, 1]; P = picks(sys.argv[1], F.shots()); os.makedirs(OUT, exist_ok=True); D = Draw(pct, spp); P.sort(key=key); P = P[len(P) * job[0] // job[1]:len(P) * (job[0] + 1) // job[1]]; P = P; t0 = time.time()
+    pct, spp = int(sys.argv[2]), int(sys.argv[3]); job = [int(v) for v in sys.argv[4].split('/')] if len(sys.argv) > 4 else [0, 1]; P = picks(sys.argv[1], F.shots()); os.makedirs(OUT, exist_ok=True); D = Draw(pct, spp); P.sort(key=key); P = P[len(P) * job[0] // job[1]:len(P) * (job[0] + 1) // job[1]]; n, t0 = 0, time.time()
     for s, k in P:
         out = f"{OUT}/{s['i0'] + k:05d}"
         if os.path.exists(out + '.jpg'): continue
