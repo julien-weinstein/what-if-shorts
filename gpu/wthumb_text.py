@@ -12,5 +12,6 @@ if st == 'numr': T(1860, 50, '400', 400, '#ffd23c', 'rt'); T(1850, 425, 'KM/H', 
 if st == 'x2': T(60, 50, 'WIND', 250, '#ffffff'); T(60, 290, '×2 ×2 ×2', 250, '#ffd23c')
 if st == 'f5': T(1870, 60, 'NOT', 230, '#ffffff', 'rt'); T(1870, 290, 'AN F5', 270, '#ffd23c', 'rt')
 if st == 'f12': T(1870, 40, 'F12', 430, '#ffd23c', 'rt')
-im.convert('RGB').save(out)
+if st == 'ohio': T(60, 45, 'OHIO', 300, '#ffd23c'); T(66, 345, 'IS GONE', 168, '#ffffff')
+im.convert('RGB').save(out, quality=92)
 if st == 'light': T(1885, 60, '99.99%', 262, '#ffd23c', 'rt'); T(1885, 330, 'LIGHT SPEED', 138, '#ffffff', 'rt'); im.convert('RGB').save(out, quality=92)
