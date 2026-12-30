@@ -15,7 +15,7 @@ def lorry(K, x, y, r, a=0.): s = (2.5, 9., 2.8) if a == 0 else (9., 2.5, 2.8); K
 def airport1():
     K = Kit(); r = np.random.default_rng(3)
     for i in range(-24, 25): K.put((i * 5., 405., 1.3), (4.9, .12, 2.6), -1, 12., 10, 4e3); K.n += 1
-    for x, y in ((-46, 500), (0, 500), (46, 500), (-46, 575), (0, 575), (46, 575), (-100, 520), (100, 520), (-100, 590), (100, 590)): shed(K, x, y, 38., 52., 13., r, 3.6)
+    for x, y in ((-44, 492), (0, 486), (44, 492), (-44, 560), (0, 552), (44, 560), (-94, 520), (94, 520), (-94, 590), (94, 590)): shed(K, x, y, 38., 48., 9.2, r, 2.8)
     for i in range(26): lorry(K, -90 + 15 * (i % 13) + r.uniform(-1, 1), 436. + 16 * (i // 13), r)
     return K.out()
 def airport3():
@@ -28,8 +28,8 @@ def airport3():
 flat = None
 ROAD = [(.3, (.05, .048, .045)), (.55, (.10, .095, .09)), (.75, (.20, .19, .175))]
 STAGE = dict(
-    k1=dict(sink=5.2, reach=2.3, grind=4e-2, scar=ROAD, box=([-150, -60, 0], [150, 840, 66]), cell=3., soil=lambda x, y: ((np.abs(x) > 31) | (y > 361)) * ((y < 412) | (np.abs(x) > 170)) * 1., scourq=8e-6, k=1., h=.40, T=11., FT=1 / 30, town=airport1, ground=(-60, 60, -160, 780), mu=.42, bear=(6e6, 0.), y0=60., lead=1.6),
-    k3=dict(sink=4.5, reach=4.2, grind=3e-2, scar=ROAD, box=([-360, -80, 0], [360, 1500, 150]), cell=6., soil=lambda x, y: ((np.abs(x) > 420) | (y < 200)) * .7, scourq=8e-6, k=3., h=.36, T=13., FT=1 / 30, town=airport3, ground=(-160, 160, -300, 1500), mu=.42, bear=(5e6, 0.), y0=150., lead=1.6, parked=[(-95, 540, 1.6), (-20, 535, 1.5), (60, 540, 1.65), (130, 545, 1.5)]))
+    k1=dict(sink=5.2, reach=2.3, grind=1.6e-2, scar=ROAD, box=([-150, -60, 0], [150, 840, 66]), cell=3., soil=lambda x, y: ((np.abs(x) > 31) | (y > 361)) * ((y < 412) | (np.abs(x) > 170)) * 1., scourq=8e-6, k=1., h=.40, T=11., FT=1 / 30, town=airport1, ground=(-60, 60, -160, 780), mu=.42, bear=(6e6, 0.), y0=60., lead=1.6),
+    k3=dict(sink=4.5, reach=4.2, grind=1.4e-2, scar=ROAD, box=([-360, -80, 0], [360, 1500, 150]), cell=6., soil=lambda x, y: ((np.abs(x) > 420) | (y < 200)) * .7, scourq=8e-6, k=3., h=.36, T=13., FT=1 / 30, town=airport3, ground=(-160, 160, -300, 1500), mu=.42, bear=(5e6, 0.), y0=150., lead=1.6, parked=[(-95, 540, 1.6), (-20, 535, 1.5), (60, 540, 1.65), (130, 545, 1.5)]))
 def lite(K, x, y, r, w, d, n=2):      # a house in seven pieces, for where the camera is far off
     st = 2500 * math.exp(r.uniform(0, .9)); H = 2.8 * n; q = [K.put((x + a * w / 2, y + b * d / 2, H / 2), (.2, d, H) if a else (w, .2, H), -1, 60., 4, st) for a, b in ((-1, 0), (1, 0), (0, -1), (0, 1))]; p = .62; l = (d / 2 + .5) / math.cos(p)
     for g in (-1, 1): K.put((x, y + g * (d / 2 + .5 - l / 2 * math.cos(p)), H + l / 2 * math.sin(p)), (w + .8, l, .2), q[2 + (g > 0)], 35., 5, st * .7, (-g * p, 0, 0))
@@ -83,3 +83,32 @@ def lowland(X, Y, seed=5):      # rolling country, up to 300 m; the 70 km plane 
     return H * np.clip((61000 - np.abs(X)) / 12000, 0, 1) * np.clip((Y + 89000) / 12000, 0, 1) * np.clip((289000 - Y) / 12000, 0, 1)
 STAGE['k1000'] = dict(k=1000., h=.42, T=140., FT=.32, terrain=lowland, ground=(-62000, 62000, -90000, 290000), gc=1.9, mu=.45, bear=(5e7, 2.7e4), y0=0., lead=12., sink=4., box=([-70000, -50000, 0], [70000, 260000, 34000]), cell=2000., U=.0006, haze=1500., dk=.0006, grind=1.5e-5, scourq=1e-7, rockdust=.0003, set='k1000')
 STAGE['k300']['dk'] = .0012; STAGE['k100']['dk'] = .05; STAGE['k30']['dk'] = .45; STAGE['k10']['dk'] = .6
+
+def merge(*L):      # several towns into one
+    o = {q: [] for q in L[0]}; n = b = 0
+    for K in L:
+        for q in K: v = K[q]; o[q].append(np.where(v >= 0, v + n, -1) if q == 'U' else v + b if q == 'B' else v)
+        n += len(K['X']); b += int(K['B'].max()) + 1
+    return {q: np.concatenate(v) for q, v in o.items()}
+ARENA = 800.
+def highway5():      # ten lanes, three bridges over them, lorries and cars, warehouses along both sides, a full-size stadium at the end
+    from towns import stadium; A = stadium(330., 5); A['X'] = A['X'] + [0, ARENA, 0]; K = Kit(); r = np.random.default_rng(21)
+    for y in (170., 350., 520.):
+        for x in np.arange(-66, 67, 12.): K.put((x, y, 7.2), (11.9, 13., 1.3), -1 if abs(x) > 60 else -1, 1800., 6, 2.5e4)
+        for x in (-28., -.5, 28.):
+            for g in (-4., 4.): K.put((x, y + g, 3.2), (1.3, 1.3, 6.4), -1, 2400., 2, 4e4)
+        K.n += 1
+    for i in range(230):
+        x = r.choice([-20.5, -16.5, -12.5, -8.5, -4.5, 4.5, 8.5, 12.5, 16.5, 20.5]); y = r.uniform(-40, 640)
+        if r.random() < .3: lorry(K, x, y, r)
+        else: K.put((x, y, .75), (1.9, 4.5, 1.4), -1, 500., 9, 2e4); K.n += 1
+    for i in range(-3, 23):
+        for g in (-1, 1): K.put((g * 25., i * 28., 6.), (.35, .35, 12.), -1, 900., 10, 1.5e4); K.n += 1
+    for i in range(-3, 4):
+        if abs(i) < 1: continue
+        for j in range(9):
+            if r.random() < .1: continue
+            x, y = i * 66. + math.copysign(12., i), -30 + j * 70.; shed(K, x, y, 46. + r.uniform(-6, 6), 58. + r.uniform(-8, 8), r.uniform(8, 15), r, 6.)
+    for i in range(70): lorry(K, r.choice([-1, 1]) * r.uniform(33, 44), r.uniform(-60, 600), r)
+    return merge(K.out(), A)
+STAGE['k5'] = dict(k=5., h=.42, T=14., FT=1 / 30, town=highway5, ground=(-260, 260, -500, 2000), mu=.42, bear=(5e6, 5e5), y0=0., lead=1.8, sink=4.4, reach=5.2, box=([-420, -160, 0], [420, 1680, 200]), cell=8., U=.05, haze=160., dk=.8, grind=1.2e-2, scourq=1e-5, scar=ROAD, soil=lambda x, y: (np.abs(x) > 30) * .7)
