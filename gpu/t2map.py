@@ -11,9 +11,13 @@ A = dict(site=((LAT, LON), 6000, 5), county=((LAT, LON), 40000, 20), region=((LA
 def picture(n):
     import rasterio; from rasterio.warp import reproject, Resampling; from rasterio.transform import from_origin; from PIL import Image
     c, H, m = A[n]; cx, cy = xy(*c); N = int(2 * H / m); T = from_origin(cx - H, cy + H, m, m); acc = np.zeros((3, N, N), 'f4'); g = np.linspace(-H, H, 60); X, Y = np.meshgrid(cx + g, cy + g); lo, la = BACK.transform(X, Y)
-    os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif', GDAL_HTTP_MAX_RETRY='4', CURL_CA_BUNDLE='/root/.ccr/ca-bundle.crt'); t = sorted({(int(a // 1), int(o // 1)) for a, o in zip(la.ravel(), lo.ravel())}); print(n, N, 'px, tiles', len(t), flush=True)
+    os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif', GDAL_HTTP_MAX_RETRY='4', GDAL_CACHEMAX='150', CURL_CA_BUNDLE='/root/.ccr/ca-bundle.crt'); t = sorted({(int(a // 1), int(o // 1)) for a, o in zip(la.ravel(), lo.ravel())}); print(n, N, 'px, tiles', len(t), flush=True)
     from concurrent.futures import ThreadPoolExecutor as TP
+    import threading; lock = threading.Lock()
+    pk = f'{OUT}/{n}.part.npz'; done = set()
+    if os.path.exists(pk): q = np.load(pk); acc[:] = q['a']; done = {tuple(v) for v in q['d'].tolist()}      # goes on after a stop
     def one(z):
+        if z in done: return
         a, o = z
         k = f"N{a:02d}{'W' if o < 0 else 'E'}{abs(o):03d}"; u = f'https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N{a:02d}/ESA_WorldCover_10m_2021_v200_{k}_S2RGBNIR.tif'
         try:
@@ -21,10 +25,12 @@ def picture(n):
                 ov = max(1, int(m / 10)); w = [s.width // ov, s.height // ov]
                 from rasterio.vrt import WarpedVRT
                 with WarpedVRT(s, crs=AE, transform=T, width=N, height=N, resampling=Resampling.cubic if m < 15 else Resampling.average, nodata=0) as v: q = v.read([1, 2, 3], out_shape=(3, N, N)).astype('f4')
-                return q
-        except Exception as e: print(k, "none", str(e)[:80], flush=True)
-    for q in TP(8).map(one, t):
-        if q is not None: acc = np.where(q.sum(0) > 0, q, acc)
+                with lock: k_ = q.sum(0) > 0; acc[:, k_] = q[:, k_]      # merged at once: keeping every tile filled the memory
+                with lock:
+                    done.add(z)
+                    if len(done) % 40 == 0: np.savez(pk, a=acc, d=np.array(sorted(done)))
+        except Exception as e: '404' in str(e) and done.add(z); print(k, "none", str(e)[:80], flush=True)
+    list(TP(5).map(one, t))
     print('cover', float((acc[0] > 0).mean()))
     np.save(f'{OUT}/{n}.npy', acc.astype('f2')); x = np.clip(acc / 10000 / .26, 0, 1) ** (1 / 1.9); Image.fromarray((np.moveaxis(x, 0, -1) * 255).astype('u1')).save(f'{OUT}/{n}.jpg', quality=93)
 def bld(n):
