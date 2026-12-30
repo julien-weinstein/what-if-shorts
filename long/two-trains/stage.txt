@@ -1,1 +1,2 @@
-tiny every15 34 3
+full all 66 4
+air sets=air@3-9 66 4
