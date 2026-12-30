@@ -4255,7 +4255,7 @@ How tall would it have to be to take out YOUR city? 👇
 
 **File:** `videos/202-jumbo-full-tanks.mp4` (23 s) · **Thumbnail:** `out/thumbs/202-jumbo-full-tanks.jpg`
 
-**Title:** What If a Jumbo Jet Crashed With FULL TANKS? ✈️🔥
+**Title (as uploaded):** What If a Crashing Jumbo Jet Kept Getting BIGGER? (Full Tanks)
 
 **Description:**
 
@@ -4273,4 +4273,34 @@ How it was made: computer physics simulations of the crash, the metal and the bu
 
 ```
 What should crash with full tanks next? 👇🔥
+```
+
+## Long-form #15. Two trains, twice as fast, 24 times
+
+**File:** `videos/long-15-two-trains.mp4` · **Thumbnail:** `out/thumbs/long-15-two-trains.jpg`
+
+**Title:** What If Two Trains Crashed Twice as Fast... 24 Times? 🚂💥
+
+**Description:**
+
+```
+One train leaves Chicago. One leaves New York. Same track, same speed, so they always meet in the same place: Ohio. Then we doubled the speed. 24 times.
+
+It starts at 50 km/h (31 mph) in a quiet field. It ends at 839 million km/h, 78% of the speed of light, and there is no field. Or Ohio.
+
+Each train: 10,000 tonnes and 1.6 km long. We ignore the air, the rails and how you'd ever build an engine like that, right up until they touch.
+
+HOW IT WAS MADE
+Computer physics simulations. Up to 3,200 km/h we simulated the metal, the dust and the burning fuel of the trains. Above that, the crash is so energetic it acts like a giant explosion, so the size of the crater and the strength of the blast come from published impact formulas (Collins, Melosh & Marcus, 2005). The blast then hits real building outlines in Ohio, Cleveland, Chicago and New York. The speed of each shot (slowed down, real time, sped up) is on the screen.
+
+MAPS
+Satellite pictures: ESA WorldCover 2021, contains modified Copernicus Sentinel data, CC BY 4.0. Buildings and streets: Overture Maps Foundation and OpenStreetMap contributors, ODbL. Earth: NASA Blue Marble.
+
+#whatif #simulation #trains
+```
+
+**Pinned comment:**
+
+```
+Ohio didn't make it. What should we crash twice as fast next? 👇
 ```
