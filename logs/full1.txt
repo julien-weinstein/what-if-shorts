@@ -1,0 +1,2 @@
+built kitchen 0.9
+rule_1 0 frame 396 took 6.7, 6.7 s each, 1 done
