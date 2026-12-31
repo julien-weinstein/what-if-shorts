@@ -1,6 +1,3 @@
-   Devices:
-     "cpu"      : "x86_64"
-   Kernel cache:
      /root/.cache/warp/1.20.1
 built melon 8.6
 melonb_2 52 frame 1428 took 33.8, 33.8 s each, 1 done
@@ -23,3 +20,6 @@ melonb_2 68 frame 1444 took 20.2, 20.1 s each, 17 done
 melonb_2 69 frame 1445 took 19.8, 20.1 s each, 18 done
 melonb_2 70 frame 1446 took 18.0, 20.0 s each, 19 done
 melonb_2 71 frame 1447 took 19.9, 20.0 s each, 20 done
+melonb_2 72 frame 1448 took 20.3, 20.0 s each, 21 done
+melonb_2 73 frame 1449 took 20.0, 20.0 s each, 22 done
+melonb_2 74 frame 1450 took 20.1, 20.0 s each, 23 done
