@@ -1,5 +1,3 @@
-dropb_1 51 frame 656 took 21.4, 20.7 s each, 5 done
-dropb_1 52 frame 657 took 18.1, 20.4 s each, 6 done
 dropb_1 53 frame 658 took 18.4, 20.1 s each, 7 done
 dropb_1 54 frame 659 took 19.8, 20.1 s each, 8 done
 dropb_1 55 frame 660 took 18.8, 19.9 s each, 9 done
@@ -23,3 +21,5 @@ pool_0 33 frame 1854 took 23.6, 21.3 s each, 18 done
 pool_0 34 frame 1855 took 24.1, 21.5 s each, 19 done
 pool_0 35 frame 1856 took 25.6, 21.7 s each, 20 done
 pool_0 36 frame 1857 took 24.1, 21.8 s each, 21 done
+pool_0 37 frame 1858 took 24.6, 21.9 s each, 22 done
+pool_0 38 frame 1859 took 24.2, 22.0 s each, 23 done
