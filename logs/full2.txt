@@ -1,4 +1,3 @@
-peak_0 88 frame 2652 took 37.9, 40.4 s each, 4 done
 peak_0 89 frame 2653 took 37.3, 39.8 s each, 5 done
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
 Warp 1.20.1 initialized:
@@ -23,3 +22,4 @@ peak_0 101 frame 2665 took 38.0, 39.3 s each, 12 done
 peak_0 102 frame 2666 took 37.9, 39.2 s each, 13 done
 peak_0 103 frame 2667 took 37.7, 39.1 s each, 14 done
 peak_0 104 frame 2668 took 38.4, 39.0 s each, 15 done
+peak_0 105 frame 2669 took 37.4, 38.9 s each, 16 done
