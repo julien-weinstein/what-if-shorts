@@ -21,3 +21,4 @@ allb_0 157 frame 3546 took 2.8, 2.1 s each, 181 done
 allb_1 8 frame 3556 took 1.7, 2.1 s each, 191 done
 allb_1 18 frame 3566 took 2.5, 2.2 s each, 201 done
 built kitchen 0.8
+dropb_1 61 frame 666 took 15.5, 2.5 s each, 211 done
