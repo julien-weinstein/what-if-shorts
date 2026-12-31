@@ -9,3 +9,5 @@ built glass 7.5
 glassb_1 69 frame 1010 took 42.6, 42.6 s each, 1 done
 glassb_1 70 frame 1011 took 26.9, 34.7 s each, 2 done
 glassb_1 71 frame 1012 took 28.7, 32.7 s each, 3 done
+glassb_1 72 frame 1013 took 28.4, 31.6 s each, 4 done
+glassb_1 73 frame 1014 took 28.7, 31.1 s each, 5 done
