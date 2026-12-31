@@ -20,3 +20,6 @@ melonb_1 39 frame 1325 took 18.5, 19.6 s each, 11 done
 melonb_1 44 frame 1330 took 21.0, 19.7 s each, 12 done
 melonb_1 49 frame 1335 took 18.2, 19.6 s each, 13 done
 melonb_1 54 frame 1340 took 17.8, 19.5 s each, 14 done
+melonb_1 59 frame 1345 took 18.2, 19.4 s each, 15 done
+melonb_1 64 frame 1350 took 17.3, 19.3 s each, 16 done
+melonb_1 69 frame 1355 took 17.5, 19.2 s each, 17 done
