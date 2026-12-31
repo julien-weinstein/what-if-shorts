@@ -1,0 +1,25 @@
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+pyramid parts 10160 balls 182870 joints 1 mass 4927 kt parts of a frame 21
+air (141, 87, 60) steps a frame 21
+0 t 0.00 0s broken 0.000 moving 0.000 median 0 fastest 0 m/s, turns/s 99% 0.0 x 0 z 34
+Module build e996808 load on device 'cpu' took 4129.28 ms  (compiled)
+Module nbwind d1db41b load on device 'cpu' took 2842.26 ms  (compiled)
+Module __main__ 77a91ee load on device 'cpu' took 1070.83 ms  (compiled)
+21 t 0.56 323s broken 0.000 moving 0.811 median 3 fastest 18 m/s, turns/s 99% 0.2 x 0 z 34
+42 t 1.12 690s broken 1.000 moving 0.468 median 1 fastest 34 m/s, turns/s 99% 0.2 x 1 z 32
+63 t 1.68 1013s broken 1.000 moving 0.115 median 1 fastest 39 m/s, turns/s 99% 0.2 x 1 z 30
+84 t 2.24 1335s broken 1.000 moving 0.000 median 0 fastest 51 m/s, turns/s 99% 0.0 x 1 z 30
+105 t 2.80 1655s broken 1.000 moving 0.000 median 0 fastest 51 m/s, turns/s 99% 0.0 x 1 z 30
+126 t 3.36 1985s broken 1.000 moving 0.000 median 0 fastest 53 m/s, turns/s 99% 0.0 x 1 z 30
+147 t 3.92 2303s broken 1.000 moving 0.000 median 0 fastest 54 m/s, turns/s 99% 0.0 x 1 z 30
+168 t 4.48 2615s broken 1.000 moving 0.000 median 0 fastest 53 m/s, turns/s 99% 0.0 x 1 z 30
+189 t 5.04 2933s broken 1.000 moving 0.000 median 0 fastest 52 m/s, turns/s 99% 0.0 x 1 z 30
+210 t 5.60 3253s broken 1.000 moving 0.000 median 0 fastest 53 m/s, turns/s 99% 0.0 x 1 z 30
+231 t 6.16 3606s broken 1.000 moving 0.000 median 0 fastest 54 m/s, turns/s 99% 0.0 x 1 z 30
+252 t 6.72 3946s broken 1.000 moving 0.000 median 0 fastest 56 m/s, turns/s 99% 0.0 x 2 z 30
+259 t 6.91 4058s broken 1.000 moving 0.000 median 0 fastest 57 m/s, turns/s 99% 0.0 x 2 z 30
+DONE 4079
