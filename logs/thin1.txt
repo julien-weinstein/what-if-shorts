@@ -20,3 +20,6 @@ title_0 50 frame 50 took 12.3, 10.6 s each, 11 done
 title_0 55 frame 55 took 11.6, 10.7 s each, 12 done
 title_0 60 frame 60 took 12.3, 10.8 s each, 13 done
 title_0 65 frame 65 took 12.8, 11.0 s each, 14 done
+title_0 70 frame 70 took 13.6, 11.1 s each, 15 done
+title_0 75 frame 75 took 13.5, 11.3 s each, 16 done
+title_0 80 frame 80 took 13.9, 11.4 s each, 17 done
