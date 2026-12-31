@@ -1,0 +1,25 @@
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built tun 3.1
+tun_2 91 frame 3271  40.3 s each, 1 done
+tun_2 92 frame 3272  38.3 s each, 2 done
+tun_2 93 frame 3273  37.2 s each, 3 done
+tun_2 94 frame 3274  39.0 s each, 4 done
+tun_2 95 frame 3275  39.9 s each, 5 done
+tun_2 96 frame 3276  40.0 s each, 6 done
+tun_2 97 frame 3277  40.7 s each, 7 done
+tun_2 98 frame 3278  41.3 s each, 8 done
+tun_2 99 frame 3279  41.1 s each, 9 done
+tun_2 100 frame 3280  41.6 s each, 10 done
+tun_2 101 frame 3281  41.5 s each, 11 done
+tun_2 102 frame 3282  41.7 s each, 12 done
+tun_2 103 frame 3283  41.5 s each, 13 done
+tun_2 104 frame 3284  41.7 s each, 14 done
+tun_2 105 frame 3285  41.7 s each, 15 done
+tun_2 106 frame 3286  41.5 s each, 16 done
+tun_2 107 frame 3287  41.5 s each, 17 done
+FINISHED 17
