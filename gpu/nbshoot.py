@@ -1,5 +1,5 @@
 """Draws the frames of long-form #16.   blender-env python gpu/nbshoot.py WHICH PCT SPP     WHICH: all | a-b | every15 | id,id@u,.. | plan=NAME (long/blast/plan_NAME.json, first and last frames for each helper)   env OUT=folder, HELPER=n. Resumable; frames that exist are skipped."""
-import sys, os, time, json; H_ = os.path.dirname(os.path.abspath(__file__)); R_ = H_ + '/../'; sys.path[:0] = [H_, R_ + 'blender']; os.chdir(R_)
+import sys, os, time, json; H_ = os.path.dirname(os.path.abspath(__file__)); R_ = H_ + '/../'; sys.path[:0] = [H_, R_ + 'blender']; os.chdir(R_); os.makedirs('out/tt', exist_ok=True)
 import numpy as np, cv2, nbfilm as F, t2shoot as T; OUT = os.environ.get('OUT', 'out/nb/f')
 def picks(w, L):
     A = [(s, k) for s in L for k in range(s['n'])]; g = lambda a, b: [(s, k) for s, k in A if a <= s['i0'] + k <= b]
