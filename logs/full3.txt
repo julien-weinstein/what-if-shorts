@@ -1,2 +1,5 @@
 built kitchen 1.0
 dropb_1 47 frame 652 took 28.0, 28.0 s each, 1 done
+dropb_1 48 frame 653 took 17.6, 22.8 s each, 2 done
+dropb_1 49 frame 654 took 18.3, 21.3 s each, 3 done
+dropb_1 50 frame 655 took 18.2, 20.5 s each, 4 done
