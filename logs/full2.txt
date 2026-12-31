@@ -1,5 +1,3 @@
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
-   Devices:
      "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
@@ -23,3 +21,5 @@ peak_0 92 frame 2656 took 38.1, 41.7 s each, 3 done
 peak_0 93 frame 2657 took 38.4, 40.9 s each, 4 done
 peak_0 94 frame 2658 took 37.5, 40.2 s each, 5 done
 peak_0 95 frame 2659 took 38.5, 40.0 s each, 6 done
+peak_0 96 frame 2660 took 40.6, 40.1 s each, 7 done
+peak_0 97 frame 2661 took 38.6, 39.9 s each, 8 done
