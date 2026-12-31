@@ -4343,3 +4343,36 @@ Satellite pictures: ESA WorldCover 2021, contains modified Copernicus Sentinel d
 ```
 How long until it reaches YOUR city? Distance from New York in km ÷ 41 = minutes you've got. 👇
 ```
+
+---
+
+## Long-form #17. Oxygen with one more proton
+
+**File:** `videos/long-17-one-more-proton.mp4` · **Thumbnail:** `out/thumbs/long-17.jpg` ("+1 PROTON")
+
+**Title:** What If Oxygen Had ONE More Proton?
+
+**Description:**
+
+```
+Oxygen has eight protons. Give every atom in a drop of water a ninth and it stops being oxygen: it becomes radioactive fluorine-17, falls apart within minutes and lets out half a million times more energy than fire.
+
+So we changed one drop. Then a glass of water. A watermelon. A person. A swimming pool. The tallest building on Earth. Mount Everest. Lake Michigan. And then all of it.
+
+One drop: 5 million watts
+One glass of water: 560 tons of TNT
+One watermelon: 19,000 tons (Hiroshima: about 15,000)
+One person: about 110,000 tons
+One Olympic pool: 5.6 billion tons
+The Burj Khalifa: about 1 trillion tons
+
+The strange part is real: fluorine-17 has a half-life of 64.5 seconds. After ten minutes, 99.8 % of it has turned back into stable oxygen.
+
+How it was made: fires, blasts and collapsing buildings are computer simulations; the city maps are based on real map data. Energy: 1.76 MeV per atom stays behind as heat (average positron energy plus gamma rays; the neutrino's share escapes). Assumptions: each atom gains a proton and keeps its neutrons, and the energy of adding the proton itself isn't counted. In several shots the shock waves and fireballs are sped up or slowed down.
+
+Hypothetical. Please don't add protons at home.
+
+#whatif #physics #chemistry
+```
+
+**Pinned comment:** One watermelon beats Hiroshima. What should we change next: one more proton in iron, or one less in carbon? 👇
