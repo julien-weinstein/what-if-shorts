@@ -1,6 +1,3 @@
-melonb_0 66 frame 1265 took 25.8, 25.8 s each, 11 done
-melonb_0 67 frame 1266 took 25.5, 25.9 s each, 12 done
-melonb_0 68 frame 1267 took 26.5, 25.9 s each, 13 done
 melonb_0 69 frame 1268 took 25.1, 25.8 s each, 14 done
 melonb_0 70 frame 1269 took 25.6, 25.8 s each, 15 done
 melonb_0 71 frame 1270 took 25.8, 25.8 s each, 16 done
@@ -23,3 +20,6 @@ glass_0 51 frame 854 took 19.3, 24.9 s each, 31 done
 glass_0 52 frame 855 took 19.0, 24.7 s each, 32 done
 glass_0 53 frame 856 took 19.0, 24.5 s each, 33 done
 glass_0 54 frame 857 took 19.6, 24.4 s each, 34 done
+glass_0 55 frame 858 took 20.0, 24.3 s each, 35 done
+glass_0 56 frame 859 took 19.9, 24.2 s each, 36 done
+FINISHED 36
