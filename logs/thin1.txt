@@ -1,6 +1,3 @@
-   Kernel cache:
-     /root/.cache/warp/1.20.1
-built you 9.9
 youb_0 70 frame 1630 took 33.0, 33.0 s each, 1 done
 youb_0 75 frame 1635 took 14.5, 23.8 s each, 2 done
 youb_1 2 frame 1640 took 9.2, 18.9 s each, 3 done
@@ -23,3 +20,6 @@ youb_1 82 frame 1720 took 12.7, 13.1 s each, 19 done
 youb_2 0 frame 1725 took 13.0, 13.1 s each, 20 done
 youb_2 5 frame 1730 took 15.2, 13.2 s each, 21 done
 youb_2 10 frame 1735 took 14.3, 13.3 s each, 22 done
+youb_2 15 frame 1740 took 15.3, 13.3 s each, 23 done
+youb_2 20 frame 1745 took 13.7, 13.4 s each, 24 done
+youb_2 25 frame 1750 took 14.3, 13.4 s each, 25 done
