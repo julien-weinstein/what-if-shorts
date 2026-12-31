@@ -1,5 +1,3 @@
-melonb_0 60 frame 1259 took 24.1, 26.9 s each, 5 done
-melonb_0 61 frame 1260 took 23.9, 26.5 s each, 6 done
 melonb_0 62 frame 1261 took 23.9, 26.1 s each, 7 done
 melonb_0 63 frame 1262 took 24.4, 25.9 s each, 8 done
 melonb_0 64 frame 1263 took 26.7, 26.0 s each, 9 done
@@ -23,3 +21,5 @@ melonb_2 8 frame 1384 took 24.7, 25.3 s each, 26 done
 melonb_2 9 frame 1385 took 25.0, 25.3 s each, 27 done
 melonb_2 10 frame 1386 took 22.8, 25.2 s each, 28 done
 built table 7.7
+glass_0 49 frame 852 took 27.0, 25.3 s each, 29 done
+glass_0 50 frame 853 took 18.8, 25.1 s each, 30 done
