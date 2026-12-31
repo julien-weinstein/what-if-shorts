@@ -7,10 +7,10 @@ s6 lev,sfo - 0 0 6
 s7 eve,jet - 0 0 7
 s8 chi,lev - 0 0 8
 s9 dxb,nyc - 0 0 9
-rf chi,par,tun plan=d 75 4 1,8
-rf par plan=d 75 4 2
-rf giz plan=d 75 4 3
-rf dxb,per,lev plan=d 75 4 4,9
-rf per,sr,lev plan=d 75 4 5
-rf lev,sfo plan=d 75 4 6
-rf eve,sfo plan=d 75 4 7
+rg tun plan=e 75 4 1,8
+rg par plan=e 75 4 2
+rg giz plan=e 75 4 3
+rg per plan=e 75 4 4,5
+rg dxb,per plan=e 75 4 9
+rg sfo,tun plan=e 75 4 6
+rg eve,tun plan=e 75 4 7
