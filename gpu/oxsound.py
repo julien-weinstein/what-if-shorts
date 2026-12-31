@@ -12,7 +12,7 @@ def make():
         while t < b - .3: ev(n, t, db, min(q + 1.2, b - t + .25), fi=.02 if t == a else 1.2, fo=1.2 if t + q < b - .3 else .25, flat=1, soft=1, **k); t += q
     def flare(a, b, db=-15, rate=1.): ev('ox_flare', a, db, b - a, fi=max(.05, (b - a) * .7), fo=.03, rate=rate)      # the thing starts to burn white; cut dead by the blow
     # title: downtown goes
-    t = B('title_0') + .35 / .8; bed('co_city', 0, t, -26, fo=.02); ev('nb_bomb', t, -10, Z('title_0') - t + .1, fo=.12); ev('ox_blast', t, -12, Z('title_0') - t + .1, fo=.12)
+    t = B('title_0') + .35 / .8; bed('co_city', 0, t, -21, fo=.02, fi=.01); ev('nb_bomb', t, -10, Z('title_0') - t + .1, fo=.12); ev('ox_blast', t, -12, Z('title_0') - t + .1, fo=.12)
     # the atom: almost nothing, a soft room, one knock when the ninth proton lands, then it lets go
     r = BY['rule_0']; at = lambda x: r['t'] + (x - r['f0']) / r['rate'] / 30; bed('co_air', B('rule_0'), Z('rule_0'), -30); ev('bt_hit', at(4.6), -17, 1.4, rate=1.1); ev('ox_flare', at(9.9), -15, Z('rule_0') - at(9.9) + .05, fi=.25, fo=.03)
     # kitchen
@@ -33,6 +33,6 @@ def make():
     # everything: the glow spreads for seven seconds, then the planet goes
     a, m, e = beg('all'), beg('allb'), end('allb'); bed('co_air', a, m, -28, fo=.02); run('ox_ice', a + 1.6, m, -18, rate=.8); ev('ox_flare', a + 2., -16, m - a - 2., fi=3.5, fo=.02, rate=.8, flat=1); ev('nb_front', m, -7, 6., rate=.72, fo=1.); ev('nb_bomb', m, -8, e - m + .1, rate=.72, fo=.4); ev('bt_blast', m, -10, 5., rate=.72); run('tr_planet', m + .3, e, -11, rate=.9); run('ox_roar', m + 1., e, -13, rate=.75)
     # afterwards: quiet; one soft knock when it turns back into oxygen
-    x = beg('twist'); r = BY['twist_0']; bed('co_air', x, B('twist_2'), -29, fi=.6); ev('bt_hit', r['t'] + (7.95 - 6.2) / r['rate'] / 30, -18, 1.4, rate=1.2); run('tr_planet', B('twist_2'), TT, -17, rate=.75); run('ox_roar', B('twist_2'), TT, -20, rate=.7)
+    x = beg('twist'); r = BY['twist_0']; bed('co_air', x, B('twist_2'), -26, fi=.1); ev('bt_hit', r['t'] + (7.95 - 6.2) / r['rate'] / 30, -18, 1.4, rate=1.2); run('tr_planet', B('twist_2'), TT, -17, rate=.75); run('ox_roar', B('twist_2'), TT, -20, rate=.7)
     bed('co_wind', 0, TT, -29, hp=450, at=2.7, rate=.83)      # always something a phone can play
     mix(C, TT, 'out/ox/mix.wav')
