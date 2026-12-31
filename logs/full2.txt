@@ -14,3 +14,4 @@ lakeb_0 65 frame 3004 took 2.1, 0.9 s each, 111 done
 lakeb_0 75 frame 3014 took 2.7, 1.1 s each, 121 done
 lakeb_0 85 frame 3024 took 3.1, 1.2 s each, 131 done
 lakeb_0 95 frame 3034 took 3.8, 1.4 s each, 141 done
+lakeb_0 105 frame 3044 took 3.3, 1.5 s each, 151 done
