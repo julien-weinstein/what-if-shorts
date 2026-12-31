@@ -19,3 +19,4 @@ burj_0 47 frame 2186 took 11.0, 12.6 s each, 81 done
 burj_0 57 frame 2196 took 13.3, 12.6 s each, 91 done
 burj_0 67 frame 2206 took 10.7, 12.5 s each, 101 done
 burj_0 77 frame 2216 took 11.8, 12.3 s each, 111 done
+burj_0 87 frame 2226 took 10.7, 12.3 s each, 121 done
