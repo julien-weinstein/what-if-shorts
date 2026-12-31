@@ -14,3 +14,6 @@ t2dxb dxb dxb@.1@.4@.9 40 4 4
 t2per per per@.1@.4@.9 40 4 5
 t2lev lev,sfo lev@.1@.4@.9,sfo@.1@.4@.9 40 4 6
 t2eve eve,jet eve@.1@.4@.9 40 4 7
+t3dxb dxb dxb@.1@.4@.9 40 4 4
+t3per per per@.1@.4@.9 40 4 5
+t3sfo sfo sfo@.1@.5@.9 40 4 8

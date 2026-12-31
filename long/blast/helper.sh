@@ -10,7 +10,7 @@ while [ ! -f out/nb/map.ok ]; do rm -rf /home/user/nb-in; git clone -q --depth 1
 [ -f cine/tex/earth2.raw ] || bash cine/setup.sh > out/nb/cine.log 2>&1
 W=/home/user/nb-push; B=claude/nb-frames-$n; [ -d $W/.git ] || { git clone -q --depth 1 --single-branch -b $B $U $W 2>/dev/null || { mkdir -p $W; git -C $W init -q -b $B; git -C $W remote add origin $U; }; }
 git -C $W config user.name "$(git config user.name || echo render)"; git -C $W config user.email "$(git config user.email || echo render@localhost)"; git -C $W config commit.gpgsign false
-put() { mkdir -p $W/$1; for j in out/nb/$1/?????.jpg; do [ -f $j ] && [ ! -f $W/$1/$(basename $j) ] && cp $j $W/$1/; done; git -C $W add -A; git -C $W commit -qm "Frames $1 share $n" 2>/dev/null; git -C $W push -q origin $B 2>&1 | tail -1; echo "$(date +%H:%M) $1: $(ls $W/$1 | wc -l) frames pushed"; }
+put() { mkdir -p $W/$1 $W/logs; grep -v 'cycles\|render  ' out/nb/$1.log 2>/dev/null | tail -25 | cut -c1-400 > $W/logs/$1.txt; for j in out/nb/$1/?????.jpg; do [ -f $j ] && [ ! -f $W/$1/$(basename $j) ] && cp $j $W/$1/; done; git -C $W add -A; git -C $W commit -qm "Frames $1 share $n" 2>/dev/null; git -C $W push -q origin $B 2>&1 | tail -1; echo "$(date +%H:%M) $1: $(ls $W/$1 | wc -l) frames pushed"; }
 while :; do
   git pull -q --ff-only origin main 2>/dev/null || { git fetch -q origin main; git checkout -q FETCH_HEAD -- gpu long/blast blender; }
   grep -q '^end' long/blast/stage.txt && { echo ALLDONE; break; }

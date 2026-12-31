@@ -23,7 +23,7 @@ class Draw(T.Draw):
         u = k / max(1, s['n'] - 1); t = s['f0'] + s['rate'] * k; e, g, fov = F.cam(s, u); q, o = s['set'], s['o']; D.set(q)
         if q == 'globe': im = D.G.render(t, (tuple(e), tuple(g), fov), D.W, D.H); return D.save(im, out)
         if q == 'air': L, _, _ = D.A.render(1, t, (e, g, fov), D.W, D.H, sun=(.78, .14, .46)); return D.save(D.A.film(L), out, lin=False)
-        w = dict(gap=o['gap'] + .3 * t) if q == 'sr' else {}; return D.save(D.P.draw(t, s['rate'], e, g, fov, lambda: D.blender(out), **w), out)
+        w = dict(gap=o['gap'] + .3 * t) if q == 'sr' else {}; return D.save(D.P.draw(t + F.late(q), s['rate'], e, g, fov, lambda: D.blender(out), **w), out)
 if __name__ == '__main__':
     L = F.shots(); W = picks(sys.argv[1], L); os.makedirs(OUT, exist_ok=True); D = Draw(int(sys.argv[2]), int(sys.argv[3])); W.sort(key=lambda q: 0) if ',' in sys.argv[1] else W.sort(key=lambda q: (q[0]['set'], q[0]['i0'], q[1])); n = 0; t0 = time.time()
     for s, k in W:

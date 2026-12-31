@@ -19,6 +19,10 @@ class Mark:      # a landmark from gpu/nbsim.py, turned into the direction of th
         S.d = 'out/nb/' + run; S.G = dict(np.load(S.d + '/geo.npz')); S.n = len([q for q in os.listdir(S.d) if q[0].isdigit()]); import wview as WV; P = WV.bigpal(); P['glass'] = CV.palette()['glass'] if run != 'burj' else mat('bglass', (.16, .22, .27), .08, .85)[0]
         for k, v in M.items(): P[k] = WV.stonemat((.56, .45, .30)) if v is None else mat('m' + k, *v)[0]
         S.P = CV.Parts(S.G, P, name=run); o = S.P.o; o.scale = (U, U, U); o.rotation_mode = 'XYZ'; o.rotation_euler = (0, 0, math.atan2(dr[1], dr[0])); o.location = (at[0] * U, at[1] * U, 0); S.off = float(np.dot(at, dr)); S.ca = {}
+        if run == 'bridge':      # piers in the water, anchor blocks and the roads that lead up to the bridge
+            C_, B_ = [], []
+            for q in (-1, 1): C_ += [(0, q * 640, 0), (0, q * 1010, 30)]; B_ += [(46, 30, 14), (34, 54, 86)]; C_ += [(0, q * (1052 + 32 * i), 66) for i in range(24)]; B_ += [(27, 33, 4)] * 24; C_ += [(0, q * (1052 + 32 * i), 30) for i in range(24)]; B_ += [(20, 4, 70)] * 24
+            c = boxes('pier', np.array(C_, float), np.array(B_, float), mat('pierm', (.40, .37, .34), .9)[0]); c.scale = o.scale; c.rotation_mode = 'XYZ'; c.rotation_euler = o.rotation_euler
     def ld(S, i):
         if i not in S.ca:
             if len(S.ca) > 3: S.ca.clear()
