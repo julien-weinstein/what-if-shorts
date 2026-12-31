@@ -1,0 +1,9 @@
+s1 chi - 0 0 1
+s2 par - 0 0 2
+s3 giz - 0 0 3
+s4 dxb - 0 0 4
+s5 per - 0 0 5
+s6 lev,sfo - 0 0 6
+s7 eve,jet - 0 0 7
+s8 chi,lev - 0 0 8
+s9 dxb,nyc - 0 0 9
