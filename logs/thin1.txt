@@ -1,6 +1,3 @@
-    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
-                      ~~~~~~~^^^^^^^^^
-  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 43, in frame
     else: L = S.draw(t, s['rate'], e, g, fov, out, glow=float(gl))
               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/oxout.py", line 38, in draw
@@ -23,3 +20,6 @@ melonb_0 6 frame 1205 took 14.9, 22.9 s each, 2 done
 melonb_0 11 frame 1210 took 15.1, 20.3 s each, 3 done
 melonb_0 16 frame 1215 took 15.0, 19.0 s each, 4 done
 melonb_0 21 frame 1220 took 15.2, 18.2 s each, 5 done
+melonb_0 26 frame 1225 took 14.7, 17.7 s each, 6 done
+melonb_0 31 frame 1230 took 14.7, 17.3 s each, 7 done
+melonb_0 36 frame 1235 took 15.8, 17.1 s each, 8 done
