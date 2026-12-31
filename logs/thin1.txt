@@ -12,3 +12,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built house 2.8
 house_0 17 frame 715 took 3.6, 0.9 s each, 41 done
+house_0 67 frame 765 took 7.6, 2.0 s each, 51 done
