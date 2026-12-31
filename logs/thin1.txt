@@ -1,0 +1,14 @@
+built gseas 0.0
+all_0 3 frame 3185 took 8.1, 8.1 s each, 1 done
+all_0 53 frame 3235 took 0.1, 0.8 s each, 11 done
+all_0 103 frame 3285 took 0.1, 0.5 s each, 21 done
+all_0 153 frame 3335 took 0.1, 0.4 s each, 31 done
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built house 2.8
+house_0 17 frame 715 took 3.6, 0.9 s each, 41 done
