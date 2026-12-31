@@ -12,3 +12,4 @@ glassb_1 26 frame 967 took 18.9, 20.8 s each, 21 done
 glassb_1 36 frame 977 took 22.0, 20.8 s each, 31 done
 glassb_1 46 frame 987 took 20.4, 21.8 s each, 41 done
 glassb_1 56 frame 997 took 22.7, 21.7 s each, 51 done
+glassb_1 66 frame 1007 took 22.1, 21.6 s each, 61 done
