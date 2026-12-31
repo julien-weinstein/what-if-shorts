@@ -9,3 +9,4 @@ built you 9.6
 youb_0 69 frame 1629 took 42.5, 42.5 s each, 1 done
 youb_1 1 frame 1639 took 14.5, 22.5 s each, 11 done
 youb_1 11 frame 1649 took 15.4, 19.1 s each, 21 done
+youb_1 21 frame 1659 took 17.9, 18.7 s each, 31 done
