@@ -15,3 +15,4 @@ rule_0 120 frame 228 took 4.1, 4.1 s each, 121 done
 rule_0 130 frame 238 took 4.1, 4.1 s each, 131 done
 rule_0 140 frame 248 took 4.2, 4.1 s each, 141 done
 rule_0 150 frame 258 took 4.1, 4.2 s each, 151 done
+rule_0 160 frame 268 took 3.8, 4.2 s each, 161 done
