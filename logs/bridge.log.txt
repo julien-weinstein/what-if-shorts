@@ -1,0 +1,24 @@
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+bridge parts 2668 balls 81381 joints 11074 mass 657 kt parts of a frame 6
+0 t 0.00 0s broken 0.000 moving 0.000 median 0 fastest 0 m/s, turns/s 99% 0.0 x 0 z 79
+Module build e996808 load on device 'cpu' took 4621.24 ms  (compiled)
+Module __main__ 77a91ee load on device 'cpu' took 1070.15 ms  (compiled)
+40 t 0.27 43s broken 0.015 moving 0.985 median 12 fastest 40 m/s, turns/s 99% 0.1 x 1 z 79
+80 t 0.53 85s broken 0.076 moving 0.986 median 46 fastest 90 m/s, turns/s 99% 0.2 x 9 z 79
+120 t 0.80 127s broken 0.120 moving 0.986 median 74 fastest 106 m/s, turns/s 99% 0.3 x 25 z 77
+160 t 1.07 170s broken 0.167 moving 0.986 median 99 fastest 136 m/s, turns/s 99% 0.5 x 49 z 75
+200 t 1.33 208s broken 0.210 moving 0.986 median 120 fastest 170 m/s, turns/s 99% 0.5 x 78 z 73
+240 t 1.60 247s broken 0.241 moving 0.986 median 139 fastest 192 m/s, turns/s 99% 0.4 x 114 z 69
+280 t 1.87 286s broken 0.264 moving 0.986 median 156 fastest 221 m/s, turns/s 99% 0.4 x 154 z 65
+320 t 2.13 322s broken 0.281 moving 0.986 median 170 fastest 240 m/s, turns/s 99% 0.3 x 199 z 61
+360 t 2.40 360s broken 0.299 moving 0.986 median 182 fastest 257 m/s, turns/s 99% 0.3 x 247 z 56
+400 t 2.67 397s broken 0.314 moving 0.986 median 193 fastest 274 m/s, turns/s 99% 0.3 x 299 z 50
+440 t 2.93 436s broken 0.325 moving 0.986 median 203 fastest 281 m/s, turns/s 99% 0.4 x 354 z 44
+479 t 3.19 475s broken 0.335 moving 0.986 median 211 fastest 292 m/s, turns/s 99% 0.4 x 410 z 37
+DONE 476
