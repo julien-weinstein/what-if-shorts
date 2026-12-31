@@ -1,4 +1,3 @@
-built melon 11.0
 melonb_0 0 frame 1199 took 42.6, 42.6 s each, 1 done
 built peak 10.2
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
@@ -23,3 +22,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built peak 9.7
 peak_0 90 frame 2654 took 49.0, 49.0 s each, 1 done
+peak_0 91 frame 2655 took 38.0, 43.5 s each, 2 done
