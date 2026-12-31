@@ -1,0 +1,22 @@
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+lev 354.0 kPa: front 686 m/s, wind 428 m/s; buildings 16838, parts 62683, air 1.1 M cells, 2 steps a frame
+   0 t  0.0  let go 0.000  frames 0.000 walls 0.000  dust 0.0 kt  0 s
+Module __main__ 8ab4f05 load on device 'cpu' took 3341.40 ms  (compiled)
+Module dust 7c3c2ea load on device 'cpu' took 0.46 ms  (cached)
+  42 t  0.3  let go 0.116  frames 0.019 walls 0.365  dust 0.3 kt  72 s
+  84 t  0.6  let go 0.262  frames 0.217 walls 0.423  dust 0.6 kt  144 s
+ 126 t  0.8  let go 0.473  frames 0.502 walls 0.622  dust 0.9 kt  235 s
+ 168 t  1.1  let go 0.700  frames 0.794 walls 0.739  dust 1.4 kt  348 s
+ 210 t  1.4  let go 0.846  frames 0.952 walls 0.874  dust 2.1 kt  476 s
+ 252 t  1.7  let go 0.902  frames 0.998 walls 0.910  dust 2.9 kt  643 s
+ 294 t  2.0  let go 0.919  frames 0.999 walls 0.973  dust 3.8 kt  807 s
+ 336 t  2.2  let go 0.934  frames 1.000 walls 1.000  dust 4.5 kt  970 s
+ 378 t  2.5  let go 0.946  frames 1.000 walls 1.000  dust 5.0 kt  1125 s
+ 419 t  2.8  let go 0.957  frames 1.000 walls 1.000  dust 5.2 kt  1285 s
+DONE 1289 s
