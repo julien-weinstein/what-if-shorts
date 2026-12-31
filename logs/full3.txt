@@ -19,3 +19,5 @@ Warp 1.20.1 initialized:
 built pool 0.9
 pool_0 26 frame 1847 took 24.1, 20.0 s each, 11 done
 pool_0 27 frame 1848 took 23.0, 20.3 s each, 12 done
+pool_0 28 frame 1849 took 22.8, 20.5 s each, 13 done
+pool_0 29 frame 1850 took 23.0, 20.7 s each, 14 done
