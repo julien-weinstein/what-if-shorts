@@ -16,3 +16,5 @@ glassb_2 63 frame 1091 took 21.5, 22.0 s each, 61 done
 glassb_2 73 frame 1101 took 23.0, 22.0 s each, 71 done
 glassb_2 83 frame 1111 took 23.4, 22.0 s each, 81 done
 glassb_2 93 frame 1121 took 24.1, 22.2 s each, 91 done
+FINISHED early: job withdrawn 95
+FINISHED 95
