@@ -1,8 +1,3 @@
-peak_0 6 frame 2570 took 4.2, 5.0 s each, 6 done
-peak_0 11 frame 2575 took 3.7, 4.8 s each, 7 done
-peak_0 16 frame 2580 took 4.2, 4.8 s each, 8 done
-peak_0 21 frame 2585 took 4.0, 4.7 s each, 9 done
-peak_0 26 frame 2590 took 4.1, 4.6 s each, 10 done
 peak_0 31 frame 2595 took 4.2, 4.6 s each, 11 done
 peak_0 36 frame 2600 took 4.1, 4.6 s each, 12 done
 peak_0 41 frame 2605 took 4.2, 4.5 s each, 13 done
@@ -23,3 +18,8 @@ built pool 0.3
 pool_0 4 frame 1825 took 7.7, 17.9 s each, 27 done
 pool_0 9 frame 1830 took 7.3, 17.5 s each, 28 done
 pool_0 14 frame 1835 took 7.7, 17.2 s each, 29 done
+pool_0 19 frame 1840 took 8.2, 16.9 s each, 30 done
+pool_0 24 frame 1845 took 8.1, 16.6 s each, 31 done
+pool_0 29 frame 1850 took 8.2, 16.4 s each, 32 done
+pool_0 34 frame 1855 took 8.7, 16.1 s each, 33 done
+pool_0 39 frame 1860 took 8.3, 15.9 s each, 34 done
