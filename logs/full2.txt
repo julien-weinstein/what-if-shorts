@@ -1,0 +1,6 @@
+built gseas 0.0
+all_0 184 frame 3366 took 6.2, 6.2 s each, 1 done
+all_0 194 frame 3376 took 0.1, 0.7 s each, 11 done
+all_0 204 frame 3386 took 0.1, 0.5 s each, 21 done
+allb_0 7 frame 3396 took 0.7, 0.7 s each, 31 done
+allb_0 17 frame 3406 took 1.7, 0.8 s each, 41 done
