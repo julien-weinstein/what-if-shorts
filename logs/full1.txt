@@ -1,4 +1,3 @@
-house_0 16 frame 714 took 7.4, 0.8 s each, 201 done
 house_0 26 frame 724 took 9.0, 1.2 s each, 211 done
 house_0 36 frame 734 took 12.2, 1.6 s each, 221 done
 house_0 46 frame 744 took 13.1, 2.1 s each, 231 done
@@ -23,3 +22,4 @@ drop_0 77 frame 528 took 4.8, 4.3 s each, 401 done
 dropb_0 5 frame 538 took 4.9, 4.3 s each, 411 done
 dropb_0 15 frame 548 took 6.3, 4.3 s each, 421 done
 dropb_0 25 frame 558 took 8.3, 4.4 s each, 431 done
+dropb_0 35 frame 568 took 8.2, 4.5 s each, 441 done
