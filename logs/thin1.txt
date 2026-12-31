@@ -1,6 +1,3 @@
-   Kernel cache:
-     /root/.cache/warp/1.20.1
-built glass 7.0
 glassb_0 0 frame 860 took 30.0, 30.0 s each, 1 done
 glassb_0 5 frame 865 took 14.8, 22.4 s each, 2 done
 glassb_0 10 frame 870 took 17.8, 20.9 s each, 3 done
@@ -23,3 +20,6 @@ glassb_1 9 frame 950 took 18.1, 18.1 s each, 19 done
 glassb_1 14 frame 955 took 20.3, 18.2 s each, 20 done
 glassb_1 19 frame 960 took 17.7, 18.2 s each, 21 done
 glassb_1 24 frame 965 took 17.7, 18.2 s each, 22 done
+glassb_1 29 frame 970 took 16.9, 18.1 s each, 23 done
+glassb_1 34 frame 975 took 17.4, 18.1 s each, 24 done
+glassb_1 39 frame 980 took 17.7, 18.1 s each, 25 done
