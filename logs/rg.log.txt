@@ -1,0 +1,25 @@
+    w = dict(gap=o['gap'] + .3 * t) if q == 'sr' else o.get('wall', {}); return D.save(D.P.draw(t + F.late(q), s['rate'], e, g, fov, lambda: D.blender(out), **w), out)
+                                                                                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbsky.py", line 19, in draw
+    S.sim = 'out/nb/eve2' if t > 4 else 'out/nb/eve'; S.n = len([q for q in os.listdir(S.sim) if q[0].isdigit()]); u = max(0, (t + 5400 / US) / .1); vf = math.degrees(2 * math.atan(q * H / W)); E, G = S.rot @ np.array(e, float), S.rot @ np.array(g, float); sd = S.rot @ S.sd
+                                                                            ~~~~~~~~~~^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/nb/eve2'
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built eve 10.0
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 46, in <module>
+    D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 60) and print(f"{s['id']} {k} frame {s['i0'] + k}  {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+    ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 39, in frame
+    w = dict(gap=o['gap'] + .3 * t) if q == 'sr' else o.get('wall', {}); return D.save(D.P.draw(t + F.late(q), s['rate'], e, g, fov, lambda: D.blender(out), **w), out)
+                                                                                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbsky.py", line 19, in draw
+    S.sim = 'out/nb/eve2' if t > 4 else 'out/nb/eve'; S.n = len([q for q in os.listdir(S.sim) if q[0].isdigit()]); u = max(0, (t + 5400 / US) / .1); vf = math.degrees(2 * math.atan(q * H / W)); E, G = S.rot @ np.array(e, float), S.rot @ np.array(g, float); sd = S.rot @ S.sd
+                                                                            ~~~~~~~~~~^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/nb/eve2'
