@@ -9,8 +9,8 @@ LOOK = dict(par=dict(sky=(40, 245, .09), hz=((.62, .68, .76), .7, 14000.), col=(
  chi=dict(sky=(17, 72, .085), hz=((.66, .66, .68), .7, 13000.), col=(.40, .35, .30), wall=dict(lag=260., hk=1.0, k=.020), sun=(1.35, 1.1, .82), amb=(.26, .30, .37)),
  lev=dict(sky=(24, 78, .09), hz=((.62, .68, .76), .8, 9000.), col=(.36, .29, .21), wall=dict(lag=55., hk=.8, k=.022), sun=(1.4, 1.2, .95), amb=(.28, .33, .42)),
  sfo=dict(sky=(8, 62, .075), hz=((.78, .62, .50), .7, 15000.), col=(.60, .58, .57), wall=dict(lag=260., hk=.7, k=.014), sun=(1.6, 1.0, .62), amb=(.26, .28, .36)),
- dxb=dict(sky=(2.5, 296, .06), lamp=.55, hz=((.50, .34, .28), .6, 13000.), col=(.46, .34, .23), wall=dict(lag=300., hk=1.1, k=.020), sun=(1.0, .50, .26), amb=(.16, .16, .22)),
- per=dict(sky=(26, 330, .08), night=1, lamp=1., hz=((.020, .026, .045), .9, 12000.), col=(.42, .36, .30), wall=dict(lag=260., hk=1.15, k=.02), sun=(.17, .20, .27), amb=(.030, .040, .070)))
+ dxb=dict(sky=(3.0, 296, .115), lamp=.75, hz=((.50, .34, .28), .6, 13000.), col=(.46, .34, .23), wall=dict(lag=300., hk=1.1, k=.020), sun=(1.45, .74, .40), amb=(.24, .24, .32)),
+ per=dict(sky=(26, 330, .08), night=1, lamp=1., hz=((.020, .026, .045), .9, 12000.), col=(.42, .36, .30), wall=dict(lag=260., hk=1.15, k=.02), sun=(.34, .40, .54), amb=(.065, .085, .14)))
 LAND = dict(par=[('eiffel', (0, 0), dict(steel=((.20, .115, .06), .55, .3)))], sfo=[('bridge', (0, 0), dict(steel=((.52, .085, .035), .5, .1)))], giz=[('pyramid', (0, 0), dict(slab=None))], dxb=[('burj', (0, 0), dict(steel=((.55, .57, .6), .3, .9)))])
 WALLS = dict(par=[((.56, .50, .39), .055, .046), ((.50, .45, .36), .055, .046), ((.60, .54, .43), .055, .046), ((.47, .42, .34), .055, .046), ((.55, .50, .42), .06, .05)],
  giz=[((.42, .30, .20), .06, .05), ((.38, .25, .16), .06, .05), ((.47, .36, .25), .06, .05), ((.36, .22, .14), .06, .05), ((.50, .41, .30), .06, .05)])
@@ -65,15 +65,16 @@ class Place:
             if not o or not bs: continue
             M_ = lambda op, a, b, c=None: (lambda n: ([t.links.new(v, n.inputs[k]) if hasattr(v, 'links') else setattr(n.inputs[k], 'default_value', v) for k, v in enumerate((a, b, c)) if v is not None], n.outputs[0])[1])(nd(t, 'ShaderNodeMath', operation=op)); co = nd(t, 'ShaderNodeNewGeometry'); v = nd(t, 'ShaderNodeMapping'); v.inputs['Location'].default_value = (.5, .5, 0); v.inputs['Scale'].default_value = (1 / (2 * h * U), 1 / (2 * h * U), 1); t.links.new(co.outputs['Position'], v.inputs[0]); x = nd(t, 'ShaderNodeTexImage'); x.image = im; x.extension = 'CLIP'; t.links.new(v.outputs[0], x.inputs[0]); sp = nd(t, 'ShaderNodeSeparateXYZ'); t.links.new(co.outputs['Position'], sp.inputs[0])
             fr = nd(t, 'ShaderNodeValue'); S.fr.append(fr.outputs[0]); al = M_('ADD', M_('MULTIPLY', sp.outputs[0], float(S.dr[0])), M_('MULTIPLY', sp.outputs[1], float(S.dr[1]))); on = M_('GREATER_THAN', al, fr.outputs[0]); up = M_('POWER', 2.718, M_('MULTIPLY', M_('MAXIMUM', sp.outputs[2], 0.), -1 / (11. * U))); k = M_('MULTIPLY', M_('MULTIPLY', on, up), .75 * S.K['lamp']); mx = nd(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mx.inputs[0].default_value = 1.; bc = bs.inputs['Base Color']; t.links.new(bc.links[0].from_socket, mx.inputs[6]) if bc.links else setattr(mx.inputs[6], 'default_value', bc.default_value); t.links.new(x.outputs[0], mx.inputs[7]); e = nd(t, 'ShaderNodeEmission'); t.links.new(mx.outputs[2], e.inputs[0]); t.links.new(k, e.inputs[1]); ad = nd(t, 'ShaderNodeAddShader'); src = o.inputs['Surface'].links[0].from_socket; t.links.new(src, ad.inputs[0]); t.links.new(e.outputs[0], ad.inputs[1]); t.links.new(ad.outputs[0], o.inputs['Surface'])
-        import nview; T = S.town; k = .38 if S.K.get('night') else .30
+        import nview; T = S.town; k = .20 if S.K.get('night') else .15; em = .62 if S.K.get('night') else .50
         for i, (c, w, hh, g_) in enumerate((((.30, .29, .27), .09, .08, (.02, .03, .045)), ((.10, .11, .12), .05, .06, (.015, .03, .05)), ((.24, .17, .13), .10, .09, (.02, .03, .045)), ((.36, .35, .33), .12, .08, (.02, .03, .045)), ((.07, .10, .13), .04, .05, (.015, .035, .055)))):
-            m = nview.wins(f'nl{i}', c, k, g_, w=w, h=hh, em=1.3 if S.K.get('night') else .9); q = next(n for n in m.node_tree.nodes if n.type == 'TEX_BRICK'); q.inputs['Mortar Size'].default_value = .011
+            m = nview.wins(f'nl{i}', c, k, g_, w=w, h=hh, em=em); q = next(n for n in m.node_tree.nodes if n.type == 'TEX_BRICK'); q.inputs['Mortar Size'].default_value = .022; N_ = m.node_tree; ev = next(n for n in N_.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY' and not n.inputs[1].is_linked and abs(n.inputs[1].default_value - em) < 1e-4)
+            mr = nd(N_, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 1 - k; mr.inputs['To Min'].default_value = .12 * em; mr.inputs['To Max'].default_value = 1.9 * em; N_.links.new(q.outputs[0], mr.inputs[0]); N_.links.new(mr.outputs[0], ev.inputs[1])      # no two rooms equally bright
             for o in (T.o, T.pl): o.data.materials[i] = m
         S.ta = T.X[:, :2] @ S.dr / US; S.pa = S.ta[T.pi]
         if S.K.get('night'):
-            w = bpy.data.worlds.new('night'); S.sc.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (.022, .036, .080, 1); b.inputs[1].default_value = .62
+            w = bpy.data.worlds.new('night'); S.sc.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (.022, .036, .080, 1); b.inputs[1].default_value = 1.5
             for o in bpy.data.objects:
-                if o.type == 'LIGHT' and o.data.type == 'SUN': o.data.energy = .42; o.data.color = (.75, .85, 1.)
+                if o.type == 'LIGHT' and o.data.type == 'SUN': o.data.energy = 1.15; o.data.color = (.75, .85, 1.)
             d = r.normal(0, 1, (4000, 3)); S.st = d / np.linalg.norm(d, axis=1, keepdims=True), r.pareto(1.5, 4000).clip(0, 12) * .030 + .015
     def glow(S, L, z, t, e, g, fov):      # lamps and stars, drawn as points of light with a soft halo
         H, W = L.shape[:2]; f, x, y = NW.basis(e, g); q = math.tan(math.radians(fov) / 2); G = np.zeros_like(L)
