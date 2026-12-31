@@ -1,3 +1,20 @@
+built melon 14.1
+melonb_2 94 frame 1470 took 48.5, 48.5 s each, 1 done
+built picnic 13.8
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 51, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 43, in frame
+    else: L = S.draw(t, s['rate'], e, g, fov, out, glow=float(gl))
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxout.py", line 36, in draw
+    OS.lamps([((S.at + [0, 0, 1.1 if S.fig else .85 if S.K['run'] == 'glass' else .15]) * U, (.35 if S.fig else .06) * U, np.float32([1, .80, .55]) * w * w * (260 if S.fig else 90) * U * U)] if w > .02 else []); S.sc.frame_set(1); return OS.shoot(S.sc, out)[0]
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxsets.py", line 21, in lamps
+    [bpy.data.objects.remove(o) for o in LA]; LA.clear()
+     ~~~~~~~~~~~~~~~~~~~~~~~^^^
+ReferenceError: StructRNA of type Object has been removed
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
 Warp 1.20.1 initialized:
    CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
@@ -5,4 +22,4 @@ Warp 1.20.1 initialized:
      "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
-built melon 14.1
+built picnic 12.9
