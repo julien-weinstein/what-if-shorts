@@ -1,0 +1,25 @@
+     /root/.cache/warp/1.20.1
+built lev 8.5
+lev_0 7 frame 823  43.8 s each, 1 done
+lev_0 30 frame 846  35.6 s each, 2 done
+lev_0 69 frame 885  33.8 s each, 3 done
+lev_1 10 frame 904  34.5 s each, 4 done
+lev_1 42 frame 936  34.0 s each, 5 done
+lev_1 96 frame 990  34.2 s each, 6 done
+lev_2 10 frame 1012  33.3 s each, 7 done
+lev_2 42 frame 1044  33.1 s each, 8 done
+lev_2 96 frame 1098  34.0 s each, 9 done
+built sfo 8.0
+sfo_0 8 frame 2006  31.7 s each, 10 done
+sfo_0 35 frame 2033  29.0 s each, 11 done
+sfo_0 80 frame 2078  26.9 s each, 12 done
+sfo_1 11 frame 2099  25.1 s each, 13 done
+sfo_1 47 frame 2135  23.6 s each, 14 done
+sfo_1 107 frame 2195  22.3 s each, 15 done
+sfo_2 10 frame 2218  21.2 s each, 16 done
+sfo_2 42 frame 2250  20.2 s each, 17 done
+sfo_2 96 frame 2304  19.5 s each, 18 done
+sfo_3 8 frame 2324  18.7 s each, 19 done
+sfo_3 33 frame 2349  18.1 s each, 20 done
+sfo_3 74 frame 2390  17.5 s each, 21 done
+FINISHED 21
