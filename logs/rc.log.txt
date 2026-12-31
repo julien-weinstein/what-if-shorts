@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 39, in <module>
+    D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 60) and print(f"{s['id']} {k} frame {s['i0'] + k}  {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+    ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 33, in frame
+    w = dict(gap=o['gap'] + .3 * t) if q == 'sr' else o.get('wall', {}); return D.save(D.P.draw(t + F.late(q), s['rate'], e, g, fov, lambda: D.blender(out), **w), out)
+                                                                                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbview.py", line 108, in draw
+    S.frame(t, dt); C.look(S.co, e, g, fov); S.sc.frame_set(1); L, z = blender(); K = S.K; L = S.glow(L, z / U, t, e, g, fov) if hasattr(S, 'lp') else L; w = {**K['wall'], **w}; return NW.wall(L, z / U, e, g, fov, S.dr, US * t, t, sund=S.sd, sun=K['sun'], sky=K['amb'], col=K['col'], um=UM, den=getattr(S, 'den', None), **w)
+    ~~~~~~~^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbview.py", line 102, in frame
+    if S.town: f = (t * S.U - S.s0) / S.U / S.FT; S.town.fog.put = lambda *a: None; S.town.frame(f, max(.3, dt / S.FT)); d = S.town.x(max(0., f), 'den'); S.den = (np.clip(d * S.K.get('dk', 9.), 0, 1), S.town.c['lo'], float(S.town.c['h']))
+                                                                                    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbview.py", line 53, in frame
+    S.tfall = np.full(len(S.t), .12); super().frame(f, step); s = f * S.ft - S.tarr; k = s > -.02; d = S.c['dir']; r = np.random.default_rng(5); n = len(S.t); a, b, c, e = r.random((4, n)); tau = .10 + .25 * a; m = np.maximum(0, s - .05 - .10 * b); go = m > 0; run = 400 * (.35 + .6 * c) * (m - tau * (1 - np.exp(-m / tau))); P = S.t.copy(); P[:, 0] += d[0] * run - d[1] * (e - .5) * run * .25; P[:, 
+                                      ~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/t2cview.py", line 57, in frame
+    A = [S.boxes(S.x(f + e, 'ang'), S.x(f + e, 'x')) for e in (-step / 2, step / 2)]; off = S.ld(int(max(0, f)))['off']; fall = np.clip((f * S.ft - off) / 1.1, 0, 1) ** 2 * (S.k0 & (off >= 0)); V = (A[0] + A[1]) / 2; S.pl and S.boards(f, step); V[S.pi if S.pl else slice(0, 0)] = [0, 0, -60.]; V[..., 2] *= (1 - .80 * fall)[:, None]; setco(S.o, V * U); v = (A[1] - A[0]) * U * 30; bad = np.linalg.nor
+                                                                                            ~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/t2cview.py", line 53, in ld
+    z = np.load(f'{S.d}/{i:04d}.npz'); S.ca[i] = {k: z[k].astype('f4') for k in ('x', 'ang', 'off', 'den')}
+  File "/home/user/blender-env/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/what-if-shorts/gpu/../out/tt/../nb/c_per/0512.npz'
