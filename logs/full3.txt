@@ -14,3 +14,5 @@ glass_0 27 frame 830 took 18.7, 20.2 s each, 5 done
 glass_0 28 frame 831 took 18.6, 20.0 s each, 6 done
 glass_0 29 frame 832 took 18.9, 19.8 s each, 7 done
 glass_0 30 frame 833 took 19.0, 19.7 s each, 8 done
+glass_0 31 frame 834 took 18.9, 19.7 s each, 9 done
+glass_0 32 frame 835 took 18.8, 19.6 s each, 10 done
