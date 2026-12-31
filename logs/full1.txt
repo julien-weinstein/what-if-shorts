@@ -9,3 +9,4 @@ rule_0 60 frame 168 took 4.1, 4.0 s each, 61 done
 rule_0 70 frame 178 took 3.8, 4.1 s each, 71 done
 rule_0 80 frame 188 took 3.7, 4.1 s each, 81 done
 rule_0 90 frame 198 took 4.4, 4.1 s each, 91 done
+rule_0 100 frame 208 took 3.7, 4.1 s each, 101 done
