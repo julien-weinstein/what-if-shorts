@@ -15,3 +15,6 @@ youb_1 17 frame 1655 took 11.5, 14.7 s each, 6 done
 youb_1 22 frame 1660 took 10.9, 14.2 s each, 7 done
 youb_1 27 frame 1665 took 11.7, 13.8 s each, 8 done
 youb_1 32 frame 1670 took 12.1, 13.7 s each, 9 done
+youb_1 37 frame 1675 took 12.5, 13.5 s each, 10 done
+youb_1 42 frame 1680 took 12.0, 13.4 s each, 11 done
+youb_1 47 frame 1685 took 12.0, 13.3 s each, 12 done
