@@ -7,3 +7,5 @@ sim ox/seas 6 python gpu/oxfire.py seas 160 4.2
 sim ox/house 7 python gpu/oxfire.py house 130 .15
 sim ox/kitchen 8 SLOW=1.5 python gpu/oxfire.py kitchen 160 .034
 sim nb/c_glass 9 R1=2300 R0=260 BOX=330 VDOT=7e4 python gpu/oxcity.py lev glass 135 .006 -1200,650 5
+sim ox/melon 1 python gpu/oxfire.py melon 135 4.5
+sim ox/peak 9 python gpu/oxfire.py peak 150 8

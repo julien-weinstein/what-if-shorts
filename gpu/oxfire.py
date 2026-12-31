@@ -78,6 +78,8 @@ def outdoor(h, Q, S, box_, top, amp, cap=3300., cool=1.1, kap=.6, dirt=1., sd=0,
 def street(h): return outdoor(h, 2.53e10, 26., 84., 130., 13., cool=.62)
 def down(h): return outdoor(h, 4.91e12, 150., 560., 900., 75., cap=3600., kap=.10)
 def pool(h): return outdoor(h, 4.91e12, 150., 560., 900., 75., cap=3600., kap=.10, sd=300, dirt=.7)      # drawn 22 times bigger and 4.7 times slower (Froude): 2.5e17 W
+def melon(h): return outdoor(h, 8.4e11, 91., 340., 540., 48., cap=3500., kap=.17, sd=500, cool=.9)
+def peak(h): return outdoor(h, 6.5e12, 150., 640., 760., 60., cap=3700., cool=.7, kap=.10, sd=1100, dirt=.6, g0=.9)
 def dome(h): return outdoor(h, 6.5e12, 150., 640., 760., 60., cap=3700., cool=.8, kap=.10, sd=700, dirt=.35, g0=.85)      # the tallest tower: bursts out of the air, so hardly any lift
 def ball(h, Q, amp, lake):      # the Earth as a ball of radius 100: a lake at the top, or every sea at once
     s = Fire((-270, -270, -230 if lake else -270), (270, 270, 310 if lake else 270), h, .16, 1.2); X, Y, Z = s.X; s.cap = 3700.; s.vm = 260.; s.g0 = 1.; s.eddies((46., 22., 10.)); s.ga = amp; r = np.sqrt(X * X + Y * Y + Z * Z); s.N = np.ones_like(s.T); lum = [np.clip(1 + .9 * s.noise(24., 20 + e), .05, 4).astype('f4') for e in range(2)]; s.solid = (r < 100 - .5 * h) if lake else None

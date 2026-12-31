@@ -4,6 +4,7 @@ import sys, os, math, time; H_ = os.path.dirname(os.path.abspath(__file__)); R_ 
 import numpy as np, cv2, bpy, oxlook as O; from bkit import *; from models import M_, bx, wood, ball; from bview import start; from mathutils import Vector, Matrix
 def look(co, e, g, fov): e, g = Vector(e), Vector(g); z = (e - g).normalized(); x = Vector((0, 0, 1)).cross(z).normalized(); co.location = e; co.rotation_mode = 'XYZ'; co.rotation_euler = Matrix((x, z.cross(x), z)).transposed().to_euler(); co.data.sensor_fit = 'HORIZONTAL'; co.data.angle = math.radians(fov)
 def blobs(q, k, m=8):      # the fire as soft lamps: centre, radius, strength (radiance x cross-section), all in the units of oxlook
+    if q is None: return []
     T, so, h, lo = q['T'], q['so'], float(q['h']), q['lo']; n = 4; s = tuple(slice(0, a // n * n) for a in T.shape)
     if min(T.shape) < 8: return []
     e = np.stack([np.interp(T[s], O.TT, O.BB[:, c]) for c in range(3)], -1) * (k * so[s] * h ** 3 * np.clip((T[s] - 650) / 550, .05, 1))[..., None]; d = T[s].shape; e = e.reshape(d[0] // n, n, d[1] // n, n, d[2] // n, n, 3).sum((1, 3, 5)); w = e[..., 0]
@@ -91,7 +92,9 @@ class House:      # the same house from the street in the evening; openings wher
         r2 = T2.tufts(((.030, .055, .012), (.06, .09, .02), (.10, .10, .04)), h=.30) if hasattr(T2, 'tufts') else None
         if r2: n = 50000; a = np.c_[r.uniform(-26, 26, n), r.uniform(-24, 14, n)]; a = a[(np.abs(a[:, 0]) > W_ + .4) | (np.abs(a[:, 1]) > D_ + 1.4)]; a = a[np.abs(a[:, 0] - 9.6) > 1.9]; pts(r2, np.c_[a, 0 * a[:, 0]], np.c_[0 * a, r.uniform(0, 6.28, len(a))], r.uniform(.5, 1.1, len(a)), np.arange(len(a)) % 4)
     def draw(S, q, e, g, fov, out, **k):
-        look(S.co, e, g, fov); B = blobs(q, S.k); lamps(B, 1.); S.sc.frame_set(1); L, z = shoot(S.sc, out); H, W = L.shape[:2]; F, a = O.view(q, e, g, fov, W, H, S.k, dep=np.minimum(z, 1e6), alb=.10, L=7., cold=.5, sund=S.sd, sun=(.16, .10, .07), sky=(.07, .085, .11), gself=.22); return L * (1 - a[..., None]) + F
+        look(S.co, e, g, fov); B = blobs(q, S.k); lamps(B, 1.); S.sc.frame_set(1); L, z = shoot(S.sc, out); H, W = L.shape[:2]
+        if q is None: return L
+        F, a = O.view(q, e, g, fov, W, H, S.k, dep=np.minimum(z, 1e6), alb=.10, L=7., cold=.5, sund=S.sd, sun=(.16, .10, .07), sky=(.07, .085, .11), gself=.22); return L * (1 - a[..., None]) + F
 def save(L, ex, out): x = O.film(O.bloom(L * ex)); cv2.imwrite(out + '.jpg', (x[..., ::-1] * 255 + .5).clip(0, 255).astype('u1'), [1, 94])
 if __name__ == '__main__':
     F, out, pct, spp, cam, ex = sys.argv[2:8]; w = sys.argv[1]; S = dict(kitchen=Room, house=House)[w](int(pct), int(spp)); e, g, f = cam.split(':'); X = [float(v) for v in ex.split(',')]

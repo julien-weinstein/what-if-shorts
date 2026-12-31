@@ -2,37 +2,37 @@
  {
   "chapter": "start",
   "file": "vo/start.mp3",
-  "duration": 25.965714,
+  "duration": 25.312653,
   "scenes": [
    {
     "scene": "title",
     "text": "What if oxygen had one more proton?",
     "start": 0.0,
-    "end": 2.56
+    "end": 3.32
    },
    {
     "scene": "rule",
-    "text": "Every oxygen atom has eight protons. Give it a ninth, and it isn't oxygen anymore. It's radioactive fluorine. And it falls apart, fast. Every atom lets out half a million times more energy than fire.",
-    "start": 2.787,
-    "end": 17.84
+    "text": "Oxygen has eight protons. Give it a ninth, and it turns into radioactive fluorine. It falls apart within minutes, and lets out half a million times more energy than fire.",
+    "start": 3.417,
+    "end": 14.64
    },
    {
     "scene": "drop",
     "text": "So let's change one drop of water.",
-    "start": 18.213,
-    "end": 20.8
+    "start": 14.987,
+    "end": 17.52
    },
    {
     "scene": "dropb",
     "text": "That's one drop. Five million watts.",
-    "start": 20.88,
-    "end": 24.24
+    "start": 17.68,
+    "end": 22.48
    },
    {
     "scene": "house",
     "text": "It burns the house down.",
-    "start": 24.373,
-    "end": 25.92
+    "start": 22.64,
+    "end": 25.28
    }
   ],
   "words": [
@@ -48,293 +48,268 @@
    ],
    [
     "oxygen",
-    0.411,
-    0.96
+    0.423,
+    1.04
    ],
    [
     "had",
-    1.02,
+    1.08,
     1.2
    ],
    [
     "one",
-    1.28,
-    1.52
+    1.3,
+    1.6
    ],
    [
     "more",
-    1.568,
-    1.76
+    1.664,
+    1.92
    ],
    [
     "proton?",
-    1.851,
-    2.56
+    2.023,
+    3.32
    ],
    [
-    "Every",
-    2.787,
-    3.92
-   ],
-   [
-    "oxygen",
-    3.989,
-    4.4
-   ],
-   [
-    "atom",
-    4.448,
-    4.64
+    "Oxygen",
+    3.417,
+    4.0
    ],
    [
     "has",
-    4.72,
-    4.96
+    4.06,
+    4.24
    ],
    [
     "eight",
-    4.987,
-    5.12
+    4.267,
+    4.4
    ],
    [
     "protons.",
-    5.2,
-    6.0
+    4.46,
+    5.48
    ],
    [
     "Give",
-    6.08,
-    6.4
+    5.536,
+    5.76
    ],
    [
     "it",
-    6.427,
-    6.48
+    5.787,
+    5.84
    ],
    [
     "a",
-    6.52,
-    6.56
+    5.88,
+    5.92
    ],
    [
     "ninth,",
-    6.627,
-    7.28
+    5.987,
+    6.64
    ],
    [
     "and",
-    7.3,
+    6.66,
+    6.72
+   ],
+   [
+    "it",
+    6.747,
+    6.8
+   ],
+   [
+    "turns",
+    6.853,
+    7.12
+   ],
+   [
+    "into",
+    7.168,
     7.36
    ],
    [
-    "it",
-    7.387,
-    7.44
-   ],
-   [
-    "isn't",
-    7.52,
-    8.0
-   ],
-   [
-    "oxygen",
-    8.034,
-    8.24
-   ],
-   [
-    "anymore.",
-    8.29,
-    8.8
-   ],
-   [
-    "It's",
-    8.96,
-    9.72
-   ],
-   [
     "radioactive",
-    9.757,
-    10.16
+    7.427,
+    8.16
    ],
    [
     "fluorine.",
-    10.24,
-    10.96
-   ],
-   [
-    "And",
-    11.12,
-    11.6
-   ],
-   [
-    "it",
-    11.627,
-    11.68
-   ],
-   [
-    "falls",
-    11.733,
-    12.0
-   ],
-   [
-    "apart,",
-    12.08,
-    12.8
-   ],
-   [
-    "fast.",
-    12.928,
-    13.6
-   ],
-   [
-    "Every",
-    13.747,
-    14.48
-   ],
-   [
-    "atom",
-    14.544,
-    14.8
-   ],
-   [
-    "lets",
-    14.848,
-    15.04
-   ],
-   [
-    "out",
-    15.08,
-    15.2
-   ],
-   [
-    "half",
-    15.28,
-    15.6
-   ],
-   [
-    "a",
-    15.64,
-    15.68
-   ],
-   [
-    "million",
-    15.72,
-    16.0
-   ],
-   [
-    "times",
-    16.08,
-    16.48
-   ],
-   [
-    "more",
-    16.528,
-    16.72
-   ],
-   [
-    "energy",
-    16.777,
-    17.12
-   ],
-   [
-    "than",
-    17.152,
-    17.28
-   ],
-   [
-    "fire.",
-    17.376,
-    17.84
-   ],
-   [
-    "So",
-    18.213,
-    18.96
-   ],
-   [
-    "let's",
-    19.0,
-    19.2
-   ],
-   [
-    "change",
-    19.246,
-    19.52
-   ],
-   [
-    "one",
-    19.6,
-    19.84
-   ],
-   [
-    "drop",
-    19.904,
-    20.16
-   ],
-   [
-    "of",
-    20.187,
-    20.24
-   ],
-   [
-    "water.",
-    20.307,
-    20.8
-   ],
-   [
-    "That's",
-    20.88,
-    21.28
-   ],
-   [
-    "one",
-    21.4,
-    21.76
-   ],
-   [
-    "drop.",
-    21.856,
-    22.56
-   ],
-   [
-    "Five",
-    22.672,
-    23.12
-   ],
-   [
-    "million",
-    23.19,
-    23.68
-   ],
-   [
-    "watts.",
-    23.76,
-    24.24
+    8.24,
+    9.04
    ],
    [
     "It",
-    24.373,
-    24.64
+    9.253,
+    9.68
+   ],
+   [
+    "falls",
+    9.72,
+    9.92
+   ],
+   [
+    "apart",
+    9.973,
+    10.24
+   ],
+   [
+    "within",
+    10.274,
+    10.48
+   ],
+   [
+    "minutes,",
+    10.54,
+    11.28
+   ],
+   [
+    "and",
+    11.32,
+    11.44
+   ],
+   [
+    "lets",
+    11.472,
+    11.6
+   ],
+   [
+    "out",
+    11.66,
+    11.84
+   ],
+   [
+    "half",
+    11.904,
+    12.16
+   ],
+   [
+    "a",
+    12.24,
+    12.32
+   ],
+   [
+    "million",
+    12.37,
+    12.72
+   ],
+   [
+    "times",
+    12.8,
+    13.2
+   ],
+   [
+    "more",
+    13.248,
+    13.44
+   ],
+   [
+    "energy",
+    13.497,
+    13.84
+   ],
+   [
+    "than",
+    13.872,
+    14.0
+   ],
+   [
+    "fire.",
+    14.096,
+    14.64
+   ],
+   [
+    "So",
+    14.987,
+    15.68
+   ],
+   [
+    "let's",
+    15.72,
+    15.92
+   ],
+   [
+    "change",
+    15.966,
+    16.24
+   ],
+   [
+    "one",
+    16.32,
+    16.56
+   ],
+   [
+    "drop",
+    16.624,
+    16.88
+   ],
+   [
+    "of",
+    16.933,
+    17.04
+   ],
+   [
+    "water.",
+    17.107,
+    17.52
+   ],
+   [
+    "That's",
+    17.68,
+    18.48
+   ],
+   [
+    "one",
+    18.58,
+    18.88
+   ],
+   [
+    "drop.",
+    18.976,
+    19.44
+   ],
+   [
+    "Five",
+    19.68,
+    20.64
+   ],
+   [
+    "million",
+    20.76,
+    21.6
+   ],
+   [
+    "watts.",
+    21.72,
+    22.48
+   ],
+   [
+    "It",
+    22.64,
+    22.96
    ],
    [
     "burns",
-    24.707,
-    25.04
+    23.027,
+    23.36
    ],
    [
     "the",
-    25.06,
-    25.12
+    23.38,
+    23.44
    ],
    [
     "house",
-    25.173,
-    25.44
+    23.493,
+    23.76
    ],
    [
     "down.",
-    25.504,
-    25.92
+    23.84,
+    25.28
    ]
   ]
  },
@@ -476,6 +451,87 @@
     "minutes.",
     9.84,
     10.48
+   ]
+  ]
+ },
+ {
+  "chapter": "melon",
+  "file": "vo/melon.mp3",
+  "duration": 6.922449,
+  "scenes": [
+   {
+    "scene": "melon",
+    "text": "A watermelon.",
+    "start": 0.0,
+    "end": 0.8
+   },
+   {
+    "scene": "melonb",
+    "text": "Nineteen thousand tons. That's bigger than Hiroshima. From a fruit.",
+    "start": 0.96,
+    "end": 6.88
+   }
+  ],
+  "words": [
+   [
+    "A",
+    0.0,
+    0.08
+   ],
+   [
+    "watermelon.",
+    0.133,
+    0.8
+   ],
+   [
+    "Nineteen",
+    0.96,
+    1.76
+   ],
+   [
+    "thousand",
+    1.84,
+    2.48
+   ],
+   [
+    "tons.",
+    2.608,
+    3.28
+   ],
+   [
+    "That's",
+    3.376,
+    3.84
+   ],
+   [
+    "bigger",
+    3.874,
+    4.08
+   ],
+   [
+    "than",
+    4.112,
+    4.24
+   ],
+   [
+    "Hiroshima.",
+    4.304,
+    5.56
+   ],
+   [
+    "From",
+    5.664,
+    6.08
+   ],
+   [
+    "a",
+    6.12,
+    6.16
+   ],
+   [
+    "fruit.",
+    6.267,
+    6.88
    ]
   ]
  },
@@ -748,21 +804,147 @@
   ]
  },
  {
+  "chapter": "peak",
+  "file": "vo/peak.mp3",
+  "duration": 7.079184,
+  "scenes": [
+   {
+    "scene": "peak",
+    "text": "Rock is half oxygen, too. So here's Mount Everest.",
+    "start": 0.0,
+    "end": 3.36
+   },
+   {
+    "scene": "peakb",
+    "text": "That's more than a thousand of the asteroid that killed the dinosaurs.",
+    "start": 3.472,
+    "end": 7.04
+   }
+  ],
+  "words": [
+   [
+    "Rock",
+    0.0,
+    0.16
+   ],
+   [
+    "is",
+    0.213,
+    0.32
+   ],
+   [
+    "half",
+    0.352,
+    0.48
+   ],
+   [
+    "oxygen,",
+    0.549,
+    1.04
+   ],
+   [
+    "too.",
+    1.1,
+    1.36
+   ],
+   [
+    "So",
+    1.653,
+    2.24
+   ],
+   [
+    "here's",
+    2.272,
+    2.48
+   ],
+   [
+    "Mount",
+    2.52,
+    2.72
+   ],
+   [
+    "Everest.",
+    2.78,
+    3.36
+   ],
+   [
+    "That's",
+    3.472,
+    4.0
+   ],
+   [
+    "more",
+    4.032,
+    4.16
+   ],
+   [
+    "than",
+    4.192,
+    4.32
+   ],
+   [
+    "a",
+    4.36,
+    4.4
+   ],
+   [
+    "thousand",
+    4.462,
+    4.96
+   ],
+   [
+    "of",
+    4.987,
+    5.04
+   ],
+   [
+    "the",
+    5.08,
+    5.2
+   ],
+   [
+    "asteroid",
+    5.253,
+    5.68
+   ],
+   [
+    "that",
+    5.696,
+    5.76
+   ],
+   [
+    "killed",
+    5.806,
+    6.08
+   ],
+   [
+    "the",
+    6.1,
+    6.16
+   ],
+   [
+    "dinosaurs.",
+    6.232,
+    7.04
+   ]
+  ]
+ },
+ {
   "chapter": "lake",
   "file": "vo/lake.mp3",
-  "duration": 4.91102,
+  "duration": 3.395918,
   "scenes": [
    {
     "scene": "lake",
     "text": "Lake Michigan.",
     "start": 0.0,
-    "end": 0.8
+    "end": 0.88
    },
    {
     "scene": "lakeb",
-    "text": "That's a hundred thousand times the asteroid that killed the dinosaurs.",
-    "start": 0.96,
-    "end": 4.88
+    "text": "A hundred thousand of them.",
+    "start": 1.36,
+    "end": 3.36
    }
   ],
   "words": [
@@ -773,63 +955,33 @@
    ],
    [
     "Michigan.",
-    0.293,
-    0.8
+    0.302,
+    0.88
    ],
    [
-    "That's",
-    0.96,
-    1.68
-   ],
-   [
-    "a",
-    1.72,
-    1.76
+    "A",
+    1.36,
+    1.84
    ],
    [
     "hundred",
-    1.8,
-    2.08
+    1.88,
+    2.16
    ],
    [
     "thousand",
-    2.142,
-    2.64
+    2.222,
+    2.72
    ],
    [
-    "times",
-    2.72,
-    3.12
+    "of",
+    2.773,
+    2.88
    ],
    [
-    "the",
-    3.14,
-    3.2
-   ],
-   [
-    "asteroid",
-    3.253,
-    3.68
-   ],
-   [
-    "that",
-    3.696,
-    3.76
-   ],
-   [
-    "killed",
-    3.794,
-    4.0
-   ],
-   [
-    "the",
-    4.02,
-    4.08
-   ],
-   [
-    "dinosaurs.",
-    4.144,
-    4.88
+    "them.",
+    2.944,
+    3.36
    ]
   ]
  },
