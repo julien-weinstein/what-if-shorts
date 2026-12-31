@@ -20,3 +20,4 @@ rule_0 170 frame 278 took 3.9, 4.2 s each, 171 done
 rule_0 180 frame 288 took 3.8, 4.1 s each, 181 done
 rule_0 190 frame 298 took 3.9, 4.2 s each, 191 done
 rule_0 200 frame 308 took 5.4, 4.2 s each, 201 done
+rule_0 210 frame 318 took 4.5, 4.2 s each, 211 done
