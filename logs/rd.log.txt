@@ -1,0 +1,25 @@
+built chi 11.8
+title_0 0 frame 0  48.0 s each, 1 done
+title_0 10 frame 10  31.4 s each, 11 done
+title_0 20 frame 20  31.3 s each, 21 done
+title_0 30 frame 30  31.9 s each, 31 done
+chi_0 2 frame 1394  31.1 s each, 41 done
+chi_0 12 frame 1404  28.5 s each, 51 done
+chi_0 22 frame 1414  26.8 s each, 61 done
+chi_0 32 frame 1424  25.7 s each, 71 done
+chi_0 42 frame 1434  24.9 s each, 81 done
+chi_0 52 frame 1444  24.4 s each, 91 done
+chi_0 62 frame 1454  24.1 s each, 101 done
+chi_0 72 frame 1464  24.1 s each, 111 done
+chi_0 82 frame 1474  24.3 s each, 121 done
+chi_1 2 frame 1484  24.6 s each, 131 done
+chi_1 12 frame 1494  25.0 s each, 141 done
+chi_1 22 frame 1504  25.4 s each, 151 done
+chi_1 32 frame 1514  25.8 s each, 161 done
+chi_1 42 frame 1524  26.3 s each, 171 done
+chi_1 52 frame 1534  26.8 s each, 181 done
+chi_1 62 frame 1544  27.3 s each, 191 done
+chi_1 72 frame 1554  27.8 s each, 201 done
+chi_1 82 frame 1564  28.3 s each, 211 done
+FINISHED early: job withdrawn 215
+FINISHED 215
