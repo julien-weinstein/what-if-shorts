@@ -1,5 +1,3 @@
-lake_0 0 frame 2894 took 6.0, 6.0 s each, 1 done
-lake_0 10 frame 2904 took 0.1, 0.7 s each, 11 done
 lake_0 20 frame 2914 took 0.1, 0.4 s each, 21 done
 lake_0 30 frame 2924 took 0.1, 0.3 s each, 31 done
 lake_0 40 frame 2934 took 0.1, 0.3 s each, 41 done
@@ -23,3 +21,5 @@ allb_1 62 frame 3610 took 2.9, 1.9 s each, 201 done
 allb_1 72 frame 3620 took 2.9, 1.9 s each, 211 done
 allb_1 82 frame 3630 took 2.5, 1.9 s each, 221 done
 twist_2 2 frame 3877 took 1.7, 2.0 s each, 231 done
+twist_2 12 frame 3887 took 2.2, 2.0 s each, 241 done
+twist_2 22 frame 3897 took 2.4, 2.0 s each, 251 done
