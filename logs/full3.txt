@@ -15,3 +15,7 @@ burj_0 91 frame 2230 took 7.7, 9.5 s each, 6 done
 burj_0 92 frame 2231 took 7.9, 9.3 s each, 7 done
 burj_0 93 frame 2232 took 8.7, 9.2 s each, 8 done
 burj_0 94 frame 2233 took 8.2, 9.1 s each, 9 done
+burj_0 95 frame 2234 took 8.6, 9.0 s each, 10 done
+burj_0 96 frame 2235 took 8.6, 9.0 s each, 11 done
+burj_0 97 frame 2236 took 8.5, 9.0 s each, 12 done
+burj_0 98 frame 2237 took 8.5, 8.9 s each, 13 done
