@@ -17,3 +17,4 @@ rg - plan=e 75 4 77
 ri chi plan=i 75 4 1,8
 rj sr plan=j 75 4 4,9
 rj tun plan=j 75 4 6,7
+rk tun plan=k 75 4 1,6,7

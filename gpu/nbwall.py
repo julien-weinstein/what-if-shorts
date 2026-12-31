@@ -54,6 +54,7 @@ def march(W, H, E, Fw, X, Y, q, dep, d, F, t, um, lag, hk, top, k, S, sun, sky, 
                 s += st
             out[py, px, 0] = R; out[py, px, 1] = G_; out[py, px, 2] = B; al[py, px] = 1 - tr
 def basis(e, g): f = np.asarray(g, float) - np.asarray(e, float); f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.]); r /= np.linalg.norm(r); return f, r, np.cross(r, f)
+VEIL = .5      # strength of the thin shining layer of the front itself; it fades out as the front reaches the camera (it used to vanish in one frame)
 GRAIN = float(os.environ.get('GRAIN', 1))      # 1: pieces smeared widely right in front of the camera, whose distance is speckled, get a smooth share of haze
 def edges(L, z, O, A, out, al, D):      # rims of things in front of the dust: a smeared or half-covered pixel is part thing, part background, and each part gets its own dust
     H, W = z.shape; h, w = D.shape; r = max(3, int(round(4 * W / 1440))); K = np.ones((2 * r + 1,) * 2, 'u1'); up = lambda a, m=cv2.INTER_LINEAR: cv2.resize(a, (W, H), interpolation=m); L = L.astype('f4'); z = np.maximum(z, 1); lz = np.log(z); lo, hi = cv2.erode(lz, K), cv2.dilate(lz, K); E = hi - lo > .22
@@ -77,7 +78,7 @@ def wall(L, dep, eye, tgt, fov, d, F, t, um=429., lag=60., hk=1., top=700., k=.0
     if half > 1: out, al = [cv2.resize(cv2.GaussianBlur(a, (0, 0), .6), (W, H), interpolation=cv2.INTER_CUBIC) for a in (out, al)]
     else: out, al = [cv2.GaussianBlur(a, (0, 0), .8) for a in (out, al)]
     if sheet > 0:      # length of each sight line inside the first metres behind the shock
-        yy, xx = np.mgrid[0:H, 0:W]; a, b = (2 * (xx + .5) / W - 1) * q * W / H, (1 - 2 * (yy + .5) / H) * q; R = f + a[..., None] * r + b[..., None] * u; v = R @ np.r_[d, 0.]; v = np.where(np.abs(v) < 1e-5, 1e-5, v); s = (F - np.dot(np.asarray(eye)[:2], d)) / v; ln = np.linalg.norm(R, axis=-1); z = eye[2] + R[..., 2] * s; vis = (s > 0) & (s < dep) & (z < 5000); th = np.minimum(1., .06 * ln / np.abs(v)) * vis * (1 - np.exp(-np.maximum(dep - s, 0) * ln / 260.)) * np.exp(-np.clip(z, 0, None) / 2600.) * np.exp(-np.maximum(s, 0) * ln / 9000.); th = cv2.GaussianBlur(th.astype('f4'), (0, 0), 1.2 * W / 1920); L = L * (1 - sheet * th[..., None] * .6) + np.float32(sun) * .5 * (sheet * th)[..., None]
+        yy, xx = np.mgrid[0:H, 0:W]; a, b = (2 * (xx + .5) / W - 1) * q * W / H, (1 - 2 * (yy + .5) / H) * q; R = f + a[..., None] * r + b[..., None] * u; v = R @ np.r_[d, 0.]; v = np.where(np.abs(v) < 1e-5, 1e-5, v); s = (F - np.dot(np.asarray(eye)[:2], d)) / v; ln = np.linalg.norm(R, axis=-1); z = eye[2] + R[..., 2] * s; vis = (s > 0) & (s < dep) & (z < 5000); th = np.minimum(1., .06 * ln / np.abs(v)) * vis * (1 - np.exp(-np.maximum(dep - s, 0) * ln / 260.)) * np.exp(-np.clip(z, 0, None) / 2600.) * np.exp(-np.maximum(s, 0) * ln / 9000.); th = cv2.GaussianBlur(th.astype('f4'), (0, 0), 1.2 * W / 1920); q_ = min(1., abs(F - float(np.dot(np.asarray(eye)[:2], d))) / 900.); th = th * VEIL * q_ * q_ * (3 - 2 * q_); L = L * (1 - sheet * th[..., None] * .6) + np.float32(sun) * .5 * (sheet * th)[..., None]
     if np.isfinite(D).all(): return edges(L, np.minimum(dep, 1e5).astype('f4'), O, A, out, al, D)
     return L * (1 - al[..., None]) + out
 if __name__ == '__main__':      # looks at the wall alone
