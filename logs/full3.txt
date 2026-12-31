@@ -15,3 +15,5 @@ glassb_1 74 frame 1015 took 26.2, 30.3 s each, 6 done
 glassb_1 75 frame 1016 took 31.5, 30.5 s each, 7 done
 glassb_1 76 frame 1017 took 27.0, 30.0 s each, 8 done
 glassb_1 77 frame 1018 took 29.5, 30.0 s each, 9 done
+glassb_1 78 frame 1019 took 28.3, 29.8 s each, 10 done
+glassb_1 79 frame 1020 took 32.2, 30.0 s each, 11 done
