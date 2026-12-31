@@ -1,4 +1,3 @@
-rule_0 170 frame 278 took 3.9, 4.2 s each, 171 done
 rule_0 180 frame 288 took 3.8, 4.1 s each, 181 done
 rule_0 190 frame 298 took 3.9, 4.2 s each, 191 done
 rule_0 200 frame 308 took 5.4, 4.2 s each, 201 done
@@ -23,3 +22,4 @@ twist_0 92 frame 3730 took 4.0, 4.3 s each, 381 done
 twist_0 102 frame 3740 took 4.0, 4.3 s each, 391 done
 twist_0 112 frame 3750 took 4.1, 4.3 s each, 401 done
 twist_1 2 frame 3760 took 3.9, 4.3 s each, 411 done
+twist_1 12 frame 3770 took 3.7, 4.3 s each, 421 done
