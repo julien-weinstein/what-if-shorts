@@ -1,0 +1,25 @@
+chi_2 48 frame 1644  44.5 s each, 13 done
+chi_2 49 frame 1645  44.8 s each, 14 done
+chi_2 50 frame 1646  44.9 s each, 15 done
+chi_2 51 frame 1647  45.2 s each, 16 done
+chi_2 52 frame 1648  45.5 s each, 17 done
+chi_2 53 frame 1649  45.8 s each, 18 done
+chi_2 54 frame 1650  46.1 s each, 19 done
+chi_2 55 frame 1651  46.3 s each, 20 done
+chi_2 56 frame 1652  46.7 s each, 21 done
+chi_2 57 frame 1653  47.1 s each, 22 done
+chi_2 58 frame 1654  47.3 s each, 23 done
+chi_2 59 frame 1655  47.5 s each, 24 done
+chi_2 60 frame 1656  47.5 s each, 25 done
+chi_2 61 frame 1657  47.6 s each, 26 done
+chi_2 62 frame 1658  47.7 s each, 27 done
+chi_2 63 frame 1659  47.8 s each, 28 done
+chi_2 64 frame 1660  47.8 s each, 29 done
+chi_2 65 frame 1661  47.8 s each, 30 done
+chi_2 66 frame 1662  47.9 s each, 31 done
+chi_2 67 frame 1663  48.0 s each, 32 done
+chi_2 68 frame 1664  48.0 s each, 33 done
+chi_2 69 frame 1665  48.1 s each, 34 done
+chi_2 70 frame 1666  48.1 s each, 35 done
+chi_2 71 frame 1667  48.2 s each, 36 done
+FINISHED 36
