@@ -19,3 +19,5 @@ lakeb_0 115 frame 3054 took 4.5, 1.7 s each, 161 done
 built gseas 0.0
 allb_1 32 frame 3580 took 2.5, 1.7 s each, 171 done
 allb_1 42 frame 3590 took 2.7, 1.8 s each, 181 done
+allb_1 52 frame 3600 took 2.1, 1.8 s each, 191 done
+allb_1 62 frame 3610 took 2.9, 1.9 s each, 201 done
