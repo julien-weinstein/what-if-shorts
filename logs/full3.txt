@@ -21,3 +21,5 @@ glassb_1 80 frame 1021 took 24.7, 29.6 s each, 12 done
 glassb_1 81 frame 1022 took 29.0, 29.6 s each, 13 done
 glassb_1 82 frame 1023 took 24.9, 29.2 s each, 14 done
 glassb_1 83 frame 1024 took 24.8, 28.9 s each, 15 done
+glassb_1 84 frame 1025 took 26.3, 28.8 s each, 16 done
+glassb_1 85 frame 1026 took 26.7, 28.6 s each, 17 done
