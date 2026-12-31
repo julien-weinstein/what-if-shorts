@@ -1,0 +1,19 @@
+[147, 160, 80] 1.8816 M cells
+0 t 0.02 hot 0.01 m3 Tmax 2300 fuel 0.000 soot max 0.00 vmax 10 29 s
+10 t 0.24 hot 1.48 m3 Tmax 2300 fuel 0.019 soot max 0.36 vmax 24 66 s
+20 t 0.47 hot 3.12 m3 Tmax 2300 fuel 0.071 soot max 0.41 vmax 11 103 s
+30 t 0.69 hot 4.29 m3 Tmax 2300 fuel 0.101 soot max 1.06 vmax 12 138 s
+40 t 0.91 hot 5.51 m3 Tmax 2300 fuel 0.121 soot max 1.11 vmax 11 176 s
+50 t 1.13 hot 6.99 m3 Tmax 2300 fuel 0.139 soot max 0.93 vmax 12 214 s
+60 t 1.36 hot 8.39 m3 Tmax 2300 fuel 0.169 soot max 0.82 vmax 10 252 s
+70 t 1.58 hot 9.72 m3 Tmax 2309 fuel 0.203 soot max 0.90 vmax 10 291 s
+80 t 1.80 hot 11.32 m3 Tmax 2300 fuel 0.253 soot max 1.15 vmax 11 332 s
+90 t 2.02 hot 12.90 m3 Tmax 2300 fuel 0.321 soot max 0.89 vmax 11 373 s
+100 t 2.24 hot 15.23 m3 Tmax 2309 fuel 0.427 soot max 1.03 vmax 11 415 s
+110 t 2.47 hot 17.55 m3 Tmax 2310 fuel 0.563 soot max 1.02 vmax 10 457 s
+120 t 2.69 hot 21.06 m3 Tmax 2312 fuel 0.738 soot max 1.04 vmax 12 500 s
+130 t 2.91 hot 26.41 m3 Tmax 2321 fuel 0.939 soot max 1.05 vmax 11 543 s
+140 t 3.13 hot 33.31 m3 Tmax 2319 fuel 1.147 soot max 0.94 vmax 11 585 s
+150 t 3.36 hot 42.38 m3 Tmax 2323 fuel 1.349 soot max 1.06 vmax 12 627 s
+159 t 3.56 hot 50.64 m3 Tmax 2325 fuel 1.498 soot max 0.91 vmax 12 663 s
+DONE
