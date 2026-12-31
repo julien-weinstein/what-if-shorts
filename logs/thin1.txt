@@ -1,5 +1,3 @@
-    f = max(0, t) / T.ft; T.frame(f, max(.3, dt / T.ft)); C.look(S.co, e, g, fov); q = S.fire(t); k = K['k']; B = OS.blobs(q, k) if q is not None else []; OS.lamps([(p * U, R * U, w * U * U) for p, R, w in B]); S.sc.frame_set(1); L, z = OS.shoot(S.sc, out); H, W = L.shape[:2]; z = z / U; den = T.x(f, 'den').astype('f4'); den = np.minimum(den, 40 * np.median(den[den > 1e-6]) if (den > 1e-6).any() e
-                                                                                                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/oxsets.py", line 21, in lamps
     [bpy.data.objects.remove(o) for o in LA]; LA.clear()
      ~~~~~~~~~~~~~~~~~~~~~~~^^^
@@ -23,3 +21,5 @@ melonb_0 36 frame 1235 took 15.8, 17.1 s each, 8 done
 melonb_0 41 frame 1240 took 14.6, 16.8 s each, 9 done
 melonb_0 46 frame 1245 took 14.6, 16.6 s each, 10 done
 melonb_0 51 frame 1250 took 16.5, 16.6 s each, 11 done
+melonb_0 56 frame 1255 took 16.2, 16.6 s each, 12 done
+melonb_0 61 frame 1260 took 16.9, 16.7 s each, 13 done
