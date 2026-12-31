@@ -7,3 +7,7 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built you 9.9
 youb_0 70 frame 1630 took 33.0, 33.0 s each, 1 done
+youb_0 75 frame 1635 took 14.5, 23.8 s each, 2 done
+youb_1 2 frame 1640 took 9.2, 18.9 s each, 3 done
+youb_1 7 frame 1645 took 9.3, 16.5 s each, 4 done
+youb_1 12 frame 1650 took 9.9, 15.2 s each, 5 done
