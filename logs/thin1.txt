@@ -1,6 +1,3 @@
-peak_0 31 frame 2595 took 4.2, 4.6 s each, 11 done
-peak_0 36 frame 2600 took 4.1, 4.6 s each, 12 done
-peak_0 41 frame 2605 took 4.2, 4.5 s each, 13 done
 peak_0 46 frame 2610 took 4.0, 4.5 s each, 14 done
 peak_0 51 frame 2615 took 32.7, 6.4 s each, 15 done
 peak_0 56 frame 2620 took 35.6, 8.2 s each, 16 done
@@ -23,3 +20,6 @@ pool_0 24 frame 1845 took 8.1, 16.6 s each, 31 done
 pool_0 29 frame 1850 took 8.2, 16.4 s each, 32 done
 pool_0 34 frame 1855 took 8.7, 16.1 s each, 33 done
 pool_0 39 frame 1860 took 8.3, 15.9 s each, 34 done
+pool_0 44 frame 1865 took 9.4, 15.7 s each, 35 done
+pool_0 49 frame 1870 took 13.1, 15.6 s each, 36 done
+pool_0 54 frame 1875 took 14.4, 15.6 s each, 37 done
