@@ -1,7 +1,3 @@
-title_0 0 frame 0 took 27.2, 27.2 s each, 1 done
-title_0 5 frame 5 took 6.7, 16.9 s each, 2 done
-title_0 10 frame 10 took 7.2, 13.7 s each, 3 done
-title_0 15 frame 15 took 7.3, 12.1 s each, 4 done
 title_0 20 frame 20 took 7.6, 11.2 s each, 5 done
 title_0 25 frame 25 took 8.4, 10.8 s each, 6 done
 title_0 30 frame 30 took 9.2, 10.6 s each, 7 done
@@ -23,3 +19,7 @@ title_0 105 frame 105 took 14.9, 12.3 s each, 22 done
 youb_0 0 frame 1560 took 6.5, 12.0 s each, 23 done
 youb_0 5 frame 1565 took 6.9, 11.8 s each, 24 done
 youb_0 10 frame 1570 took 7.8, 11.7 s each, 25 done
+youb_0 15 frame 1575 took 7.7, 11.5 s each, 26 done
+youb_0 20 frame 1580 took 8.2, 11.4 s each, 27 done
+youb_0 25 frame 1585 took 8.7, 11.3 s each, 28 done
+youb_0 30 frame 1590 took 9.3, 11.2 s each, 29 done
