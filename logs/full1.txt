@@ -6,3 +6,4 @@ Warp 1.20.1 initialized:
    Kernel cache:
      /root/.cache/warp/1.20.1
 built melon 9.8
+melonb_0 73 frame 1272 took 43.2, 43.2 s each, 1 done
