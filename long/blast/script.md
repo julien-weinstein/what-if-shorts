@@ -24,6 +24,9 @@ Others: airliner 900 km/h. SR-71 3,530 km/h, range ~5,400 km, so about an hour a
 [tun] Three and a half hours. Siberia. In nineteen oh eight, an explosion here flattened eighty million trees. This one doesn't stop at eighty million.
 [giz] Three thirty-nine. The pyramids have stood for four and a half thousand years.
 
+## pyramids
+[gizb] They're still standing. Just a little shorter.
+
 ## closing
 [ring] Four hours in, the ring is forty thousand kilometers around. It can't get any bigger. From here, it starts closing.
 [dxb] Four twenty-seven. Dubai. The tallest building on Earth.

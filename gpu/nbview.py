@@ -5,7 +5,7 @@ import numpy as np, cv2, bpy, t2cview as C, nbmap as NM, nbwall as NW; from bkit
 U = C.U; US = 680.4; UM = 425.3
 # sky (sun height, compass, strength), haze, dust colour, wall: lag, height factor, thickness
 LOOK = dict(par=dict(sky=(40, 245, .09), hz=((.62, .68, .76), .7, 14000.), col=(.33, .285, .235), wall=dict(lag=230., hk=1.15, k=.024), sun=(1.15, 1.0, .82), amb=(.20, .235, .29)),
- giz=dict(sky=(20, 282, .085), hz=((.74, .66, .52), .7, 11000.), col=(.50, .37, .22), wall=dict(lag=330., hk=1.1, k=.022), sun=(1.5, 1.15, .78), amb=(.28, .29, .33)),
+ giz=dict(sky=(20, 282, .085), hz=((.74, .66, .52), .7, 11000.), col=(.50, .37, .22), dk=5., wall=dict(lag=480., hk=.9, k=.012), sun=(1.5, 1.15, .78), amb=(.28, .29, .33)),
  chi=dict(sky=(17, 72, .085), hz=((.66, .66, .68), .7, 13000.), col=(.40, .35, .30), wall=dict(lag=260., hk=1.0, k=.020), sun=(1.35, 1.1, .82), amb=(.26, .30, .37)),
  lev=dict(sky=(24, 78, .09), hz=((.62, .68, .76), .8, 9000.), col=(.36, .29, .21), wall=dict(lag=55., hk=.8, k=.022), sun=(1.4, 1.2, .95), amb=(.28, .33, .42)),
  sfo=dict(sky=(8, 62, .075), hz=((.78, .62, .50), .7, 15000.), col=(.60, .58, .57), wall=dict(lag=460., hk=.62, k=.0065), sun=(1.6, 1.0, .62), amb=(.26, .28, .36)),
@@ -31,6 +31,10 @@ class Mark:      # a landmark from gpu/nbsim.py, turned into the direction of th
     def at(S, f):
         f = max(0., min(f, S.n - 1.001)); i = int(f); u = f - i; (a, p), (b, q) = S.ld(i), S.ld(i + 1); q = np.where((p * q).sum(1, keepdims=True) < 0, -q, q); r = p * (1 - u) + q * u; return a * (1 - u) + b * u, r / np.linalg.norm(r, axis=1, keepdims=True)
     def frame(S, t, dt): s0, FT = float(S.G['s0']), float(S.G['FT']); f = (t - S.off / US - s0 / US) / FT; g = dt / FT; S.P.set(*S.at(f - g / 2), *S.at(f + g / 2)); S.f = f
+def pyramids(dr):      # the two others on the plateau; the wind can't move them either
+    import wview as WV; m = WV.stonemat((.56, .45, .30))
+    for i, (x, y, w, h) in enumerate(((-334, -357, 215., 136.), (-572, -744, 104., 65.))):
+        n = int(h / 4.6); z = h / n; q = np.array([w * (1 - (k + .3) / n) for k in range(n)]); o = boxes(f'pyr{i}', np.c_[0 * q, 0 * q, (np.arange(n) + .5) * z], np.c_[q, q, 0 * q + z], m); o.scale = (U, U, U); o.rotation_euler = (0, 0, math.atan2(dr[1], dr[0])); o.location = (x * U, y * U, 0)
 class Town(C.City):
     def __init__(S, n): C.MAP = R_ + 'out/nb/map/'; w = C.photo; C.photo = lambda m, half=C.HW, name='ground', **k: w(m, half, name, **{**k, 'gain': GAIN.get(n, 1.)}) if not (name == 'far' and m != n + 'w') else w(n + 'w', 30000., 'far', z=-3., gain=GAIN.get(n, 1.)); super().__init__(n, '../nb/c_' + n); C.photo = w
     def planks(S, i):      # what tears loose breaks up: wooden panels into boards, walls and floors into uneven chunks, never whole square cards
@@ -56,6 +60,7 @@ class Place:
         S.n = n; S.K = LOOK[look or n]; S.dr = NM.way(n)[2]; NM.use(n); S.sc, S.co = C.begin(pct, spp); el, rot, st = S.K['sky']; sky(el, 0, st, turb=1.6); C.haze(S.K['hz'][2], S.K['hz'][0], S.K['hz'][1]); S.sun(el, rot); S.town = None
         if os.path.exists(f'out/nb/c_{n}/city.npz'): S.town = Town(n); S.walls(); z = S.town.c; S.s0, S.U, S.FT = float(z['s0']), float(z['front']), float(z['FT']); S.K.get('lamp') and S.lights()
         else: C.MAP = R_ + 'out/nb/map/'; h = NM.HALF.get(n, (6000, 5))[0]; C.photo(n, h, gain=GAIN.get(n, 1.)); C.photo(n + 'w', 30000., 'far', z=-3., gain=GAIN.get(n, 1.))
+        if n == 'giz': pyramids(S.dr)
         S.marks = [Mark(r, a, m, S.dr) for r, a, m in LAND.get(n, []) if os.path.exists(f'out/nb/{r}/geo.npz')]
     def lights(S):      # a city at night: street lamps, lit windows, warm light on the streets; all of it goes out where the front has passed
         from scipy.ndimage import gaussian_filter as gf; r = np.random.default_rng(4); q = np.load(f'out/nb/map/{S.n}_r.npz')['S'].astype(float); q = q[(q[:, 5] < 1) & (q[:, 4] > 4)]; d = q[:, 2:4] - q[:, :2]; l = np.linalg.norm(d, axis=1); n = r.poisson(l / 34.); u = r.random(n.sum()); i = np.repeat(np.arange(len(q)), n); P = q[i, :2] + d[i] * u[:, None]; h = 4500.; P = P[np.abs(P).max(1) < h]; S.lp = np.c_[P, 0 * P[:, 0] + 8.5]; S.la = P @ S.dr / US; S.lc = np.where(r.random(len(P))[:, None] < .72, [[1., .60, .26]], [[.92, .95, 1.]]).astype('f4') * r.uniform(.6, 1.3, len(P))[:, None]
@@ -65,14 +70,14 @@ class Place:
             if not o or not bs: continue
             M_ = lambda op, a, b, c=None: (lambda n: ([t.links.new(v, n.inputs[k]) if hasattr(v, 'links') else setattr(n.inputs[k], 'default_value', v) for k, v in enumerate((a, b, c)) if v is not None], n.outputs[0])[1])(nd(t, 'ShaderNodeMath', operation=op)); co = nd(t, 'ShaderNodeNewGeometry'); v = nd(t, 'ShaderNodeMapping'); v.inputs['Location'].default_value = (.5, .5, 0); v.inputs['Scale'].default_value = (1 / (2 * h * U), 1 / (2 * h * U), 1); t.links.new(co.outputs['Position'], v.inputs[0]); x = nd(t, 'ShaderNodeTexImage'); x.image = im; x.extension = 'CLIP'; t.links.new(v.outputs[0], x.inputs[0]); sp = nd(t, 'ShaderNodeSeparateXYZ'); t.links.new(co.outputs['Position'], sp.inputs[0])
             fr = nd(t, 'ShaderNodeValue'); S.fr.append(fr.outputs[0]); al = M_('ADD', M_('MULTIPLY', sp.outputs[0], float(S.dr[0])), M_('MULTIPLY', sp.outputs[1], float(S.dr[1]))); on = M_('GREATER_THAN', al, fr.outputs[0]); up = M_('POWER', 2.718, M_('MULTIPLY', M_('MAXIMUM', sp.outputs[2], 0.), -1 / (11. * U))); k = M_('MULTIPLY', M_('MULTIPLY', on, up), .75 * S.K['lamp']); mx = nd(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mx.inputs[0].default_value = 1.; bc = bs.inputs['Base Color']; t.links.new(bc.links[0].from_socket, mx.inputs[6]) if bc.links else setattr(mx.inputs[6], 'default_value', bc.default_value); t.links.new(x.outputs[0], mx.inputs[7]); e = nd(t, 'ShaderNodeEmission'); t.links.new(mx.outputs[2], e.inputs[0]); t.links.new(k, e.inputs[1]); ad = nd(t, 'ShaderNodeAddShader'); src = o.inputs['Surface'].links[0].from_socket; t.links.new(src, ad.inputs[0]); t.links.new(e.outputs[0], ad.inputs[1]); t.links.new(ad.outputs[0], o.inputs['Surface'])
-        import nview; T = S.town; k = .20 if S.K.get('night') else .15; em = .62 if S.K.get('night') else .50
+        import nview; T = S.town; k = .20 if S.K.get('night') else .15; em = .8 if S.K.get('night') else .50
         for i, (c, w, hh, g_) in enumerate((((.30, .29, .27), .09, .08, (.02, .03, .045)), ((.10, .11, .12), .05, .06, (.015, .03, .05)), ((.24, .17, .13), .10, .09, (.02, .03, .045)), ((.36, .35, .33), .12, .08, (.02, .03, .045)), ((.07, .10, .13), .04, .05, (.015, .035, .055)))):
             m = nview.wins(f'nl{i}', c, k, g_, w=w, h=hh, em=em); q = next(n for n in m.node_tree.nodes if n.type == 'TEX_BRICK'); q.inputs['Mortar Size'].default_value = .022; N_ = m.node_tree; ev = next(n for n in N_.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY' and not n.inputs[1].is_linked and abs(n.inputs[1].default_value - em) < 1e-4)
             mr = nd(N_, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 1 - k; mr.inputs['To Min'].default_value = .12 * em; mr.inputs['To Max'].default_value = 1.9 * em; N_.links.new(q.outputs[0], mr.inputs[0]); N_.links.new(mr.outputs[0], ev.inputs[1])      # no two rooms equally bright
             for o in (T.o, T.pl): o.data.materials[i] = m
         S.ta = T.X[:, :2] @ S.dr / US; S.pa = S.ta[T.pi]
         if S.K.get('night'):
-            w = bpy.data.worlds.new('night'); S.sc.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (.022, .036, .080, 1); b.inputs[1].default_value = 1.5
+            w = bpy.data.worlds.new('night'); S.sc.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (.022, .036, .080, 1); b.inputs[1].default_value = 2.1
             for o in bpy.data.objects:
                 if o.type == 'LIGHT' and o.data.type == 'SUN': o.data.energy = 1.15; o.data.color = (.75, .85, 1.)
             d = r.normal(0, 1, (4000, 3)); S.st = d / np.linalg.norm(d, axis=1, keepdims=True), r.pareto(1.5, 4000).clip(0, 12) * .030 + .015

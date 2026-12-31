@@ -859,6 +859,56 @@
   ]
  },
  {
+  "chapter": "pyramids",
+  "file": "vo/pyramids.mp3",
+  "duration": 2.925714,
+  "scenes": [
+   {
+    "scene": "gizb",
+    "text": "They're still standing. Just a little shorter.",
+    "start": 0.0,
+    "end": 2.88
+   }
+  ],
+  "words": [
+   [
+    "They're",
+    0.0,
+    0.16
+   ],
+   [
+    "still",
+    0.187,
+    0.32
+   ],
+   [
+    "standing.",
+    0.382,
+    0.96
+   ],
+   [
+    "Just",
+    1.136,
+    1.84
+   ],
+   [
+    "a",
+    1.92,
+    2.0
+   ],
+   [
+    "little",
+    2.034,
+    2.24
+   ],
+   [
+    "shorter.",
+    2.3,
+    2.88
+   ]
+  ]
+ },
+ {
   "chapter": "closing",
   "file": "vo/closing.mp3",
   "duration": 37.955918,

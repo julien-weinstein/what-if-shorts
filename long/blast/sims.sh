@@ -5,7 +5,7 @@ run() { n=$1; shift; [ -f out/nb/$n.ok ] && return; for t in 1 2 3; do env "$@" 
 W=/home/user/nb-push/logs; [ -d /home/user/nb-push ] && { mkdir -p $W; for f in out/nb/*.log; do grep -v "cycles\|render  " $f | tail -25 | cut -c1-400 > $W/$(basename $f).txt; done; }      # the main machine can read what went wrong
 for p in "$@"; do case $p in
  par) run eiffel $PY gpu/nbsim.py eiffel eiffel 330 6 & run c_par SLOW=4 LEAD=800 BOX=1300 $PY gpu/nbcity.py par 354 c_par 400 16 & wait;;
- giz) run pyramid PYN=30 $PY gpu/nbsim.py pyramid pyramid 260 1.25 & run c_giz SLOW=3 LEAD=1000 BOX=1500 $PY gpu/nbcity.py giz 354 c_giz 400 18 & wait;;
+ giz) run pyramid PYN=30 $PY gpu/nbsim.py pyramid pyramid 260 1.25 & run giz2 SLOW=3 LEAD=1000 BOX=1500 $PY gpu/nbcity.py giz 354 c_giz 400 18 & wait;;
  dxb) run burj $PY gpu/nbsim.py burj burj 330 3 & run c_dxb SLOW=3 LEAD=1000 BOX=1500 $PY gpu/nbcity.py dxb 354 c_dxb 400 18 & wait;;
  chi) run c_chi SLOW=4 LEAD=1400 BOX=1500 $PY gpu/nbcity.py chi 354 c_chi 520 18;;
  per) run c_per SLOW=4 LEAD=1400 BOX=1500 $PY gpu/nbcity.py per 354 c_per 480 18;;

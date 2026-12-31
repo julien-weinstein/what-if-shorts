@@ -6,7 +6,7 @@ import numpy as np, warp as wp, t2map as TM; from dust import Air, vel, F3; impo
 V3, F1, I1 = L.V3, L.F1, L.I1; C0 = 343.
 def front(k): p = k / 101.3; return C0 * math.sqrt(1 + 6 * p / 7), 5 * p / 7 * C0 / math.sqrt(1 + 6 * p / 7)      # speed of the front, wind behind it
 FOC = dict(nyc=((1500, 0), 1., 8500.), chi=((250, 150), 1200., 3900.), par=((0, 0), 900., 2900.), dxb=((0, 0), 1100., 3400.), per=((60, 150), 1100., 3400.), lev=((-1200, 650), 420., 2300.), giz=((800, 300), 900., 3600.))
-CLEAR = dict(par=[(0, 0, 85), (-70, 60, 60)], dxb=[(0, 0, 90)], giz=[(0, 0, 175), (490, 0, 60)])      # room for the landmark
+CLEAR = dict(par=[(0, 0, 85), (-70, 60, 60)], dxb=[(0, 0, 90)], giz=[(0, 0, 175), (490, 0, 60), (-334, -357, 160), (-572, -744, 80)])      # room for the landmark
 import nbmap as NM; MN = {}; FINE = ('lev',)      # centre of the detailed part, its radius, radius of everything
 def fine(K, x, y, w, d, a, H, r):      # timber house or barn: studs-and-boards panels, floors, rafters (towns.house), turned to its true direction
     from towns import house; i0 = len(K.P); m = K.n; w, d, a = (w, d, a) if w >= d else (d, w, a + math.pi / 2); n = max(1, min(3, int(round((H - 2) / 2.8)))); house(K, 0., 0., r, w, d, n, 1.6 if max(w, d) < 16 else 2.6); K.n = m; Q = Ro.from_rotvec([0, 0, a]); P = np.array(K.P[i0:]); P[:, :3] = Q.apply(P[:, :3]) + [x, y, 0]; P[:, 6:9] = (Q * Ro.from_rotvec(P[:, 6:9])).as_rotvec(); P[:, 13] *= 3.2; K.P[i0:] = [tuple(q) for q in P]
