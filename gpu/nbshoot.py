@@ -1,10 +1,13 @@
 """Draws the frames of long-form #16.   blender-env python gpu/nbshoot.py WHICH PCT SPP     WHICH: all | a-b | every15 | id,id@u,.. | plan=NAME (long/blast/plan_NAME.json, first and last frames for each helper)   env OUT=folder, HELPER=n. Resumable; frames that exist are skipped."""
 import sys, os, time, json; H_ = os.path.dirname(os.path.abspath(__file__)); R_ = H_ + '/../'; sys.path[:0] = [H_, R_ + 'blender']; os.chdir(R_); os.makedirs('out/tt', exist_ok=True)
 import numpy as np, cv2, nbfilm as F, t2shoot as T; OUT = os.environ.get('OUT', 'out/nb/f')
+def who():      # which helper this machine is: from the name of the branch it sends its frames to
+    if 'HELPER' in os.environ: return os.environ['HELPER']
+    import subprocess; b = subprocess.run(['git', '-C', '/home/user/nb-push', 'symbolic-ref', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip(); return b.split('-')[-1] if 'nb-frames-' in b else '0'
 def picks(w, L):
     A = [(s, k) for s in L for k in range(s['n'])]; g = lambda a, b: [(s, k) for s, k in A if a <= s['i0'] + k <= b]
     if w == 'all': return A
-    if w.startswith('plan='): return [q for a, b in json.load(open(f'long/blast/plan_{w[5:]}.json')).get(os.environ.get('HELPER', '0'), []) for q in g(a, b)]
+    if w.startswith('plan='): return [q for a, b in json.load(open(f'long/blast/plan_{w[5:]}.json')).get(who(), []) for q in g(a, b)]
     if w.startswith('every'): e = int(w[5:]); return [(s, k) for s, k in A if (s['i0'] + k) % e == 0]
     if w[0].isdigit(): return g(*map(int, w.split('-')))
     o = []

@@ -18,7 +18,7 @@ def phrases():
     return P
 FT = lru_cache(None)(lambda z: ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', int(z)))
 YL, WT, INK, OR, BL = (255, 214, 64), (255, 255, 255), (16, 16, 26), (255, 146, 40), (84, 178, 255)
-PLACE = dict(lev=('1 minute', 'Levittown, New York'), jet=('', ''), chi=('28 minutes', 'Chicago'), sr=('', ''), sfo=('1 h 40 min', 'San Francisco'), par=('2 h 22 min', 'Paris'), tun=('3 h 32 min', 'Siberia'), giz=('3 h 39 min', 'Giza'), dxb=('4 h 27 min', 'Dubai'), eve=('4 h 55 min', 'Mount Everest'), per=('7 h 34 min', 'Perth, Australia'))
+PLACE = dict(lev=('1 minute', 'Levittown, New York'), jet=('', ''), chi=('28 minutes', 'Chicago'), sr=('', ''), sfo=('1 h 40 min', 'San Francisco'), par=('2 h 22 min', 'Paris'), tun=('3 h 32 min', 'Siberia'), giz=('3 h 39 min', 'Giza'), gizb=('3 h 39 min', 'Giza'), dxb=('4 h 27 min', 'Dubai'), eve=('4 h 55 min', 'Mount Everest'), per=('7 h 34 min', 'Perth, Australia'))
 def pace(s):      # how the shot plays
     if s['set'] in ('globe', 'sr'): return ''
     x = 1 / s['slow']; return f'slowed down {1 / x:.0f} times' if x <= .55 else 'slow motion' if x < .9 else 'real time' if x < 1.15 else f'sped up {x:.0f} times' if x >= 1.5 else 'real time'
