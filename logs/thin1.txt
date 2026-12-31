@@ -1,7 +1,3 @@
-title_0 40 frame 40 took 10.1, 10.4 s each, 9 done
-title_0 45 frame 45 took 10.3, 10.4 s each, 10 done
-title_0 50 frame 50 took 12.3, 10.6 s each, 11 done
-title_0 55 frame 55 took 11.6, 10.7 s each, 12 done
 title_0 60 frame 60 took 12.3, 10.8 s each, 13 done
 title_0 65 frame 65 took 12.8, 11.0 s each, 14 done
 title_0 70 frame 70 took 13.6, 11.1 s each, 15 done
@@ -23,3 +19,7 @@ youb_0 35 frame 1595 took 10.0, 11.2 s each, 30 done
 youb_0 40 frame 1600 took 10.2, 11.2 s each, 31 done
 youb_0 45 frame 1605 took 10.5, 11.2 s each, 32 done
 youb_0 50 frame 1610 took 11.0, 11.1 s each, 33 done
+youb_0 55 frame 1615 took 11.6, 11.2 s each, 34 done
+youb_0 60 frame 1620 took 11.8, 11.2 s each, 35 done
+youb_0 65 frame 1625 took 13.1, 11.2 s each, 36 done
+FINISHED 36
