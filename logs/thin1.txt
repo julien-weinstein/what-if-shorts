@@ -1,25 +1,25 @@
-glassb_0 45 frame 905 took 18.3, 18.6 s each, 10 done
-glassb_0 50 frame 910 took 17.6, 18.5 s each, 11 done
-glassb_0 55 frame 915 took 16.4, 18.3 s each, 12 done
-glassb_0 60 frame 920 took 18.2, 18.3 s each, 13 done
-glassb_0 65 frame 925 took 18.8, 18.4 s each, 14 done
-glassb_0 70 frame 930 took 16.8, 18.3 s each, 15 done
-glassb_0 75 frame 935 took 19.0, 18.3 s each, 16 done
-glassb_0 80 frame 940 took 16.5, 18.2 s each, 17 done
-glassb_1 4 frame 945 took 16.6, 18.1 s each, 18 done
-glassb_1 9 frame 950 took 18.1, 18.1 s each, 19 done
-glassb_1 14 frame 955 took 20.3, 18.2 s each, 20 done
-glassb_1 19 frame 960 took 17.7, 18.2 s each, 21 done
-glassb_1 24 frame 965 took 17.7, 18.2 s each, 22 done
-glassb_1 29 frame 970 took 16.9, 18.1 s each, 23 done
-glassb_1 34 frame 975 took 17.4, 18.1 s each, 24 done
-glassb_1 39 frame 980 took 17.7, 18.1 s each, 25 done
-glassb_1 44 frame 985 took 16.1, 18.0 s each, 26 done
-glassb_1 49 frame 990 took 16.9, 18.0 s each, 27 done
-glassb_1 54 frame 995 took 17.3, 18.0 s each, 28 done
-glassb_1 59 frame 1000 took 19.1, 18.0 s each, 29 done
-glassb_1 64 frame 1005 took 19.5, 18.0 s each, 30 done
-glassb_1 69 frame 1010 took 17.9, 18.0 s each, 31 done
-glassb_1 74 frame 1015 took 17.7, 18.0 s each, 32 done
-glassb_1 79 frame 1020 took 17.7, 18.0 s each, 33 done
 glassb_1 84 frame 1025 took 18.1, 18.0 s each, 34 done
+glassb_2 2 frame 1030 took 20.3, 18.1 s each, 35 done
+built you 9.4
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 51, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 43, in frame
+    else: L = S.draw(t, s['rate'], e, g, fov, out, glow=float(gl))
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxout.py", line 38, in draw
+    f = max(0, t) / T.ft; T.frame(f, max(.3, dt / T.ft)); C.look(S.co, e, g, fov); q = S.fire(t); k = K['k']; B = OS.blobs(q, k) if q is not None else []; OS.lamps([(p * U, R * U, w * U * U) for p, R, w in B]); S.sc.frame_set(1); L, z = OS.shoot(S.sc, out); H, W = L.shape[:2]; z = z / U; den = T.x(f, 'den').astype('f4'); den = np.minimum(den, 40 * np.median(den[den > 1e-6]) if (den > 1e-6).any() e
+                                                                                                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxsets.py", line 21, in lamps
+    [bpy.data.objects.remove(o) for o in LA]; LA.clear()
+     ~~~~~~~~~~~~~~~~~~~~~~~^^^
+ReferenceError: StructRNA of type Object has been removed
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built you 8.0
