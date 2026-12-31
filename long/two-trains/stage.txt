@@ -1,1 +1,2 @@
 fix plan=fix 66 4
+fix2 plan=fix2 66 4
