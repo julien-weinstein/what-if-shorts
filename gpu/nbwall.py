@@ -54,6 +54,7 @@ def march(W, H, E, Fw, X, Y, q, dep, d, F, t, um, lag, hk, top, k, S, sun, sky, 
                 s += st
             out[py, px, 0] = R; out[py, px, 1] = G_; out[py, px, 2] = B; al[py, px] = 1 - tr
 def basis(e, g): f = np.asarray(g, float) - np.asarray(e, float); f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.]); r /= np.linalg.norm(r); return f, r, np.cross(r, f)
+GRAIN = float(os.environ.get('GRAIN', 1))      # 1: pieces smeared widely right in front of the camera, whose distance is speckled, get a smooth share of haze
 def edges(L, z, O, A, out, al, D):      # rims of things in front of the dust: a smeared or half-covered pixel is part thing, part background, and each part gets its own dust
     H, W = z.shape; h, w = D.shape; r = max(3, int(round(4 * W / 1440))); K = np.ones((2 * r + 1,) * 2, 'u1'); up = lambda a, m=cv2.INTER_LINEAR: cv2.resize(a, (W, H), interpolation=m); L = L.astype('f4'); z = np.maximum(z, 1); lz = np.log(z); lo, hi = cv2.erode(lz, K), cv2.dilate(lz, K); E = hi - lo > .22
     if not E.any(): return L * (1 - al[..., None]) + out
@@ -66,7 +67,7 @@ def edges(L, z, O, A, out, al, D):      # rims of things in front of the dust: a
     e3 = np.ones((3, 3), 'u1'); far = E & ~near; sf, sn = cv2.erode(far.astype('u1'), e3) > 0, cv2.erode(near.astype('u1'), e3) > 0
     (a, b), (c, q) = mean(L, sf, s1 * 1.6), mean(L, far, s1 * 1.6); Bg = np.where((b > .01)[..., None], a / (b[..., None] + 1e-6), c / (q[..., None] + 1e-6))
     (a, b), (c, q) = mean(L, sn, s1), mean(L, near, s1); Fn = c / (q[..., None] + 1e-6); Fg = np.where((b > .02)[..., None], a / (b[..., None] + 1e-6), Bg + (Fn - Bg) / np.clip(q, .2, 1)[..., None]); Fg = np.clip(Fg, 0, 1.2)
-    v = Fg - Bg; n = (v * v).sum(-1); c = np.clip(((L - Bg) * v).sum(-1) / (n + 1e-6), 0, 1); c0 = np.clip(B(near.astype('f4'), .8 * W / 1440), 0, 1); t = n / (n + .004); c = (c * t + c0 * (1 - t))[..., None]
+    v = Fg - Bg; n = (v * v).sum(-1); c = np.clip(((L - Bg) * v).sum(-1) / (n + 1e-6), 0, 1); c0 = np.clip(B(near.astype('f4'), .8 * W / 1440), 0, 1); t = n / (n + .004); nr = near.astype('u1') * 255; gr = np.clip((B(cv2.absdiff(nr, cv2.medianBlur(nr, 5)).astype('f4') / 255, 3. * W / 1440) - .10) / .08, 0, 1) * GRAIN; wide = B(near.astype('f4'), 4.5 * W / 1440); t = t * (1 - gr); c0 = c0 * (1 - gr) + wide * gr; c = (c * t + c0 * (1 - t))[..., None]
     an, af = an[..., None], af[..., None]; p, q = c * Fg, (1 - c) * Bg; X = np.maximum(0, p * (1 - an) + q * (1 - af) + (L - p - q) * (1 - c * an - (1 - c) * af)) + c * on + (1 - c) * of; g = B(cv2.dilate(E.astype('f4'), np.ones((3, 3), 'u1')), .8)[..., None]
     return (L * (1 - al[..., None]) + out) * (1 - g) + X * g
 def wall(L, dep, eye, tgt, fov, d, F, t, um=429., lag=60., hk=1., top=700., k=.020, sund=(-.4, -.5, .7), sun=(1.5, 1.35, 1.15), sky=(.30, .36, .45), col=(.50, .42, .33), sheet=.35, hz=(.62, .68, .76), far=16000., half=1, den=None):
