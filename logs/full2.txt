@@ -7,3 +7,10 @@ twist_1 92 frame 3850 took 3.4, 4.0 s each, 41 done
 twist_1 102 frame 3860 took 3.9, 3.9 s each, 51 done
 twist_1 112 frame 3870 took 3.4, 3.9 s each, 61 done
 built gburj 0.0
+burjb_0 5 frame 2353 took 0.3, 3.8 s each, 71 done
+burjb_0 15 frame 2363 took 0.3, 3.4 s each, 81 done
+burjb_0 25 frame 2373 took 0.3, 3.0 s each, 91 done
+burjb_0 35 frame 2383 took 0.4, 2.8 s each, 101 done
+burjb_0 45 frame 2393 took 0.3, 2.6 s each, 111 done
+burjb_0 55 frame 2403 took 0.4, 2.4 s each, 121 done
+burjb_0 65 frame 2413 took 0.4, 2.2 s each, 131 done
