@@ -69,9 +69,16 @@ def one(n):
         i = next((n + e for e in sorted(range(-30, 31), key=abs) if os.path.exists(f'{IN}/{n + e:05d}.jpg')), None); a = cv2.imread(f'{IN}/{i:05d}.jpg') if i is not None else None
     if a is None: raise SystemExit(f'frame {n} is missing')
     return a
+POPS = {2182: 14, 2743: 14, 3140: 14}; PD = {}      # the front passes the camera there and its thin veil is gone in one frame: let it go over this many frames
+def veil(p):
+    if p not in PD: g = lambda i: cv2.GaussianBlur(cv2.resize(one(i).astype('f4'), (180, 101), interpolation=cv2.INTER_AREA), (0, 0), 3.5); a = one(p); PD[p] = cv2.resize(g(p - 1) - g(p), a.shape[1::-1], interpolation=cv2.INTER_CUBIC)
+    return PD[p]
 def get(n):
     s, k = FR[n]; w = LONG.get(s['id'])
-    if not w: return one(n)
+    if not w:
+        for p, L in POPS.items():
+            if p <= n < p + L and n < s['i0'] + s['n']: u = (n - p + 1) / (L + 1); return np.clip(one(n) + veil(p) * (1 - u * u * (3 - 2 * u)) + .5, 0, 255).astype('u1')
+        return one(n)
     return (sum(q * one(min(max(n + e, s['i0']), s['i0'] + s['n'] - 1)).astype('f4') for e, q in zip((-2, -1, 0, 1, 2), w) if q) / sum(w)).astype('u1')
 def full(n, P): return letter(grade(get(n), n), n, P)
 if __name__ == '__main__':
