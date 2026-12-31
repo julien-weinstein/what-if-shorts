@@ -7,3 +7,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built melon 13.0
 melonb_2 93 frame 1469 took 53.6, 53.6 s each, 1 done
+built picnic 12.3
