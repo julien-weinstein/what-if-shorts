@@ -19,3 +19,5 @@ glassb_0 45 frame 905 took 18.3, 18.6 s each, 10 done
 glassb_0 50 frame 910 took 17.6, 18.5 s each, 11 done
 glassb_0 55 frame 915 took 16.4, 18.3 s each, 12 done
 glassb_0 60 frame 920 took 18.2, 18.3 s each, 13 done
+glassb_0 65 frame 925 took 18.8, 18.4 s each, 14 done
+glassb_0 70 frame 930 took 16.8, 18.3 s each, 15 done
