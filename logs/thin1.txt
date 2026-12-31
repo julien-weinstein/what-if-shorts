@@ -18,3 +18,6 @@ youb_1 32 frame 1670 took 12.1, 13.7 s each, 9 done
 youb_1 37 frame 1675 took 12.5, 13.5 s each, 10 done
 youb_1 42 frame 1680 took 12.0, 13.4 s each, 11 done
 youb_1 47 frame 1685 took 12.0, 13.3 s each, 12 done
+youb_1 52 frame 1690 took 12.4, 13.2 s each, 13 done
+youb_1 57 frame 1695 took 12.1, 13.2 s each, 14 done
+youb_1 62 frame 1700 took 12.9, 13.1 s each, 15 done
