@@ -1,0 +1,2 @@
+built atom 1.6
+rule_0 0 frame 108 took 7.0, 7.0 s each, 1 done
