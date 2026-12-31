@@ -1,0 +1,25 @@
+     /root/.cache/warp/1.20.1
+built giz 10.8
+giz_0 0 frame 3288  41.5 s each, 1 done
+giz_0 10 frame 3298  23.8 s each, 11 done
+giz_0 20 frame 3308  22.9 s each, 21 done
+giz_0 30 frame 3318  22.6 s each, 31 done
+giz_0 40 frame 3328  22.4 s each, 41 done
+giz_0 50 frame 3338  22.1 s each, 51 done
+giz_0 60 frame 3348  22.4 s each, 61 done
+giz_0 70 frame 3358  22.7 s each, 71 done
+giz_0 80 frame 3368  22.9 s each, 81 done
+giz_0 90 frame 3378  22.7 s each, 91 done
+giz_1 4 frame 3388  22.6 s each, 101 done
+giz_1 14 frame 3398  22.7 s each, 111 done
+giz_1 24 frame 3408  22.9 s each, 121 done
+giz_1 34 frame 3418  23.3 s each, 131 done
+giz_1 44 frame 3428  23.8 s each, 141 done
+giz_1 54 frame 3438  24.3 s each, 151 done
+giz_1 64 frame 3448  25.1 s each, 161 done
+giz_1 74 frame 3458  25.8 s each, 171 done
+giz_1 84 frame 3468  26.6 s each, 181 done
+giz_1 94 frame 3478  27.6 s each, 191 done
+giz_1 104 frame 3488  28.7 s each, 201 done
+FINISHED early: job withdrawn 203
+FINISHED 203
