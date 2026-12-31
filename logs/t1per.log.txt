@@ -1,0 +1,25 @@
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 32, in <module>
+    D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 60) and print(f"{s['id']} {k} frame {s['i0'] + k}  {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+    ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 23, in frame
+    u = k / max(1, s['n'] - 1); t = s['f0'] + s['rate'] * k; e, g, fov = F.cam(s, u); q, o = s['set'], s['o']; D.set(q)
+                                                                                                               ~~~~~^^^
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 20, in set
+    else: import nbview as V; D.P = V.Place(q, D.pct, D.spp); D.sc = D.P.sc; [D.P.town and D.P.town.clear(*F.cam(s, .5)[:2], 30 if q != 'lev' else 9) for s in F.shots() if s['set'] == q]
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbview.py", line 53, in __init__
+    if os.path.exists(f'out/nb/c_{n}/city.npz'): S.town = Town(n); S.walls(); z = S.town.c; S.s0, S.U, S.FT = float(z['s0']), float(z['front']), float(z['FT']); S.K.get('lamp') and S.lights()
+                                                          ~~~~^^^
+  File "/home/user/what-if-shorts/gpu/nbview.py", line 31, in __init__
+    def __init__(S, n): C.MAP = R_ + 'out/nb/map/'; w = C.photo; C.photo = lambda m, half=C.HW, name='ground', **k: w(m, half, name, **{**k, 'gain': GAIN.get(n, 1.)}) if not (name == 'far' and m != n + 'w') else w(n + 'w', 30000., 'far', z=-3., gain=GAIN.get(n, 1.)); super().__init__(n, '../nb/c_' + n); C.photo = w
+                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/t2cview.py", line 14, in __init__
+    S.d = f'{R_}out/tt/{run}'; z = S.c = dict(np.load(S.d + '/city.npz')); S.ft = float(z['FT']); S.X, S.Z, S.A0, S.kd, B = z['X'], z['Z'], z['A0'], z['KD'], z['B']; m = len(S.X); r = np.random.default_rng(3); H = z['T'][:, 2][B]; k = S.kd; mn = dict(farm='site', sub='cle').get(n, n); a = photo(mn); photo(*((mn + 'w', 30000.) if mn in ('cle', 'nyc', 'chi') else ('county', 40000.)), 'far', z=-3.); 
+                                              ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/blender-env/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/what-if-shorts/gpu/../out/tt/../nb/c_per/city.npz'

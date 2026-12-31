@@ -1,0 +1,25 @@
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built per 9.7
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 32, in <module>
+    D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 60) and print(f"{s['id']} {k} frame {s['i0'] + k}  {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+    ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbshoot.py", line 26, in frame
+    w = dict(gap=o['gap'] + .3 * t) if q == 'sr' else {}; return D.save(D.P.draw(t, s['rate'], e, g, fov, lambda: D.blender(out), **w), out)
+                                                                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbview.py", line 98, in draw
+    S.frame(t, dt); C.look(S.co, e, g, fov); S.sc.frame_set(1); L, z = blender(); K = S.K; L = S.glow(L, z / U, t, e, g, fov) if hasattr(S, 'lp') else L; w = {**K['wall'], **w}; return NW.wall(L, z / U, e, g, fov, S.dr, US * t, t, sund=S.sd, sun=K['sun'], sky=K['amb'], col=K['col'], um=UM, den=getattr(S, 'den', None), **w)
+                                                                                               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbview.py", line 80, in glow
+    d = S.lp - np.asarray(e, float); r_ = np.linalg.norm(d, axis=1); k = t < S.la; pw = S.K['lamp'] * 1.9 * (W / 1920) ** 2 * np.minimum((420. / np.maximum(r_, 30)) ** 1.35, 5.) * np.exp(-r_ / 9000); put(d[k], (S.lc * pw[:, None])[k], True); s = W / 1920; return L + cv2.GaussianBlur(G, (0, 0), 1.1 * s + .3) * 1.4 + cv2.GaussianBlur(G, (0, 0), 6 * s) * 2.2 + cv2.GaussianBlur(G, (0, 0), 30 * s) * 5.
+                                                                                                                                                                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbview.py", line 77, in put
+    v = d @ f; k = v > 1; px, py = W / 2 + d[k] @ x / v[k] / q * W / 2, H / 2 - d[k] @ y / v[k] / q * W / 2; ok = (px > 2) & (py > 2) & (px < W - 3) & (py < H - 3); px, py, c, dd = px[ok], py[ok], c[k][ok], np.linalg.norm(d[k][ok], axis=1); i, j = px.astype(int), py.astype(int); Zm = cv2.erode(z.astype('f4'), np.ones((3, 3))) if dep else z; vis = z[j, i] > (dd * .985 if dep else 5e5 * dd); i, j, p
+                                                                                                                                                                                                                                                                                             ^^^
+NameError: name 'cv2' is not defined
