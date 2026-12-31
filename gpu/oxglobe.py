@@ -33,7 +33,13 @@ def draw(W, H, E, M, F, X, Y, q, S, T, K, ti, img, dep, glow, front, heat, clear
                 if h > 40: k_ = 0.
             img[py, px, 0] += r; img[py, px, 1] += g; img[py, px, 2] += bl
 def fires(kind, t, spin=0.):
-    n, rate, mag, k, L = dict(peak=('peak', 1., 2.2, .10 / 2200, 580.), burj=('dome', 1., .40, .10 / 400, 105.), lake=('lake', 1., 63.71, .16 / 63710, 1.9e3), seas=('seas', 1., 63.71, .16 / 63710, 2.1e3))[kind]; d = 'out/ox/' + os.environ.get('FT_' + kind, n); N = len([q for q in os.listdir(d) if q[0].isdigit()]); j = int(round(min(max(t * 30 * rate, 0), N - 1))); q = O.load(f'{d}/{j:04d}.npz'); q['h'] = float(q['h']) * mag; q['lo'] = np.asarray(q['lo']) * mag + ([0, 0, -RE] if kind in ('lake', 'seas') else 0); q['d0'] = q['d0'] * mag; q['d1'] = q['d1'] * mag; return q, k * 1000, L      # kilometres
+    n, rate, mag, k, L = dict(peak=('peak', 1., 2.2, .10 / 2200, 580.), burj=('dome', 1., .40, .10 / 400, 105.), lake=('lake', 1., 63.71, .16 / 63710, 1.9e3), seas=('seas', 1., 63.71, .16 / 63710, 2.1e3))[kind]; d = 'out/ox/' + os.environ.get('FT_' + kind, n); N = len([q for q in os.listdir(d) if q[0].isdigit()]); j = int(round(min(max(t * 30 * rate, 0), N - 1))); q = O.load(f'{d}/{j:04d}.npz')
+    if kind in ('seas', 'lake'):      # nothing may reach the walls of the simulated box
+        a, b, c = [(np.arange(m) + .5) * float(q['h']) + o for m, o in zip(q['T'].shape, np.asarray(q['lo']))]; ed = 1.
+        for v, ax in ((a, 0), (b, 1), (c, 2)): w = np.clip(np.minimum(v - v[0], v[-1] - v) / 38., 0, 1); w = (w * w * (3 - 2 * w)).reshape([-1 if i == ax else 1 for i in range(3)]); ed = ed * w
+        if kind == 'seas': rr = np.sqrt(a[:, None, None] ** 2 + b[None, :, None] ** 2 + c[None, None] ** 2); w = np.clip((250 - rr) / 60, 0, 1); ed = ed * w * w * (3 - 2 * w)
+        q['T'] = (290 + (q['T'] - 290) * ed).astype('f4'); q['so'] = (q['so'] * ed).astype('f4')
+    q['h'] = float(q['h']) * mag; q['lo'] = np.asarray(q['lo']) * mag + ([0, 0, -RE] if kind in ('lake', 'seas') else 0); q['d0'] = q['d0'] * mag; q['d1'] = q['d1'] * mag; return q, k * 1000, L      # kilometres
 def render(kind, t, c, W, H, sun=(-.55, -.35, .55), glow=0., front=0., heat=1., clear=0., fire=True, tf=None):
     e, g, fov = c; e, g = np.array(e, float), np.array(g, float); F = g - e; F /= np.linalg.norm(F); up = np.array([0, 0, 1.]) if abs(F[2]) < .95 else np.array([0, 1., 0]); X = np.cross(F, up); X /= np.linalg.norm(X); Y = np.cross(X, F); q = math.tan(math.radians(fov) / 2); S = np.array(sun, float); S /= np.linalg.norm(S); img, dep = np.zeros((H, W, 3), 'f4'), np.zeros((H, W), 'f4')
     st = np.asarray(stars(e, F, X, Y, q * H / W, W, H), 'f4'); img += st * .5; draw(W, H, e, frame_(*AT[kind]), F, X, Y, q, S, tex(), mask(kind), tiles(), img, dep, glow, front, heat, clear); img[dep < 1e8] -= 0

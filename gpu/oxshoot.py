@@ -5,6 +5,7 @@ def picks(w, L):
     A = [(s, k) for s in L for k in range(s['n'])]; g = lambda a, b: [(s, k) for s, k in A if a <= s['i0'] + k <= b]
     if w == 'all': return A
     if w.startswith('plan='): return [q for a, b in json.load(open(f'long/oxygen/plan_{w[5:]}.json')).get(ME, []) for q in g(a, b)]
+    if w.startswith("thin="): i, e = w[5:].split("/"); return [q for a, b in json.load(open(f"long/oxygen/plan_{i}.json")).get(ME, []) for q in g(a, b) if (q[0]["i0"] + q[1]) % int(e) == 0]
     if w.startswith('every'): e = int(w[5:]); return [(s, k) for s, k in A if (s['i0'] + k) % e == 0]
     if w[0].isdigit(): return g(*map(int, w.split('-')))
     o = []

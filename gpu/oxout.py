@@ -16,7 +16,7 @@ class Town(NV.Town):
         if w.any(): rot[w] = (Ro.from_rotvec(ax[w]) * Ro.from_rotvec(np.c_[0 * th[w], 0 * th[w], S.rot[w, 2]])).as_euler('xyz')
         pts(S.ti, P * U, rot, S.th * U, S.tk)
 from scipy.spatial.transform import Rotation as Ro
-PROP = dict(table=('glass', (-330, -170), 0.), picnic=('melon', (0, 0), 0.), street=('you', (-6, -4), 0.))
+PROP = dict(table=('glass', (234, 194), 0.), picnic=('melon', (194, -74), 0.), street=('you', (-170, -646), 0.))
 class Out:
     def __init__(S, n, pct, spp):
         S.prop = PROP.get(n); n = S.prop[0] if S.prop else n; S.K = K = SET[n]; NM.use(K['map']); S.sc, S.co = C.begin(pct, spp); el, az, st = K['sky']; NV.sky(el, 0, st, turb=1.6); C.haze(K['hz'][2], K['hz'][0], K['hz'][1]); NV.Place.sun(S, el, az); S.town = Town(K['map'], K['run']); S.town.fog.put = lambda *a: None; S.F = f"out/ox/{K['fire']}"; S.nf = len([q for q in os.listdir(S.F) if q[0].isdigit()]); S.cache = {}; S.mark = NV.Mark('eiffel', (0, 0), dict(steel=((.20, .115, .06), .55, .3)), NM.way('par')[2]) if n == 'melon' else None
