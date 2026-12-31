@@ -1,8 +1,3 @@
-Warp 1.20.1 initialized:
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
-   Devices:
-     "cpu"      : "x86_64"
-   Kernel cache:
      /root/.cache/warp/1.20.1
 built tower 8.6
 burj_0 86 frame 2225 took 17.6, 17.6 s each, 1 done
@@ -23,3 +18,8 @@ burj_0 100 frame 2239 took 9.1, 8.9 s each, 15 done
 burj_0 101 frame 2240 took 9.5, 9.0 s each, 16 done
 burj_0 102 frame 2241 took 8.4, 8.9 s each, 17 done
 burj_0 103 frame 2242 took 8.8, 8.9 s each, 18 done
+burj_0 104 frame 2243 took 8.5, 8.9 s each, 19 done
+burj_0 105 frame 2244 took 8.4, 8.9 s each, 20 done
+burj_0 106 frame 2245 took 8.9, 8.9 s each, 21 done
+burj_0 107 frame 2246 took 8.1, 8.9 s each, 22 done
+burj_1 0 frame 2247 took 7.8, 8.8 s each, 23 done
