@@ -11,3 +11,5 @@ melonb_2 12 frame 1388 took 21.5, 29.7 s each, 2 done
 melonb_2 13 frame 1389 took 21.6, 27.0 s each, 3 done
 melonb_2 14 frame 1390 took 19.7, 25.2 s each, 4 done
 melonb_2 15 frame 1391 took 19.3, 24.0 s each, 5 done
+melonb_2 16 frame 1392 took 21.8, 23.7 s each, 6 done
+melonb_2 17 frame 1393 took 21.5, 23.4 s each, 7 done
