@@ -41,7 +41,7 @@ if __name__ == '__main__':
     L = F.shots(); W = picks(sys.argv[1], L); os.makedirs(OUT, exist_ok=True); D = Draw(int(sys.argv[2]), int(sys.argv[3])); W.sort(key=lambda q: 0) if ',' in sys.argv[1] else W.sort(key=lambda q: (q[0]['set'], q[0]['i0'], q[1])); n = 0; t0 = time.time()
     for s, k in W:
         p = f"{OUT}/{s['i0'] + k:05d}"
-        if os.path.exists(p + '.jpg'): continue
+        if os.path.exists(p + '.jpg') or (os.path.basename(OUT) == 'rf' and os.path.exists(f"out/nb/rd/{s['i0'] + k:05d}.jpg")): continue
         if n % 6 == 5 and called_off(): print('FINISHED early: job withdrawn', n); break
         D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 60) and print(f"{s['id']} {k} frame {s['i0'] + k}  {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
     print('FINISHED', n)
