@@ -1,0 +1,25 @@
+dxb_1 36 frame 4092  26.2 s each, 12 done
+dxb_1 48 frame 4104  26.3 s each, 13 done
+dxb_1 60 frame 4116  26.6 s each, 14 done
+dxb_1 72 frame 4128  27.0 s each, 15 done
+dxb_1 84 frame 4140  27.5 s each, 16 done
+dxb_1 96 frame 4152  28.3 s each, 17 done
+dxb_1 108 frame 4164  29.2 s each, 18 done
+dxb_2 0 frame 4176  29.5 s each, 19 done
+dxb_2 12 frame 4188  29.7 s each, 20 done
+dxb_2 24 frame 4200  30.2 s each, 21 done
+dxb_2 36 frame 4212  30.7 s each, 22 done
+dxb_2 48 frame 4224  31.4 s each, 23 done
+dxb_2 60 frame 4236  31.9 s each, 24 done
+dxb_2 72 frame 4248  32.5 s each, 25 done
+dxb_2 84 frame 4260  33.1 s each, 26 done
+dxb_2 96 frame 4272  33.9 s each, 27 done
+dxb_3 0 frame 4284  34.3 s each, 28 done
+dxb_3 12 frame 4296  34.9 s each, 29 done
+dxb_3 24 frame 4308  35.5 s each, 30 done
+dxb_3 36 frame 4320  35.9 s each, 31 done
+dxb_3 48 frame 4332  36.5 s each, 32 done
+dxb_3 60 frame 4344  36.9 s each, 33 done
+dxb_3 72 frame 4356  37.4 s each, 34 done
+dxb_3 84 frame 4368  38.0 s each, 35 done
+FINISHED 35
