@@ -33,7 +33,7 @@ def veil(ti, x, y, z, N, dn, dold, ph, sh, fp):      # height of the dust at a p
     if s2 > 0: r2 = 1 - math.exp(-max(0., s2 - .25 * lag) / (w + 5)); h += r2 * 1.1 * math.exp(-s2 / 110.) * (.35 + o); t += r2 * (3. * math.exp(-s2 / 300.) + .8 * math.exp(-s2 / 1500.)) * (.12 + o * o)
     return h, t
 @njit(fastmath=True, parallel=True)
-def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, hc, img, ph, sh):
+def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, hc, img, ph, sh, dn_gap):      # dn_gap: radius in km of what is still untouched while a ring closes (0: it has met)
     # dn: distance of the front from New York along the surface (0..pi R), dold: after the meeting, distance of the second ring from the antipode (<0: not yet)
     RE = 6371.; RA = RE + 85.; PI = math.pi
     for py in prange(H):
@@ -59,7 +59,9 @@ def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, hc, img, ph, sh):
                 if dold >= 0:
                     s = dold - df
                     ed = math.exp(-((s - w) / w) ** 2)
-                if heat > 0: x = (d if hc else df) / max(1., zz); glow = heat * (math.exp(-x * x * 1.1) * max(.25, 1 + .32 * n3 + .28 * n4) * 3.2 + .30 * math.exp(-x / 2.4))      # where the ring runs into itself
+                if heat > 0:      # hot where the ring runs into itself; before that the air just behind the closing front glows and the middle is still untouched
+                    x = (d if hc else df) / max(1., zz); x = ((d if hc else df) - dn_gap) / (.55 * dn_gap + 25.) if dn_gap > 0 else x
+                    glow = 0. if dn_gap > 0 and x < 0 else heat * (math.exp(-x * x * 1.1) * max(.25, 1 + .32 * n3 + .28 * n4) * 3.2 + .30 * math.exp(-x / 2.4))
                 cs = max(0., mus) * .92 + .05; hx, hy, hz_ = S[0] - dx, S[1] - dy, S[2] - dz; hn = math.sqrt(hx * hx + hy * hy + hz_ * hz_); sp = max(0., (nx * hx + ny * hy + nz * hz_) / hn) ** 75 * sea * (1 - cl) * (0. if back > 0 else 1.) * .13 * max(0., 1 + .35 * n2 + .25 * n3) * day; r = r * (1 - cl) + cl * .80; g = g * (1 - cl) + cl * .82; bl = bl * (1 - cl) + cl * .85
                 L = cs * 1.55 * day; nm = 1 - .7 * day; tr = math.exp(-.10 / max(.06, mus + .10)); r = r * (L * (1 - .25 * du) + .055 * nm) + sp; g = g * (L * (.62 * tr + .38) * (1 - .10 * du) + .066 * nm) + sp * .9; bl = bl * (L * (.35 + .65 * tr) + .090 * nm) + sp * .7
                 nt = 1 - day; q1 = li * nt * (1 - .75 * cl) * 2.6; r += q1 * 1.; g += q1 * .72; bl += q1 * .36; e = ed * (.16 + .42 * max(0., .8 + .5 * n2 + .3 * n3)); r += e * (.62 * day + .34 * nt); g += e * (.64 * day + .37 * nt); bl += e * (.68 * day + .46 * nt)
@@ -87,7 +89,7 @@ def render(h, c, W, H, rate=.08):      # rate: hours in a second of film
     E, F, X, Y, q = cam(c, W, H); im = stars(E, F, X, Y, q, W, H); dn, dold, heat, zz = state(h)
     if h < HALF and HALF - h < .14: x = 1 - (HALF - h) / .14; heat = .55 * x ** 3; zz = 30 + (HALF - h) * V * .9      # it squeezes itself hotter on the way in
     if h > 12: b = h - 2 * HALF; heat, zz = (0., 1.) if b < -.14 else (.55 * (1 + b / .14) ** 3, 30 - b * V * .9) if b < 0 else (1.6 * math.exp(-b * 60 / 7.), 60. + 340 * (1 - math.exp(-b * 60 / 5.)))      # and once more when it is back over New York
-    draw(W, H, E, F, X, Y, q, sun(h), vec(*NY), tex(), tiles(), dn, dold, heat, zz, h > 12, im, (h / (2.6 * rate)) % 1., min(520., .625 * V * 2.6 * rate)); g = cv2.GaussianBlur(np.clip(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA) - .7, 0, 4), (0, 0), 9 * W / 1920); im += cv2.resize(g, (W, H)) * .35; return 1 - np.exp(-np.clip(im, 0, None) * 1.35)
+    draw(W, H, E, F, X, Y, q, sun(h), vec(*NY), tex(), tiles(), dn, dold, heat, zz, h > 12, im, (h / (2.6 * rate)) % 1., min(520., .625 * V * 2.6 * rate), max(0., HALF - h if h < HALF else 2 * HALF - h if h > 12 else 0.) * V); g = cv2.GaussianBlur(np.clip(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA) - .7, 0, 4), (0, 0), 9 * W / 1920); im += cv2.resize(g, (W, H)) * .35; return 1 - np.exp(-np.clip(im, 0, None) * 1.35)
 def project(la, lo, c, W, H):      # x, y in the picture, or None behind the Earth
     E, F, X, Y, q = cam(c, W, H); p = vec(la, lo) * RE; d = p - E
     if d @ p > 0: return None
