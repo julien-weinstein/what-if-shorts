@@ -2,3 +2,5 @@ built atom 1.1
 twist_1 52 frame 3810 took 6.9, 6.9 s each, 1 done
 twist_1 62 frame 3820 took 4.3, 4.3 s each, 11 done
 twist_1 72 frame 3830 took 3.5, 4.2 s each, 21 done
+twist_1 82 frame 3840 took 3.5, 4.1 s each, 31 done
+twist_1 92 frame 3850 took 3.4, 4.0 s each, 41 done
