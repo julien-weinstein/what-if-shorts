@@ -8,3 +8,4 @@ Warp 1.20.1 initialized:
 built glass 6.0
 glassb_2 3 frame 1031 took 34.9, 34.9 s each, 1 done
 glassb_2 13 frame 1041 took 21.6, 21.7 s each, 11 done
+glassb_2 23 frame 1051 took 23.2, 22.5 s each, 21 done
