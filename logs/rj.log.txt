@@ -1,0 +1,25 @@
+built tun 2.9
+tun_2 68 frame 3248  35.8 s each, 1 done
+tun_2 69 frame 3249  32.7 s each, 2 done
+tun_2 70 frame 3250  31.9 s each, 3 done
+tun_2 71 frame 3251  32.8 s each, 4 done
+tun_2 72 frame 3252  33.8 s each, 5 done
+tun_2 73 frame 3253  34.5 s each, 6 done
+tun_2 74 frame 3254  35.4 s each, 7 done
+tun_2 75 frame 3255  35.7 s each, 8 done
+tun_2 76 frame 3256  36.2 s each, 9 done
+tun_2 77 frame 3257  36.7 s each, 10 done
+tun_2 78 frame 3258  37.2 s each, 11 done
+tun_2 79 frame 3259  37.4 s each, 12 done
+tun_2 80 frame 3260  37.6 s each, 13 done
+tun_2 81 frame 3261  37.9 s each, 14 done
+tun_2 82 frame 3262  38.2 s each, 15 done
+tun_2 83 frame 3263  38.0 s each, 16 done
+tun_2 84 frame 3264  38.0 s each, 17 done
+tun_2 85 frame 3265  38.1 s each, 18 done
+tun_2 86 frame 3266  37.9 s each, 19 done
+tun_2 87 frame 3267  37.9 s each, 20 done
+tun_2 88 frame 3268  37.9 s each, 21 done
+tun_2 89 frame 3269  37.9 s each, 22 done
+tun_2 90 frame 3270  37.7 s each, 23 done
+FINISHED 23
