@@ -1,0 +1,25 @@
+5 130 s  snow in the air 740  fastest 516  left 3.18
+10 227 s  snow in the air 2120  fastest 570  left 3.14
+15 331 s  snow in the air 4084  fastest 638  left 3.10
+20 431 s  snow in the air 6566  fastest 647  left 3.06
+25 555 s  snow in the air 9343  fastest 686  left 3.01
+30 671 s  snow in the air 12126  fastest 723  left 2.96
+35 776 s  snow in the air 14881  fastest 740  left 2.91
+40 880 s  snow in the air 17469  fastest 742  left 2.86
+45 984 s  snow in the air 19797  fastest 743  left 2.82
+50 1097 s  snow in the air 22047  fastest 756  left 2.78
+55 1223 s  snow in the air 24298  fastest 783  left 2.75
+60 1342 s  snow in the air 26676  fastest 791  left 2.71
+65 1451 s  snow in the air 29215  fastest 786  left 2.68
+70 1548 s  snow in the air 31884  fastest 785  left 2.64
+75 1650 s  snow in the air 34582  fastest 781  left 2.61
+80 1751 s  snow in the air 37286  fastest 794  left 2.58
+85 1857 s  snow in the air 40048  fastest 794  left 2.55
+90 1957 s  snow in the air 42907  fastest 767  left 2.52
+95 2055 s  snow in the air 46012  fastest 768  left 2.48
+100 2158 s  snow in the air 49286  fastest 773  left 2.44
+105 2264 s  snow in the air 52668  fastest 772  left 2.40
+110 2367 s  snow in the air 56145  fastest 772  left 2.36
+115 2483 s  snow in the air 59626  fastest 763  left 2.32
+120 2586 s  snow in the air 63178  fastest 760  left 2.28
+DONE
