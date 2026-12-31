@@ -1,5 +1,3 @@
-Warp 1.20.1 initialized:
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
    Devices:
      "cpu"      : "x86_64"
    Kernel cache:
@@ -23,3 +21,5 @@ melonb_2 66 frame 1442 took 19.7, 20.1 s each, 15 done
 melonb_2 67 frame 1443 took 20.1, 20.1 s each, 16 done
 melonb_2 68 frame 1444 took 20.2, 20.1 s each, 17 done
 melonb_2 69 frame 1445 took 19.8, 20.1 s each, 18 done
+melonb_2 70 frame 1446 took 18.0, 20.0 s each, 19 done
+melonb_2 71 frame 1447 took 19.9, 20.0 s each, 20 done
