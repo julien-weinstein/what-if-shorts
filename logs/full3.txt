@@ -1,5 +1,3 @@
-burj_0 107 frame 2246 took 8.1, 8.9 s each, 22 done
-burj_1 0 frame 2247 took 7.8, 8.8 s each, 23 done
 burj_1 1 frame 2248 took 9.0, 8.8 s each, 24 done
 burj_1 2 frame 2249 took 7.8, 8.8 s each, 25 done
 burj_1 3 frame 2250 took 8.1, 8.8 s each, 26 done
@@ -23,3 +21,5 @@ youb_2 77 frame 1802 took 18.9, 10.3 s each, 42 done
 youb_2 78 frame 1803 took 17.9, 10.5 s each, 43 done
 youb_2 79 frame 1804 took 18.5, 10.7 s each, 44 done
 youb_2 80 frame 1805 took 17.5, 10.8 s each, 45 done
+youb_2 81 frame 1806 took 21.9, 11.1 s each, 46 done
+youb_2 82 frame 1807 took 22.6, 11.3 s each, 47 done
