@@ -19,7 +19,7 @@ def picture(n):
     def one(z):
         if z in done: return
         a, o = z
-        k = f"N{a:02d}{'W' if o < 0 else 'E'}{abs(o):03d}"; u = f'https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N{a:02d}/ESA_WorldCover_10m_2021_v200_{k}_S2RGBNIR.tif'
+        k = f"{'N' if a >= 0 else 'S'}{abs(a):02d}{'W' if o < 0 else 'E'}{abs(o):03d}"; u = f'https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/{k[:3]}/ESA_WorldCover_10m_2021_v200_{k}_S2RGBNIR.tif'
         try:
             with rasterio.open(u) as s:
                 if m >= 500:      # coarse maps: take the small copy inside the file, then turn that

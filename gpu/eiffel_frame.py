@@ -3,7 +3,7 @@ import numpy as np
 H_ = np.array([0, 57.6, 115.7, 190, 276, 300.]); OUT_ = np.array([62.4, 35.3, 20.4, 9.6, 5., 1.6]); LEG = np.array([25., 15.5, 10.6, 9.6, 5., 1.6])      # half width of the tower; width of one leg
 BB = [0]
 def prof(z): from scipy.interpolate import PchipInterpolator as P; return P(H_, OUT_)(z), P(H_, LEG)(z)
-def build():
+def build(fine=False):
     N, E = [], []; seen = {}
     def node(p):
         k = tuple(np.round(p, 2))
@@ -12,6 +12,7 @@ def build():
     def beam(a, b, A, kind, mx):      # split into pieces no longer than mx; A = iron cross-section m2
         a, b = np.array(a, float), np.array(b, float); n = max(1, int(np.ceil(np.linalg.norm(b - a) / mx))); q = [node(a + (b - a) * i / n) for i in range(n + 1)]; BB[0] += 1; E.extend([(q[i], q[i + 1], A, kind, 0, BB[0]) for i in range(n)]); E.extend([(q[i], q[i + 2], A, kind, 1, BB[0]) for i in range(n - 1)]); n > 1 and E.append((q[0], q[-1], A, kind, 2, BB[0]))
     zs = [0, 9, 18, 27, 36, 45, 54, 60, 70, 80, 90, 100, 110, 118, 128, 139, 150, 162, 175, 188, 200, 212, 224, 236, 248, 262, 276, 288, 300.]
+    if fine: zs = sorted(zs + [(a + b) / 2 for a, b in zip(zs, zs[1:])])
     mx = lambda z: 2.0 if z < 19 else 5.
     def legc(z, sx, sy): o, w = prof(z); i = max(o - w, 0); return [np.array([sx * a, sy * b, z]) for a, b in ((o, o), (o, i), (i, i), (i, o))]
     for a, (z0, z1) in enumerate(zip(zs[:-1], zs[1:])):
