@@ -1,5 +1,3 @@
-youb_2 23 frame 1748 took 24.9, 34.3 s each, 2 done
-youb_2 24 frame 1749 took 21.3, 29.9 s each, 3 done
 youb_2 25 frame 1750 took 23.3, 28.3 s each, 4 done
 youb_2 26 frame 1751 took 22.7, 27.2 s each, 5 done
 youb_2 27 frame 1752 took 22.7, 26.5 s each, 6 done
@@ -23,3 +21,5 @@ youb_2 44 frame 1769 took 20.5, 23.7 s each, 23 done
 youb_2 45 frame 1770 took 23.2, 23.7 s each, 24 done
 youb_2 46 frame 1771 took 23.2, 23.7 s each, 25 done
 youb_2 47 frame 1772 took 22.8, 23.7 s each, 26 done
+youb_2 48 frame 1773 took 20.3, 23.5 s each, 27 done
+youb_2 49 frame 1774 took 22.8, 23.5 s each, 28 done
