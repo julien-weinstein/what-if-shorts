@@ -60,7 +60,7 @@ def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, hc, img, ph, sh):
                     s = dold - df
                     ed = math.exp(-((s - w) / w) ** 2)
                 if heat > 0: x = (d if hc else df) / max(1., zz); glow = heat * (math.exp(-x * x * 1.1) * max(.25, 1 + .32 * n3 + .28 * n4) * 3.2 + .30 * math.exp(-x / 2.4))      # where the ring runs into itself
-                cs = max(0., mus) * .92 + .05; hx, hy, hz_ = S[0] - dx, S[1] - dy, S[2] - dz; hn = math.sqrt(hx * hx + hy * hy + hz_ * hz_); sp = max(0., (nx * hx + ny * hy + nz * hz_) / hn) ** 420 * sea * (1 - cl) * (0. if back > 0 else 1.) * .30 * day; r = r * (1 - cl) + cl * .80; g = g * (1 - cl) + cl * .82; bl = bl * (1 - cl) + cl * .85
+                cs = max(0., mus) * .92 + .05; hx, hy, hz_ = S[0] - dx, S[1] - dy, S[2] - dz; hn = math.sqrt(hx * hx + hy * hy + hz_ * hz_); sp = max(0., (nx * hx + ny * hy + nz * hz_) / hn) ** 75 * sea * (1 - cl) * (0. if back > 0 else 1.) * .13 * max(0., 1 + .35 * n2 + .25 * n3) * day; r = r * (1 - cl) + cl * .80; g = g * (1 - cl) + cl * .82; bl = bl * (1 - cl) + cl * .85
                 L = cs * 1.55 * day; nm = 1 - .7 * day; tr = math.exp(-.10 / max(.06, mus + .10)); r = r * (L * (1 - .25 * du) + .055 * nm) + sp; g = g * (L * (.62 * tr + .38) * (1 - .10 * du) + .066 * nm) + sp * .9; bl = bl * (L * (.35 + .65 * tr) + .090 * nm) + sp * .7
                 nt = 1 - day; q1 = li * nt * (1 - .75 * cl) * 2.6; r += q1 * 1.; g += q1 * .72; bl += q1 * .36; e = ed * (.16 + .42 * max(0., .8 + .5 * n2 + .3 * n3)); r += e * (.62 * day + .34 * nt); g += e * (.64 * day + .37 * nt); bl += e * (.68 * day + .46 * nt)
                 r += glow * 1.5; g += glow * glow * .55 + glow * .50; bl += glow * glow * .22 + glow * .14

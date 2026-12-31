@@ -29,6 +29,7 @@ def make():
         a, t, e = beg(sc), hit(i), end(sc); bed(amb, a, t + .15, -27 if amb != 'tr_field' else -30, hp=60); ev('nb_wind', a, -21, min(t - a, 9.) + .2, fi=min(1.6, t - a), fo=.08, rate=.8); ev('nb_front', t, -8, min(7.5, e - t + .1), rate=1 - .02 * k, fo=.4); ev('bt_hit', t, -12, 1.6); bed('nb_wind', t, e, -19, rate=.95 - .02 * k)
         for n, db, at, r in L: ev(n, t + .12, db, min(8 / r - at, e - t + .1), at=at, rate=r, fo=.3); run(n, t + 5.6, e, db - 1, at=at + .6, rate=r)
         for s in [s for s in S if s['scene'] == sc and s['t'] > t + 1.]: ev(L[0][0], s['t'] + .05, -13, 2.6, at=L[0][2] + 1.1, rate=L[0][3] * .92, fo=.6)
+    t, e = beg('gizb'), end('gizb'); bed('nb_wind', t, e, -19, rate=.86, fi=.05); ev('nb_stone', t, -11, e - t + .1, at=1.6, rate=.85, fi=.05, fo=.4); ev('fc_stone', t + 1.1, -14, 2.8, at=.4, rate=.75)      # the pyramid afterwards
     # the airliner and the fastest jet
     t = hit('jet_1'); bed('fc_jet', beg('jet'), t + .1, -21); ev('nb_wind', beg('jet'), -21, t - beg('jet') + .1, fi=2.2, fo=.08); ev('nb_front', t, -9, 5., rate=1.1); run('nb_plane', t + .05, end('jet'), -10, step=4.6); ev('jj_metal', t + .5, -14, 5., rate=.95); ev('jj_crash', B('jet_2'), -15, 3., at=.25, rate=.9); bed('nb_wind', t, end('jet'), -19)
     ev('fc_pass', beg('sr') + .1, -13, 3., rate=.9); bed('fc_jet', beg('sr'), end('sr'), -20, rate=.8); bed('nb_bomb', beg('sr'), end('sr'), -25, at=3., rate=.8, lp=900)
