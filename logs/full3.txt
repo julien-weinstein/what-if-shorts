@@ -1,5 +1,3 @@
-melonb_2 56 frame 1432 took 19.1, 21.8 s each, 5 done
-melonb_2 57 frame 1433 took 19.4, 21.5 s each, 6 done
 melonb_2 58 frame 1434 took 19.2, 21.2 s each, 7 done
 melonb_2 59 frame 1435 took 19.0, 20.9 s each, 8 done
 melonb_2 60 frame 1436 took 18.3, 20.6 s each, 9 done
@@ -23,3 +21,5 @@ melonb_2 77 frame 1453 took 19.6, 20.0 s each, 26 done
 melonb_2 78 frame 1454 took 20.5, 20.0 s each, 27 done
 melonb_2 79 frame 1455 took 20.5, 20.0 s each, 28 done
 melonb_2 80 frame 1456 took 17.7, 19.9 s each, 29 done
+melonb_2 81 frame 1457 took 20.1, 19.9 s each, 30 done
+melonb_2 82 frame 1458 took 19.9, 19.9 s each, 31 done
