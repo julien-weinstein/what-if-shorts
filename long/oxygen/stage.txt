@@ -1,1 +1,1 @@
-draw full3 1,2,3,4,5,6,7,8,9 plan=full3 60 4 street,down,melon,pool,dome,peak,lake,seas,house,kitchen,c_glass,c_melon,c_you,c_dxb,burj,eiffel
+end
