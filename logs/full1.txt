@@ -12,3 +12,4 @@ youb_1 11 frame 1649 took 15.4, 19.1 s each, 21 done
 youb_1 21 frame 1659 took 17.9, 18.7 s each, 31 done
 youb_1 31 frame 1669 took 20.5, 18.6 s each, 41 done
 youb_1 41 frame 1679 took 19.7, 18.9 s each, 51 done
+youb_1 51 frame 1689 took 22.7, 19.2 s each, 61 done
