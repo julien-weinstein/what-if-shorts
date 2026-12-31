@@ -38,7 +38,7 @@ class Draw:
         elif q == 'air': L = S.render(t, (e, g, fov), D.W, D.H)
         elif q == 'atom': L = S.draw(t, e, g, fov, out, back=o.get('back', False))
         elif q == 'peak' or q == 'pool' or q == 'tower': L = S.draw(t, gl, e, g, fov, out)
-        elif q == 'kitchen': L = S.draw(D.fire(q, t), e, g, fov, out, glow=float(gl) ** 2 * 3000)
+        elif q == 'kitchen': L = S.draw(D.fire(q, t), e, g, fov, out, glow=float(gl) ** 2 * .5)
         elif q == 'house': L = S.draw(D.fire(q, t), e, g, fov, out)
         else: L = S.draw(t, s['rate'], e, g, fov, out, glow=float(gl))
         x = O.film(O.bloom(L * float(ex))); cv2.imwrite(out + '.jpg', (x[..., ::-1] * 255 + .5).clip(0, 255).astype('u1'), [1, 94])

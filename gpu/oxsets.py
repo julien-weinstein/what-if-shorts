@@ -17,8 +17,12 @@ def blobs(q, k, m=8):      # the fire as soft lamps: centre, radius, strength (r
         z = a == j; R = max(1.5 * h, math.sqrt((v[z] * ((X[z] - c[j]) ** 2).sum(1)).sum() / s_[j])); col = C[z].sum(0); o.append((c[j], R, col * min(1., 14. * math.pi * R * R / max(col[0], 1e-9))))      # never brighter than its surface could be
     return o
 LA = []
+def drop_():      # the old lamps; after a change of set they are gone already
+    for o in LA:
+        try: bpy.data.objects.remove(o)
+        except ReferenceError: pass
 def lamps(B, gain=1.):
-    [bpy.data.objects.remove(o) for o in LA]; LA.clear()
+    drop_(); LA.clear()
     for c, R, col in B: d = bpy.data.lights.new('fire', 'POINT'); d.color = tuple(col / col.max()); d.shadow_soft_size = R; d.energy = 4 * math.pi * float(col.max()) * gain; o = bpy.data.objects.new('fire', d); bpy.context.scene.collection.objects.link(o); o.location = c; o.visible_camera = False; o.visible_glossy = False; LA.append(o)
 def shoot(sc, out):      # linear picture and distances (metres along the view axis) from one rendering
     import OpenEXR; r = sc.render; im = r.image_settings; sc.view_layers[0].use_pass_z = True; im.media_type = 'MULTI_LAYER_IMAGE'; im.file_format = 'OPEN_EXR_MULTILAYER'; im.color_depth = '32'; r.filepath = os.path.abspath(out + '.tmp.exr'); bpy.ops.render.render(write_still=True); L = z = None
@@ -46,7 +50,7 @@ class Room:
         for x, y, a in ((-.38, .42, 0), (.45, .45, .15), (-1.10, -.40, 1.5)): S.chair(x, y, a, wd)
         lathe('bowl', [(0, 0), (.05, 0), (.13, .06), (.125, .065), (.045, .012), (0, .012)], wh, 48, (-.42, -.22, cz))
         for i, (x, y, c) in enumerate(((-.46, -.24, (.62, .06, .03)), (-.38, -.20, (.75, .30, .03)), (-.42, -.15, (.55, .52, .06)), (-.42, -.28, (.62, .10, .04)))): o = ball(.038, M_(f'fr{i}', c, .35, coat=.3)); o.location = (x, y, cz + .062)
-        wa = bpy.data.materials.new('water'); wa.use_nodes = True; g = nd(wa.node_tree, 'ShaderNodeBsdfGlass', i_IOR=1.33, i_Roughness=0.); wa.node_tree.links.new(g.outputs[0], wa.node_tree.nodes['Material Output'].inputs['Surface']); a = np.linspace(0, 1, 26); S.drop = lathe('dropw', [(0, 0)] + [(.0040 * math.cos(u * math.pi / 2) ** .62, .0026 * math.sin(u * math.pi / 2)) for u in a], wa, 64, (.12, -.45, cz + .0002)); [p.__setattr__('use_smooth', True) for p in S.drop.data.polygons]
+        wa = bpy.data.materials.new('water'); wa.use_nodes = True; g = nd(wa.node_tree, 'ShaderNodeBsdfGlass', i_IOR=1.33, i_Roughness=0.); em = nd(wa.node_tree, 'ShaderNodeEmission'); em.inputs[0].default_value = (1., .90, .72, 1); em.inputs[1].default_value = 0.; S.de = em.inputs[1]; ad = nd(wa.node_tree, 'ShaderNodeAddShader'); wa.node_tree.links.new(g.outputs[0], ad.inputs[0]); wa.node_tree.links.new(em.outputs[0], ad.inputs[1]); wa.node_tree.links.new(ad.outputs[0], wa.node_tree.nodes['Material Output'].inputs['Surface']); a = np.linspace(0, 1, 26); S.drop = lathe('dropw', [(0, 0)] + [(.0040 * math.cos(u * math.pi / 2) ** .62, .0026 * math.sin(u * math.pi / 2)) for u in a], wa, 64, (.12, -.45, cz + .0002)); [p.__setattr__('use_smooth', True) for p in S.drop.data.polygons]
         W = S.sc.world or bpy.data.worlds.new('w'); S.sc.world = W; W.use_nodes = True; B = W.node_tree.nodes.get('Background') or nd(W.node_tree, 'ShaderNodeBackground'); S.w = B; [W.node_tree.links.remove(l) for l in list(B.inputs[0].links)]; B.inputs[0].default_value = (.75, .87, 1., 1); B.inputs[1].default_value = 1.8
         for o in list(bpy.data.objects):
             if o.type == 'LIGHT': bpy.data.objects.remove(o)
@@ -58,7 +62,7 @@ class Room:
     def draw(S, q, e, g, fov, out, ex=1., k=14., glow=0., room=1.):      # q: loaded fire or None; ex: lens opening
         look(S.co, e, g, fov); B = blobs(q, k) if q is not None else []
         if glow: B = B + [(np.array([.12, -.45, .754]), .004, np.float32([1, .93, .80]) * glow)]
-        lamps(B); [setattr(l, 'energy', en * room) for l, en in S.L]; S.sc.frame_set(1); L, z = shoot(S.sc, out); H, W = L.shape[:2]
+        S.de.default_value = 40 * glow; lamps(B); [setattr(l, 'energy', en * room) for l, en in S.L]; S.sc.frame_set(1); L, z = shoot(S.sc, out); H, W = L.shape[:2]
         if q is not None and min(q['T'].shape) >= 8: F, a = O.view(q, e, g, fov, W, H, k, dep=z, alb=.10, L=2.4, cold=.07, sky=(.05 * room, .05 * room, .05 * room)); L = L * (1 - a[..., None]) + F
         return L
 class House:      # the same house from the street in the evening; openings where gpu/oxfire.py house() lets the flames out

@@ -1,1 +1,1 @@
-draw thin1 1,2,3,4,5,6,7,8,9 thin=all/5 40 4 street,down,melon,pool,dome,peak,lake,seas,house,kitchen,c_glass,c_melon,c_you,c_dxb,burj,eiffel
+draw full1 1,2,3,4,5,6,7,8,9 plan=full 60 4 street,down,melon,pool,dome,peak,lake,seas,house,kitchen,c_glass,c_melon,c_you,c_dxb,burj,eiffel
