@@ -17,8 +17,23 @@ def tiles():
 @njit(fastmath=True, inline='always')
 def smp(T, u, v, c):
     h, w = T.shape[0], T.shape[1]; x = (u % 1.) * w - .5; y = min(max(v * h - .5, 0.), h - 1.001); i = int(math.floor(x)); f = x - i; j = int(y); g = y - j; a, b = i % w, (i + 1) % w; return (T[j, a, c] * (1 - f) + T[j, b, c] * f) * (1 - g) + (T[j + 1, a, c] * (1 - f) + T[j + 1, b, c] * f) * g
+@njit(fastmath=True)
+def puff(ti, x, y, z, fp):      # heaped clouds: round tops with creases between them, 0 to about 2
+    wx = per(ti, x * 3.1 + 7, y * 3.1, z * 3.1); wy = per(ti, x * 3.1, y * 3.1 + 7, z * 3.1); x += .016 * wx; y += .016 * wy; z += .012 * (wx - wy)
+    o = .62 * abs(per(ti, x * 5, y * 5, z * 5)) + .34 * wy
+    q = min(1., 60. / fp); o += q * .55 * abs(per(ti, x * 21 + 3, y * 21, z * 21)); q = min(1., 18. / fp); o += q * .40 * abs(per(ti, x * 73, y * 73 + 5, z * 73)); q = min(1., 5. / fp); o += q * .24 * abs(per(ti, x * 250, y * 250, z * 250 + 9)); return o
+@njit(fastmath=True)
+def veil(ti, x, y, z, N, dn, dold, ph, sh, fp):      # height of the dust at a point of the globe and how thick it is. The wind carries it outward: two copies of the pattern drift and take turns (ph 0..1, sh km per turn)
+    RE = 6371.; c = min(1., max(-1., x * N[0] + y * N[1] + z * N[2])); d = RE * math.acos(c); s1 = dn - d; s2 = dold - (math.pi * RE - d) if dold >= 0 else -1.
+    if s1 <= 0: return 0., 0.
+    a, b, g = x - N[0] * c, y - N[1] * c, z - N[2] * c; l = math.sqrt(a * a + b * b + g * g) + 1e-9; a /= l; b /= l; g /= l; o = 0.
+    for k in range(2):
+        f = (ph + .5 * k) % 1.; w = 1 - abs(2 * f - 1); e = max(-.5 * d, min(.5 * d, (f - .5) * sh)); u = (d - e) / RE; cu, su = math.cos(u), math.sin(u); o += w * puff(ti, N[0] * cu + a * su + .37 * k, N[1] * cu + b * su, N[2] * cu + g * su, fp)
+    w = 5. + .7 * fp; lag = 16. * o; r1 = 1 - math.exp(-max(0., s1 - .25 * lag) / (w + 5)); h = r1 * (.42 + .95 * math.exp(-s1 / 110.)) * (.35 + o); t = r1 * (2.6 * math.exp(-s1 / 260.) + .9 * math.exp(-s1 / 1500.) + .22) * (.02 + .75 * o * o)
+    if s2 > 0: r2 = 1 - math.exp(-max(0., s2 - .25 * lag) / (w + 5)); h += r2 * 1.1 * math.exp(-s2 / 110.) * (.35 + o); t += r2 * (3. * math.exp(-s2 / 300.) + .8 * math.exp(-s2 / 1500.)) * (.12 + o * o)
+    return h, t
 @njit(fastmath=True, parallel=True)
-def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, hc, img):
+def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, hc, img, ph, sh):
     # dn: distance of the front from New York along the surface (0..pi R), dold: after the meeting, distance of the second ring from the antipode (<0: not yet)
     RE = 6371.; RA = RE + 85.; PI = math.pi
     for py in prange(H):
@@ -33,19 +48,21 @@ def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, hc, img):
                 li = li * max(0., 1 + .8 * n4 + .5 * n3) if fp < 25 else li
                 d = RE * math.acos(min(1., max(-1., nx * N[0] + ny * N[1] + nz * N[2]))); mus = nx * S[0] + ny * S[1] + nz * S[2]; day = min(1., max(0., (mus + .10) / .22)); day = day * day * (3 - 2 * day); du = math.exp(-((mus + .02) / .10) ** 2)
                 back = dn - d; hl = 0.; df = PI * RE - d; ed = 0.; glow = 0.; wob = 7. * n2 + 3. * n3
-                if back + wob > 0:      # the wave has been here: clouds gone, lights out, dust and spray hanging
-                    s = back + wob; e = min(1., s / 14.); st = max(.0, 1 + .42 * n2 + .30 * n3 + .22 * n4); ax = (nx - N[0] * (nx * N[0] + ny * N[1] + nz * N[2])); ay = (ny - N[1] * (nx * N[0] + ny * N[1] + nz * N[2])); az = (nz - N[2] * (nx * N[0] + ny * N[1] + nz * N[2])); al = math.sqrt(ax * ax + ay * ay + az * az) + 1e-9; ax /= al; ay /= al; az /= al; z_ = d / 6371.; sw = min(1., z_ * 3); ax += sw * (.055 * n1 + .022 * n2); ay += sw * (.05 * per(ti, nx * 9 + 5, ny * 9, nz * 9) + .02 * per(ti, nx * 41, ny * 41 + 9, nz * 41)); az += sw * .04 * n1; s1 = per(ti, ax * 34 + z_ * 2, ay * 34, az * 34 + z_ * 3); s2 = per(ti, ax * 110 + z_ * 6, ay * 110 - z_ * 5, az * 110); s3 = per(ti, ax * 330 + z_ * 14, ay * 330, az * 330 - z_ * 17) if fp < 12 else 0.
-                    st = max(0., .85 + .42 * s1 + .34 * s2 + .24 * s3 + .22 * n2 + .16 * n3); hz = e * (.86 * math.exp(-s / 170.) + .40 * math.exp(-s / 1300.) + .10) * st; hz = min(.95, hz); cl *= 1 - e * (1 - .10 * min(1., s / 6000.)); li *= max(0., 1 - s / 30.); cr = .42 * (1 - sea) + .44 * sea; cg = .335 * (1 - sea) + .47 * sea; cb = .24 * (1 - sea) + .49 * sea; bn = 1 - sea; r = r * (1 - hz) * (1 - (.18 + .34 * bn) * e) + hz * cr; g = g * (1 - hz) * (1 - (.20 + .38 * bn) * e) + hz * cg; bl = bl * (1 - hz) * (1 - (.22 + .40 * bn) * e) + hz * cb
-                w = 7. + 1.1 * fp
-                if dold < 0: ed = math.exp(-((back + wob * .5 - w) / w) ** 2)
+                if back > 0:      # the wave has been here: clouds gone, lights out, dust and spray hanging
+                    e = min(1., back / (10. + fp)); ht, tk = veil(ti, nx, ny, nz, N, dn, dold, ph, sh, fp); q_ = max(7., 2.2 * fp) / RE; tx, ty, tz = S[0] - nx * mus, S[1] - ny * mus, S[2] - nz * mus; tl = math.sqrt(tx * tx + ty * ty + tz * tz) + 1e-6; x2, y2, z2 = nx + tx / tl * q_, ny + ty / tl * q_, nz + tz / tl * q_; l = math.sqrt(x2 * x2 + y2 * y2 + z2 * z2); h2, _ = veil(ti, x2 / l, y2 / l, z2 / l, N, dn, dold, ph, sh, fp); slope = (ht - h2) * 62. / (q_ * RE)      # lit where it faces the sun
+                    lit = min(1.75, max(.22, 1 + 1.15 * slope)) * (.72 + .28 * min(1.6, ht)); hz = 1 - math.exp(-tk); cl *= 1 - e; li *= max(0., 1 - back / 30.)
+                    ax, ay, az = nx - N[0] * (nx * N[0] + ny * N[1] + nz * N[2]), ny - N[1] * (nx * N[0] + ny * N[1] + nz * N[2]), nz - N[2] * (nx * N[0] + ny * N[1] + nz * N[2]); al = math.sqrt(ax * ax + ay * ay + az * az) + 1e-9; wet = 0.
+                    for m in range(3): sb = min(.8 * d, (25. + 95. * m) * (1 + .25 * n1)) / RE; x2, y2, z2 = nx - ax / al * sb + .004 * n2, ny - ay / al * sb, nz - az / al * sb + .004 * n1; l = math.sqrt(x2 * x2 + y2 * y2 + z2 * z2); wet += smp(T, math.atan2(y2, x2) / (2 * PI) + .5, .5 - math.asin(min(1., max(-1., z2 / l))) / PI, 3) / 3.
+                    lit *= 1 + 1.1 * (1 - day); cr = (.50 * (1 - wet) + .60 * wet) * lit; cg = (.385 * (1 - wet) + .63 * wet) * lit; cb = (.265 * (1 - wet) + .66 * wet) * lit; bn = 1 - sea; r = r * (1 - hz) * (1 - (.25 + .30 * bn) * e) + hz * cr; g = g * (1 - hz) * (1 - (.28 + .36 * bn) * e) + hz * cg; bl = bl * (1 - hz) * (1 - (.30 + .40 * bn) * e) + hz * cb
+                w = 2.5 + .75 * fp
+                if dold < 0: ed = math.exp(-((back - w) / w) ** 2)
                 if dold >= 0:
-                    s = dold - df + wob
-                    if s > 0: hz = min(.93, (.75 * math.exp(-s / 260.) + .30 * math.exp(-s / 1500.)) * max(0., 1 + .42 * n2 + .3 * n3 + .22 * n4)); r = r * (1 - hz) + hz * .47; g = g * (1 - hz) + hz * .47; bl = bl * (1 - hz) + hz * .48
+                    s = dold - df
                     ed = math.exp(-((s - w) / w) ** 2)
                 if heat > 0: x = (d if hc else df) / max(1., zz); glow = heat * (math.exp(-x * x * 1.1) * max(.25, 1 + .32 * n3 + .28 * n4) * 3.2 + .30 * math.exp(-x / 2.4))      # where the ring runs into itself
                 cs = max(0., mus) * .92 + .05; hx, hy, hz_ = S[0] - dx, S[1] - dy, S[2] - dz; hn = math.sqrt(hx * hx + hy * hy + hz_ * hz_); sp = max(0., (nx * hx + ny * hy + nz * hz_) / hn) ** 420 * sea * (1 - cl) * (0. if back > 0 else 1.) * .30 * day; r = r * (1 - cl) + cl * .80; g = g * (1 - cl) + cl * .82; bl = bl * (1 - cl) + cl * .85
                 L = cs * 1.55 * day; nm = 1 - .7 * day; tr = math.exp(-.10 / max(.06, mus + .10)); r = r * (L * (1 - .25 * du) + .055 * nm) + sp; g = g * (L * (.62 * tr + .38) * (1 - .10 * du) + .066 * nm) + sp * .9; bl = bl * (L * (.35 + .65 * tr) + .090 * nm) + sp * .7
-                nt = 1 - day; q1 = li * nt * (1 - .75 * cl) * 2.6; r += q1 * 1.; g += q1 * .72; bl += q1 * .36; e = ed * (.45 + .55 * max(0., .8 + .5 * n2 + .3 * n3)); r += e * (.62 * day + .34 * nt); g += e * (.64 * day + .37 * nt); bl += e * (.68 * day + .46 * nt)
+                nt = 1 - day; q1 = li * nt * (1 - .75 * cl) * 2.6; r += q1 * 1.; g += q1 * .72; bl += q1 * .36; e = ed * (.16 + .42 * max(0., .8 + .5 * n2 + .3 * n3)); r += e * (.62 * day + .34 * nt); g += e * (.64 * day + .37 * nt); bl += e * (.68 * day + .46 * nt)
                 r += glow * 1.5; g += glow * glow * .55 + glow * .50; bl += glow * glow * .22 + glow * .14
                 pl = min(1. / mu, 9.); a_ = 1 - math.exp(-.045 * pl); ds = max(0., min(1., (mus + .16) / .36)); r = r * (1 - a_) + a_ * .22 * ds * (1 + 1.2 * du); g = g * (1 - a_) + a_ * .42 * ds; bl = bl * (1 - a_) + a_ * .85 * ds
             elif Da > 0 and B < 0:
@@ -66,11 +83,11 @@ def stars(E, F, X, Y, q, W, H):
     for u, v, e in zip(x[k], y[k], b[k] * W / 1920): i, j = int(u), int(v); f, g = u - i, v - j; im[j, i] += e * (1 - f) * (1 - g); im[j, i + 1] += e * f * (1 - g); im[j + 1, i] += e * (1 - f) * g; im[j + 1, i + 1] += e * f * g
     return im
 def state(h): return (h * V, -1., 0., 1.) if h < HALF else (math.pi * RE, (h - HALF) * V, 1.6 * math.exp(-(h - HALF) * 60 / 7.) if h - HALF < 1 else 0., 60. + 340 * (1 - math.exp(-(h - HALF) * 60 / 5.)))
-def render(h, c, W, H):
+def render(h, c, W, H, rate=.08):      # rate: hours in a second of film
     E, F, X, Y, q = cam(c, W, H); im = stars(E, F, X, Y, q, W, H); dn, dold, heat, zz = state(h)
     if h < HALF and HALF - h < .14: x = 1 - (HALF - h) / .14; heat = .55 * x ** 3; zz = 30 + (HALF - h) * V * .9      # it squeezes itself hotter on the way in
     if h > 12: b = h - 2 * HALF; heat, zz = (0., 1.) if b < -.14 else (.55 * (1 + b / .14) ** 3, 30 - b * V * .9) if b < 0 else (1.6 * math.exp(-b * 60 / 7.), 60. + 340 * (1 - math.exp(-b * 60 / 5.)))      # and once more when it is back over New York
-    draw(W, H, E, F, X, Y, q, sun(h), vec(*NY), tex(), tiles(), dn, dold, heat, zz, h > 12, im); g = cv2.GaussianBlur(np.clip(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA) - .7, 0, 4), (0, 0), 9 * W / 1920); im += cv2.resize(g, (W, H)) * .35; return 1 - np.exp(-np.clip(im, 0, None) * 1.35)
+    draw(W, H, E, F, X, Y, q, sun(h), vec(*NY), tex(), tiles(), dn, dold, heat, zz, h > 12, im, (h / (2.6 * rate)) % 1., min(520., .625 * V * 2.6 * rate)); g = cv2.GaussianBlur(np.clip(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA) - .7, 0, 4), (0, 0), 9 * W / 1920); im += cv2.resize(g, (W, H)) * .35; return 1 - np.exp(-np.clip(im, 0, None) * 1.35)
 def project(la, lo, c, W, H):      # x, y in the picture, or None behind the Earth
     E, F, X, Y, q = cam(c, W, H); p = vec(la, lo) * RE; d = p - E
     if d @ p > 0: return None

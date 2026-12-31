@@ -34,7 +34,7 @@ class Draw(T.Draw):
     def frame(D, s, k, out):
         u = k / max(1, s['n'] - 1); t = s['f0'] + s['rate'] * k; e, g, fov = F.cam(s, u); q, o = s['set'], s['o']; D.set(q)
         while t > dict(giz=3.4, dxb=1.95, per=1.65).get(q, 1e9) and not os.path.exists(f'out/nb/c_{q}.long'): print('waiting for the longer simulation', flush=True); time.sleep(30)
-        if q == 'globe': im = D.G.render(t, (tuple(e), tuple(g), fov), D.W, D.H); return D.save(im, out)
+        if q == 'globe': im = D.G.render(t, (tuple(e), tuple(g), fov), D.W, D.H, s['rate'] * 30); return D.save(im, out)
         if q == 'air': L, _, _ = D.A.render(1, t, (e, g, fov), D.W, D.H, sun=(.78, .14, .46)); return D.save(D.A.film(L), out, lin=False)
         w = dict(gap=o['gap'] + .3 * t) if q == 'sr' else o.get('wall', {}); return D.save(D.P.draw(t + F.late(q), s['rate'], e, g, fov, lambda: D.blender(out), **w), out)
 if __name__ == '__main__':
