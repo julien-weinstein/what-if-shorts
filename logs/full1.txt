@@ -11,3 +11,4 @@ title_0 10 frame 10 took 12.6, 14.7 s each, 11 done
 title_0 20 frame 20 took 14.1, 14.4 s each, 21 done
 title_0 30 frame 30 took 15.3, 14.6 s each, 31 done
 title_0 40 frame 40 took 16.8, 15.0 s each, 41 done
+title_0 50 frame 50 took 23.5, 15.8 s each, 51 done
