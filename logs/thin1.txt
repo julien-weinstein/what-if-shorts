@@ -1,5 +1,3 @@
-    else: L = S.draw(t, s['rate'], e, g, fov, out, glow=float(gl))
-              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/oxout.py", line 36, in draw
     OS.lamps([((S.at + [0, 0, 1.1 if S.fig else .85 if S.K['run'] == 'glass' else .15]) * U, (.35 if S.fig else .06) * U, np.float32([1, .80, .55]) * w * w * (260 if S.fig else 90) * U * U)] if w > .02 else []); S.sc.frame_set(1); return OS.shoot(S.sc, out)[0]
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -23,3 +21,5 @@ glass_0 22 frame 825 took 18.1, 19.0 s each, 5 done
 glass_0 27 frame 830 took 18.1, 18.9 s each, 6 done
 glass_0 32 frame 835 took 17.8, 18.7 s each, 7 done
 glass_0 37 frame 840 took 17.3, 18.6 s each, 8 done
+glass_0 42 frame 845 took 18.8, 18.6 s each, 9 done
+glass_0 47 frame 850 took 19.1, 18.6 s each, 10 done
