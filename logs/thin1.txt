@@ -12,3 +12,5 @@ glassb_2 17 frame 1045 took 18.2, 22.2 s each, 3 done
 glassb_2 22 frame 1050 took 18.7, 21.3 s each, 4 done
 glassb_2 27 frame 1055 took 19.5, 21.0 s each, 5 done
 glassb_2 32 frame 1060 took 17.9, 20.6 s each, 6 done
+glassb_2 37 frame 1065 took 18.0, 20.2 s each, 7 done
+glassb_2 42 frame 1070 took 20.4, 20.2 s each, 8 done
