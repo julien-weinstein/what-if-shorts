@@ -17,3 +17,5 @@ youb_1 61 frame 1699 took 20.5, 19.5 s each, 71 done
 youb_1 71 frame 1709 took 20.0, 19.6 s each, 81 done
 youb_1 81 frame 1719 took 19.1, 19.6 s each, 91 done
 youb_2 4 frame 1729 took 23.4, 19.8 s each, 101 done
+FINISHED early: job withdrawn 107
+FINISHED 107
