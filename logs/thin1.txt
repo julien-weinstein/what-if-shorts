@@ -1,6 +1,3 @@
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
-   Devices:
-     "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
 built glass 7.5
@@ -23,3 +20,6 @@ glassb_2 82 frame 1110 took 17.4, 19.3 s each, 16 done
 glassb_2 87 frame 1115 took 20.6, 19.3 s each, 17 done
 glassb_2 92 frame 1120 took 16.6, 19.2 s each, 18 done
 glassb_2 97 frame 1125 took 17.5, 19.1 s each, 19 done
+glassb_2 102 frame 1130 took 20.4, 19.2 s each, 20 done
+glassb_2 107 frame 1135 took 18.9, 19.2 s each, 21 done
+glassb_2 112 frame 1140 took 16.2, 19.0 s each, 22 done
