@@ -13,3 +13,4 @@ rule_0 100 frame 208 took 3.7, 4.1 s each, 101 done
 rule_0 110 frame 218 took 4.3, 4.1 s each, 111 done
 rule_0 120 frame 228 took 4.1, 4.1 s each, 121 done
 rule_0 130 frame 238 took 4.1, 4.1 s each, 131 done
+rule_0 140 frame 248 took 4.2, 4.1 s each, 141 done
