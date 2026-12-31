@@ -4304,3 +4304,42 @@ Satellite pictures: ESA WorldCover 2021, contains modified Copernicus Sentinel d
 ```
 Ohio didn't make it. What should we crash twice as fast next? 👇
 ```
+
+## Long-form #16. The nuclear blast that never fades
+
+**File:** `videos/long-16-endless-blast.mp4` · **Thumbnail:** `out/thumbs/long-16-endless-blast.jpg`
+
+**Title:** What If a Nuclear Blast NEVER Faded? ☢️🌍
+
+**Description:**
+
+```
+The Tsar Bomba at its full 100 megatons goes off over New York. A real blast wave dies out. This one doesn't.
+
+We made up exactly one rule: 9 km from the bomb, where a real 100-megaton blast is still moving at twice the speed of sound, it stops getting weaker. Everything after that is worked out: a wall of air at 2,470 km/h (1,535 mph), 51 psi of extra pressure, and a 1,540 km/h wind right behind it, all the way around the planet.
+
+WHEN IT REACHES YOU
+Chicago: 28 minutes
+San Francisco: 1 hour 40
+Paris: 2 hours 22
+The pyramids: 3 hours 39
+Dubai: 4 hours 27
+Mount Everest: 4 hours 55
+Perth, Australia: 7 hours 34
+The far side of the Earth: 8 hours 6
+Back in New York: 16 hours 13
+
+HOW IT WAS MADE
+Computer physics simulations of the buildings, the towers, the airliner and the pyramids being hit by that wind. The pyramid surprised us too: only the top came off. Real blast waves always fade, and only the Soviet test in 1961 (50 megatons) ever got close to a bomb this size.
+
+MAPS
+Satellite pictures: ESA WorldCover 2021, contains modified Copernicus Sentinel data, CC BY 4.0. Buildings and streets: Overture Maps Foundation and OpenStreetMap contributors, ODbL. Earth: NASA Blue Marble.
+
+#whatif #simulation #nuclear
+```
+
+**Pinned comment:**
+
+```
+How long until it reaches YOUR city? Distance from New York in km ÷ 41 = minutes you've got. 👇
+```

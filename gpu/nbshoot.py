@@ -17,7 +17,7 @@ def called_off():      # helpers stop when their job no longer stands in long/bl
     if who() == '0': return False
     import subprocess as P
     if P.run(['git', 'fetch', '-q', 'origin', 'main'], capture_output=True).returncode: return False
-    t = P.run(['git', 'show', 'FETCH_HEAD:long/blast/stage.txt'], capture_output=True, text=True).stdout; return bool(t) and not any(l.startswith(os.path.basename(OUT) + ' ') for l in t.splitlines())
+    t = P.run(['git', 'show', 'FETCH_HEAD:long/blast/stage.txt'], capture_output=True, text=True).stdout; return bool(t) and not any(l.startswith(os.path.basename(OUT) + ' ') and who() in l.split()[-1].split(',') for l in t.splitlines())
 class Draw(T.Draw):
     def set(D, q):
         if D.now == q: return

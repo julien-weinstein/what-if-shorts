@@ -14,5 +14,5 @@ for p in "$@"; do case $p in
  sfo) run fixmap $PY gpu/nbfixmap.py; run bridge $PY gpu/nbsim.py bridge bridge 480 5;;
  nyc) run c_nyc SLOW=4 $PY gpu/nbcity.py nyc 1 c_nyc 3 60;;
  eve) run eve $PY gpu/nbeve.py eve 125 44;;
- jet) run jet $PY gpu/nbjet.py jet;;
+ jet) run jetb $PY gpu/nbjet.py jetb;;
 esac; done
