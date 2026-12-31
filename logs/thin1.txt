@@ -1,0 +1,25 @@
+    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, sun, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, world(), nt, rain, FL, CITY, img, dep)
+                                                                                                                                           ~~~~~^^
+  File "/home/user/what-if-shorts/gpu/nbair.py", line 11, in world
+    a = (cv2.imread('out/mw/earth4k.jpg')[..., ::-1].astype('f4') / 255) ** 2.2; g = a.mean(-1, keepdims=True); return np.ascontiguousarray(np.clip(g + (a - g) * 1.1, 0, 1) * .75)
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+built air 0.0
+[ WARN:0@1.776] global loadsave.cpp:279 findDecoder imread_('out/mw/earth4k.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 51, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 38, in frame
+    elif q == 'air': L = S.render(t, (e, g, fov), D.W, D.H)
+                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxair.py", line 8, in render
+    T = max(0., t) * 4.7; img, dep, s = A.render(1, T if t > 0 else -1., (c[0], c[1], c[2]), W, H, cloud=False, real=1, sun=tuple(SUN)); n = len([q for q in os.listdir(D) if q[0].isdigit()])
+                                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbair.py", line 152, in render
+    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, sun, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, world(), nt, rain, FL, CITY, img, dep)
+                                                                                                                                           ~~~~~^^
+  File "/home/user/what-if-shorts/gpu/nbair.py", line 11, in world
+    a = (cv2.imread('out/mw/earth4k.jpg')[..., ::-1].astype('f4') / 255) ** 2.2; g = a.mean(-1, keepdims=True); return np.ascontiguousarray(np.clip(g + (a - g) * 1.1, 0, 1) * .75)
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
