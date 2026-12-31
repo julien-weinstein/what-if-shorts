@@ -17,3 +17,6 @@ youb_0 19 frame 1579 took 10.1, 16.5 s each, 61 done
 youb_0 29 frame 1589 took 11.2, 15.7 s each, 71 done
 youb_0 39 frame 1599 took 12.8, 15.2 s each, 81 done
 youb_0 49 frame 1609 took 13.5, 15.0 s each, 91 done
+youb_0 59 frame 1619 took 13.8, 14.9 s each, 101 done
+FINISHED early: job withdrawn 101
+FINISHED 101
