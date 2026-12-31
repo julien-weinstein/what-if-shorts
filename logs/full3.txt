@@ -20,3 +20,5 @@ melonb_2 21 frame 1397 took 24.1, 23.2 s each, 11 done
 melonb_2 22 frame 1398 took 22.4, 23.1 s each, 12 done
 melonb_2 23 frame 1399 took 20.4, 22.9 s each, 13 done
 melonb_2 24 frame 1400 took 19.9, 22.7 s each, 14 done
+melonb_2 25 frame 1401 took 20.0, 22.5 s each, 15 done
+melonb_2 26 frame 1402 took 20.1, 22.4 s each, 16 done
