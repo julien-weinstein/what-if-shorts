@@ -1,5 +1,3 @@
-peak_0 96 frame 2660 took 40.6, 40.1 s each, 7 done
-peak_0 97 frame 2661 took 38.6, 39.9 s each, 8 done
 peak_0 98 frame 2662 took 37.7, 39.7 s each, 9 done
 peak_0 99 frame 2663 took 38.1, 39.5 s each, 10 done
 peak_0 100 frame 2664 took 37.6, 39.3 s each, 11 done
@@ -23,3 +21,5 @@ glass_0 8 frame 811 took 19.4, 33.0 s each, 27 done
 glass_0 9 frame 812 took 19.4, 32.5 s each, 28 done
 glass_0 10 frame 813 took 20.1, 32.1 s each, 29 done
 glass_0 11 frame 814 took 19.5, 31.7 s each, 30 done
+glass_0 12 frame 815 took 19.5, 31.3 s each, 31 done
+glass_0 13 frame 816 took 19.2, 30.9 s each, 32 done
