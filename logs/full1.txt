@@ -13,3 +13,4 @@ glassb_2 33 frame 1061 took 22.7, 22.3 s each, 31 done
 glassb_2 43 frame 1071 took 22.3, 22.3 s each, 41 done
 glassb_2 53 frame 1081 took 20.3, 22.2 s each, 51 done
 glassb_2 63 frame 1091 took 21.5, 22.0 s each, 61 done
+glassb_2 73 frame 1101 took 23.0, 22.0 s each, 71 done
