@@ -2,25 +2,31 @@
  {
   "chapter": "start",
   "file": "vo/start.mp3",
-  "duration": 25.887347,
+  "duration": 34.429388,
   "scenes": [
    {
     "scene": "title",
-    "text": "What if a nuclear blast never faded?",
+    "text": "What if the Tsar Bomba's blast wave never stopped?",
     "start": 0.0,
     "end": 2.8
    },
    {
     "scene": "ny",
-    "text": "New York. Seven thirty in the morning. This is the Tsar Bomba, the biggest bomb ever designed. One hundred megatons. The Soviets only dared to test it at half power.",
-    "start": 3.12,
-    "end": 15.12
+    "text": "New York, seven thirty in the morning. This is the Tsar Bomba. One hundred megatons. The biggest bomb ever designed.",
+    "start": 3.08,
+    "end": 12.56
+   },
+   {
+    "scene": "real",
+    "text": "A real blast wave dies out. Every kilometer, it gets weaker. A hundred and fifty kilometers away, all it can do is break windows.",
+    "start": 12.96,
+    "end": 21.52
    },
    {
     "scene": "rule",
-    "text": "A normal blast wave dies out in minutes. This one stops fading nine kilometers from the bomb. Twice the speed of sound. Forever.",
-    "start": 15.44,
-    "end": 25.84
+    "text": "But this one never gets weaker. Not after a hundred kilometers. Not after ten thousand. It hits just as hard, at twice the speed of sound, all the way around the planet.",
+    "start": 21.76,
+    "end": 34.4
    }
   ],
   "words": [
@@ -31,298 +37,423 @@
    ],
    [
     "if",
-    0.133,
+    0.107,
+    0.16
+   ],
+   [
+    "the",
+    0.18,
     0.24
    ],
    [
-    "a",
-    0.28,
-    0.32
+    "Tsar",
+    0.293,
+    0.48
    ],
    [
-    "nuclear",
-    0.37,
-    0.72
+    "Bomba's",
+    0.544,
+    0.88
    ],
    [
     "blast",
-    0.827,
-    1.36
+    0.947,
+    1.28
+   ],
+   [
+    "wave",
+    1.344,
+    1.6
    ],
    [
     "never",
-    1.467,
-    2.0
+    1.68,
+    2.08
    ],
    [
-    "faded?",
-    2.107,
+    "stopped?",
+    2.15,
     2.8
    ],
    [
     "New",
-    3.12,
-    4.08
+    3.08,
+    3.92
    ],
    [
-    "York.",
-    4.144,
-    4.48
+    "York,",
+    4.0,
+    4.56
    ],
    [
-    "Seven",
-    4.547,
-    4.88
+    "seven",
+    4.587,
+    4.72
    ],
    [
     "thirty",
-    4.926,
-    5.2
+    4.766,
+    5.04
    ],
    [
     "in",
-    5.227,
-    5.28
+    5.067,
+    5.12
    ],
    [
     "the",
-    5.3,
-    5.36
+    5.14,
+    5.2
    ],
    [
     "morning.",
-    5.41,
-    5.84
+    5.26,
+    6.16
    ],
    [
     "This",
-    6.0,
+    6.256,
     6.64
    ],
    [
     "is",
-    6.72,
-    6.88
+    6.747,
+    6.96
    ],
    [
     "the",
-    6.92,
-    7.04
+    7.0,
+    7.12
    ],
    [
     "Tsar",
-    7.093,
+    7.173,
     7.36
    ],
    [
-    "Bomba,",
-    7.424,
-    8.08
-   ],
-   [
-    "the",
-    8.12,
-    8.24
-   ],
-   [
-    "biggest",
-    8.28,
-    8.56
-   ],
-   [
-    "bomb",
-    8.624,
-    8.88
-   ],
-   [
-    "ever",
-    8.944,
-    9.2
-   ],
-   [
-    "designed.",
-    9.271,
-    10.16
+    "Bomba.",
+    7.44,
+    7.92
    ],
    [
     "One",
-    10.26,
-    10.56
+    8.12,
+    8.72
    ],
    [
     "hundred",
-    10.6,
-    10.88
+    8.77,
+    9.12
    ],
    [
     "megatons.",
-    10.94,
-    11.84
+    9.2,
+    10.001
    ],
    [
     "The",
-    12.02,
+    10.18,
+    10.72
+   ],
+   [
+    "biggest",
+    10.77,
+    11.12
+   ],
+   [
+    "bomb",
+    11.184,
+    11.44
+   ],
+   [
+    "ever",
+    11.52,
+    11.84
+   ],
+   [
+    "designed.",
+    11.902,
     12.56
    ],
    [
-    "Soviets",
-    12.62,
-    13.04
+    "A",
+    12.96,
+    13.36
    ],
    [
-    "only",
-    13.072,
-    13.2
-   ],
-   [
-    "dared",
-    13.267,
+    "real",
+    13.408,
     13.6
    ],
    [
-    "to",
-    13.627,
-    13.68
-   ],
-   [
-    "test",
-    13.744,
+    "blast",
+    13.667,
     14.0
    ],
    [
-    "it",
-    14.027,
-    14.08
-   ],
-   [
-    "at",
-    14.107,
-    14.16
-   ],
-   [
-    "half",
-    14.224,
-    14.48
-   ],
-   [
-    "power.",
-    14.56,
-    15.12
-   ],
-   [
-    "A",
-    15.44,
-    15.76
-   ],
-   [
-    "normal",
-    15.806,
-    16.08
-   ],
-   [
-    "blast",
-    16.147,
-    16.48
-   ],
-   [
     "wave",
-    16.528,
-    16.72
+    14.048,
+    14.24
    ],
    [
     "dies",
-    16.784,
+    14.288,
+    14.48
+   ],
+   [
+    "out.",
+    14.56,
+    14.88
+   ],
+   [
+    "Every",
+    14.973,
+    15.44
+   ],
+   [
+    "kilometer,",
+    15.5,
+    16.16
+   ],
+   [
+    "it",
+    16.213,
+    16.32
+   ],
+   [
+    "gets",
+    16.352,
+    16.48
+   ],
+   [
+    "weaker.",
+    16.549,
     17.04
    ],
    [
-    "out",
-    17.08,
-    17.2
+    "A",
+    17.56,
+    18.08
    ],
    [
-    "in",
-    17.253,
-    17.36
+    "hundred",
+    18.11,
+    18.32
    ],
    [
-    "minutes.",
-    17.42,
-    18.0
+    "and",
+    18.36,
+    18.48
    ],
    [
-    "This",
-    18.144,
-    18.72
-   ],
-   [
-    "one",
-    18.8,
-    19.04
-   ],
-   [
-    "stops",
-    19.147,
-    19.68
-   ],
-   [
-    "fading",
-    19.749,
-    20.16
-   ],
-   [
-    "nine",
-    20.256,
-    20.64
+    "fifty",
+    18.507,
+    18.64
    ],
    [
     "kilometers",
-    20.705,
-    21.36
+    18.691,
+    19.2
    ],
    [
-    "from",
-    21.392,
+    "away,",
+    19.264,
+    19.76
+   ],
+   [
+    "all",
+    19.8,
+    19.92
+   ],
+   [
+    "it",
+    19.973,
+    20.08
+   ],
+   [
+    "can",
+    20.1,
+    20.16
+   ],
+   [
+    "do",
+    20.24,
+    20.4
+   ],
+   [
+    "is",
+    20.427,
+    20.48
+   ],
+   [
+    "break",
+    20.533,
+    20.8
+   ],
+   [
+    "windows.",
+    20.87,
     21.52
    ],
    [
-    "the",
-    21.56,
-    21.68
-   ],
-   [
-    "bomb.",
+    "But",
     21.76,
-    22.16
+    22.48
    ],
    [
-    "Twice",
-    22.347,
-    23.28
+    "this",
+    22.528,
+    22.72
+   ],
+   [
+    "one",
+    22.78,
+    22.96
+   ],
+   [
+    "never",
+    23.067,
+    23.6
+   ],
+   [
+    "gets",
+    23.648,
+    23.84
+   ],
+   [
+    "weaker.",
+    23.897,
+    24.4
+   ],
+   [
+    "Not",
+    24.62,
+    25.28
+   ],
+   [
+    "after",
+    25.32,
+    25.52
+   ],
+   [
+    "a",
+    25.56,
+    25.6
+   ],
+   [
+    "hundred",
+    25.63,
+    25.84
+   ],
+   [
+    "kilometers.",
+    25.905,
+    26.64
+   ],
+   [
+    "Not",
+    26.84,
+    27.44
+   ],
+   [
+    "after",
+    27.48,
+    27.68
+   ],
+   [
+    "ten",
+    27.76,
+    28.0
+   ],
+   [
+    "thousand.",
+    28.071,
+    28.8
+   ],
+   [
+    "It",
+    29.093,
+    29.68
+   ],
+   [
+    "hits",
+    29.744,
+    30.0
+   ],
+   [
+    "just",
+    30.064,
+    30.32
+   ],
+   [
+    "as",
+    30.373,
+    30.48
+   ],
+   [
+    "hard,",
+    30.56,
+    31.04
+   ],
+   [
+    "at",
+    31.093,
+    31.2
+   ],
+   [
+    "twice",
+    31.267,
+    31.6
    ],
    [
     "the",
-    23.3,
-    23.36
+    31.62,
+    31.68
    ],
    [
     "speed",
-    23.413,
-    23.68
+    31.72,
+    31.92
    ],
    [
     "of",
-    23.707,
-    23.76
+    31.947,
+    32.0
    ],
    [
-    "sound.",
-    23.84,
-    24.32
+    "sound,",
+    32.08,
+    32.96
    ],
    [
-    "Forever.",
-    24.5,
-    25.84
+    "all",
+    33.02,
+    33.2
+   ],
+   [
+    "the",
+    33.24,
+    33.36
+   ],
+   [
+    "way",
+    33.4,
+    33.52
+   ],
+   [
+    "around",
+    33.566,
+    33.84
+   ],
+   [
+    "the",
+    33.86,
+    33.92
+   ],
+   [
+    "planet.",
+    33.977,
+    34.4
    ]
   ]
  },

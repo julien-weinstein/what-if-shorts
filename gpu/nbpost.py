@@ -1,7 +1,7 @@
 # Long-form #16: lettering, colour, shake, sound, film.   python3 gpu/nbpost.py still 10,200 OUT.jpg | sheet STEP OUT.jpg A B | sound | part K N | join      env FD = folder of frames
 import sys, os, json, re, subprocess, math; H0 = os.path.dirname(os.path.abspath(__file__)); os.chdir(H0 + '/..'); sys.path[:0] = [H0, 'cine', 'blender']
-import numpy as np, cv2; from functools import lru_cache; from PIL import Image, ImageDraw, ImageFont; import nbfilm as F, nbglobe as G; W, H = 1920, 1080; IN = os.environ.get('FD', 'out/nb/f'); OUT = 'videos/long-16-endless-blast.mp4';
-S = F.shots(); TOT = S[-1]['i0'] + S[-1]['n']; TOTAL = TOT / 30; FR = [(s, k) for s in S for k in range(s['n'])]; BY = {s['id']: s for s in S}
+import numpy as np, cv2; from functools import lru_cache; from PIL import Image, ImageDraw, ImageFont; import nbfilm as F, nbglobe as G; W, H = 1920, 1080; IN = os.environ.get('FD', 'out/nb/g'); OUT = 'videos/long-16-tsar-bomba.mp4';
+PD_ = os.environ.get('PARTS', 'out/nb'); S = F.shots(); TOT = S[-1]['i0'] + S[-1]['n']; TOTAL = TOT / 30; FR = [(s, k) for s in S for k in range(s['n'])]; BY = {s['id']: s for s in S}
 def voices():
     o = [(n, *F.VO[n], next(s['voice'] for s in S if s['scene'] == n)) for n in dict.fromkeys(s['scene'] for s in S)]
     return o
@@ -22,6 +22,8 @@ PLACE = dict(lev=('1 minute', 'Levittown, New York'), jet=('', ''), chi=('28 min
 def pace(s):      # how the shot plays
     if s['set'] in ('globe', 'sr'): return ''
     x = 1 / s['slow']; return f'slowed down {1 / x:.0f} times' if x <= .55 else 'slow motion' if x < .9 else 'real time' if x < 1.15 else f'sped up {x:.0f} times' if x >= 1.5 else 'real time'
+@lru_cache(None)
+def CR_(): import nbair; return nbair.Crash(1)
 def hits():      # film time, how hard, how long
     o = []
     for s in S:
@@ -41,7 +43,7 @@ def ease(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
 def letter(im, n, P):
     t = n / 30; im = Image.fromarray(im).convert('RGBA'); l = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(l); s, k = FR[n]; c = F.cam(s, k / max(1, s['n'] - 1)); w = k / 30; sc, o = s['scene'], s['o']; f = s['f0'] + s['rate'] * k
     def T(x, y, q, z, c=WT, a=1., an='mm', st=.07): d.text((x, y), q, font=FT(round(z)), fill=(*c, int(255 * a)), anchor=an, stroke_width=max(1, int(z * st)), stroke_fill=(*INK, int(235 * a)))
-    if sc == 'title': T(W / 2, 104, 'WHAT IF A NUCLEAR BLAST', 92); T(W / 2, 226, 'NEVER FADED?', 128, YL)
+    if sc == 'title': T(W / 2, 104, "WHAT IF THE TSAR BOMBA'S BLAST", 92); T(W / 2, 226, 'NEVER STOPPED?', 128, YL)
     elif s['set'] == 'globe':
         z = f'{int(f)} h {int(f % 1 * 60):02d} min'; T(70, 56, z, 84, YL, 1, 'lt'); T(73, 150, 'after the bomb', 34, WT, .9, 'lt')
         for la, lo, q, h in CITY:
@@ -50,7 +52,9 @@ def letter(im, n, P):
             if p and 60 < p[0] < W - 120 and 210 < p[1] < H - 150: d.ellipse([p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8], fill=(*((255, 120, 90) if gone else WT), 255), outline=(*INK, 255), width=3); T(p[0], p[1] - 34, q[0], 34, (255, 120, 90) if gone else WT, ease(w / .3) * (.75 if gone else 1))
     elif s['set'] in ('ny', 'air'):
         if sc == 'ny' and w + s['t'] > BY['ny_0']['t'] + 1.6: T(70, 56, '100 megatons', 92, YL, 1, 'lt'); T(73, 158, 'New York, 7:30 am' if s['set'] == 'ny' else f'{f:.0f} seconds', 40, WT, .95, 'lt')
-        if s['set'] == 'air' and sc == 'rule': m = int(f); T(70, 56, f'{m // 60} min {m % 60:02d} s', 84, YL, 1, 'lt'); T(73, 150, 'after the bomb', 34, WT, .9, 'lt')
+        if sc in ('real', 'rule'):      # the fading blast and the one that doesn't, told apart by their labels
+            CR = CR_(); km, p = CR.real(f) if sc == 'real' else (CR.front(f), 354.6); z = 5 * p / 7 / 101.325 * 343 / math.sqrt(1 + 6 * p / 7 / 101.325) * 3.6; T(70, 56, 'A REAL BLAST' if sc == 'real' else 'THIS BLAST', 84, WT if sc == 'real' else YL, 1, 'lt'); T(73, 154, f'{km:.0f} km from the bomb', 40, WT, .95, 'lt')
+            T(W - 70, 56, f'{round(z, -1):,.0f} km/h' if sc == 'rule' else f'{z:.0f} km/h', 84, WT if sc == 'real' else YL, 1, 'rt'); T(W - 73, 154, 'wind behind the blast', 40, WT, .95, 'rt'); T(W - 73, 208, f'{round(z * .621371, -1 if z > 999 else 0):,.0f} mph', 34, WT, .9, 'rt')
         q = pace(s); s['set'] == 'air' and T(73, 208, q, 30, (205, 215, 225), .9, 'lt')
     elif sc in PLACE and PLACE[sc][0]:
         v = t - next(q['t'] for q in S if q['scene'] == sc); T(70, 56, PLACE[sc][0], 100 * (1 + .22 * max(0, 1 - v / .22)), YL, 1, 'lt'); T(73, 166, PLACE[sc][1], 44, WT, .95, 'lt'); q = pace(s); T(73, 224, q, 30, (205, 215, 225), .9, 'lt')
@@ -69,7 +73,7 @@ def one(n):
         i = next((n + e for e in sorted(range(-30, 31), key=abs) if os.path.exists(f'{IN}/{n + e:05d}.jpg')), None); a = cv2.imread(f'{IN}/{i:05d}.jpg') if i is not None else None
     if a is None: raise SystemExit(f'frame {n} is missing')
     return a
-POPS = {2182: 14, 2743: 14, 3140: 14}; PD = {}      # the front passes the camera there and its thin veil is gone in one frame: let it go over this many frames
+POPS = {BY[i]['i0'] + k: 14 for i, k in json.load(open(H0 + '/nbpops.json'))}; PD = {}      # the front passes the camera there and its thin veil is gone in one frame: let it go over this many frames
 def veil(p):
     if p not in PD: g = lambda i: cv2.GaussianBlur(cv2.resize(one(i).astype('f4'), (180, 101), interpolation=cv2.INTER_AREA), (0, 0), 3.5); a = one(p); PD[p] = cv2.resize(g(p - 1) - g(p), a.shape[1::-1], interpolation=cv2.INTER_CUBIC)
     return PD[p]
@@ -86,6 +90,6 @@ if __name__ == '__main__':
     if m in ('still', 'sheet'):
         N = [int(v) for v in sys.argv[2].split(',')] if m == 'still' else list(range(int(sys.argv[4]), min(TOT, int(sys.argv[5])), int(sys.argv[2]))); w = 640 if m == 'still' else 384; I = [cv2.resize(full(n, P), (w, w * 9 // 16), interpolation=cv2.INTER_AREA) for n in N]; c = 3 if m == 'still' else 5; I += [I[0] * 0] * (-len(I) % c); cv2.imwrite(sys.argv[3], np.vstack([np.hstack(I[k:k + c]) for k in range(0, len(I), c)])[..., ::-1], [1, 88])
     if m == 'sound': import nbsound; nbsound.make()
-    if m == 'part': k, n = int(sys.argv[2]), int(sys.argv[3]); a, b = TOT * k // n, TOT * (k + 1) // n; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '11M', '-bufsize', '22M', '-pix_fmt', 'yuv420p', '-threads', '1', f'out/nb/p{k:02d}.mp4'], stdin=subprocess.PIPE); [p.stdin.write(full(f, P).tobytes()) for f in range(a, b)]; p.stdin.close(); p.wait(); print('PART', k, b - a)
+    if m == 'part': k, n = int(sys.argv[2]), int(sys.argv[3]); a, b = TOT * k // n, TOT * (k + 1) // n; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '11M', '-bufsize', '22M', '-pix_fmt', 'yuv420p', '-threads', '1', f'{PD_}/p{k:02d}.mp4'], stdin=subprocess.PIPE); [p.stdin.write(full(f, P).tobytes()) for f in range(a, b)]; p.stdin.close(); p.wait(); print('PART', k, b - a)
     if m == 'join':
-        import glob; L = sorted(glob.glob('out/nb/p??.mp4')); open('out/nb/list.txt', 'w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in L)); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'out/nb/list.txt', '-i', 'out/nb/mix.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], check=True); print(OUT, os.path.getsize(OUT) / 1e6, 'MB')
+        import glob; L = sorted(glob.glob(PD_ + '/p??.mp4')); open('out/nb/list.txt', 'w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in L)); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'out/nb/list.txt', '-i', 'out/nb/mix.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], check=True); print(OUT, os.path.getsize(OUT) / 1e6, 'MB')

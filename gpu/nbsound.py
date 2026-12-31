@@ -1,20 +1,23 @@
 # Sound of long-form #16: recordings only, each blow starts where the picture shows it.   (python3 gpu/nbpost.py sound)
-import nbpost as P, nbfilm as F, nbglobe as G; from realmix import mix
+import numpy as np, nbpost as P, nbfilm as F, nbglobe as G; from realmix import mix, pause
 def make():
     o = dict; C = []; S = P.S; BY = P.BY; TT = P.TOTAL; Z = lambda i: BY[i]['t'] + BY[i]['n'] / 30; B = lambda i: BY[i]['t']; end = lambda sc: max(Z(s['id']) for s in S if s['scene'] == sc); beg = lambda sc: min(s['t'] for s in S if s['scene'] == sc)
-    for n, ch, a, b, ws, at in P.voices(): C.append((at - .04, f'long/blast/vo/{ch}.mp3', 1, o(at=max(0, a - .04), len=b - a + .16, fade_in=.02, fade_out=.06, rms=-16.5, voice=1)))
+    VV = P.voices()
+    for i, (n, ch, a, b, ws, at) in enumerate(VV):      # cut the narration only where it is silent
+        p = f'long/blast/vo/{ch}.mp3'; q = [v for v in VV if v[1] == ch]; j = q.index(VV[i]); A = pause(p, q[j - 1][3] - .02, a + .2) if j else 0.; E = pause(p, b - .02, q[j + 1][2] + .2) if j + 1 < len(q) else b + .4; C.append((at - a + A, p, 1, o(at=A, len=E - A, fade_in=.012, fade_out=.03, rms=-16.5, voice=1)))
     def bed(n, a, b, db, **k): C.append((a, n, 1, o(len=b - a + .15, rms=db, flat=1, fade_in=k.pop('fi', .1), fade_out=k.pop('fo', .15), **k)))
     def ev(n, t, db, L, **k):      # an event, and once more without its lowest part, so that a phone plays it too
         q = {a: v for a, v in k.items() if a not in ('fi', 'fo')}; e = o(fade_in=k.get('fi', .005), fade_out=k.get('fo', .8)); C.append((t, n, 1, o(len=L, rms=db, **e, **q))); C.append((t, n, 1, o(len=L, rms=db - 2, hp=220, **e, **q)))
     def run(n, a, b, db, **k):      # a long event without a gap
         t = a; q = k.pop('step', 6.)
-        while t < b - .3: ev(n, t, db, min(q + .9, b - t + .25), fi=.02 if t == a else .7, fo=.7, **k); t += q
+        while t < b - .3: ev(n, t, db, min(q + 1.2, b - t + .25), fi=.02 if t == a else 1.2, fo=1.2 if t + q < b - .3 else .25, flat=1, soft=1, **k); t += q      # even and overlapping, so that a repeat is not heard as a jump
     hit = lambda i: BY[i]['t'] - BY[i]['f0'] / BY[i]['rate'] / 30      # the front reaches the middle
     # title
     ev('nb_front', 0, -11, 1.35, fo=.15); ev('nb_steel', B('title_1'), -11, 1.3, at=1., fo=.15); ev('nb_bomb', B('title_2'), -13, 1.5, at=.3, rate=.8, fo=.3)
     # the bomb: a city morning, the flash without a sound of its own, then the blow
-    bed('co_city', B('ny_0'), hit('ny_0') + .1, -24); t = hit('ny_0'); ev('nb_bomb', t, -8, 9.5, rate=1., fo=1.5); ev('bt_blast', t + .05, -11, 5.); run('tr_far', t + 2., end('ny'), -15); run('nb_bomb', t + 8., end('rule'), -20, at=3., rate=.8, step=7.)
-    run('tr_far', B('rule_0'), Z('rule_0'), -20); bed('nb_wind', B('rule_0'), end('rule'), -24, rate=.8)
+    bed('co_city', B('ny_0'), hit('ny_0') + .1, -24); t = hit('ny_0'); ev('nb_bomb', t, -8, 9.5, rate=1., fo=1.5); ev('bt_blast', t + .05, -11, 5.); run('tr_far', t + 2., end('ny'), -15); 
+    a, e = B('real_0'), Z('real_0'); fade = lambda x: 10 ** (-1.0 * np.clip(x / (e - a), 0, 1)); [bed(n, a, e, db, env=fade, fi=.3, fo=.3, **k) for n, db, k in (('tr_far', -15, {}), ('nb_bomb', -18, dict(at=3., rate=.8)), ('nb_wind', -19, dict(rate=.8)))]      # a real blast: louder at first, then almost nothing
+    a, e = B('rule_0'), end('rule'); ev('nb_front', a, -13, 4., rate=.9, fo=1.5); run('tr_far', a, e, -16); run('nb_bomb', a, e, -19, at=3., rate=.8, step=7.); bed('nb_wind', a, e, -19, rate=.8)      # this one: loud, and it stays loud
     # where the front arrives: the place itself, the front rushing closer, the blow, then what breaks
     T = dict(lev=('fc_suburb', 'lev_1', (('tr_wind', -11, 1.0, 1.), ('fc_house', -12, .3, .9), ('jj_town', -14, .5, 1.))),
              chi=('co_city', 'chi_1', (('tr_towers', -10, 1.6, .95), ('jj_down', -11, .4, .9), ('fc_glasstower', -17, .2, .85))),
@@ -37,5 +40,5 @@ def make():
     for sc in ('sea', 'ring', 'back'): run('tr_far', beg(sc), end(sc), -17, rate=.75); bed('nb_wind', beg(sc), end(sc), -23, rate=.7)
     run('tr_far', B('end_0'), B('end_1'), -17, rate=.75); m = B('end_1') + (G.HALF - BY['end_1']['f0']) / BY['end_1']['rate'] / 30; bed('nb_wind', B('end_0'), m, -20, rate=.8, fo=.06); ev('nb_bomb', m, -8, 7., rate=.8, fo=2.); ev('bt_blast', m, -10, 5., rate=.8); run('tr_planet', m + .4, end('end') + .5, -17, step=8)
     m = B('back_2') + (2 * G.HALF - BY['back_2']['f0']) / BY['back_2']['rate'] / 30; ev('nb_bomb', m, -8, TT - m + .1, rate=.75, fo=.5); ev('bt_blast', m, -10, TT - m, rate=.75, fo=.5)
-    bed('co_wind', 0, TT, -30, hp=450, at=2.7, rate=.83)      # always something a phone can play
+    bed('co_wind', 0, TT, -27, hp=450, at=2.7, rate=.83)      # always something a phone can play
     mix(C, TT, 'out/nb/mix.wav')

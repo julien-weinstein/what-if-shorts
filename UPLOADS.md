@@ -4305,18 +4305,18 @@ Satellite pictures: ESA WorldCover 2021, contains modified Copernicus Sentinel d
 Ohio didn't make it. What should we crash twice as fast next? 👇
 ```
 
-## Long-form #16. The nuclear blast that never fades
+## Long-form #16. The Tsar Bomba's blast that never stops (v2)
 
-**File:** `videos/long-16-endless-blast.mp4` · **Thumbnail:** `out/thumbs/long-16-endless-blast.jpg`
+**File:** `videos/long-16-tsar-bomba.mp4` · **Thumbnail:** `out/thumbs/long-16-tsar-bomba.jpg`
 
-**Title:** What If a Nuclear Blast NEVER Faded? ☢️🌍
+**Title:** What If the TSAR BOMBA's Blast NEVER Stopped? ☢️🌍
 
 **Description:**
 
 ```
-The Tsar Bomba at its full 100 megatons goes off over New York. A real blast wave dies out. This one doesn't.
+The Tsar Bomba at its full 100 megatons goes off over New York. A real blast wave gets weaker every kilometer: 150 km away, all it can do is break windows. This one never gets weaker.
 
-We made up exactly one rule: 9 km from the bomb, where a real 100-megaton blast is still moving at twice the speed of sound, it stops getting weaker. Everything after that is worked out: a wall of air at 2,470 km/h (1,535 mph), 51 psi of extra pressure, and a 1,540 km/h wind right behind it, all the way around the planet.
+That is the only thing we made up. Everything else is worked out from it: at twice the speed of sound, it is a wall of air at 2,470 km/h (1,535 mph), 51 psi of extra pressure, and a 1,540 km/h wind right behind it, all the way around the planet.
 
 WHEN IT REACHES YOU
 Chicago: 28 minutes

@@ -1,15 +1,17 @@
-# What If a Nuclear Blast Never Faded?  (long-form #16, 16:9, narrated)
+# What If the Tsar Bomba's Blast Never Stopped?  (long-form #16, 16:9, narrated)
 
 Owner's yes: Dec 31, 2026 ("Do it one shot", "Make sure it's a massive fuckin bomb", "Like tsar bomba type shi"). No rented cards.
-One made-up rule: the blast wave stops weakening 9 km from the bomb, where a real 100-megaton blast is at Mach 2. Everything after that is worked out: pressure jump 354.6 kPa (51 psi), front 686 m/s = 2,470 km/h, wind behind it 429 m/s = 1,540 km/h, air 2.67 times denser and 213 C.
+v2 (owner, Dec 31, 2026): setup rewritten, because "stops fading 9 km from the bomb" sounded as if the blast ended there; Tsar Bomba in title and thumbnail. Real blast for comparison: about 0.3 psi at 150 km (`Crash.real` in `gpu/nbair.py`, Glasstone & Dolan scaled to 100 Mt), enough for windows only.
+One made-up rule: the blast wave never gets weaker than it is 9 km from the bomb, where a real 100-megaton blast is at Mach 2. Everything after that is worked out: pressure jump 354.6 kPa (51 psi), front 686 m/s = 2,470 km/h, wind behind it 429 m/s = 1,540 km/h, air 2.67 times denser and 213 C.
 Bomb: Tsar Bomba as designed, 100 Mt; tested Oct 30, 1961 at 50 Mt. Set off over Times Square at 7:30 am, June 21.
 Arrival (great circle / 2,470 km/h): Long Island suburb 40 km 1 min, Chicago 28 min, San Francisco 1:40, Paris 2:22, central Siberia (Tunguska) 3:32, Giza 3:39, widest ring (a quarter of the way round, ~40,000 km long) 4:03, Dubai 4:27, Everest 4:55, Perth 7:34 (last big city), opposite point 40.75 S 106 E 8:06, back in New York 16:13.
 Others: airliner 900 km/h. SR-71 3,530 km/h, range ~5,400 km, so about an hour and a half ahead of it. Tunguska 1908: ~80 million trees.
 
 ## start
-[title] What if a nuclear blast never faded?
-[ny] New York. Seven thirty in the morning. This is the Tsar Bomba, the biggest bomb ever designed. One hundred megatons. The Soviets only dared to test it at half power.
-[rule] A normal blast wave dies out in minutes. This one stops fading nine kilometers from the bomb. Twice the speed of sound. Forever.
+[title] What if the Tsar Bomba's blast wave never stopped?
+[ny] New York, seven thirty in the morning. This is the Tsar Bomba. One hundred megatons. The biggest bomb ever designed.
+[real] A real blast wave dies out. Every kilometer, it gets weaker. A hundred and fifty kilometers away, all it can do is break windows.
+[rule] But this one never gets weaker. Not after a hundred kilometers. Not after ten thousand. It hits just as hard, at twice the speed of sound, all the way around the planet.
 
 ## america
 [lev] One minute. The suburbs.
