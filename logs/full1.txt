@@ -1,4 +1,3 @@
-all_0 60 frame 3242 took 0.2, 0.3 s each, 61 done
 all_0 70 frame 3252 took 0.1, 0.3 s each, 71 done
 all_0 80 frame 3262 took 0.1, 0.3 s each, 81 done
 all_0 90 frame 3272 took 0.1, 0.2 s each, 91 done
@@ -23,3 +22,4 @@ house_0 6 frame 704 took 6.5, 0.5 s each, 191 done
 house_0 16 frame 714 took 7.4, 0.8 s each, 201 done
 house_0 26 frame 724 took 9.0, 1.2 s each, 211 done
 house_0 36 frame 734 took 12.2, 1.6 s each, 221 done
+house_0 46 frame 744 took 13.1, 2.1 s each, 231 done
