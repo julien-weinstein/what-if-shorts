@@ -16,3 +16,6 @@ title_0 60 frame 60 took 22.1, 16.8 s each, 61 done
 title_0 70 frame 70 took 24.4, 17.7 s each, 71 done
 title_0 80 frame 80 took 24.4, 18.6 s each, 81 done
 title_0 90 frame 90 took 25.9, 19.4 s each, 91 done
+title_0 100 frame 100 took 23.2, 19.9 s each, 101 done
+FINISHED early: job withdrawn 101
+FINISHED 101
