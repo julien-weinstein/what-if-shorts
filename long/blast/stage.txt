@@ -17,3 +17,10 @@ t2eve eve,jet eve@.1@.4@.9 40 4 7
 t5dxb dxb dxb@.15@.6 40 4 4
 t7per per per@.15@.6@.95 40 4 5
 t4sfo sfo sfo@.1@.5@.9 40 4 8
+ra chi plan=a 75 4 1,8
+ra par,tun plan=a 75 4 2
+ra dxb plan=a 75 4 4,9
+ra per plan=a 75 4 5
+ra lev,sfo plan=a 75 4 6
+ra eve,jet plan=a 75 4 7
+ra giz plan=a 75 4 3

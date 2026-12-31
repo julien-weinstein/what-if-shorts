@@ -19,6 +19,10 @@ class Draw(T.Draw):
         elif q in ('eve', 'tun', 'jet', 'sr', 'ny'): import nbsky as K; D.P = K.MAKE[q](D.pct, D.spp); D.sc = D.P.sc
         else: import nbview as V; D.P = V.Place(q, D.pct, D.spp); D.sc = D.P.sc; [D.P.town and D.P.town.clear(*F.cam(s, .5)[:2], 30 if q != 'lev' else 9) for s in F.shots() if s['set'] == q]
         print('built', q, round(time.time() - t0, 1), flush=True)
+    def blender(D, out):      # picture and distances from one rendering
+        import bpy, OpenEXR; sc, r = D.sc, D.sc.render; im = r.image_settings; sc.view_layers[0].use_pass_z = True; o_ = (im.media_type, im.file_format, im.quality); r.resolution_percentage = 100; r.resolution_x, r.resolution_y = D.W, D.H
+        im.media_type = 'MULTI_LAYER_IMAGE'; im.file_format = 'OPEN_EXR_MULTILAYER'; im.color_depth = '32'; r.filepath = os.path.abspath(out + '.tmp.exr'); bpy.ops.render.render(write_still=True); im.media_type, im.file_format, im.quality = o_
+        bpy.data.images['Render Result'].save_render(os.path.abspath(out + '.b.jpg'), scene=sc); z = next(p.pixels for p in [p for q_ in OpenEXR.File(out + '.tmp.exr').parts for n, p in q_.channels.items() if 'Depth' in n]); a = cv2.imread(out + '.b.jpg')[..., ::-1]; os.remove(out + '.tmp.exr'); os.remove(out + '.b.jpg'); return (a.astype('f4') / 255) ** 2.2, np.asarray(z, 'f4')
     def frame(D, s, k, out):
         u = k / max(1, s['n'] - 1); t = s['f0'] + s['rate'] * k; e, g, fov = F.cam(s, u); q, o = s['set'], s['o']; D.set(q)
         if q == 'globe': im = D.G.render(t, (tuple(e), tuple(g), fov), D.W, D.H); return D.save(im, out)
