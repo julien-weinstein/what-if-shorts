@@ -6,3 +6,7 @@ lake_0 30 frame 2924 took 0.1, 0.3 s each, 31 done
 lake_0 40 frame 2934 took 0.1, 0.3 s each, 41 done
 lakeb_0 5 frame 2944 took 0.3, 0.4 s each, 51 done
 lakeb_0 15 frame 2954 took 1.1, 0.5 s each, 61 done
+lakeb_0 25 frame 2964 took 1.1, 0.6 s each, 71 done
+lakeb_0 35 frame 2974 took 1.2, 0.6 s each, 81 done
+lakeb_0 45 frame 2984 took 1.4, 0.7 s each, 91 done
+lakeb_0 55 frame 2994 took 1.8, 0.8 s each, 101 done
