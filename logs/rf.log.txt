@@ -1,0 +1,25 @@
+lev_1 69 frame 963  49.1 s each, 11 done
+lev_1 79 frame 973  50.1 s each, 21 done
+lev_1 89 frame 983  50.0 s each, 31 done
+lev_1 99 frame 993  49.6 s each, 41 done
+lev_2 1 frame 1003  49.4 s each, 51 done
+lev_2 11 frame 1013  47.3 s each, 61 done
+lev_2 21 frame 1023  46.0 s each, 71 done
+built sfo 7.4
+sfo_0 3 frame 2001  43.9 s each, 81 done
+sfo_0 13 frame 2011  39.9 s each, 91 done
+sfo_0 23 frame 2021  36.8 s each, 101 done
+sfo_0 33 frame 2031  34.2 s each, 111 done
+sfo_0 43 frame 2041  32.0 s each, 121 done
+sfo_0 53 frame 2051  30.1 s each, 131 done
+sfo_0 63 frame 2061  28.6 s each, 141 done
+sfo_0 73 frame 2071  27.3 s each, 151 done
+sfo_0 83 frame 2081  26.1 s each, 161 done
+sfo_1 3 frame 2091  25.1 s each, 171 done
+sfo_1 13 frame 2101  24.4 s each, 181 done
+sfo_1 23 frame 2111  23.7 s each, 191 done
+sfo_1 33 frame 2121  23.1 s each, 201 done
+sfo_1 43 frame 2131  22.6 s each, 211 done
+sfo_1 53 frame 2141  22.2 s each, 221 done
+sfo_1 63 frame 2151  21.8 s each, 231 done
+FINISHED 238
