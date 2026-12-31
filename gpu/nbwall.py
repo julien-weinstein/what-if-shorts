@@ -26,7 +26,7 @@ def body(x, y, z, dx, dy, F, t, um, lag, hk, top, ti, lod):
     h = min(top, hk * (16. + 2.35 * b ** .80)) * (1 + .20 * b2 + .16 * big + .06 * n0); q = (h - z) / (.16 * h + 6.)
     if q <= 0: return 0.
     q = min(1., q); return q * q * (3 - 2 * q) * min(1., b / 26.) * max(.12, .72 + .30 * big + .30 * n0 + .22 * b2)
-@njit(fastmath=True, parallel=True)
+@njit(fastmath=True, parallel=True, cache=True)
 def march(W, H, E, Fw, X, Y, q, dep, d, F, t, um, lag, hk, top, k, S, sun, sky, col, sh, far, ti, J, out, al, G, glo, gh):
     sc = max(1., hk / 1.3)
     for py in prange(H):
@@ -54,13 +54,30 @@ def march(W, H, E, Fw, X, Y, q, dep, d, F, t, um, lag, hk, top, k, S, sun, sky, 
                 s += st
             out[py, px, 0] = R; out[py, px, 1] = G_; out[py, px, 2] = B; al[py, px] = 1 - tr
 def basis(e, g): f = np.asarray(g, float) - np.asarray(e, float); f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.]); r /= np.linalg.norm(r); return f, r, np.cross(r, f)
+def edges(L, z, O, A, out, al, D):      # rims of things in front of the dust: a smeared or half-covered pixel is part thing, part background, and each part gets its own dust
+    H, W = z.shape; h, w = D.shape; r = max(3, int(round(4 * W / 1440))); K = np.ones((2 * r + 1,) * 2, 'u1'); up = lambda a, m=cv2.INTER_LINEAR: cv2.resize(a, (W, H), interpolation=m); L = L.astype('f4'); z = np.maximum(z, 1); lz = np.log(z); lo, hi = cv2.erode(lz, K), cv2.dilate(lz, K); E = hi - lo > .22
+    if not E.any(): return L * (1 - al[..., None]) + out
+    mid = (lo + hi) / 2; near = (lz < mid) & E; B = lambda a, s: cv2.GaussianBlur(a, (0, 0), s); s1 = 2.6 * W / 1440
+    def mean(X, m, s): m = m.astype('f4'); b = B(m, s); return B(X * (m[..., None] if X.ndim == 3 else m), s), b
+    # dust in front of the near part and of the far part, from the coarse picture
+    k = np.ones((2 * max(2, r // 2 + 1) + 1,) * 2, 'u1'); d = np.log(np.maximum(D, 1)); l0, h0 = cv2.erode(d, k), cv2.dilate(d, k); m0 = (l0 + h0) / 2; nl = d <= m0; R = []
+    for m in (nl, ~nl): (a, b), (c, _) = mean(O.astype('f4'), m, 2.2), mean(A.astype('f4'), m, 2.2); b = b + 1e-5; R += [up(a / b[..., None]), up(c / b), up(np.minimum(1, b * 50))]
+    on, an, qn, of, af, qf = R; mixw = lambda v, q, d_: v * (q[..., None] if v.ndim == 3 else q) + d_ * (1 - (q[..., None] if v.ndim == 3 else q)); on, an, of, af = mixw(on, qn, out), mixw(an, qn, al), mixw(of, qf, out), mixw(af, qf, al)
+    e3 = np.ones((3, 3), 'u1'); far = E & ~near; sf, sn = cv2.erode(far.astype('u1'), e3) > 0, cv2.erode(near.astype('u1'), e3) > 0
+    (a, b), (c, q) = mean(L, sf, s1 * 1.6), mean(L, far, s1 * 1.6); Bg = np.where((b > .01)[..., None], a / (b[..., None] + 1e-6), c / (q[..., None] + 1e-6))
+    (a, b), (c, q) = mean(L, sn, s1), mean(L, near, s1); Fn = c / (q[..., None] + 1e-6); Fg = np.where((b > .02)[..., None], a / (b[..., None] + 1e-6), Bg + (Fn - Bg) / np.clip(q, .2, 1)[..., None]); Fg = np.clip(Fg, 0, 1.2)
+    v = Fg - Bg; n = (v * v).sum(-1); c = np.clip(((L - Bg) * v).sum(-1) / (n + 1e-6), 0, 1); c0 = np.clip(B(near.astype('f4'), .8 * W / 1440), 0, 1); t = n / (n + .004); c = (c * t + c0 * (1 - t))[..., None]
+    an, af = an[..., None], af[..., None]; p, q = c * Fg, (1 - c) * Bg; X = np.maximum(0, p * (1 - an) + q * (1 - af) + (L - p - q) * (1 - c * an - (1 - c) * af)) + c * on + (1 - c) * of; g = B(cv2.dilate(E.astype('f4'), np.ones((3, 3), 'u1')), .8)[..., None]
+    return (L * (1 - al[..., None]) + out) * (1 - g) + X * g
 def wall(L, dep, eye, tgt, fov, d, F, t, um=429., lag=60., hk=1., top=700., k=.020, sund=(-.4, -.5, .7), sun=(1.5, 1.35, 1.15), sky=(.30, .36, .45), col=(.50, .42, .33), sheet=.35, hz=(.62, .68, .76), far=16000., half=1, den=None):
     H, W = L.shape[:2]; h, w = H // half, W // half; f, r, u = basis(eye, tgt); q = math.tan(math.radians(fov) / 2) * H / W; D = cv2.resize(np.minimum(dep, 1e6).astype('f4'), (w, h), interpolation=cv2.INTER_NEAREST); out, al = np.zeros((h, w, 3), 'f4'), np.zeros((h, w), 'f4'); S = np.array(sund, float); S /= np.linalg.norm(S)
     march(w, h, np.asarray(eye, float), f, r, u, q, D, np.asarray(d, float), float(F), float(t), um, lag, hk, top, k, S, np.array(sun, float), np.array(sky, float), np.array(col, float), 0., far, TILE, J, out, al, *((den[0].astype('f4'), np.asarray(den[1], float), float(den[2])) if den else (np.zeros((2, 2, 2), 'f4'), np.zeros(3), 1.)))
+    O, A = out, al
     if half > 1: out, al = [cv2.resize(cv2.GaussianBlur(a, (0, 0), .6), (W, H), interpolation=cv2.INTER_CUBIC) for a in (out, al)]
     else: out, al = [cv2.GaussianBlur(a, (0, 0), .8) for a in (out, al)]
     if sheet > 0:      # length of each sight line inside the first metres behind the shock
         yy, xx = np.mgrid[0:H, 0:W]; a, b = (2 * (xx + .5) / W - 1) * q * W / H, (1 - 2 * (yy + .5) / H) * q; R = f + a[..., None] * r + b[..., None] * u; v = R @ np.r_[d, 0.]; v = np.where(np.abs(v) < 1e-5, 1e-5, v); s = (F - np.dot(np.asarray(eye)[:2], d)) / v; ln = np.linalg.norm(R, axis=-1); z = eye[2] + R[..., 2] * s; vis = (s > 0) & (s < dep) & (z < 5000); th = np.minimum(1., .06 * ln / np.abs(v)) * vis * (1 - np.exp(-np.maximum(dep - s, 0) * ln / 260.)) * np.exp(-np.clip(z, 0, None) / 2600.) * np.exp(-np.maximum(s, 0) * ln / 9000.); th = cv2.GaussianBlur(th.astype('f4'), (0, 0), 1.2 * W / 1920); L = L * (1 - sheet * th[..., None] * .6) + np.float32(sun) * .5 * (sheet * th)[..., None]
+    if np.isfinite(D).all(): return edges(L, np.minimum(dep, 1e5).astype('f4'), O, A, out, al, D)
     return L * (1 - al[..., None]) + out
 if __name__ == '__main__':      # looks at the wall alone
     import time; W, H = 960, 540; O = []
