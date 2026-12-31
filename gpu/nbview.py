@@ -1,7 +1,7 @@
 """Places of long-form #16: real ground, the simulated city, the simulated landmark, then the wall of dust.   blender-env python gpu/nbview.py PLACE OUT PCT SPP 'T|ex,ey,ez:tx,ty,tz:FOV' ..
 Metres from the landmark, x east, y north. T = real seconds, 0 = the front reaches the landmark."""
 import sys, os, math, time; H_ = os.path.dirname(os.path.abspath(__file__)); R_ = H_ + '/../'; os.chdir(R_); sys.path[:0] = [H_, R_ + 'blender']
-import numpy as np, bpy, t2cview as C, nbmap as NM, nbwall as NW; from bkit import *; from bview import solid2, flat, haze; from scipy.spatial.transform import Rotation as Ro, Slerp; import cview as CV, build as B
+import numpy as np, cv2, bpy, t2cview as C, nbmap as NM, nbwall as NW; from bkit import *; from bview import solid2, flat, haze; from scipy.spatial.transform import Rotation as Ro, Slerp; import cview as CV, build as B
 U = C.U; US = 680.4; UM = 425.3
 # sky (sun height, compass, strength), haze, dust colour, wall: lag, height factor, thickness
 LOOK = dict(par=dict(sky=(40, 245, .09), hz=((.62, .68, .76), .7, 14000.), col=(.33, .285, .235), wall=dict(lag=230., hk=1.15, k=.024), sun=(1.15, 1.0, .82), amb=(.20, .235, .29)),
