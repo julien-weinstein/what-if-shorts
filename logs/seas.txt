@@ -1,0 +1,19 @@
+[132, 132, 132] 2.299968 M cells
+0 t 0.03 hot 0.00 m3 Tmax 321 fuel 0.000 soot max 0.02 vmax 14 39 s
+10 t 0.37 hot 1717508.02 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 220 69 s
+20 t 0.70 hot 6272141.90 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 167 101 s
+30 t 1.03 hot 10916200.01 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 138 134 s
+40 t 1.37 hot 14884871.90 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 115 166 s
+50 t 1.70 hot 19140264.36 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 117 197 s
+60 t 2.03 hot 24598475.50 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 117 228 s
+70 t 2.37 hot 30368300.76 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 113 261 s
+80 t 2.70 hot 35766278.35 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 109 294 s
+90 t 3.03 hot 40488795.65 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 111 322 s
+100 t 3.37 hot 44863617.96 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 111 355 s
+110 t 3.70 hot 49120195.82 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 116 385 s
+120 t 4.03 hot 53208964.37 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 121 416 s
+130 t 4.37 hot 57089249.28 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 120 446 s
+140 t 4.70 hot 60848252.14 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 121 479 s
+150 t 5.03 hot 64618294.10 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 123 513 s
+159 t 5.33 hot 67954476.74 m3 Tmax 3700 fuel 0.000 soot max 1.40 vmax 114 542 s
+DONE
