@@ -7,3 +7,6 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built glass 7.0
 glassb_0 0 frame 860 took 30.0, 30.0 s each, 1 done
+glassb_0 5 frame 865 took 14.8, 22.4 s each, 2 done
+glassb_0 10 frame 870 took 17.8, 20.9 s each, 3 done
+glassb_0 15 frame 875 took 15.5, 19.5 s each, 4 done
