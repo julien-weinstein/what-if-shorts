@@ -1,4 +1,3 @@
-     /root/.cache/warp/1.20.1
 built pool 0.9
 pool_0 26 frame 1847 took 24.1, 20.0 s each, 11 done
 pool_0 27 frame 1848 took 23.0, 20.3 s each, 12 done
@@ -23,3 +22,4 @@ pool_0 45 frame 1866 took 34.8, 23.1 s each, 30 done
 pool_0 46 frame 1867 took 35.2, 23.5 s each, 31 done
 pool_0 47 frame 1868 took 36.2, 23.9 s each, 32 done
 pool_0 48 frame 1869 took 37.5, 24.3 s each, 33 done
+pool_0 49 frame 1870 took 37.8, 24.7 s each, 34 done
