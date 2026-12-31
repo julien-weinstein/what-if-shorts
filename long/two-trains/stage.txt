@@ -3,3 +3,4 @@ p1 plan=p1 66 4
 p2 plan=p2 66 4
 p4 plan=p4 66 4
 p5 plan=p5 66 4
+p6 plan=p6 66 4
