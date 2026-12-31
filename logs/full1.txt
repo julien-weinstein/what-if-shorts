@@ -20,3 +20,5 @@ you_0 26 frame 1498 took 11.6, 19.9 s each, 81 done
 you_0 36 frame 1508 took 11.6, 19.0 s each, 91 done
 you_0 46 frame 1518 took 11.7, 18.3 s each, 101 done
 you_0 56 frame 1528 took 12.2, 17.7 s each, 111 done
+FINISHED early: job withdrawn 119
+FINISHED 119
