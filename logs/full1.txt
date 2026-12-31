@@ -15,3 +15,4 @@ glassb_0 50 frame 910 took 20.7, 22.3 s each, 51 done
 glassb_0 60 frame 920 took 23.5, 22.3 s each, 61 done
 glassb_0 70 frame 930 took 22.6, 22.2 s each, 71 done
 glassb_0 80 frame 940 took 24.3, 22.4 s each, 81 done
+glassb_1 9 frame 950 took 21.2, 22.4 s each, 91 done
