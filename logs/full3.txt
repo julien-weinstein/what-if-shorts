@@ -1,8 +1,3 @@
-burj_1 16 frame 2263 took 6.6, 11.8 s each, 2 done
-burj_1 17 frame 2264 took 6.7, 10.1 s each, 3 done
-burj_1 18 frame 2265 took 6.8, 9.3 s each, 4 done
-burj_1 19 frame 2266 took 7.5, 8.9 s each, 5 done
-burj_1 20 frame 2267 took 7.5, 8.7 s each, 6 done
 burj_1 21 frame 2268 took 7.8, 8.6 s each, 7 done
 burj_1 22 frame 2269 took 7.8, 8.5 s each, 8 done
 burj_1 23 frame 2270 took 7.6, 8.4 s each, 9 done
@@ -23,3 +18,8 @@ burj_1 37 frame 2284 took 7.3, 8.0 s each, 23 done
 burj_1 38 frame 2285 took 7.9, 8.0 s each, 24 done
 burj_1 39 frame 2286 took 7.7, 8.0 s each, 25 done
 burj_1 40 frame 2287 took 7.6, 8.0 s each, 26 done
+burj_1 41 frame 2288 took 7.7, 8.0 s each, 27 done
+burj_1 42 frame 2289 took 7.8, 8.0 s each, 28 done
+burj_1 43 frame 2290 took 7.4, 8.0 s each, 29 done
+burj_1 44 frame 2291 took 7.9, 8.0 s each, 30 done
+burj_1 45 frame 2292 took 7.6, 8.0 s each, 31 done
