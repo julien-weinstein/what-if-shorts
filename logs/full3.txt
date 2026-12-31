@@ -1,8 +1,3 @@
-     /root/.cache/warp/1.20.1
-built tower 8.6
-burj_0 86 frame 2225 took 17.6, 17.6 s each, 1 done
-burj_0 87 frame 2226 took 8.2, 12.9 s each, 2 done
-burj_0 88 frame 2227 took 7.1, 11.0 s each, 3 done
 burj_0 89 frame 2228 took 8.0, 10.2 s each, 4 done
 burj_0 90 frame 2229 took 8.2, 9.8 s each, 5 done
 burj_0 91 frame 2230 took 7.7, 9.5 s each, 6 done
@@ -23,3 +18,8 @@ burj_0 105 frame 2244 took 8.4, 8.9 s each, 20 done
 burj_0 106 frame 2245 took 8.9, 8.9 s each, 21 done
 burj_0 107 frame 2246 took 8.1, 8.9 s each, 22 done
 burj_1 0 frame 2247 took 7.8, 8.8 s each, 23 done
+burj_1 1 frame 2248 took 9.0, 8.8 s each, 24 done
+burj_1 2 frame 2249 took 7.8, 8.8 s each, 25 done
+burj_1 3 frame 2250 took 8.1, 8.8 s each, 26 done
+burj_1 4 frame 2251 took 9.2, 8.8 s each, 27 done
+burj_1 5 frame 2252 took 8.6, 8.8 s each, 28 done
