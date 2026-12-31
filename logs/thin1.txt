@@ -1,3 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 51, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 43, in frame
+    else: L = S.draw(t, s['rate'], e, g, fov, out, glow=float(gl))
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/oxout.py", line 36, in draw
     OS.lamps([((S.at + [0, 0, 1.1 if S.fig else .85 if S.K['run'] == 'glass' else .15]) * U, (.35 if S.fig else .06) * U, np.float32([1, .80, .55]) * w * w * (260 if S.fig else 90) * U * U)] if w > .02 else []); S.sc.frame_set(1); return OS.shoot(S.sc, out)[0]
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -12,14 +19,7 @@ Warp 1.20.1 initialized:
      "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
-built picnic 12.9
-melon_0 2 frame 1150 took 30.6, 30.6 s each, 1 done
-melon_0 7 frame 1155 took 16.9, 23.8 s each, 2 done
-melon_0 12 frame 1160 took 16.2, 21.2 s each, 3 done
-melon_0 17 frame 1165 took 16.4, 20.0 s each, 4 done
-melon_0 22 frame 1170 took 15.9, 19.2 s each, 5 done
-melon_0 27 frame 1175 took 16.4, 18.8 s each, 6 done
-melon_0 32 frame 1180 took 16.7, 18.5 s each, 7 done
-melon_0 37 frame 1185 took 17.8, 18.4 s each, 8 done
-melon_0 42 frame 1190 took 17.9, 18.4 s each, 9 done
-melon_0 47 frame 1195 took 16.5, 18.2 s each, 10 done
+built street 8.8
+you_0 3 frame 1475 took 17.4, 17.4 s each, 1 done
+you_0 8 frame 1480 took 6.6, 12.0 s each, 2 done
+you_0 13 frame 1485 took 6.8, 10.3 s each, 3 done
