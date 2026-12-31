@@ -1,25 +1,25 @@
-peak_0 46 frame 2610 took 4.0, 4.5 s each, 14 done
-peak_0 51 frame 2615 took 32.7, 6.4 s each, 15 done
-peak_0 56 frame 2620 took 35.6, 8.2 s each, 16 done
-peak_0 61 frame 2625 took 33.2, 9.7 s each, 17 done
-peak_0 66 frame 2630 took 34.9, 11.1 s each, 18 done
-peak_0 71 frame 2635 took 34.9, 12.3 s each, 19 done
-peak_0 76 frame 2640 took 37.6, 13.6 s each, 20 done
-peak_0 81 frame 2645 took 34.3, 14.6 s each, 21 done
-peak_0 86 frame 2650 took 32.2, 15.4 s each, 22 done
-peak_0 91 frame 2655 took 34.0, 16.2 s each, 23 done
-peak_0 96 frame 2660 took 32.3, 16.9 s each, 24 done
-peak_0 101 frame 2665 took 36.4, 17.7 s each, 25 done
-peak_0 106 frame 2670 took 34.2, 18.3 s each, 26 done
-built pool 0.3
-pool_0 4 frame 1825 took 7.7, 17.9 s each, 27 done
-pool_0 9 frame 1830 took 7.3, 17.5 s each, 28 done
-pool_0 14 frame 1835 took 7.7, 17.2 s each, 29 done
-pool_0 19 frame 1840 took 8.2, 16.9 s each, 30 done
-pool_0 24 frame 1845 took 8.1, 16.6 s each, 31 done
-pool_0 29 frame 1850 took 8.2, 16.4 s each, 32 done
-pool_0 34 frame 1855 took 8.7, 16.1 s each, 33 done
-pool_0 39 frame 1860 took 8.3, 15.9 s each, 34 done
-pool_0 44 frame 1865 took 9.4, 15.7 s each, 35 done
-pool_0 49 frame 1870 took 13.1, 15.6 s each, 36 done
-pool_0 54 frame 1875 took 14.4, 15.6 s each, 37 done
+pool_0 59 frame 1880 took 14.9, 15.6 s each, 38 done
+built tower 9.6
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 51, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 40, in frame
+    elif q == 'peak' or q == 'pool' or q == 'tower': L = S.draw(t, gl, e, g, fov, out)
+                                                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/oxprops.py", line 38, in draw
+    import oxsets as OS; import nbwall as NW; P = S.P; P.town.eye = tuple(e); P.frame(-9., .01); [(setattr(mu.inputs[1], 'default_value', float(g)), setattr(mr.inputs[1], 'default_value', .52 - .5 * min(1., g / 6)), setattr(mr.inputs[2], 'default_value', .80 - .5 * min(1., g / 6))) for mu, mr in S.gl]; L_ = [(np.array([0, 0, z]), 28., np.float32([1, .72, .42]) * g * 1.4 * 5000 / 4) for z in (120.,
+                                                                                                                                                                                                                                                                                                                                                                                                                
+  File "/home/user/what-if-shorts/gpu/oxsets.py", line 21, in lamps
+    [bpy.data.objects.remove(o) for o in LA]; LA.clear()
+     ~~~~~~~~~~~~~~~~~~~~~~~^^^
+ReferenceError: StructRNA of type Object has been removed
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built tower 11.0
+burj_0 81 frame 2220 took 19.5, 19.5 s each, 1 done
