@@ -1,5 +1,3 @@
-lakeb_0 75 frame 3014 took 2.7, 1.1 s each, 121 done
-lakeb_0 85 frame 3024 took 3.1, 1.2 s each, 131 done
 lakeb_0 95 frame 3034 took 3.8, 1.4 s each, 141 done
 lakeb_0 105 frame 3044 took 3.3, 1.5 s each, 151 done
 lakeb_0 115 frame 3054 took 4.5, 1.7 s each, 161 done
@@ -23,3 +21,5 @@ twist_2 92 frame 3967 took 2.2, 2.0 s each, 321 done
 twist_2 102 frame 3977 took 1.2, 2.0 s each, 331 done
 twist_2 112 frame 3987 took 2.0, 2.0 s each, 341 done
 twist_2 122 frame 3997 took 1.8, 2.0 s each, 351 done
+twist_2 132 frame 4007 took 1.9, 2.0 s each, 361 done
+twist_2 142 frame 4017 took 2.0, 2.0 s each, 371 done
