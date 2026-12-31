@@ -1,8 +1,3 @@
-burjb_0 105 frame 2453 took 0.4, 1.8 s each, 171 done
-burjb_0 115 frame 2463 took 0.5, 1.8 s each, 181 done
-burjb_0 125 frame 2473 took 0.5, 1.7 s each, 191 done
-burjb_1 3 frame 2483 took 0.4, 1.6 s each, 201 done
-burjb_1 13 frame 2493 took 0.5, 1.6 s each, 211 done
 burjb_1 23 frame 2503 took 0.5, 1.5 s each, 221 done
 burjb_1 33 frame 2513 took 0.5, 1.5 s each, 231 done
 burjb_1 43 frame 2523 took 0.5, 1.5 s each, 241 done
@@ -23,3 +18,8 @@ lakeb_1 59 frame 3145 took 6.4, 2.3 s each, 371 done
 lakeb_1 69 frame 3155 took 8.5, 2.4 s each, 381 done
 lakeb_1 79 frame 3165 took 7.4, 2.5 s each, 391 done
 lakeb_1 89 frame 3175 took 7.1, 2.6 s each, 401 done
+built gpeak 0.0
+peakb_0 3 frame 2675 took 0.3, 2.7 s each, 411 done
+peakb_0 13 frame 2685 took 0.3, 2.6 s each, 421 done
+peakb_0 23 frame 2695 took 0.4, 2.6 s each, 431 done
+peakb_0 33 frame 2705 took 0.4, 2.5 s each, 441 done
