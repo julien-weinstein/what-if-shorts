@@ -17,3 +17,6 @@ title_0 35 frame 35 took 9.5, 10.4 s each, 8 done
 title_0 40 frame 40 took 10.1, 10.4 s each, 9 done
 title_0 45 frame 45 took 10.3, 10.4 s each, 10 done
 title_0 50 frame 50 took 12.3, 10.6 s each, 11 done
+title_0 55 frame 55 took 11.6, 10.7 s each, 12 done
+title_0 60 frame 60 took 12.3, 10.8 s each, 13 done
+title_0 65 frame 65 took 12.8, 11.0 s each, 14 done
