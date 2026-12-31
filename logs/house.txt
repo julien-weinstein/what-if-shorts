@@ -1,0 +1,16 @@
+[160, 135, 140] 3.024 M cells
+0 t 0.03 hot 0.00 m3 Tmax 298 fuel 0.021 soot max 0.00 vmax 0 23 s
+10 t 0.37 hot 37.83 m3 Tmax 2068 fuel 23.062 soot max 0.36 vmax 7 55 s
+20 t 0.70 hot 151.85 m3 Tmax 2152 fuel 50.729 soot max 0.54 vmax 13 89 s
+30 t 1.03 hot 306.18 m3 Tmax 2159 fuel 63.763 soot max 0.55 vmax 17 122 s
+40 t 1.37 hot 462.19 m3 Tmax 2171 fuel 73.181 soot max 0.58 vmax 16 157 s
+50 t 1.70 hot 592.88 m3 Tmax 2155 fuel 67.828 soot max 0.58 vmax 18 194 s
+60 t 2.03 hot 700.16 m3 Tmax 2181 fuel 77.119 soot max 0.58 vmax 17 231 s
+70 t 2.37 hot 802.95 m3 Tmax 2169 fuel 86.090 soot max 0.59 vmax 20 270 s
+80 t 2.70 hot 937.28 m3 Tmax 2164 fuel 93.489 soot max 0.59 vmax 19 309 s
+90 t 3.03 hot 1105.41 m3 Tmax 2184 fuel 102.336 soot max 0.60 vmax 24 352 s
+100 t 3.37 hot 1298.53 m3 Tmax 2149 fuel 93.006 soot max 0.60 vmax 40 396 s
+110 t 3.70 hot 1430.00 m3 Tmax 2175 fuel 89.490 soot max 0.60 vmax 56 439 s
+120 t 4.03 hot 1416.78 m3 Tmax 2146 fuel 86.241 soot max 0.61 vmax 58 481 s
+129 t 4.33 hot 1189.92 m3 Tmax 2128 fuel 85.387 soot max 0.60 vmax 60 521 s
+DONE
