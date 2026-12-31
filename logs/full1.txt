@@ -1,0 +1,25 @@
+all_0 10 frame 3192 took 0.1, 0.8 s each, 11 done
+all_0 20 frame 3202 took 0.1, 0.5 s each, 21 done
+all_0 30 frame 3212 took 0.1, 0.4 s each, 31 done
+all_0 40 frame 3222 took 0.1, 0.3 s each, 41 done
+all_0 50 frame 3232 took 0.1, 0.3 s each, 51 done
+all_0 60 frame 3242 took 0.2, 0.3 s each, 61 done
+all_0 70 frame 3252 took 0.1, 0.3 s each, 71 done
+all_0 80 frame 3262 took 0.1, 0.3 s each, 81 done
+all_0 90 frame 3272 took 0.1, 0.2 s each, 91 done
+all_0 100 frame 3282 took 0.1, 0.2 s each, 101 done
+all_0 110 frame 3292 took 0.1, 0.2 s each, 111 done
+all_0 120 frame 3302 took 0.1, 0.2 s each, 121 done
+all_0 130 frame 3312 took 0.1, 0.2 s each, 131 done
+all_0 140 frame 3322 took 0.1, 0.2 s each, 141 done
+all_0 150 frame 3332 took 0.1, 0.2 s each, 151 done
+all_0 160 frame 3342 took 0.2, 0.2 s each, 161 done
+all_0 170 frame 3352 took 0.2, 0.2 s each, 171 done
+all_0 180 frame 3362 took 0.1, 0.2 s each, 181 done
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
