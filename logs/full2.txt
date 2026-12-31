@@ -16,3 +16,4 @@ allb_0 107 frame 3496 took 3.2, 1.8 s each, 131 done
 allb_0 117 frame 3506 took 3.0, 1.9 s each, 141 done
 allb_0 127 frame 3516 took 3.1, 2.0 s each, 151 done
 allb_0 137 frame 3526 took 3.1, 2.0 s each, 161 done
+allb_0 147 frame 3536 took 3.0, 2.1 s each, 171 done
