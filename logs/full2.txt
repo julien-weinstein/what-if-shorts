@@ -12,3 +12,4 @@ glassb_2 109 frame 1137 took 20.7, 21.7 s each, 21 done
 glassb_2 119 frame 1147 took 19.1, 21.2 s each, 31 done
 built you 8.6
 title_0 107 frame 107 took 16.2, 20.2 s each, 41 done
+youb_0 9 frame 1569 took 8.5, 17.9 s each, 51 done
