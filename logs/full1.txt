@@ -10,3 +10,4 @@ Warp 1.20.1 initialized:
    Kernel cache:
      /root/.cache/warp/1.20.1
 built peak 9.8
+peak_0 9 frame 2573 took 5.8, 5.3 s each, 31 done
