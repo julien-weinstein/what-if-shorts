@@ -1,0 +1,18 @@
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+nyc 1.0 kPa: front 344 m/s, wind 2 m/s; buildings 59232, parts 59232, air 0.0 M cells, 2 steps a frame
+/home/user/what-if-shorts/gpu/nbcity.py:91: RuntimeWarning: Mean of empty slice
+  if q % max(1, N // 10) == 0 or q == N - 1: print(f'{q:4d} t {t:4.1f}  let go {(o >= 0).mean():.3f}  frames {(o[KD == 2] >= 0).mean():.3f} walls {(o[KD == 1] >= 0).mean():.3f}  dust {A.den.numpy().sum() * h ** 3 / 1e6:.1f} kt  {time.time() - t0:.0f} s', flush=True)
+/home/user/blender-env/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+   0 t  0.0  let go 0.000  frames nan walls nan  dust 0.0 kt  0 s
+Module __main__ b92f6a3 load on device 'cpu' took 3418.84 ms  (compiled)
+Module dust 7c3c2ea load on device 'cpu' took 0.37 ms  (cached)
+   1 t  0.0  let go 0.000  frames nan walls nan  dust 0.0 kt  4 s
+   2 t  0.0  let go 0.000  frames nan walls nan  dust 0.0 kt  4 s
+DONE 4 s
