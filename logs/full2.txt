@@ -14,3 +14,4 @@ built tower 9.9
 burj_0 7 frame 2146 took 12.8, 13.4 s each, 41 done
 burj_0 17 frame 2156 took 11.7, 13.1 s each, 51 done
 burj_0 27 frame 2166 took 10.8, 13.0 s each, 61 done
+burj_0 37 frame 2176 took 11.5, 12.7 s each, 71 done
