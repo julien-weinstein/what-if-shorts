@@ -1,0 +1,25 @@
+jet_2 68 frame 1370  12.8 s each, 541 done
+jet_2 78 frame 1380  13.0 s each, 551 done
+jet_2 88 frame 1390  13.2 s each, 561 done
+built sfo 4.4
+sfo_1 119 frame 2207  13.3 s each, 571 done
+sfo_2 9 frame 2217  13.4 s each, 581 done
+sfo_2 19 frame 2227  13.4 s each, 591 done
+sfo_2 29 frame 2237  13.5 s each, 601 done
+sfo_2 39 frame 2247  13.6 s each, 611 done
+sfo_2 49 frame 2257  13.7 s each, 621 done
+sfo_2 59 frame 2267  13.8 s each, 631 done
+sfo_2 69 frame 2277  14.0 s each, 641 done
+sfo_2 79 frame 2287  14.1 s each, 651 done
+sfo_2 89 frame 2297  14.3 s each, 661 done
+sfo_2 99 frame 2307  14.6 s each, 671 done
+sfo_3 1 frame 2317  14.8 s each, 681 done
+sfo_3 11 frame 2327  14.9 s each, 691 done
+sfo_3 21 frame 2337  15.0 s each, 701 done
+sfo_3 31 frame 2347  15.1 s each, 711 done
+sfo_3 41 frame 2357  15.3 s each, 721 done
+sfo_3 51 frame 2367  15.4 s each, 731 done
+sfo_3 61 frame 2377  15.5 s each, 741 done
+sfo_3 71 frame 2387  15.7 s each, 751 done
+sfo_3 81 frame 2397  15.8 s each, 761 done
+FINISHED 763
