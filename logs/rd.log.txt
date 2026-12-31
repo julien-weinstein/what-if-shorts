@@ -1,0 +1,25 @@
+dxb_1 34 frame 4090  20.6 s each, 131 done
+dxb_1 44 frame 4100  20.8 s each, 141 done
+dxb_1 54 frame 4110  21.0 s each, 151 done
+dxb_1 64 frame 4120  21.3 s each, 161 done
+dxb_1 74 frame 4130  21.6 s each, 171 done
+dxb_1 84 frame 4140  21.9 s each, 181 done
+dxb_1 94 frame 4150  22.5 s each, 191 done
+dxb_1 104 frame 4160  23.4 s each, 201 done
+built lev 8.3
+lev_2 8 frame 1010  24.4 s each, 211 done
+lev_2 18 frame 1020  25.0 s each, 221 done
+lev_2 28 frame 1030  25.6 s each, 231 done
+lev_2 38 frame 1040  26.2 s each, 241 done
+built per 9.5
+per_1 88 frame 4912  26.8 s each, 251 done
+per_1 98 frame 4922  27.3 s each, 261 done
+per_1 108 frame 4932  28.0 s each, 271 done
+per_1 118 frame 4942  28.7 s each, 281 done
+per_2 8 frame 4952  29.2 s each, 291 done
+per_2 18 frame 4962  29.8 s each, 301 done
+per_2 28 frame 4972  30.4 s each, 311 done
+per_2 38 frame 4982  31.2 s each, 321 done
+per_2 48 frame 4992  32.1 s each, 331 done
+per_2 58 frame 5002  33.0 s each, 341 done
+FINISHED 350
