@@ -11,3 +11,4 @@ you_0 65 frame 1537 took 11.5, 14.2 s each, 11 done
 you_0 75 frame 1547 took 12.1, 13.2 s each, 21 done
 you_0 85 frame 1557 took 14.1, 13.3 s each, 31 done
 built tower 9.9
+burj_0 7 frame 2146 took 12.8, 13.4 s each, 41 done
