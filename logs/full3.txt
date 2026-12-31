@@ -1,5 +1,3 @@
-glassb_2 1 frame 1029 took 30.1, 28.7 s each, 20 done
-built you 9.2
 youb_0 52 frame 1612 took 31.3, 28.9 s each, 21 done
 youb_0 53 frame 1613 took 22.8, 28.6 s each, 22 done
 youb_0 54 frame 1614 took 21.8, 28.3 s each, 23 done
@@ -23,3 +21,5 @@ youb_2 13 frame 1738 took 24.9, 25.1 s each, 40 done
 youb_2 14 frame 1739 took 24.7, 25.0 s each, 41 done
 youb_2 15 frame 1740 took 21.7, 25.0 s each, 42 done
 youb_2 16 frame 1741 took 20.5, 24.9 s each, 43 done
+youb_2 17 frame 1742 took 23.6, 24.8 s each, 44 done
+youb_2 18 frame 1743 took 23.5, 24.8 s each, 45 done
