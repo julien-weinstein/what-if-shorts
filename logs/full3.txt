@@ -9,3 +9,9 @@ built tower 8.6
 burj_0 86 frame 2225 took 17.6, 17.6 s each, 1 done
 burj_0 87 frame 2226 took 8.2, 12.9 s each, 2 done
 burj_0 88 frame 2227 took 7.1, 11.0 s each, 3 done
+burj_0 89 frame 2228 took 8.0, 10.2 s each, 4 done
+burj_0 90 frame 2229 took 8.2, 9.8 s each, 5 done
+burj_0 91 frame 2230 took 7.7, 9.5 s each, 6 done
+burj_0 92 frame 2231 took 7.9, 9.3 s each, 7 done
+burj_0 93 frame 2232 took 8.7, 9.2 s each, 8 done
+burj_0 94 frame 2233 took 8.2, 9.1 s each, 9 done
