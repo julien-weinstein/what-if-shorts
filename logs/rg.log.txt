@@ -1,0 +1,25 @@
+per_3 48 frame 5088  46.4 s each, 13 done
+per_3 49 frame 5089  46.5 s each, 14 done
+per_3 50 frame 5090  46.5 s each, 15 done
+per_3 51 frame 5091  46.8 s each, 16 done
+per_3 52 frame 5092  46.9 s each, 17 done
+per_3 53 frame 5093  47.0 s each, 18 done
+per_3 54 frame 5094  47.1 s each, 19 done
+per_3 55 frame 5095  47.3 s each, 20 done
+per_3 56 frame 5096  47.6 s each, 21 done
+per_3 57 frame 5097  47.6 s each, 22 done
+per_3 58 frame 5098  47.7 s each, 23 done
+per_3 59 frame 5099  47.8 s each, 24 done
+per_3 60 frame 5100  47.9 s each, 25 done
+per_3 61 frame 5101  48.2 s each, 26 done
+per_3 62 frame 5102  48.2 s each, 27 done
+per_3 63 frame 5103  48.3 s each, 28 done
+per_3 64 frame 5104  48.4 s each, 29 done
+per_3 65 frame 5105  48.3 s each, 30 done
+per_3 66 frame 5106  48.2 s each, 31 done
+per_3 67 frame 5107  48.2 s each, 32 done
+per_3 68 frame 5108  48.2 s each, 33 done
+per_3 69 frame 5109  48.2 s each, 34 done
+per_3 70 frame 5110  48.1 s each, 35 done
+per_3 71 frame 5111  48.1 s each, 36 done
+FINISHED 36
