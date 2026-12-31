@@ -7,3 +7,4 @@ dropb_1 0 frame 605 took 13.8, 15.3 s each, 41 done
 dropb_1 10 frame 615 took 14.4, 15.1 s each, 51 done
 dropb_1 20 frame 625 took 15.9, 15.1 s each, 61 done
 dropb_1 30 frame 635 took 17.8, 15.3 s each, 71 done
+dropb_1 40 frame 645 took 17.9, 15.6 s each, 81 done
