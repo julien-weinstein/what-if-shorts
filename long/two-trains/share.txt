@@ -1,9 +1,9 @@
 1 1600 gas1600 orw | spare
-2 200 3200 gas200 gas3200 | t200,t3200,sky
-3 400 800 gas400 gas800 | t400,t800:0/2
+2 farm orw sub | spare2
+3 farm orw sub | spare3
 4 1600 800 gas1600 gas800 | t1600,t800:1/2
 5 c103 | c103
 6 c5 sub | c5,sub:0/2
-7 n79 | n79
-8 h32 farm | h32,farm
+7 farm orw sub | spare7
+8 farm orw sub | spare8
 9 orw sub | orw,sub:1/2
