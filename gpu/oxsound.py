@@ -33,6 +33,6 @@ def make():
     # everything: the glow spreads for seven seconds, then the planet goes
     a, m, e = beg('all'), beg('allb'), end('allb'); bed('co_air', a, m, -28, fo=.02); run('ox_ice', a + 1.6, m, -18, rate=.8); ev('ox_flare', a + 2., -16, m - a - 2., fi=3.5, fo=.02, rate=.8, flat=1); ev('nb_front', m, -7, 6., rate=.72, fo=1.); ev('nb_bomb', m, -8, e - m + .1, rate=.72, fo=.4); ev('bt_blast', m, -10, 5., rate=.72); run('tr_planet', m + .3, e, -11, rate=.9); run('ox_roar', m + 1., e, -13, rate=.75)
     # afterwards: quiet; one soft knock when it turns back into oxygen
-    x = beg('twist'); r = BY['twist_0']; bed('co_air', x, B('twist_2'), -26, fi=.1); ev('bt_hit', r['t'] + (7.95 - 6.2) / r['rate'] / 30, -18, 1.4, rate=1.2); run('tr_planet', B('twist_2'), TT, -17, rate=.75); run('ox_roar', B('twist_2'), TT, -20, rate=.7)
+    x = beg('twist'); r = BY['twist_0']; bed('co_air', x, B('twist_2'), -26, fi=.1); ev('bt_hit', r['t'] + (11.55 - 6.2) / r['rate'] / 30, -18, 1.4, rate=1.2); run('tr_planet', B('twist_2'), TT, -17, rate=.75); run('ox_roar', B('twist_2'), TT, -20, rate=.7)
     bed('co_wind', 0, TT, -29, hp=450, at=2.7, rate=.83)      # always something a phone can play
     mix(C, TT, 'out/ox/mix.wav')

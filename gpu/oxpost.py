@@ -30,7 +30,7 @@ def letter(im, n, P):
     def T(x, y, q, z, c=WT, a=1., an='mm', st=.07): d.text((x, y), q, font=FT(round(z)), fill=(*c, int(255 * a)), anchor=an, stroke_width=max(1, int(z * st)), stroke_fill=(*INK, int(235 * a)))
     if sc == 'title': T(W / 2, 104, 'WHAT IF OXYGEN HAD', 92); T(W / 2, 226, 'ONE MORE PROTON?', 128, YL)
     elif s['set'] == 'atom':      # which atom this is; the count follows the picture
-        if s['o'].get('back'): new = f + 6.2 > 7.95; q, z = ('Oxygen', '8 protons, 9 neutrons') if new else ('Fluorine', '9 protons, 8 neutrons'); m = (7.95 - 6.2) / s['rate'] / 30 + BY['twist_0']['t']
+        if s['o'].get('back'): new = f + 6.2 > 11.55; q, z = ('Oxygen', '8 protons, 9 neutrons') if new else ('Fluorine', '9 protons, 8 neutrons'); m = (11.55 - 6.2) / s['rate'] / 30 + BY['twist_0']['t']
         else: new = f > 4.6; q, z = ('Fluorine', '9 protons, 8 neutrons') if new else ('Oxygen', '8 protons, 8 neutrons'); m = s['t'] + (4.6 - s['f0']) / s['rate'] / 30
         T(70, 56, q, 100 * (1 + .22 * max(0, 1 - (t - m) / .22) * (new and t >= m)), YL, 1, 'lt'); T(73, 166, z, 44, WT, .95, 'lt')
     elif sc in CARD and t - t0 > .45 and CARD[sc][0]: v = t - t0 - .45; T(70, 56, CARD[sc][0], 92 * (1 + .22 * max(0, 1 - v / .22)), YL, 1, 'lt'); T(73, 160, CARD[sc][1], 48, WT, .97, 'lt')
