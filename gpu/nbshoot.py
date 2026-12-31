@@ -13,6 +13,11 @@ def picks(w, L):
     o = []
     for q in w.split(','): i, *u = q.split('@'); M = [s for s in L if s['id'] == i or s['scene'] == i]; o += [(s, int(float(v) * (s['n'] - 1))) for s in M for v in (u or [])] or [(s, k) for s in M for k in range(s['n'])]
     return o
+def called_off():      # helpers stop when their job no longer stands in long/blast/stage.txt on main
+    if who() == '0': return False
+    import subprocess as P
+    if P.run(['git', 'fetch', '-q', 'origin', 'main'], capture_output=True).returncode: return False
+    t = P.run(['git', 'show', 'FETCH_HEAD:long/blast/stage.txt'], capture_output=True, text=True).stdout; return bool(t) and not any(l.startswith(os.path.basename(OUT) + ' ') for l in t.splitlines())
 class Draw(T.Draw):
     def set(D, q):
         if D.now == q: return
@@ -37,5 +42,6 @@ if __name__ == '__main__':
     for s, k in W:
         p = f"{OUT}/{s['i0'] + k:05d}"
         if os.path.exists(p + '.jpg'): continue
+        if n % 6 == 5 and called_off(): print('FINISHED early: job withdrawn', n); break
         D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 60) and print(f"{s['id']} {k} frame {s['i0'] + k}  {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
     print('FINISHED', n)
