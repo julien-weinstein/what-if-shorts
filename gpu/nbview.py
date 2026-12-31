@@ -9,8 +9,8 @@ LOOK = dict(par=dict(sky=(40, 245, .09), hz=((.62, .68, .76), .7, 14000.), col=(
  chi=dict(sky=(17, 72, .085), hz=((.66, .66, .68), .7, 13000.), col=(.40, .35, .30), wall=dict(lag=260., hk=1.0, k=.020), sun=(1.35, 1.1, .82), amb=(.26, .30, .37)),
  lev=dict(sky=(24, 78, .09), hz=((.62, .68, .76), .8, 9000.), col=(.36, .29, .21), wall=dict(lag=55., hk=.8, k=.022), sun=(1.4, 1.2, .95), amb=(.28, .33, .42)),
  sfo=dict(sky=(8, 62, .075), hz=((.78, .62, .50), .7, 15000.), col=(.60, .58, .57), wall=dict(lag=260., hk=.7, k=.014), sun=(1.6, 1.0, .62), amb=(.26, .28, .36)),
- dxb=dict(sky=(2.5, 296, .06), hz=((.50, .34, .28), .6, 13000.), col=(.46, .34, .23), wall=dict(lag=300., hk=1.1, k=.020), sun=(1.0, .50, .26), amb=(.16, .16, .22)),
- per=dict(sky=(20, 40, .08), hz=((.6, .66, .74), .6, 13000.), col=(.42, .33, .24), wall=dict(lag=260., hk=1., k=.02), sun=(1.4, 1.2, .95), amb=(.27, .32, .4)))
+ dxb=dict(sky=(2.5, 296, .06), lamp=.55, hz=((.50, .34, .28), .6, 13000.), col=(.46, .34, .23), wall=dict(lag=300., hk=1.1, k=.020), sun=(1.0, .50, .26), amb=(.16, .16, .22)),
+ per=dict(sky=(26, 330, .08), night=1, lamp=1., hz=((.020, .026, .045), .9, 12000.), col=(.42, .36, .30), wall=dict(lag=260., hk=1.15, k=.02), sun=(.17, .20, .27), amb=(.030, .040, .070)))
 LAND = dict(par=[('eiffel', (0, 0), dict(steel=((.20, .115, .06), .55, .3)))], sfo=[('bridge', (0, 0), dict(steel=((.52, .085, .035), .5, .1)))], giz=[('pyramid', (0, 0), dict(slab=None))], dxb=[('burj', (0, 0), dict(steel=((.55, .57, .6), .3, .9)))])
 WALLS = dict(par=[((.56, .50, .39), .055, .046), ((.50, .45, .36), .055, .046), ((.60, .54, .43), .055, .046), ((.47, .42, .34), .055, .046), ((.55, .50, .42), .06, .05)],
  giz=[((.42, .30, .20), .06, .05), ((.38, .25, .16), .06, .05), ((.47, .36, .25), .06, .05), ((.36, .22, .14), .06, .05), ((.50, .41, .30), .06, .05)])
@@ -50,9 +50,34 @@ GAIN = dict(giz=.62, dxb=.7, per=.8)
 class Place:
     def __init__(S, n, pct, spp, look=None):
         S.n = n; S.K = LOOK[look or n]; S.dr = NM.way(n)[2]; NM.use(n); S.sc, S.co = C.begin(pct, spp); el, rot, st = S.K['sky']; sky(el, 0, st, turb=1.6); C.haze(S.K['hz'][2], S.K['hz'][0], S.K['hz'][1]); S.sun(el, rot); S.town = None
-        if os.path.exists(f'out/nb/c_{n}/city.npz'): S.town = Town(n); S.walls(); z = S.town.c; S.s0, S.U, S.FT = float(z['s0']), float(z['front']), float(z['FT'])
+        if os.path.exists(f'out/nb/c_{n}/city.npz'): S.town = Town(n); S.walls(); z = S.town.c; S.s0, S.U, S.FT = float(z['s0']), float(z['front']), float(z['FT']); S.K.get('lamp') and S.lights()
         else: C.MAP = R_ + 'out/nb/map/'; h = NM.HALF.get(n, (6000, 5))[0]; C.photo(n, h, gain=GAIN.get(n, 1.)); C.photo(n + 'w', 30000., 'far', z=-3., gain=GAIN.get(n, 1.))
         S.marks = [Mark(r, a, m, S.dr) for r, a, m in LAND.get(n, []) if os.path.exists(f'out/nb/{r}/geo.npz')]
+    def lights(S):      # a city at night: street lamps, lit windows, warm light on the streets; all of it goes out where the front has passed
+        from scipy.ndimage import gaussian_filter as gf; r = np.random.default_rng(4); q = np.load(f'out/nb/map/{S.n}_r.npz')['S'].astype(float); q = q[(q[:, 5] < 1) & (q[:, 4] > 4)]; d = q[:, 2:4] - q[:, :2]; l = np.linalg.norm(d, axis=1); n = r.poisson(l / 34.); u = r.random(n.sum()); i = np.repeat(np.arange(len(q)), n); P = q[i, :2] + d[i] * u[:, None]; h = 4500.; P = P[np.abs(P).max(1) < h]; S.lp = np.c_[P, 0 * P[:, 0] + 8.5]; S.la = P @ S.dr / US; S.lc = np.where(r.random(len(P))[:, None] < .72, [[1., .60, .26]], [[.92, .95, 1.]]).astype('f4') * r.uniform(.6, 1.3, len(P))[:, None]
+        N = 1800; g = np.zeros((N, N), 'f4'); a, b = ((P + h) / (2 * h) * N).astype(int).T; np.add.at(g, (b.clip(0, N - 1), a.clip(0, N - 1)), 1.); g = gf(g, 1.6) * 16 + gf(g, 5.) * 30; p = np.ones((N, N, 4), 'f4'); p[..., :3] = np.minimum(g, 5)[..., None] * [1., .62, .30]; im = bpy.data.images.new('lampmap', N, N, float_buffer=True); im.colorspace_settings.name = 'Linear Rec.709'; im.pixels.foreach_set(p.ravel()); im.update(); S.fr = []; M = {m for o in bpy.data.objects if o.type == 'MESH' for m in o.data.materials if m and m.use_nodes}
+        for m in M:
+            t = m.node_tree; o = next((n for n in t.nodes if n.type == 'OUTPUT_MATERIAL'), None); bs = next((n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            if not o or not bs: continue
+            M_ = lambda op, a, b, c=None: (lambda n: ([t.links.new(v, n.inputs[k]) if hasattr(v, 'links') else setattr(n.inputs[k], 'default_value', v) for k, v in enumerate((a, b, c)) if v is not None], n.outputs[0])[1])(nd(t, 'ShaderNodeMath', operation=op)); co = nd(t, 'ShaderNodeNewGeometry'); v = nd(t, 'ShaderNodeMapping'); v.inputs['Location'].default_value = (.5, .5, 0); v.inputs['Scale'].default_value = (1 / (2 * h * U), 1 / (2 * h * U), 1); t.links.new(co.outputs['Position'], v.inputs[0]); x = nd(t, 'ShaderNodeTexImage'); x.image = im; x.extension = 'CLIP'; t.links.new(v.outputs[0], x.inputs[0]); sp = nd(t, 'ShaderNodeSeparateXYZ'); t.links.new(co.outputs['Position'], sp.inputs[0])
+            fr = nd(t, 'ShaderNodeValue'); S.fr.append(fr.outputs[0]); al = M_('ADD', M_('MULTIPLY', sp.outputs[0], float(S.dr[0])), M_('MULTIPLY', sp.outputs[1], float(S.dr[1]))); on = M_('GREATER_THAN', al, fr.outputs[0]); up = M_('POWER', 2.718, M_('MULTIPLY', M_('MAXIMUM', sp.outputs[2], 0.), -1 / (11. * U))); k = M_('MULTIPLY', M_('MULTIPLY', on, up), .75 * S.K['lamp']); mx = nd(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mx.inputs[0].default_value = 1.; bc = bs.inputs['Base Color']; t.links.new(bc.links[0].from_socket, mx.inputs[6]) if bc.links else setattr(mx.inputs[6], 'default_value', bc.default_value); t.links.new(x.outputs[0], mx.inputs[7]); e = nd(t, 'ShaderNodeEmission'); t.links.new(mx.outputs[2], e.inputs[0]); t.links.new(k, e.inputs[1]); ad = nd(t, 'ShaderNodeAddShader'); src = o.inputs['Surface'].links[0].from_socket; t.links.new(src, ad.inputs[0]); t.links.new(e.outputs[0], ad.inputs[1]); t.links.new(ad.outputs[0], o.inputs['Surface'])
+        import nview; T = S.town; k = .38 if S.K.get('night') else .30
+        for i, (c, w, hh, g_) in enumerate((((.30, .29, .27), .09, .08, (.02, .03, .045)), ((.10, .11, .12), .05, .06, (.015, .03, .05)), ((.24, .17, .13), .10, .09, (.02, .03, .045)), ((.36, .35, .33), .12, .08, (.02, .03, .045)), ((.07, .10, .13), .04, .05, (.015, .035, .055)))):
+            m = nview.wins(f'nl{i}', c, k, g_, w=w, h=hh, em=1.3 if S.K.get('night') else .9); q = next(n for n in m.node_tree.nodes if n.type == 'TEX_BRICK'); q.inputs['Mortar Size'].default_value = .011
+            for o in (T.o, T.pl): o.data.materials[i] = m
+        S.ta = T.X[:, :2] @ S.dr / US; S.pa = S.ta[T.pi]
+        if S.K.get('night'):
+            w = bpy.data.worlds.new('night'); S.sc.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (.022, .036, .080, 1); b.inputs[1].default_value = .62
+            for o in bpy.data.objects:
+                if o.type == 'LIGHT' and o.data.type == 'SUN': o.data.energy = .42; o.data.color = (.75, .85, 1.)
+            d = r.normal(0, 1, (4000, 3)); S.st = d / np.linalg.norm(d, axis=1, keepdims=True), r.pareto(1.5, 4000).clip(0, 12) * .030 + .015
+    def glow(S, L, z, t, e, g, fov):      # lamps and stars, drawn as points of light with a soft halo
+        H, W = L.shape[:2]; f, x, y = NW.basis(e, g); q = math.tan(math.radians(fov) / 2); G = np.zeros_like(L)
+        def put(d, c, dep):
+            v = d @ f; k = v > 1; px, py = W / 2 + d[k] @ x / v[k] / q * W / 2, H / 2 - d[k] @ y / v[k] / q * W / 2; ok = (px > 2) & (py > 2) & (px < W - 3) & (py < H - 3); px, py, c, dd = px[ok], py[ok], c[k][ok], np.linalg.norm(d[k][ok], axis=1); i, j = px.astype(int), py.astype(int); Zm = cv2.erode(z.astype('f4'), np.ones((3, 3))) if dep else z; vis = z[j, i] > (dd * .985 if dep else 5e5 * dd); i, j, px, py, c = i[vis], j[vis], px[vis], py[vis], c[vis]; a, b = (px - .5) - np.floor(px - .5), (py - .5) - np.floor(py - .5); i, j = np.floor(px - .5).astype(int), np.floor(py - .5).astype(int)
+            for u, v_, w in ((0, 0, (1 - a) * (1 - b)), (1, 0, a * (1 - b)), (0, 1, (1 - a) * b), (1, 1, a * b)): np.add.at(G, (j + v_, i + u), c * w[:, None])
+        if hasattr(S, 'st'): put(S.st[0] * 10, S.st[1][:, None] * np.float32([.9, .95, 1.]), False)
+        d = S.lp - np.asarray(e, float); r_ = np.linalg.norm(d, axis=1); k = t < S.la; pw = S.K['lamp'] * 1.9 * (W / 1920) ** 2 * np.minimum((420. / np.maximum(r_, 30)) ** 1.35, 5.) * np.exp(-r_ / 9000); put(d[k], (S.lc * pw[:, None])[k], True); s = W / 1920; return L + cv2.GaussianBlur(G, (0, 0), 1.1 * s + .3) * 1.4 + cv2.GaussianBlur(G, (0, 0), 6 * s) * 2.2 + cv2.GaussianBlur(G, (0, 0), 30 * s) * 5.
     def walls(S):
         for i, a in enumerate(WALLS.get(S.n, [])):
             m = C.LV.win(f'nw{i}', *a[:1], w=a[1], h=a[2], **({'glass': a[3]} if len(a) > 3 else {}))
@@ -65,9 +90,12 @@ class Place:
             if q.type == 'TEX_SKY': q.sun_rotation = math.radians(az)
     def frame(S, t, dt):
         if S.town: f = (t * S.U - S.s0) / S.U / S.FT; S.town.fog.put = lambda *a: None; S.town.frame(f, max(.3, dt / S.FT)); d = S.town.x(max(0., f), 'den'); S.den = (np.clip(d * S.K.get('dk', 9.), 0, 1), S.town.c['lo'], float(S.town.c['h']))
+        if hasattr(S, 'lp'):
+            for v in S.fr: v.default_value = US * t * U
+            C.attr(S.town.o, 'hit', np.repeat((t > S.ta).astype('f4'), 8)); C.attr(S.town.pl, 'hit', np.repeat(np.repeat((t > S.pa).astype('f4'), S.town.pb.shape[1]), 8))
         [m.frame(t, dt) for m in S.marks]
     def draw(S, t, dt, e, g, fov, blender, **w):
-        S.frame(t, dt); C.look(S.co, e, g, fov); S.sc.frame_set(1); L, z = blender(); K = S.K; w = {**K['wall'], **w}; return NW.wall(L, z / U, e, g, fov, S.dr, US * t, t, sund=S.sd, sun=K['sun'], sky=K['amb'], col=K['col'], um=UM, den=getattr(S, 'den', None), **w)
+        S.frame(t, dt); C.look(S.co, e, g, fov); S.sc.frame_set(1); L, z = blender(); K = S.K; L = S.glow(L, z / U, t, e, g, fov) if hasattr(S, 'lp') else L; w = {**K['wall'], **w}; return NW.wall(L, z / U, e, g, fov, S.dr, US * t, t, sund=S.sd, sun=K['sun'], sky=K['amb'], col=K['col'], um=UM, den=getattr(S, 'den', None), **w)
 if __name__ == '__main__':
     n, out, pct, spp = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); import t2shoot as T; D = T.Draw(pct, spp); t0 = time.time(); P = Place(n, pct, spp); D.sc = P.sc; print('built', round(time.time() - t0), flush=True)
     for j, a in enumerate(sys.argv[5:]): f, c = a.split('|'); e, g, v = c.split(':'); t0 = time.time(); im = P.draw(float(f), 1 / 150, eval(e), eval(g), float(v), lambda: D.blender(f'{out}{j}')); D.save(im, f'{out}{j}'); print('SAVED', j, round(time.time() - t0, 1), flush=True)

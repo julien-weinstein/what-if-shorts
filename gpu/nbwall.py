@@ -28,6 +28,7 @@ def body(x, y, z, dx, dy, F, t, um, lag, hk, top, ti, lod):
     q = min(1., q); return q * q * (3 - 2 * q) * min(1., b / 26.) * max(.12, .72 + .30 * big + .30 * n0 + .22 * b2)
 @njit(fastmath=True, parallel=True)
 def march(W, H, E, Fw, X, Y, q, dep, d, F, t, um, lag, hk, top, k, S, sun, sky, col, sh, far, ti, J, out, al, G, glo, gh):
+    sc = max(1., hk / 1.3)
     for py in prange(H):
         for px in range(W):
             a = (2 * (px + .5) / W - 1) * q * W / H; b = (1 - 2 * (py + .5) / H) * q; x0, y0, z0 = Fw[0] + a * X[0] + b * Y[0], Fw[1] + a * X[1] + b * Y[1], Fw[2] + a * X[2] + b * Y[2]; l = math.sqrt(x0 * x0 + y0 * y0 + z0 * z0); x0 /= l; y0 /= l; z0 /= l
@@ -48,8 +49,8 @@ def march(W, H, E, Fw, X, Y, q, dep, d, F, t, um, lag, hk, top, k, S, sun, sky, 
                 st = max(5., .011 * s); x, y, z = E[0] + x0 * s, E[1] + y0 * s, E[2] + z0 * s; e = dens(x, y, z, d[0], d[1], F, t, um, lag, hk, top, ti, st, G, glo, gh)
                 if e > .004:
                     o = 0.
-                    for j in range(4): u = (14., 42., 100., 210.)[j]; o += dens(x + S[0] * u, y + S[1] * u, z + S[2] * u, d[0], d[1], F, t, um, lag, hk, top, ti, 99., G, glo, gh) * (20., 40., 85., 150.)[j]
-                    lt = .82 * math.exp(-o * k * .55) + .18 * math.exp(-o * k * .10); aa = 1 - math.exp(-e * k * st); w = tr * aa; am = min(1., .35 + z / 220.); R += w * col[0] * (sun[0] * lt + sky[0] * am); G_ += w * col[1] * (sun[1] * lt + sky[1] * am); B += w * col[2] * (sun[2] * lt + sky[2] * am); tr *= 1 - aa
+                    for j in range(4): u = (14., 42., 100., 210.)[j] * sc; o += dens(x + S[0] * u, y + S[1] * u, z + S[2] * u, d[0], d[1], F, t, um, lag, hk, top, ti, 99., G, glo, gh) * (20., 40., 85., 150.)[j] * sc
+                    lt = .82 * math.exp(-o * k * .55) + .18 * math.exp(-o * k * .10); aa = 1 - math.exp(-e * k * st); w = tr * aa; am = min(1., .35 + max(0., z) / 220.); R += w * col[0] * (sun[0] * lt + sky[0] * am); G_ += w * col[1] * (sun[1] * lt + sky[1] * am); B += w * col[2] * (sun[2] * lt + sky[2] * am); tr *= 1 - aa
                 s += st
             out[py, px, 0] = R; out[py, px, 1] = G_; out[py, px, 2] = B; al[py, px] = 1 - tr
 def basis(e, g): f = np.asarray(g, float) - np.asarray(e, float); f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.]); r /= np.linalg.norm(r); return f, r, np.cross(r, f)

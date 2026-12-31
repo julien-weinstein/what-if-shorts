@@ -1,0 +1,33 @@
+"""Draws the frames of long-form #16.   blender-env python gpu/nbshoot.py WHICH PCT SPP     WHICH: all | a-b | every15 | id,id@u,.. | plan=NAME (long/blast/plan_NAME.json, first and last frames for each helper)   env OUT=folder, HELPER=n. Resumable; frames that exist are skipped."""
+import sys, os, time, json; H_ = os.path.dirname(os.path.abspath(__file__)); R_ = H_ + '/../'; sys.path[:0] = [H_, R_ + 'blender']; os.chdir(R_)
+import numpy as np, cv2, nbfilm as F, t2shoot as T; OUT = os.environ.get('OUT', 'out/nb/f')
+def picks(w, L):
+    A = [(s, k) for s in L for k in range(s['n'])]; g = lambda a, b: [(s, k) for s, k in A if a <= s['i0'] + k <= b]
+    if w == 'all': return A
+    if w.startswith('plan='): return [q for a, b in json.load(open(f'long/blast/plan_{w[5:]}.json')).get(os.environ.get('HELPER', '0'), []) for q in g(a, b)]
+    if w.startswith('every'): e = int(w[5:]); return [(s, k) for s, k in A if (s['i0'] + k) % e == 0]
+    if w[0].isdigit(): return g(*map(int, w.split('-')))
+    o = []
+    for q in w.split(','): i, *u = q.split('@'); M = [s for s in L if s['id'] == i or s['scene'] == i]; o += [(s, int(float(v) * (s['n'] - 1))) for s in M for v in (u or [])] or [(s, k) for s in M for k in range(s['n'])]
+    return o
+class Draw(T.Draw):
+    def set(D, q):
+        if D.now == q: return
+        t0 = time.time(); D.now = q
+        if q == 'globe': import nbglobe as G; D.G = G
+        elif q == 'air': import nbair as A; D.A = A
+        elif q in ('eve', 'tun', 'jet', 'sr', 'ny'): import nbsky as K; D.P = K.MAKE[q](D.pct, D.spp); D.sc = D.P.sc
+        else: import nbview as V; D.P = V.Place(q, D.pct, D.spp); D.sc = D.P.sc; [D.P.town and D.P.town.clear(*F.cam(s, .5)[:2], 30 if q != 'lev' else 9) for s in F.shots() if s['set'] == q]
+        print('built', q, round(time.time() - t0, 1), flush=True)
+    def frame(D, s, k, out):
+        u = k / max(1, s['n'] - 1); t = s['f0'] + s['rate'] * k; e, g, fov = F.cam(s, u); q, o = s['set'], s['o']; D.set(q)
+        if q == 'globe': im = D.G.render(t, (tuple(e), tuple(g), fov), D.W, D.H); return D.save(im, out)
+        if q == 'air': L, _, _ = D.A.render(1, t, (e, g, fov), D.W, D.H, sun=(.78, .14, .46)); return D.save(D.A.film(L), out, lin=False)
+        w = dict(gap=o['gap'] + .3 * t) if q == 'sr' else {}; return D.save(D.P.draw(t, s['rate'], e, g, fov, lambda: D.blender(out), **w), out)
+if __name__ == '__main__':
+    L = F.shots(); W = picks(sys.argv[1], L); os.makedirs(OUT, exist_ok=True); D = Draw(int(sys.argv[2]), int(sys.argv[3])); W.sort(key=lambda q: 0) if ',' in sys.argv[1] else W.sort(key=lambda q: (q[0]['set'], q[0]['i0'], q[1])); n = 0; t0 = time.time()
+    for s, k in W:
+        p = f"{OUT}/{s['i0'] + k:05d}"
+        if os.path.exists(p + '.jpg'): continue
+        D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 60) and print(f"{s['id']} {k} frame {s['i0'] + k}  {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+    print('FINISHED', n)

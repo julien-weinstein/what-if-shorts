@@ -7,3 +7,10 @@ s6 lev,sfo - 0 0 6
 s7 eve,jet - 0 0 7
 s8 chi,lev - 0 0 8
 s9 dxb,nyc - 0 0 9
+t1chi chi chi@.1@.4@.9 40 4 1
+t1par par par@.1@.4@.9 40 4 2
+t1giz giz giz@.1@.4@.9 40 4 3
+t1dxb dxb dxb@.1@.4@.9 40 4 4
+t1per per per@.1@.4@.9 40 4 5
+t1lev lev,sfo lev@.1@.4@.9,sfo@.1@.4@.9 40 4 6
+t1eve eve,jet eve@.1@.4@.9 40 4 7

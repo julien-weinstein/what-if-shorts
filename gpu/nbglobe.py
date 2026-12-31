@@ -18,7 +18,7 @@ def tiles():
 def smp(T, u, v, c):
     h, w = T.shape[0], T.shape[1]; x = (u % 1.) * w - .5; y = min(max(v * h - .5, 0.), h - 1.001); i = int(math.floor(x)); f = x - i; j = int(y); g = y - j; a, b = i % w, (i + 1) % w; return (T[j, a, c] * (1 - f) + T[j, b, c] * f) * (1 - g) + (T[j + 1, a, c] * (1 - f) + T[j + 1, b, c] * f) * g
 @njit(fastmath=True, parallel=True)
-def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, img):
+def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, hc, img):
     # dn: distance of the front from New York along the surface (0..pi R), dold: after the meeting, distance of the second ring from the antipode (<0: not yet)
     RE = 6371.; RA = RE + 85.; PI = math.pi
     for py in prange(H):
@@ -42,16 +42,16 @@ def draw(W, H, E, F, X, Y, q, S, N, T, ti, dn, dold, heat, zz, img):
                     s = dold - df + wob
                     if s > 0: hz = min(.93, (.75 * math.exp(-s / 260.) + .30 * math.exp(-s / 1500.)) * max(0., 1 + .42 * n2 + .3 * n3 + .22 * n4)); r = r * (1 - hz) + hz * .47; g = g * (1 - hz) + hz * .47; bl = bl * (1 - hz) + hz * .48
                     ed = math.exp(-((s - w) / w) ** 2)
-                if heat > 0: x = df / max(1., zz); glow = heat * (math.exp(-x * x * 1.1) * max(.25, 1 + .32 * n3 + .28 * n4) * 3.2 + .30 * math.exp(-x / 2.4))      # where the ring runs into itself
+                if heat > 0: x = (d if hc else df) / max(1., zz); glow = heat * (math.exp(-x * x * 1.1) * max(.25, 1 + .32 * n3 + .28 * n4) * 3.2 + .30 * math.exp(-x / 2.4))      # where the ring runs into itself
                 cs = max(0., mus) * .92 + .05; hx, hy, hz_ = S[0] - dx, S[1] - dy, S[2] - dz; hn = math.sqrt(hx * hx + hy * hy + hz_ * hz_); sp = max(0., (nx * hx + ny * hy + nz * hz_) / hn) ** 420 * sea * (1 - cl) * (0. if back > 0 else 1.) * .30 * day; r = r * (1 - cl) + cl * .80; g = g * (1 - cl) + cl * .82; bl = bl * (1 - cl) + cl * .85
-                L = cs * 1.55 * day; tr = math.exp(-.10 / max(.06, mus + .10)); r = r * (L * (1 - .25 * du) + .006) + sp; g = g * (L * (.62 * tr + .38) * (1 - .10 * du) + .009) + sp * .9; bl = bl * (L * (.35 + .65 * tr) + .016) + sp * .7
-                nt = 1 - day; q1 = li * nt * (1 - .75 * cl) * 2.6; r += q1 * 1.; g += q1 * .72; bl += q1 * .36; e = ed * (.45 + .55 * max(0., .8 + .5 * n2 + .3 * n3)); r += e * (.62 * day + .16 * nt); g += e * (.64 * day + .17 * nt); bl += e * (.68 * day + .22 * nt)
+                L = cs * 1.55 * day; nm = 1 - .7 * day; tr = math.exp(-.10 / max(.06, mus + .10)); r = r * (L * (1 - .25 * du) + .055 * nm) + sp; g = g * (L * (.62 * tr + .38) * (1 - .10 * du) + .066 * nm) + sp * .9; bl = bl * (L * (.35 + .65 * tr) + .090 * nm) + sp * .7
+                nt = 1 - day; q1 = li * nt * (1 - .75 * cl) * 2.6; r += q1 * 1.; g += q1 * .72; bl += q1 * .36; e = ed * (.45 + .55 * max(0., .8 + .5 * n2 + .3 * n3)); r += e * (.62 * day + .34 * nt); g += e * (.64 * day + .37 * nt); bl += e * (.68 * day + .46 * nt)
                 r += glow * 1.5; g += glow * glow * .55 + glow * .50; bl += glow * glow * .22 + glow * .14
                 pl = min(1. / mu, 9.); a_ = 1 - math.exp(-.045 * pl); ds = max(0., min(1., (mus + .16) / .36)); r = r * (1 - a_) + a_ * .22 * ds * (1 + 1.2 * du); g = g * (1 - a_) + a_ * .42 * ds; bl = bl * (1 - a_) + a_ * .85 * ds
             elif Da > 0 and B < 0:
                 tm = -B; x, y, z = E[0] + dx * tm, E[1] + dy * tm, E[2] + dz * tm; l = math.sqrt(x * x + y * y + z * z); h = l - RE; mus = (x * S[0] + y * S[1] + z * S[2]) / l; ds = max(0., min(1., (mus + .20) / .40)); k = math.exp(-h / 14.) * 1.0; du = math.exp(-(mus / .13) ** 2); r += k * (.20 + .5 * du) * ds; g += k * .42 * ds; bl += k * .95 * ds
                 d = RE * math.acos(min(1., max(-1., (x * N[0] + y * N[1] + z * N[2]) / l)))
-                if heat > 0: e = heat * math.exp(-((PI * RE - d) / max(1., zz) / 1.4) ** 2) * math.exp(-h / 25.); r += e * 2.; g += e * .9; bl += e * .3
+                if heat > 0: e = heat * math.exp(-((d if hc else PI * RE - d) / max(1., zz) / 1.4) ** 2) * math.exp(-h / 25.); r += e * 2.; g += e * .9; bl += e * .3
             else:
                 pass
             img[py, px, 0] += r; img[py, px, 1] += g; img[py, px, 2] += bl
@@ -69,11 +69,13 @@ def state(h): return (h * V, -1., 0., 1.) if h < HALF else (math.pi * RE, (h - H
 def render(h, c, W, H):
     E, F, X, Y, q = cam(c, W, H); im = stars(E, F, X, Y, q, W, H); dn, dold, heat, zz = state(h)
     if h < HALF and HALF - h < .14: x = 1 - (HALF - h) / .14; heat = .55 * x ** 3; zz = 30 + (HALF - h) * V * .9      # it squeezes itself hotter on the way in
-    draw(W, H, E, F, X, Y, q, sun(h), vec(*NY), tex(), tiles(), dn, dold, heat, zz, im); g = cv2.GaussianBlur(np.clip(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA) - .7, 0, 4), (0, 0), 9 * W / 1920); im += cv2.resize(g, (W, H)) * .35; return 1 - np.exp(-np.clip(im, 0, None) * 1.35)
+    if h > 12: b = h - 2 * HALF; heat, zz = (0., 1.) if b < -.14 else (.55 * (1 + b / .14) ** 3, 30 - b * V * .9) if b < 0 else (1.6 * math.exp(-b * 60 / 7.), 60. + 340 * (1 - math.exp(-b * 60 / 5.)))      # and once more when it is back over New York
+    draw(W, H, E, F, X, Y, q, sun(h), vec(*NY), tex(), tiles(), dn, dold, heat, zz, h > 12, im); g = cv2.GaussianBlur(np.clip(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA) - .7, 0, 4), (0, 0), 9 * W / 1920); im += cv2.resize(g, (W, H)) * .35; return 1 - np.exp(-np.clip(im, 0, None) * 1.35)
 def project(la, lo, c, W, H):      # x, y in the picture, or None behind the Earth
     E, F, X, Y, q = cam(c, W, H); p = vec(la, lo) * RE; d = p - E
     if d @ p > 0: return None
     z = d @ F; return (W / 2 + d @ X / z / q * H / 2, H / 2 - d @ Y / z / q * H / 2) if z > 0 else None
+def dist(la, lo): return RE * math.acos(float(np.clip(vec(la, lo) @ vec(*NY), -1, 1)))
 if __name__ == '__main__':
     O = []
     for a in sys.argv[2:]:

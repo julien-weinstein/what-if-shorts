@@ -13,10 +13,10 @@ def world():      # the rest of the planet (NASA Blue Marble)
 def layers():      # every level with its smaller copies, brightened alike; prepared once, then read from disk
     import json; fn = MAP + 'air'; have = [q for q in LEV if os.path.exists(MAP + q[0] + '.npy')]
     if not os.path.exists(fn + '.json') or len(json.load(open(fn + '.json'))['lev']) < len(have):
-        dim, info, off = [], [], [0]
+        dim, info, off = [], [], [0]; PM, PH = None, 1.
         with open(fn + '.tmp', 'wb') as F_:
             for n, H, m in have:
-                a = np.load(MAP + n + '.npy', mmap_mode='r'); k = 2 if a.shape[1] > 6000 else 1; a = np.stack([cv2.resize(np.asarray(a[c]).astype('f4'), None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA) for c in range(3)], -1) / 1e4; no = a.sum(-1) <= 0; g = a.mean(-1, keepdims=True); a = np.clip(g + (a - g) * 1.35, 0, 1).astype('f4'); sea = (a[..., 2] > 1.05 * a[..., 0]) & (a[..., 0] < .06); a[sea] = a[sea] * .8 + np.float32([.004, .018, .035]); a[no] = [.012, .035, .070]
+                a = np.load(MAP + n + '.npy', mmap_mode='r'); k = 2 if a.shape[1] > 6000 else 1; a = np.stack([cv2.resize(np.asarray(a[c]).astype('f4'), None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA) for c in range(3)], -1) / 1e4; no = a.sum(-1) <= 0; g = a.mean(-1, keepdims=True); a = np.clip(g + (a - g) * 1.35, 0, 1).astype('f4'); sea = (a[..., 2] > 1.05 * a[..., 0]) & (a[..., 0] < .06); a[sea] = a[sea] * .8 + np.float32([.004, .018, .035]); a[no] = [.012, .035, .070]; ld = ~sea & ~no; c_ = a.shape[0] // 2; w_ = max(8, int(c_ * min(1., PH / H))); y_ = slice(c_ - w_, c_ + w_); PM is not None and a.__imul__(np.float32(np.clip(PM / a[y_, y_][ld[y_, y_]].mean(0), .6, 1.7))); PM, PH = a[ld].mean(0), H
                 while min(a.shape[:2]) > 60: (np.clip(a, 0, 1) ** .5 * 255 + .5).astype('u1').tofile(F_); dim.append(a.shape[0]); info.append((H, 2 * H / a.shape[0])); off.append(off[-1] + a.size); a = cv2.resize(a, (a.shape[1] // 2, a.shape[0] // 2), interpolation=cv2.INTER_AREA)
         os.replace(fn + '.tmp', fn + '.u8'); json.dump(dict(dim=dim, info=info, off=off, lev=[q[0] for q in have]), open(fn + '.json', 'w'))
     j = json.load(open(fn + '.json')); return np.fromfile(fn + '.u8', 'u1'), np.array(j['off'], 'i8'), np.array(j['dim'], 'i8'), np.array(j['info'], float)
@@ -139,7 +139,8 @@ BOOM = 'out/tt/boom'      # two explosions, so that they don't all look alike
 def boom(i): return ('out/nb/boom', .12)      # folder, time step
 import kview as KV
 def cloud(s, t, e, g, f, W, H, gain=None, sun=None, nt=0.):      # the gas simulation, sized for this crash
-    BOOM, DT = boom(s.i); n = sum(q[0].isdigit() for q in os.listdir(BOOM)) if os.path.isdir(BOOM) else 0; k = s.Rf / 10; u = t / math.sqrt(k * 1e3)
+    BOOM, DT = boom(s.i); n = sum(q[0].isdigit() for q in os.listdir(BOOM)) if os.path.isdir(BOOM) else 0; k = s.Rf / 10; u = t / math.sqrt(k * 1e3); k *= 1 + 1.7 * (lambda q: q * q * (3 - 2 * q))(min(1., max(0., (t - 25) / 170.)))      # in the thin air 20-40 km up the cloud swells: the real Tsar Bomba's reached 64 km high and 95 km across
+   
     if not n or t <= 0: return None
     F, X, Y = basis(e, g); q = math.tan(math.radians(f) / 2); y, x = np.mgrid[0:H, 0:W]; R = F + ((2 * (x + .5) / W - 1) * q)[..., None] * X + ((1 - 2 * (y + .5) / H) * q * H / W)[..., None] * Y; ln = np.linalg.norm(R, axis=2); R = R / ln[..., None]; o = e + [0, 0, RE]; B = R @ o; C = o @ o - RE * RE; d = B * B - C; tg = np.where((d > 0) & (B < 0), -B - np.sqrt(np.maximum(d, 0)), 1e9)
     from tween import between; return between(lambda j: KV.view(f'{BOOM}/{j:04d}.npz', e / k, g / k, math.degrees(2 * math.atan(q * H / W)), W, H, .9, dep=(tg / k / ln).astype('f4'), gain=gain or 1.1 * (1 + 2.0 * math.exp(-u * 2.2)), sund=SUN if sun is None else sun, sun=tuple(v * (1 - .95 * nt) for v in ((2.1, 1.85, 1.55) if sun is None or sun[2] > .4 else (2.2, 1.35, .75))), sky=tuple(v * (1 - .95 * nt) for v in (.30, .34, .42)), alb=(.22 + .22 * min(1., u / 5)) * (1. if s.i < 20 else .55), L=16., aT=.2, aS=.5, e0=.03), u / DT, n)

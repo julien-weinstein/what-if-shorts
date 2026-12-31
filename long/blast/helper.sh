@@ -18,6 +18,6 @@ while :; do
   if [ -z "$J" ]; then echo "$(date +%H:%M) waiting for the next job"; sleep 45; continue; fi
   set -- $J; mkdir -p out/nb/$1; cp -n $W/$1/*.jpg out/nb/$1/ 2>/dev/null; echo "$(date +%H:%M) job $J"; bash long/blast/sims.sh ${2//,/ }; rm -f out/nb/$1.end
   if [ "$3" != "-" ]; then
-  (for t in 1 2 3 4; do OUT=out/nb/$1 $PY gpu/nbshoot.py $3 $4 $5 >> out/nb/$1.log 2>&1 && break; done; touch out/nb/$1.end) &
+  (for t in 1 2 3 4; do HELPER=$n OUT=out/nb/$1 $PY gpu/nbshoot.py $3 $4 $5 >> out/nb/$1.log 2>&1 && break; done; touch out/nb/$1.end) &
   while [ ! -f out/nb/$1.end ]; do sleep 40; put $1; done; put $1; fi; touch out/nb/$1.fin; tail -1 out/nb/$1.log 2>/dev/null | cut -c1-200
 done
