@@ -22,3 +22,4 @@ melonb_0 68 frame 1267 took 26.5, 25.9 s each, 13 done
 melonb_0 69 frame 1268 took 25.1, 25.8 s each, 14 done
 melonb_0 70 frame 1269 took 25.6, 25.8 s each, 15 done
 melonb_0 71 frame 1270 took 25.8, 25.8 s each, 16 done
+melonb_0 72 frame 1271 took 24.6, 25.8 s each, 17 done
