@@ -1,5 +1,3 @@
-glassb_1 77 frame 1018 took 29.5, 30.0 s each, 9 done
-glassb_1 78 frame 1019 took 28.3, 29.8 s each, 10 done
 glassb_1 79 frame 1020 took 32.2, 30.0 s each, 11 done
 glassb_1 80 frame 1021 took 24.7, 29.6 s each, 12 done
 glassb_1 81 frame 1022 took 29.0, 29.6 s each, 13 done
@@ -23,3 +21,5 @@ youb_0 60 frame 1620 took 20.5, 26.8 s each, 29 done
 youb_0 61 frame 1621 took 18.3, 26.5 s each, 30 done
 youb_0 62 frame 1622 took 21.1, 26.3 s each, 31 done
 youb_0 63 frame 1623 took 18.2, 26.1 s each, 32 done
+youb_0 64 frame 1624 took 19.6, 25.9 s each, 33 done
+youb_0 65 frame 1625 took 20.4, 25.7 s each, 34 done
