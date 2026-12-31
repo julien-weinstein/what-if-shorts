@@ -9,3 +9,5 @@ built glass 5.8
 glassb_2 2 frame 1030 took 35.9, 35.9 s each, 1 done
 glassb_2 99 frame 1127 took 21.3, 22.5 s each, 11 done
 glassb_2 109 frame 1137 took 20.7, 21.7 s each, 21 done
+glassb_2 119 frame 1147 took 19.1, 21.2 s each, 31 done
+built you 8.6
