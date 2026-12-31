@@ -1,6 +1,3 @@
-built melon 10.7
-Traceback (most recent call last):
-  File "/home/user/what-if-shorts/gpu/oxshoot.py", line 51, in <module>
     t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
                       ~~~~~~~^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/oxshoot.py", line 43, in frame
@@ -23,3 +20,6 @@ Warp 1.20.1 initialized:
 built melon 9.3
 melonb_0 1 frame 1200 took 30.9, 30.9 s each, 1 done
 melonb_0 6 frame 1205 took 14.9, 22.9 s each, 2 done
+melonb_0 11 frame 1210 took 15.1, 20.3 s each, 3 done
+melonb_0 16 frame 1215 took 15.0, 19.0 s each, 4 done
+melonb_0 21 frame 1220 took 15.2, 18.2 s each, 5 done
