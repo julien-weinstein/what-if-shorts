@@ -17,3 +17,5 @@ Warp 1.20.1 initialized:
    Kernel cache:
      /root/.cache/warp/1.20.1
 built pool 0.9
+pool_0 26 frame 1847 took 24.1, 20.0 s each, 11 done
+pool_0 27 frame 1848 took 23.0, 20.3 s each, 12 done
