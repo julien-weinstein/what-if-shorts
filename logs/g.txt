@@ -17,3 +17,4 @@ hiro_2 25 frame 2107 took 38.4, 36.0 s each, 71 done
 hiro_2 35 frame 2117 took 38.5, 36.4 s each, 81 done
 hiro_2 45 frame 2127 took 39.4, 36.7 s each, 91 done
 hiro_2 55 frame 2137 took 54.7, 37.1 s each, 101 done
+hiro_2 65 frame 2147 took 36.6, 37.7 s each, 111 done
