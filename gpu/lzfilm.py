@@ -4,7 +4,7 @@ Sets: normal, crowd, dead (lzhall.py) | knob, cups, lobby, wave (lzprops.py) | r
 Options: ex = lens opening from..to; db = loudness shown from..to; end = seconds of music after the voice."""
 import json, os; H = os.path.dirname(os.path.abspath(__file__)); D = H + '/../long/loud'; FPS = 30; BEAT = 60 / 84
 SC = [      # scene, seconds before the voice starts, shots
- ('title', .15, [(3.5, 'city', 8.57, 1, '-640,-740,270:0,0,120:48', '-600,-690,255:0,0,140:48', dict(ex=(1.5, 1.4), db=(230, 230)))]),
+ ('title', .15, [(3.5, 'city', 8.57, 1, '-640,-740,270:0,0,120:48', '-600,-690,255:0,0,140:48', dict(ex=(1.15, 1.15), db=(230, 230)))]),
  ('normal', .10, [(3.2, 'normal', 0, 1, '0,-53,23:0,0,7:58', '0,-43,15:0,0,7:58', dict(ex=(1.1, 1.1), db=(130, 130))), (2.9, 'normal', 3.2, 1, '-8,-18,2.6:1,0,5:58', '-5,-18,2.6:1,0,5:58', dict(ex=(1.1, 1.1), db=(130, 130)))]),
  ('rule', .10, [(3.0, 'knob', 0, .36, '-1.5,-7.5,1.7:0,0,0:38', '-.6,-5.6,1.0:0,0,0:38', dict(ex=(1., 1.), turn=(7.5, 11.2), db=(130, 140))), (2.6, 'normal', 6, 1, '8,0,6.2:-4,-34,6:64', '6,0,5.8:-4,-34,6:64', dict(ex=(1.5, 1.5), db=(140, 140)))]),
  ('cups', .15, [(4.0, 'cups', 0, 1, '-.75,-15.5,1.62:.25,-8,2.0:66', '-.35,-15.2,1.56:.25,-8,2.0:66', dict(ex=(1.1, 1.1), db=(150, 150), end=1.2))]),

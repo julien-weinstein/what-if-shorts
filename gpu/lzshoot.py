@@ -23,7 +23,7 @@ class Draw:
         elif q == 'knob': L = S.draw(t, 1 / 30, e, g, fov, out, turn=o['turn'])
         elif q == 'wave': L = S.draw(t, 1 / 30, e, g, fov, out, amp=F.opt(s, 'amp', u), shock=F.opt(s, 'shock', u))
         else: L = S.draw(t, s['rate'], e, g, fov, out)
-        if s['set'] == 'city' and t > 10.6: y = (L @ np.float32([.2126, .7152, .0722])) * ex; ex = ex * min(1., 1.1 / max(1e-3, float(np.percentile(y, 82)))) ** .85      # the lens closes when the glowing air fills the picture
+        if s['set'] == 'city' and t > 10.6: y = (L @ np.float32([.2126, .7152, .0722])) * ex; ex = ex * max(.42, min(1., 1.1 / max(1e-3, float(np.percentile(y, 82)))) ** .85)      # the lens closes when the glowing air fills the picture
         x = O.film(O.bloom(L * float(ex))); cv2.imwrite(out + '.jpg', (x[..., ::-1] * 255 + .5).clip(0, 255).astype('u1'), [1, 94]); os.path.exists(out + '.exr') and os.remove(out + '.exr')
 if __name__ == '__main__':
     L = F.shots(); W = picks(sys.argv[1], L); os.makedirs(OUT, exist_ok=True); D = Draw(int(sys.argv[2]), int(sys.argv[3])); W.sort(key=lambda q: (q[0]['set'], q[0]['i0'], q[1])); n = 0; t0 = time.time(); Q = list(dict.fromkeys(s['set'] for s, _ in W)); one = os.environ.get('ONE')
