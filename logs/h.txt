@@ -17,3 +17,9 @@ last_0 7 frame 3574 took 7.0, 7.1 s each, 8 done
 last_0 8 frame 3575 took 7.0, 7.1 s each, 9 done
 last_0 9 frame 3576 took 7.0, 7.1 s each, 10 done
 last_0 10 frame 3577 took 6.8, 7.1 s each, 11 done
+last_0 11 frame 3578 took 6.9, 7.1 s each, 12 done
+last_0 12 frame 3579 took 6.9, 7.1 s each, 13 done
+last_0 13 frame 3580 took 6.8, 7.1 s each, 14 done
+last_0 14 frame 3581 took 7.0, 7.1 s each, 15 done
+last_0 15 frame 3582 took 6.8, 7.1 s each, 16 done
+last_0 16 frame 3583 took 6.8, 7.0 s each, 17 done
