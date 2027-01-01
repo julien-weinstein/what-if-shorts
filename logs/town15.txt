@@ -1,6 +1,3 @@
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
-   Devices:
-     "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
 pit 0.3 trees 57440 4.6
@@ -23,3 +20,6 @@ iowa_0 22 frame 3240 took 15.6, 25.8 s each, 2 done
 iowa_0 37 frame 3255 took 15.0, 22.2 s each, 3 done
 iowa_0 52 frame 3270 took 15.2, 20.5 s each, 4 done
 iowa_0 67 frame 3285 took 15.1, 19.4 s each, 5 done
+iowa_0 82 frame 3300 took 15.0, 18.8 s each, 6 done
+iowa_0 97 frame 3315 took 15.9, 18.4 s each, 7 done
+iowa_0 112 frame 3330 took 16.8, 18.2 s each, 8 done
