@@ -1,7 +1,3 @@
-                      ~~~~~~~^^^^^^^^^
-  File "/home/user/what-if-shorts/gpu/thshoot.py", line 26, in frame
-    else: L = S.bang(t, (e, g, fov), D.W, D.H)
-              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/thearth.py", line 41, in bang
     f, a = L.gas('out/ox/lake', min(4.6, t * .55 + .12), 63.71 * 1.5, .16 / 1.5 * math.exp(-max(0, t - 3.5) / 2.5), E, g, fov, W, H, D / ln, off=(0, 0, -RE), L=30., box=0.); return img * (1 - a[..., None]) + f
            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -23,3 +19,7 @@ through_0 90 frame 2881 took 1.0, 1.3 s each, 91 done
 through_0 100 frame 2891 took 1.2, 1.3 s each, 101 done
 through_0 110 frame 2901 took 1.2, 1.2 s each, 111 done
 through_0 120 frame 2911 took 0.9, 1.2 s each, 121 done
+through_0 130 frame 2921 took 1.1, 1.2 s each, 131 done
+through_0 140 frame 2931 took 0.8, 1.2 s each, 141 done
+through_0 150 frame 2941 took 0.9, 1.2 s each, 151 done
+through_0 160 frame 2951 took 1.1, 1.2 s each, 161 done
