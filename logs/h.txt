@@ -1,5 +1,3 @@
-saturn_1 76 frame 1532 took 21.9, 22.9 s each, 13 done
-saturn_1 77 frame 1533 took 22.1, 22.9 s each, 14 done
 saturn_1 78 frame 1534 took 22.3, 22.8 s each, 15 done
 saturn_1 79 frame 1535 took 22.2, 22.8 s each, 16 done
 saturn_1 80 frame 1536 took 21.6, 22.7 s each, 17 done
@@ -23,3 +21,5 @@ saturn_1 97 frame 1553 took 21.4, 21.9 s each, 34 done
 saturn_1 98 frame 1554 took 21.3, 21.9 s each, 35 done
 saturn_1 99 frame 1555 took 21.0, 21.9 s each, 36 done
 saturn_1 100 frame 1556 took 21.1, 21.9 s each, 37 done
+saturn_1 101 frame 1557 took 20.9, 21.9 s each, 38 done
+saturn_1 102 frame 1558 took 20.7, 21.8 s each, 39 done
