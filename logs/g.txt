@@ -1,7 +1,3 @@
-air_0 17 frame 3189 took 6.5, 6.5 s each, 18 done
-air_0 18 frame 3190 took 6.3, 6.5 s each, 19 done
-air_0 19 frame 3191 took 7.0, 6.5 s each, 20 done
-air_0 20 frame 3192 took 7.7, 6.6 s each, 21 done
 air_0 21 frame 3193 took 7.6, 6.6 s each, 22 done
 air_0 22 frame 3194 took 7.8, 6.7 s each, 23 done
 air_0 23 frame 3195 took 7.5, 6.7 s each, 24 done
@@ -23,3 +19,7 @@ air_0 38 frame 3210 took 10.2, 7.6 s each, 39 done
 air_0 39 frame 3211 took 10.3, 7.7 s each, 40 done
 air_0 40 frame 3212 took 9.9, 7.7 s each, 41 done
 air_0 41 frame 3213 took 9.9, 7.8 s each, 42 done
+air_0 42 frame 3214 took 10.3, 7.8 s each, 43 done
+air_0 43 frame 3215 took 10.5, 7.9 s each, 44 done
+air_0 44 frame 3216 took 10.6, 7.9 s each, 45 done
+air_0 45 frame 3217 took 10.7, 8.0 s each, 46 done
