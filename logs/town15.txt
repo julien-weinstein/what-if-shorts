@@ -20,3 +20,5 @@ squeeze_0 160 frame 3600 took 20.8, 21.9 s each, 10 done
 squeeze_0 175 frame 3615 took 21.9, 21.9 s each, 11 done
 squeeze_0 190 frame 3630 took 23.8, 22.1 s each, 12 done
 squeeze_0 205 frame 3645 took 20.6, 22.0 s each, 13 done
+bang_0 10 frame 3660 took 23.0, 22.1 s each, 14 done
+bang_0 25 frame 3675 took 24.4, 22.2 s each, 15 done
