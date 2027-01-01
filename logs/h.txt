@@ -1,5 +1,3 @@
-roof_0 0 frame 908 took 36.4, 36.4 s each, 1 done
-roof_0 1 frame 909 took 20.4, 28.4 s each, 2 done
 roof_0 2 frame 910 took 20.2, 25.7 s each, 3 done
 roof_0 3 frame 911 took 20.3, 24.3 s each, 4 done
 roof_0 4 frame 912 took 20.0, 23.4 s each, 5 done
@@ -23,3 +21,5 @@ roof_0 21 frame 929 took 20.8, 21.3 s each, 22 done
 roof_0 22 frame 930 took 20.5, 21.2 s each, 23 done
 roof_0 23 frame 931 took 20.6, 21.2 s each, 24 done
 roof_0 24 frame 932 took 20.9, 21.2 s each, 25 done
+roof_0 25 frame 933 took 21.1, 21.2 s each, 26 done
+roof_0 26 frame 934 took 21.2, 21.2 s each, 27 done
