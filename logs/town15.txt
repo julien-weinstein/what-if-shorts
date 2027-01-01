@@ -9,3 +9,5 @@ pit 0.3 trees 57440 3.0
 built star 16.3
 title_0 0 frame 0 took 43.0, 43.0 s each, 1 done
 title_0 15 frame 15 took 19.7, 31.3 s each, 2 done
+title_0 30 frame 30 took 20.5, 27.7 s each, 3 done
+title_0 45 frame 45 took 21.6, 26.2 s each, 4 done
