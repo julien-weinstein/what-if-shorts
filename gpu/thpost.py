@@ -16,7 +16,7 @@ def phrases():
     return P
 FT = lru_cache(None)(lambda z: ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', int(z)))
 YL, WT, INK, RD = (255, 214, 64), (255, 255, 255), (16, 16, 26), (255, 92, 52)
-SH = dict(normal_1=(.28, 7, .35), car_0=(.55, 9, .4), car_1=(.1, 7, .4), bridge_1=(.05, 8, .5), bridge_2=(1.9, 11, 1.2), tower_1=(.35, 8, 1.0), tower_2=(1.0, 8, 2.), weight_0=(1., 4, 3.), midtown_0=(.2, 5, 3.), midtown_1=(.2, 6, 3.), touch_0=(.3, 6, 2.5), touch_1=(.1, 4, 3.), drop_1=(1.2, 12, 1.6), iowa_0=(1.5, 9, 2.), iowa_1=(.0, 6, 2.), squeeze_0=(3.5, 5, 3.), bang_0=(.0, 10, 2.), bang_1=(.0, 9, 2.5), world_0=(.0, 4, 3.))      # the camera shakes: from second .. of the shot, pixels, how long it takes to fade
+SH = dict(normal_1=(.28, 7, .35), car_0=(.55, 9, .4), car_1=(.1, 7, .4), bridge_1=(.05, 8, .5), bridge_2=(1.9, 11, 1.2), tower_0=(1.0, 8, .5), tower_1=(3.5, 12, 1.2), tower_2=(.3, 7, 3.), weight_0=(1., 4, 3.), midtown_0=(.2, 5, 3.), midtown_1=(.2, 6, 3.), touch_0=(.3, 6, 2.5), touch_1=(.1, 4, 3.), drop_1=(1.2, 12, 1.6), iowa_0=(1.5, 9, 2.), iowa_1=(.0, 6, 2.), squeeze_0=(3.5, 5, 3.), bang_0=(.0, 10, 2.), bang_1=(.0, 9, 2.5), world_0=(.0, 4, 3.))      # the camera shakes: from second .. of the shot, pixels, how long it takes to fade
 yy, xx = np.mgrid[0:H, 0:W].astype('f4'); VIG = (1 - .13 * np.clip(np.hypot((xx / W - .5) * 1.05, (yy / H - .5) * .95) * 1.55 - .35, 0, 1) ** 1.6)[..., None] * (1 - np.clip((yy / H - .82) / .18, 0, 1) ** 1.2 * .28)[..., None]
 @lru_cache(None)
 def levels(i):      # black level of a hazy daylight shot: one value for the whole shot, so nothing pumps
@@ -33,7 +33,7 @@ def letter(im, n, P):
     if sc == 'title': T(W / 2, 96, "WHAT IF THOR'S HAMMER", 92); T(W / 2, 214, 'KEPT GETTING HEAVIER?', 124, YL)
     elif s['o'].get('w'):      # the weight, a little larger at the moment it changes
         q = s['o']['w']; i0 = next(x['i0'] for x in S if x['o'].get('w') == q); u = (n - i0) / 30; z = 104 * (1 + .22 * math.exp(-u / .12)); T(64, 50, q, z, WT if 'KG' in q or q == F.W2 else YL if q in (F.W3, F.W4) else RD, 1, 'lt')
-    sl = dict(table='3x slower', car='4x slower', street='slow motion').get(s['set']) or ('slow motion' if sc == 'squeeze' or s['id'] == 'bang_0' else 'sped up' if s['set'] in ('cut', 'bang') else None)
+    sl = dict(table='3x slower', car='4x slower', street='slow motion').get(s['set']) or ('slow motion' if sc == 'squeeze' or s['id'] in ('bang_0', 'tower_0') else 'sped up' if s['set'] in ('cut', 'bang') else None)
     if sl and sc not in ('title', 'rule'): T(W - 60, 66, sl, 38, WT, .8, 'rt')
     if s['set'] == 'cut': m = s['f0'] + s['rate'] * k; T(64, 50, f'{min(76.6, m):.0f} MIN', 104, WT, 1, 'lt')
     if sc != 'title':
