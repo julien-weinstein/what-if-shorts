@@ -4376,3 +4376,39 @@ Hypothetical. Please don't add protons at home.
 ```
 
 **Pinned comment:** One watermelon beats Hiroshima. What should we change next: one more proton in iron, or one less in carbon? 👇
+
+---
+
+## Long-form #18. The concert that keeps getting louder
+
+**File:** `videos/long-18-louder.mp4` · **Thumbnail:** `out/thumbs/18-loud.jpg` (the band in front of the exploding city, "LED ZEPPELIN AT 300 DECIBELS")
+
+**Title:** What If a Led Zeppelin Concert Kept Getting LOUDER?
+
+**Description:**
+
+```
+Madison Square Garden, 130 decibels. Then somebody turns the knob past 10, and every 10 decibels makes the sound ten times more powerful.
+
+150 dB: the drinks jump out of their cups
+170 dB: every window bursts
+180 dB: nobody has eardrums anymore
+190 dB: the roof comes off
+194 dB: it stops being sound and becomes an explosion, on every beat
+210 dB: 150 tons of TNT a second
+230 dB: one Hiroshima a second
+270 dB: three Tsar Bombas a second
+330 dB: two dinosaur-killing asteroids a second
+
+At that level the whole atmosphere would be gone in about 8 minutes. That's one "Stairway to Heaven" (8:02). And without air, there is no sound.
+
+The strange part is real: normal sound has a limit. At about 194 dB the quiet half of the wave is a perfect vacuum, so anything louder is a shock wave.
+
+How it was made: the buildings, glass, drinks and fireballs are computer simulations; the city is based on real map data. Loudness is measured at the front row, 10 meters from the speakers. Some shots are sped up. The music is an original riff made for this video, not a Led Zeppelin song. Not affiliated with or endorsed by the band.
+
+Hypothetical. Please wear earplugs.
+
+#whatif #ledzeppelin #physics
+```
+
+**Pinned comment:** Which band would you trust with a knob that goes to 330? 🎸👇
