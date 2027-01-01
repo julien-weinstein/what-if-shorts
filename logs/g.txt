@@ -1,8 +1,3 @@
-built air 0.0
-air_0 0 frame 3172 took 23.2, 23.2 s each, 1 done
-air_0 1 frame 3173 took 4.5, 13.8 s each, 2 done
-air_0 2 frame 3174 took 4.0, 10.5 s each, 3 done
-air_0 3 frame 3175 took 3.9, 8.9 s each, 4 done
 air_0 4 frame 3176 took 3.9, 7.9 s each, 5 done
 air_0 5 frame 3177 took 4.4, 7.4 s each, 6 done
 air_0 6 frame 3178 took 4.6, 7.0 s each, 7 done
@@ -23,3 +18,8 @@ air_0 20 frame 3192 took 7.7, 6.6 s each, 21 done
 air_0 21 frame 3193 took 7.6, 6.6 s each, 22 done
 air_0 22 frame 3194 took 7.8, 6.7 s each, 23 done
 air_0 23 frame 3195 took 7.5, 6.7 s each, 24 done
+air_0 24 frame 3196 took 7.6, 6.8 s each, 25 done
+air_0 25 frame 3197 took 8.0, 6.8 s each, 26 done
+air_0 26 frame 3198 took 8.2, 6.9 s each, 27 done
+air_0 27 frame 3199 took 8.0, 6.9 s each, 28 done
+air_0 28 frame 3200 took 8.2, 6.9 s each, 29 done
