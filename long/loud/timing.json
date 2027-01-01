@@ -571,220 +571,356 @@
   ]
  },
  {
-  "chapter": "city",
-  "file": "vo/city.mp3",
-  "duration": 24.450612,
+  "chapter": "extra",
+  "file": "vo/extra.mp3",
+  "duration": 11.232653,
   "scenes": [
    {
-    "scene": "block",
-    "text": "Two hundred and ten. A hundred and fifty tons of TNT, every second.",
+    "scene": "saturn",
+    "text": "Two hundred. That's a Saturn Five at liftoff. Indoors.",
     "start": 0.0,
-    "end": 6.6
+    "end": 5.08
    },
    {
-    "scene": "midtown",
-    "text": "Two twenty. Midtown.",
-    "start": 6.75,
-    "end": 9.56
-   },
-   {
-    "scene": "hiro",
-    "text": "Two thirty. One Hiroshima. Every second. And it's only the intro.",
-    "start": 9.69,
-    "end": 17.12
-   },
-   {
-    "scene": "island",
-    "text": "Two fifty. A hundred Hiroshimas a second. That was Manhattan.",
-    "start": 17.48,
-    "end": 24.4
+    "scene": "forty",
+    "text": "Two forty. Ten Hiroshimas a second. That was Manhattan.",
+    "start": 5.21,
+    "end": 11.2
    }
   ],
   "words": [
    [
     "Two",
     0.0,
-    0.08
+    0.24
+   ],
+   [
+    "hundred.",
+    0.31,
+    0.88
+   ],
+   [
+    "That's",
+    0.992,
+    1.52
+   ],
+   [
+    "a",
+    1.56,
+    1.6
+   ],
+   [
+    "Saturn",
+    1.646,
+    1.92
+   ],
+   [
+    "Five",
+    2.0,
+    2.32
+   ],
+   [
+    "at",
+    2.373,
+    2.48
+   ],
+   [
+    "liftoff.",
+    2.54,
+    3.28
+   ],
+   [
+    "Indoors.",
+    3.456,
+    5.08
+   ],
+   [
+    "Two",
+    5.21,
+    5.6
+   ],
+   [
+    "forty.",
+    5.68,
+    6.88
+   ],
+   [
+    "Ten",
+    6.92,
+    7.04
+   ],
+   [
+    "Hiroshimas",
+    7.12,
+    7.76
+   ],
+   [
+    "a",
+    7.8,
+    7.84
+   ],
+   [
+    "second.",
+    7.92,
+    8.48
+   ],
+   [
+    "That",
+    8.656,
+    9.36
+   ],
+   [
+    "was",
+    9.4,
+    9.52
+   ],
+   [
+    "Manhattan.",
+    9.592,
+    11.2
+   ]
+  ]
+ },
+ {
+  "chapter": "city",
+  "file": "vo/city.mp3",
+  "duration": 25.077551,
+  "scenes": [
+   {
+    "scene": "block",
+    "text": "Two hundred and ten. A hundred and fifty tons of TNT, every second.",
+    "start": 0.0,
+    "end": 6.0
+   },
+   {
+    "scene": "midtown",
+    "text": "Two twenty. Midtown.",
+    "start": 6.26,
+    "end": 8.64
+   },
+   {
+    "scene": "hiro",
+    "text": "Two thirty. One Hiroshima. Every second. And it's only the intro.",
+    "start": 8.86,
+    "end": 15.84
+   },
+   {
+    "scene": "island",
+    "text": "Two fifty. A hundred Hiroshimas a second. There goes Brooklyn. And Queens. And New Jersey.",
+    "start": 16.12,
+    "end": 25.04
+   }
+  ],
+  "words": [
+   [
+    "Two",
+    0.0,
+    0.16
    ],
    [
     "hundred",
-    0.13,
-    0.48
+    0.21,
+    0.56
    ],
    [
     "and",
-    0.54,
-    0.72
+    0.58,
+    0.64
    ],
    [
     "ten.",
-    0.78,
-    1.04
+    0.74,
+    1.12
    ],
    [
     "A",
-    1.6,
+    1.64,
     2.16
    ],
    [
     "hundred",
-    2.2,
-    2.48
+    2.21,
+    2.56
    ],
    [
     "and",
-    2.52,
-    2.64
+    2.6,
+    2.72
    ],
    [
     "fifty",
-    2.68,
-    2.88
+    2.76,
+    2.96
    ],
    [
     "tons",
-    2.976,
-    3.36
+    3.024,
+    3.28
    ],
    [
     "of",
-    3.387,
-    3.44
+    3.307,
+    3.36
    ],
    [
     "TNT,",
-    3.62,
-    4.24
+    3.52,
+    4.08
    ],
    [
     "every",
-    4.387,
-    5.12
+    4.227,
+    4.96
    ],
    [
     "second.",
-    5.246,
-    6.6
+    5.097,
+    6.0
    ],
    [
     "Two",
-    6.75,
-    7.2
+    6.26,
+    7.04
    ],
    [
     "twenty.",
-    7.269,
-    7.84
+    7.097,
+    7.6
    ],
    [
     "Midtown.",
-    8.04,
-    9.56
+    7.76,
+    8.64
    ],
    [
     "Two",
-    9.69,
-    10.08
+    8.86,
+    9.52
    ],
    [
     "thirty.",
-    10.16,
-    10.8
+    9.6,
+    10.16
    ],
    [
     "One",
-    11.06,
-    11.84
+    10.42,
+    11.2
    ],
    [
     "Hiroshima.",
-    11.904,
-    12.64
+    11.264,
+    12.08
    ],
    [
     "Every",
-    12.867,
-    14.0
+    12.28,
+    13.28
    ],
    [
     "second.",
-    14.114,
-    15.32
+    13.383,
+    14.08
    ],
    [
     "And",
-    15.45,
-    15.84
+    14.22,
+    14.64
    ],
    [
     "it's",
-    15.893,
-    16.2
+    14.667,
+    14.8
    ],
    [
     "only",
-    16.24,
-    16.4
+    14.848,
+    15.04
    ],
    [
     "the",
-    16.44,
-    16.56
+    15.08,
+    15.2
    ],
    [
     "intro.",
-    16.64,
-    17.12
+    15.293,
+    15.84
    ],
    [
     "Two",
-    17.48,
-    18.56
+    16.12,
+    16.96
    ],
    [
     "fifty.",
-    18.653,
-    19.6
+    17.053,
+    17.96
    ],
    [
     "A",
-    19.84,
-    20.08
+    18.18,
+    18.4
    ],
    [
     "hundred",
-    20.12,
-    20.4
+    18.44,
+    18.72
    ],
    [
     "Hiroshimas",
-    20.48,
-    21.2
+    18.784,
+    19.36
    ],
    [
     "a",
-    21.32,
-    21.44
+    19.44,
+    19.52
    ],
    [
     "second.",
-    21.509,
-    22.08
+    19.577,
+    20.0
    ],
    [
-    "That",
-    22.288,
-    23.12
+    "There",
+    20.147,
+    20.88
    ],
    [
-    "was",
-    23.26,
-    23.68
+    "goes",
+    20.912,
+    21.04
    ],
    [
-    "Manhattan.",
-    23.744,
+    "Brooklyn.",
+    21.102,
+    22.12
+   ],
+   [
+    "And",
+    22.25,
+    22.64
+   ],
+   [
+    "Queens.",
+    22.72,
+    24.0
+   ],
+   [
+    "And",
+    24.06,
+    24.24
+   ],
+   [
+    "New",
+    24.28,
     24.4
+   ],
+   [
+    "Jersey.",
+    24.469,
+    25.04
    ]
   ]
  },

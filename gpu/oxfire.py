@@ -80,6 +80,10 @@ def down(h): return outdoor(h, 4.91e12, 150., 560., 900., 75., cap=3600., kap=.1
 def pool(h): return outdoor(h, 4.91e12, 150., 560., 900., 75., cap=3600., kap=.10, sd=300, dirt=.7)      # drawn 22 times bigger and 4.7 times slower (Froude): 2.5e17 W
 def melon(h): return outdoor(h, 8.4e11, 91., 340., 540., 48., cap=3500., kap=.17, sd=500, cool=.9)
 def peak(h): return outdoor(h, 6.5e12, 150., 640., 760., 60., cap=3700., cool=.7, kap=.10, sd=1100, dirt=.6, g0=.9)
+def core(h):      # long-form #18: air heated by the strongest sound waves, one push on every beat (84 a minute); half of the 230 dB stays as heat near the stage at first
+    s, P, feed0, sub = outdoor(h, 2.6e13, 210., 700., 900., 80., cap=3500., cool=.85, kap=.10, sd=1800, dirt=.8); beat = 60 / 84.
+    def feed(s, t, dt): feed0(s, t, dt); s.q *= np.float32(.25 + 2.4 * math.exp(-(t % beat) / .22))
+    return s, P, feed, sub
 def dome(h): return outdoor(h, 6.5e12, 150., 640., 760., 60., cap=3700., cool=.8, kap=.10, sd=700, dirt=.35, g0=.85)      # the tallest tower: bursts out of the air, so hardly any lift
 def ball(h, Q, amp, lake):      # the Earth as a ball of radius 100: a lake at the top, or every sea at once
     s = Fire((-270, -270, -230 if lake else -270), (270, 270, 310 if lake else 270), h, .16, 1.2); X, Y, Z = s.X; s.cap = 3700.; s.vm = 260.; s.g0 = 1.; s.eddies((46., 22., 10.)); s.ga = amp; r = np.sqrt(X * X + Y * Y + Z * Z); s.N = np.ones_like(s.T); lum = [np.clip(1 + .9 * s.noise(24., 20 + e), .05, 4).astype('f4') for e in range(2)]; s.solid = (r < 100 - .5 * h) if lake else None
