@@ -6,3 +6,4 @@ Warp 1.20.1 initialized:
    Kernel cache:
      /root/.cache/warp/1.20.1
 built roof 11.3
+roof_0 42 frame 950 took 45.1, 45.1 s each, 1 done
