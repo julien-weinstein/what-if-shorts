@@ -18,10 +18,15 @@ FT = lru_cache(None)(lambda z: ImageFont.truetype('/usr/share/fonts/opentype/int
 YL, WT, INK, RD = (255, 214, 64), (255, 255, 255), (16, 16, 26), (255, 92, 52)
 SH = dict(title=7, normal=1.2, cups=3, glass=5, crowd=6, roof=7, beat=8, saturn=9, block=9, midtown=10, hiro=12, forty=7, island=7, tsar=5, coast=3, dino=5, air=2)      # shake on every beat (pixels)
 yy, xx = np.mgrid[0:H, 0:W].astype('f4'); VIG = (1 - .13 * np.clip(np.hypot((xx / W - .5) * 1.05, (yy / H - .5) * .95) * 1.55 - .35, 0, 1) ** 1.6)[..., None] * (1 - np.clip((yy / H - .82) / .18, 0, 1) ** 1.2 * .28)[..., None]
+@lru_cache(None)
+def levels(i):      # black level of a hazy daylight shot: one value for the whole shot, so nothing pumps
+    s = S[i]
+    if s['set'] not in ('city', 'roof'): return 0.
+    v = [np.percentile(cv2.resize(one(s['i0'] + int(u * (s['n'] - 1))), (320, 180), interpolation=cv2.INTER_AREA).mean(-1), 1.5) / 255 for u in (.02, .25, .5, .75, .98)]; return min(.30, max(0., min(v) - .03)) * .9
 def grade(im, n):
     x = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4) if im.shape[1] != W else im; t = n / 30; a = SH.get(FR[n][0]['scene'], 0) * math.exp(-(t % BEAT) / .16) * (FR[n][0]['set'] not in ('wave', 'knob'))
     if a > .3: b = int(t / BEAT); g = lambda p: math.sin(b * 2.4 + p + (t % BEAT) * 46); k = 1 + 2.4 * a / W; x = cv2.warpAffine(x, np.float32([[k, 0, W / 2 * (1 - k) + a * .7 * g(1.)], [0, k, H / 2 * (1 - k) + a * .7 * g(4.)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    x = x[..., ::-1].astype('f4') / 255; g = x.mean(-1, keepdims=True); x = np.clip(g + (x - g) * 1.12, 0, 1); x = x + .22 * (x * x * (3 - 2 * x) - x); return np.clip(x * VIG * 255, 0, 255).astype('u1')
+    x = x[..., ::-1].astype('f4') / 255; lo = levels(S.index(FR[n][0])); x = np.clip((x - lo) / (1 - lo), 0, 1) ** (1 - .5 * lo); g = x.mean(-1, keepdims=True); x = np.clip(g + (x - g) * 1.12, 0, 1); x = x + .22 * (x * x * (3 - 2 * x) - x); return np.clip(x * VIG * 255, 0, 255).astype('u1')
 def db(n):      # the meter climbs to the new value in the first third of a second of a scene
     s, k = FR[n]; v = F.opt(s, 'db', k / max(1, s['n'] - 1)); i = S.index(s)
     if i and S[i - 1]['scene'] != s['scene'] and s['scene'] not in ('normal', 'title'): p = F.opt(S[i - 1], 'db', 1.); u = min(1, k / 11); u = u * u * (3 - 2 * u); v = p + (v - p) * u if s['scene'] != 'silence' else v
