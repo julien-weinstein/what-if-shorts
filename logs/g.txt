@@ -12,3 +12,4 @@ roof_0 62 frame 970 took 22.9, 24.8 s each, 21 done
 roof_1 0 frame 980 took 24.8, 24.5 s each, 31 done
 roof_1 10 frame 990 took 23.0, 24.6 s each, 41 done
 roof_1 20 frame 1000 took 25.9, 24.5 s each, 51 done
+roof_1 30 frame 1010 took 23.5, 24.5 s each, 61 done
