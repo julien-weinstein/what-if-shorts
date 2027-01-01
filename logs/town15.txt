@@ -16,3 +16,6 @@ title_0 75 frame 75 took 24.3, 25.6 s each, 6 done
 legend_0 7 frame 1725 took 15.0, 24.1 s each, 7 done
 legend_0 22 frame 1740 took 14.5, 22.9 s each, 8 done
 legend_0 37 frame 1755 took 15.2, 22.0 s each, 9 done
+legend_0 52 frame 1770 took 14.9, 21.3 s each, 10 done
+legend_0 67 frame 1785 took 14.9, 20.7 s each, 11 done
+legend_0 82 frame 1800 took 14.9, 20.3 s each, 12 done
