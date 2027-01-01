@@ -49,7 +49,11 @@ def one(n):
     if a is None and os.environ.get('NEAR'): s, k = FR[n]; i = next((n + e for e in sorted(range(-30, 31), key=abs) if os.path.exists(f'{IN}/{n + e:05d}.jpg') and s['i0'] <= n + e < s['i0'] + s['n']), None); a = cv2.imread(f'{IN}/{i:05d}.jpg') if i is not None else np.zeros((540, 960, 3), 'u1')
     if a is None: raise SystemExit(f'frame {n} is missing')
     return a
-def full(n, P): return letter(grade(one(n), n), n, P)
+def calm(n):      # a front sweeping over the camera whitens single frames: soften them
+    a = one(n)
+    if FR[n][0]['id'] != 'saturn_0': return a
+    s = FR[n][0]; q = [m for m in (n - 4, n + 4) if s['i0'] <= m < s['i0'] + s['n']]; b = sum(one(m).astype('f4') for m in q) / len(q); return a if a.mean() < b.mean() + 6 else (a * .3 + one(min(max(n + (2 if FR[n][1] < 4 else -1), s['i0']), s['i0'] + s['n'] - 1)) * .2 + b * .5).astype('u1')
+def full(n, P): return letter(grade(calm(n), n), n, P)
 if __name__ == '__main__':
     m = sys.argv[1]; P = phrases(); os.makedirs(PD_, exist_ok=True)
     if m in ('still', 'sheet'):

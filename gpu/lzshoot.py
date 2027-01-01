@@ -21,7 +21,7 @@ class Draw:
         u = k / max(1, s['n'] - 1); t = s['f0'] + s['rate'] * k; e, g, fov = F.cam(s, u); q, o = s['set'], s['o']; D.set(q); S = D.S; ex = F.opt(s, 'ex', u, 1.)
         if q in ('forty', 'isle', 'tsar', 'coast', 'dino', 'air', 'bare'): L = S.render(q, t, (e, g, fov), D.W, D.H)
         elif q == 'knob': L = S.draw(t, 1 / 30, e, g, fov, out, turn=o['turn'])
-        elif q == 'wave': L = S.draw(t, 1 / 30, e, g, fov, out, amp=F.opt(s, 'amp', u), shock=F.opt(s, 'shock', u))
+        elif q == 'wave': L = S.draw(t, 1 / 30, e, g, fov, out, amp=F.opt(s, 'amp', u), shock=min(1., F.opt(s, 'shock', u)))
         else: L = S.draw(t, s['rate'], e, g, fov, out)
         if s['set'] == 'city' and t > 10.6: y = (L @ np.float32([.2126, .7152, .0722])) * ex; ex = ex * max(.42, min(1., 1.1 / max(1e-3, float(np.percentile(y, 82)))) ** .85)      # the lens closes when the glowing air fills the picture
         x = O.film(O.bloom(L * float(ex))); cv2.imwrite(out + '.jpg', (x[..., ::-1] * 255 + .5).clip(0, 255).astype('u1'), [1, 94]); os.path.exists(out + '.exr') and os.remove(out + '.exr')
