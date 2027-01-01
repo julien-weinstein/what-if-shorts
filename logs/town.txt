@@ -16,3 +16,4 @@ title_0 50 frame 50 took 21.0, 20.6 s each, 51 done
 title_0 60 frame 60 took 22.1, 20.8 s each, 61 done
 title_0 70 frame 70 took 23.1, 21.0 s each, 71 done
 legend_0 2 frame 1720 took 15.2, 21.0 s each, 81 done
+legend_0 12 frame 1730 took 15.0, 20.4 s each, 91 done
