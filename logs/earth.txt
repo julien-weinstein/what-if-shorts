@@ -1,8 +1,3 @@
-  File "/home/user/what-if-shorts/gpu/thearth.py", line 41, in bang
-    f, a = L.gas('out/ox/lake', min(4.6, t * .55 + .12), 63.71 * 1.5, .16 / 1.5 * math.exp(-max(0, t - 3.5) / 2.5), E, g, fov, W, H, D / ln, off=(0, 0, -RE), L=30., box=0.); return img * (1 - a[..., None]) + f
-           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/what-if-shorts/gpu/lzspace.py", line 32, in gas
-    N = len([q for q in os.listdir(d) if q[0].isdigit()])
                         ~~~~~~~~~~^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'out/ox/lake'
 built cut 0.0
@@ -23,3 +18,8 @@ through_0 130 frame 2921 took 1.1, 1.2 s each, 131 done
 through_0 140 frame 2931 took 0.8, 1.2 s each, 141 done
 through_0 150 frame 2941 took 0.9, 1.2 s each, 151 done
 through_0 160 frame 2951 took 1.1, 1.2 s each, 161 done
+through_0 170 frame 2961 took 0.9, 1.2 s each, 171 done
+through_0 180 frame 2971 took 0.8, 1.2 s each, 181 done
+through_0 190 frame 2981 took 0.8, 1.1 s each, 191 done
+through_0 200 frame 2991 took 0.9, 1.1 s each, 201 done
+through_1 0 frame 3001 took 0.9, 1.1 s each, 211 done
