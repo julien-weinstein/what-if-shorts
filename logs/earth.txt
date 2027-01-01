@@ -1,25 +1,25 @@
-through_0 160 frame 2951 took 1.1, 1.2 s each, 161 done
-through_0 170 frame 2961 took 0.9, 1.2 s each, 171 done
-through_0 180 frame 2971 took 0.8, 1.2 s each, 181 done
-through_0 190 frame 2981 took 0.8, 1.1 s each, 191 done
-through_0 200 frame 2991 took 0.9, 1.1 s each, 201 done
-through_1 0 frame 3001 took 0.9, 1.1 s each, 211 done
-through_1 10 frame 3011 took 0.8, 1.1 s each, 221 done
-through_1 20 frame 3021 took 1.1, 1.1 s each, 231 done
-through_1 30 frame 3031 took 0.8, 1.1 s each, 241 done
-through_1 40 frame 3041 took 1.0, 1.1 s each, 251 done
-through_1 50 frame 3051 took 1.1, 1.1 s each, 261 done
-through_1 60 frame 3061 took 0.9, 1.1 s each, 271 done
-through_1 70 frame 3071 took 1.4, 1.1 s each, 281 done
-through_1 80 frame 3081 took 1.2, 1.1 s each, 291 done
-turned_0 5 frame 3091 took 1.2, 1.1 s each, 301 done
-turned_0 15 frame 3101 took 1.1, 1.1 s each, 311 done
-turned_0 25 frame 3111 took 1.1, 1.1 s each, 321 done
-turned_0 35 frame 3121 took 1.2, 1.1 s each, 331 done
-turned_0 45 frame 3131 took 1.0, 1.1 s each, 341 done
-turned_0 55 frame 3141 took 1.0, 1.1 s each, 351 done
-turned_0 65 frame 3151 took 1.0, 1.1 s each, 361 done
 turned_0 75 frame 3161 took 1.1, 1.1 s each, 371 done
 turned_0 85 frame 3171 took 0.9, 1.1 s each, 381 done
 turned_0 95 frame 3181 took 1.0, 1.1 s each, 391 done
 turned_0 105 frame 3191 took 1.2, 1.1 s each, 401 done
+turned_0 115 frame 3201 took 1.1, 1.1 s each, 411 done
+turned_0 125 frame 3211 took 1.0, 1.1 s each, 421 done
+FINISHED 427
+FAILED
+built bang 0.0
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/thshoot.py", line 37, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thshoot.py", line 26, in frame
+    else: L = S.bang(t, (e, g, fov), D.W, D.H)
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thearth.py", line 41, in bang
+    f, a = L.gas('out/ox/lake', min(4.6, t * .55 + .12), 63.71 * 1.5, .16 / 1.5 * math.exp(-max(0, t - 3.5) / 2.5), E, g, fov, W, H, D / ln, off=(0, 0, -RE), L=30., box=0.); return img * (1 - a[..., None]) + f
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/lzspace.py", line 32, in gas
+    N = len([q for q in os.listdir(d) if q[0].isdigit()])
+                        ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/ox/lake'
+FINISHED 0
+FAILED
