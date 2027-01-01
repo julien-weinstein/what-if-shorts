@@ -1,5 +1,3 @@
-     "cpu"      : "x86_64"
-   Kernel cache:
      /root/.cache/warp/1.20.1
 built cups 1.6
 cups_0 77 frame 529 took 14.9, 14.9 s each, 1 done
@@ -23,3 +21,5 @@ cups_0 94 frame 546 took 15.5, 13.7 s each, 18 done
 cups_0 95 frame 547 took 14.8, 13.7 s each, 19 done
 cups_0 96 frame 548 took 14.2, 13.8 s each, 20 done
 cups_0 97 frame 549 took 15.1, 13.8 s each, 21 done
+cups_0 98 frame 550 took 13.8, 13.8 s each, 22 done
+cups_0 99 frame 551 took 13.9, 13.8 s each, 23 done
