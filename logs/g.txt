@@ -13,3 +13,4 @@ block_0 75 frame 1635 took 23.2, 24.0 s each, 31 done
 block_0 85 frame 1645 took 24.3, 23.9 s each, 41 done
 block_0 95 frame 1655 took 23.7, 24.0 s each, 51 done
 block_0 105 frame 1665 took 23.7, 23.9 s each, 61 done
+block_1 7 frame 1675 took 21.6, 23.6 s each, 71 done
