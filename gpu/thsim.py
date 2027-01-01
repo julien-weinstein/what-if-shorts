@@ -48,7 +48,7 @@ def bridge(K):      # steel truss bridge over a gorge: 96 m long, 10 m wide, roa
     return dict(fix=lambda X: np.array([q == B.NAMES.index('brick') for q in K.mat]), r=.16, reach=.16, jf=jf, flex=(.02, .02), tj=dict(steel=(6.0e6, 5.0e5, .05)), hollow=.16, shear=1.3, z0=34. + 11. + 42., xy=(0.6, -5.), plan=[(400, 1.)], dt=2e-4, tame=22., vm=45.)
 def tower(K):      # forty storeys; the hammer comes down on one line of columns
     import wsim; wsim.tower(K, (0., 0.), 30., 30., int(os.environ.get('FLOORS', 40)), 3.6, 4, 1, 2); xy = eval(os.environ.get('XY', '(-7.5,-7.5)'))
-    return dict(fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), hollow=.3, shear=2.2, buckle=3.6, ground=13.5, z0=3.6 * int(os.environ.get('FLOORS', 40)) + 12., xy=xy, plan=[(600, 1.)], dt=2e-4, tame=40., vm=70.)
+    return dict(fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), hollow=.3, shear=2.2, buckle=3.6, ground=17., z0=3.6 * int(os.environ.get('FLOORS', 40)) + 12., xy=xy, plan=[(600, 1.)], dt=2e-4, tame=40., vm=70.)
 def street(K):      # two brick houses on either side of a street, cars along it, the hammer hangs between them
     import fast
     for s, y in ((-1, 0.), (1, 0.)):
@@ -100,7 +100,7 @@ def main(sc, n):
             if o.get('ground') and z < .8 and not globals().get('HITG'):      # 15 GJ go into the foundation, as much as 3.6 tonnes of TNT: a crater of some 13 m in published tables for charges that size
                 globals()['HITG'] = 1; x, q = s.x.numpy(), s.q.numpy(); u, w_ = q[pa, :3], q[pa, 3:]; l = jl.numpy(); tt = 2 * np.cross(u, l); p = x[pa] + l + w_ * tt + np.cross(u, tt); on = s.on.numpy(); on[np.linalg.norm(p - [hv[0], hv[1], 0.], axis=1) < o['ground'] * np.random.default_rng(1).uniform(.8, 1.1, len(p))] = 0; 
                 if bk:      # columns and walls of the core inside the blast are broken up and thrown out: they carry nothing any more
-                    L_ = np.zeros(len(x), bool); L_[np.concatenate(bk.L)] = True; d_ = x - [hv[0], hv[1], 0.]; g_ = L_ & ~bk.gone & (np.linalg.norm(d_, axis=1) < o['ground']); bk.gone |= g_; v = s.v.numpy(); v[g_] = d_[g_] / np.linalg.norm(d_[g_], axis=1)[:, None] * 24 + [0, 0, 6.]; s.v.assign(v); on[bk.gone[A['ja']] | bk.gone[A['jb']]] = 0; rd = s.rad.numpy(); rd[bk.gone[A['so']]] = -A['r']; s.rad.assign(rd); print('broken up:', int(g_.sum()), 'pieces')
+                    L_ = np.zeros(len(x), bool); L_[np.concatenate(bk.L)] = True; d_ = x - [hv[0], hv[1], 0.]; c0 = A['X'] - [hv[0], hv[1], 0.]; up_ = (A['mat'] == B.NAMES.index('steel')) | (A['mat'] == B.NAMES.index('slab')) & (np.abs(A['R'][:, 2, 2]) < .3); up_[c] = False; g_ = up_ & ~bk.gone & (np.linalg.norm(c0[:, :2], axis=1) < o['ground']) & (A['X'][:, 2] < 10.5); bk.gone |= g_; v = s.v.numpy(); v[g_] = d_[g_] / (np.linalg.norm(d_[g_], axis=1)[:, None] + .5) * 24 + [0, 0, 6.]; s.v.assign(v); on[bk.gone[A['ja']] | bk.gone[A['jb']]] = 0; rd = s.rad.numpy(); rd[bk.gone[A['so']]] = -A['r']; s.rad.assign(rd); print('broken up:', int(g_.sum()), 'pieces')
                 s.on.assign(on); print('ground hit', flush=True)
             if 'shear' in o and z > -3:      # steel in its path is cut
                 x, q = s.x.numpy(), s.q.numpy(); u, w_ = q[pa, :3], q[pa, 3:]; l = jl.numpy(); tt = 2 * np.cross(u, l); p = x[pa] + l + w_ * tt + np.cross(u, tt); d = p - [hv[0], hv[1], z]; hit = (np.hypot(d[:, 0], d[:, 1]) < o['shear']) & (d[:, 2] > -.6) & (d[:, 2] < 9.81 * t / 200 + .8); on = s.on.numpy()

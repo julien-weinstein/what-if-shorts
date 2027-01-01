@@ -3,3 +3,5 @@ sim th/street 2 $PY gpu/thsim.py street 200
 sim th/rowB 3 $PY gpu/throw6.py out/th/rowB 190 .085 4 140
 draw town15 4,5,6,7,8,9 plan=t15 60 6 star,throw,drop,iowa,iamap
 draw town 4,5,6,7,8,9 plan=town 60 6 star,throw,drop,iowa,iamap
+draw street 2 everest_0,everest_1,sideways_0,sideways_1 60 6 street
+draw earth 2 through_0,through_1,turned_0,bang_1,world_0,last_0 60 6 -
