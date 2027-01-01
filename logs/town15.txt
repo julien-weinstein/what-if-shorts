@@ -1,5 +1,3 @@
-drop_0 19 frame 2595 took 28.6, 40.0 s each, 2 done
-drop_0 34 frame 2610 took 29.7, 36.5 s each, 3 done
 drop_1 4 frame 2625 took 25.5, 33.8 s each, 4 done
 drop_1 19 frame 2640 took 27.2, 32.5 s each, 5 done
 drop_1 34 frame 2655 took 29.1, 32.1 s each, 6 done
@@ -23,3 +21,5 @@ midtown_0 95 frame 2175 took 51.2, 51.2 s each, 1 done
 midtown_1 14 frame 2190 took 26.0, 38.6 s each, 2 done
 midtown_1 29 frame 2205 took 25.7, 34.3 s each, 3 done
 midtown_1 44 frame 2220 took 25.5, 32.1 s each, 4 done
+midtown_1 59 frame 2235 took 24.9, 30.7 s each, 5 done
+midtown_1 74 frame 2250 took 24.5, 29.7 s each, 6 done
