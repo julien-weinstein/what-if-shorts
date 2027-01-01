@@ -14,3 +14,4 @@ everest_0 40 frame 1314 took 9.4, 12.6 s each, 41 done
 everest_0 50 frame 1324 took 12.2, 12.5 s each, 51 done
 everest_0 60 frame 1334 took 10.7, 12.3 s each, 61 done
 everest_0 70 frame 1344 took 12.4, 12.3 s each, 71 done
+everest_0 80 frame 1354 took 13.4, 12.4 s each, 81 done
