@@ -19,3 +19,6 @@ legend_0 37 frame 1755 took 15.2, 22.0 s each, 9 done
 legend_0 52 frame 1770 took 14.9, 21.3 s each, 10 done
 legend_0 67 frame 1785 took 14.9, 20.7 s each, 11 done
 legend_0 82 frame 1800 took 14.9, 20.3 s each, 12 done
+legend_0 97 frame 1815 took 15.1, 19.9 s each, 13 done
+legend_0 112 frame 1830 took 14.8, 19.5 s each, 14 done
+legend_0 127 frame 1845 took 14.9, 19.2 s each, 15 done
