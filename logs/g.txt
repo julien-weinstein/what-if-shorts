@@ -16,3 +16,4 @@ roof_1 30 frame 1010 took 23.5, 24.5 s each, 61 done
 roof_1 40 frame 1020 took 23.7, 24.3 s each, 71 done
 roof_1 50 frame 1030 took 23.9, 24.2 s each, 81 done
 roof_1 60 frame 1040 took 23.0, 24.1 s each, 91 done
+roof_1 70 frame 1050 took 23.3, 24.0 s each, 101 done
