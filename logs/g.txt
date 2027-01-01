@@ -11,3 +11,4 @@ block_1 91 frame 1759 took 33.4, 37.8 s each, 11 done
 block_1 101 frame 1769 took 33.5, 37.3 s each, 21 done
 midtown_0 7 frame 1779 took 38.7, 37.3 s each, 31 done
 midtown_0 17 frame 1789 took 39.5, 38.5 s each, 41 done
+midtown_0 27 frame 1799 took 37.9, 38.3 s each, 51 done
