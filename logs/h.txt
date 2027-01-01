@@ -9,3 +9,6 @@ built normal 0.9
 normal_0 71 frame 170 took 13.1, 13.1 s each, 1 done
 normal_0 72 frame 171 took 11.9, 12.5 s each, 2 done
 normal_0 73 frame 172 took 13.0, 12.7 s each, 3 done
+normal_0 74 frame 173 took 12.1, 12.5 s each, 4 done
+normal_0 75 frame 174 took 11.8, 12.4 s each, 5 done
+normal_0 76 frame 175 took 11.8, 12.4 s each, 6 done
