@@ -10,3 +10,4 @@ built iowa 9.3
 iowa_1 78 frame 3422 took 34.0, 34.0 s each, 1 done
 iowa_1 88 frame 3432 took 15.8, 16.7 s each, 11 done
 squeeze_0 2 frame 3442 took 16.3, 15.9 s each, 21 done
+squeeze_0 12 frame 3452 took 16.7, 16.1 s each, 31 done
