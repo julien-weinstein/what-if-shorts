@@ -4348,7 +4348,7 @@ How long until it reaches YOUR city? Distance from New York in km ÷ 41 = minute
 
 ## Long-form #17. Oxygen with one more proton
 
-**File:** `videos/long-17-one-more-proton.mp4` · **Thumbnail:** `out/thumbs/long-17.jpg` ("+1 PROTON")
+**File:** `videos/long-17-one-more-proton.mp4` · **Thumbnail:** `out/thumbs/long-17-v2.jpg` (glass of water, fireball, falling Eiffel Tower, "+1 PROTON")
 
 **Title:** What If Oxygen Had ONE More Proton?
 

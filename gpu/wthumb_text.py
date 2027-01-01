@@ -19,3 +19,4 @@ if st == 'never': T(60, 50, 'NEVER', 300, '#ffd23c'); T(66, 350, 'STOPS', 300, '
 if st == 'neverr': T(1870, 50, 'NEVER', 300, '#ffd23c', 'rt'); T(1870, 350, 'STOPS', 300, '#ffffff', 'rt'); im.convert('RGB').save(out, quality=92)
 if st == 'tsar': T(60, 45, 'TSAR', 300, '#ffd23c'); T(60, 325, 'BOMBA', 300, '#ffd23c'); T(66, 622, 'NEVER STOPS', 146, '#ffffff'); im.convert('RGB').save(out, quality=92)
 if st == 'proton': T(55, 20, '+1', 390, '#ffd23c'); T(62, 398, 'PROTON', 185, '#ffffff'); im.convert('RGB').save(out, quality=92)
+if st == 'glass': T(700, 800, '+1', 205, '#ffd23c'); T(960, 800, 'PROTON', 205, '#ffffff'); im.convert('RGB').save(out, quality=93)
