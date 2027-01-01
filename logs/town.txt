@@ -11,3 +11,4 @@ drop_0 0 frame 2576 took 38.6, 38.6 s each, 1 done
 drop_0 10 frame 2586 took 19.8, 20.4 s each, 11 done
 drop_0 20 frame 2596 took 24.4, 21.9 s each, 21 done
 drop_0 30 frame 2606 took 26.2, 23.0 s each, 31 done
+drop_0 40 frame 2616 took 30.7, 24.2 s each, 41 done
