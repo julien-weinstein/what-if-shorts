@@ -13,3 +13,4 @@ throw_0 20 frame 2289 took 20.2, 21.5 s each, 21 done
 throw_0 30 frame 2299 took 20.9, 21.2 s each, 31 done
 throw_0 40 frame 2309 took 22.3, 21.5 s each, 41 done
 throw_0 50 frame 2319 took 21.7, 21.9 s each, 51 done
+throw_0 60 frame 2329 took 22.1, 22.1 s each, 61 done
