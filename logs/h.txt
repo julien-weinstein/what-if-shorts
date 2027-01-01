@@ -1,5 +1,3 @@
-hiro_1 37 frame 2032 took 32.9, 40.8 s each, 3 done
-hiro_1 38 frame 2033 took 33.6, 39.0 s each, 4 done
 hiro_1 39 frame 2034 took 33.3, 37.9 s each, 5 done
 hiro_1 40 frame 2035 took 33.7, 37.3 s each, 6 done
 hiro_1 41 frame 2036 took 32.5, 36.6 s each, 7 done
@@ -23,3 +21,5 @@ roof_0 1 frame 909 took 20.4, 28.4 s each, 2 done
 roof_0 2 frame 910 took 20.2, 25.7 s each, 3 done
 roof_0 3 frame 911 took 20.3, 24.3 s each, 4 done
 roof_0 4 frame 912 took 20.0, 23.4 s each, 5 done
+roof_0 5 frame 913 took 20.1, 23.0 s each, 6 done
+roof_0 6 frame 914 took 19.8, 22.5 s each, 7 done
