@@ -1,0 +1,25 @@
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+street parts 7791 joints 25102 balls 83598 mass t 201.6 5s
+Module __main__ 4d8f45e load on device 'cpu' took 2319.41 ms  (compiled)
+Module build e996808 load on device 'cpu' took 4317.64 ms  (compiled)
+standing by itself: broken 0.4596 speed 6.18 moved 0.883
+0 285s t 0.00 hammer z 6.5 broken 0.000 middle height 3.2 of 3.3 fastest 6/24
+15 455s t 0.33 hammer z 6.5 broken 0.343 middle height 3.4 of 3.3 fastest 32/42
+30 620s t 0.67 hammer z 6.5 broken 0.714 middle height 4.0 of 3.3 fastest 37/42
+45 802s t 1.00 hammer z 6.5 broken 0.917 middle height 4.9 of 3.3 fastest 34/42
+60 999s t 1.33 hammer z 6.5 broken 0.923 middle height 5.4 of 3.3 fastest 17/42
+75 1201s t 1.67 hammer z 6.5 broken 0.923 middle height 5.6 of 3.3 fastest 12/42
+90 1412s t 2.00 hammer z 6.5 broken 0.924 middle height 5.7 of 3.3 fastest 11/42
+105 1631s t 2.33 hammer z 6.5 broken 0.924 middle height 5.7 of 3.3 fastest 10/42
+120 1857s t 2.67 hammer z 6.5 broken 0.924 middle height 5.7 of 3.3 fastest 9/42
+135 2065s t 3.00 hammer z 6.5 broken 0.924 middle height 5.7 of 3.3 fastest 9/42
+150 2273s t 3.33 hammer z 6.5 broken 0.924 middle height 5.7 of 3.3 fastest 9/42
+165 2498s t 3.67 hammer z 6.5 broken 0.924 middle height 5.8 of 3.3 fastest 10/42
+180 2706s t 4.00 hammer z 6.5 broken 0.924 middle height 5.8 of 3.3 fastest 10/42
+195 2940s t 4.33 hammer z 6.5 broken 0.924 middle height 5.8 of 3.3 fastest 9/42
+DONE
