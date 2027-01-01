@@ -17,3 +17,5 @@ midtown_0 47 frame 1819 took 41.5, 39.0 s each, 71 done
 midtown_0 57 frame 1829 took 43.1, 39.3 s each, 81 done
 midtown_0 67 frame 1839 took 44.3, 40.0 s each, 91 done
 midtown_1 8 frame 1849 took 37.9, 40.4 s each, 101 done
+FINISHED early: job withdrawn 107
+FINISHED 107
