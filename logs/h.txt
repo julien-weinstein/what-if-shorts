@@ -9,3 +9,4 @@ built roof 14.7
 beat_1 77 frame 1354 took 65.4, 65.4 s each, 1 done
 beat_1 78 frame 1355 took 35.6, 50.5 s each, 2 done
 beat_1 79 frame 1356 took 40.2, 47.1 s each, 3 done
+beat_1 80 frame 1357 took 37.7, 44.7 s each, 4 done
