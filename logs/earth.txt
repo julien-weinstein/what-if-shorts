@@ -1,6 +1,3 @@
-through_0 90 frame 2881 took 1.0, 1.3 s each, 91 done
-through_0 100 frame 2891 took 1.2, 1.3 s each, 101 done
-through_0 110 frame 2901 took 1.2, 1.2 s each, 111 done
 through_0 120 frame 2911 took 0.9, 1.2 s each, 121 done
 through_0 130 frame 2921 took 1.1, 1.2 s each, 131 done
 through_0 140 frame 2931 took 0.8, 1.2 s each, 141 done
@@ -23,3 +20,6 @@ turned_0 5 frame 3091 took 1.2, 1.1 s each, 301 done
 turned_0 15 frame 3101 took 1.1, 1.1 s each, 311 done
 turned_0 25 frame 3111 took 1.1, 1.1 s each, 321 done
 turned_0 35 frame 3121 took 1.2, 1.1 s each, 331 done
+turned_0 45 frame 3131 took 1.0, 1.1 s each, 341 done
+turned_0 55 frame 3141 took 1.0, 1.1 s each, 351 done
+turned_0 65 frame 3151 took 1.0, 1.1 s each, 361 done
