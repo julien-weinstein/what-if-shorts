@@ -1,4 +1,3 @@
-air_0 59 frame 3231 took 14.8, 9.3 s each, 60 done
 air_0 60 frame 3232 took 19.0, 9.4 s each, 61 done
 air_0 61 frame 3233 took 19.2, 9.6 s each, 62 done
 air_0 62 frame 3234 took 17.9, 9.7 s each, 63 done
@@ -23,3 +22,4 @@ Warp 1.20.1 initialized:
      "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
+built roof 15.5
