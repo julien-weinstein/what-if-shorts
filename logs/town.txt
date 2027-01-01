@@ -1,5 +1,3 @@
-pit 0.3 trees 57440 0.3
-built drop 14.7
 drop_1 99 frame 2720 took 58.8, 58.8 s each, 1 done
 drop_1 100 frame 2721 took 32.8, 45.8 s each, 2 done
 drop_1 101 frame 2722 took 31.6, 41.1 s each, 3 done
@@ -23,3 +21,5 @@ drop_1 118 frame 2739 took 30.0, 32.0 s each, 20 done
 drop_1 119 frame 2740 took 30.0, 31.9 s each, 21 done
 drop_1 120 frame 2741 took 30.2, 31.9 s each, 22 done
 drop_1 121 frame 2742 took 29.8, 31.8 s each, 23 done
+drop_1 122 frame 2743 took 30.3, 31.7 s each, 24 done
+drop_1 123 frame 2744 took 29.8, 31.7 s each, 25 done
