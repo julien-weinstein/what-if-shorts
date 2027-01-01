@@ -4,3 +4,4 @@ air_0 86 frame 3258 took 12.9, 12.9 s each, 11 done
 air_0 96 frame 3268 took 13.5, 13.0 s each, 21 done
 air_0 106 frame 3278 took 12.2, 13.2 s each, 31 done
 stairway_0 7 frame 3288 took 13.3, 13.1 s each, 41 done
+stairway_0 17 frame 3298 took 13.4, 13.2 s each, 51 done
