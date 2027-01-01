@@ -13,3 +13,4 @@ squeeze_0 2 frame 3442 took 16.3, 15.9 s each, 21 done
 squeeze_0 12 frame 3452 took 16.7, 16.1 s each, 31 done
 squeeze_0 22 frame 3462 took 16.6, 16.3 s each, 41 done
 squeeze_0 32 frame 3472 took 18.7, 16.5 s each, 51 done
+squeeze_0 42 frame 3482 took 16.7, 16.7 s each, 61 done
