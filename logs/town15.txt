@@ -13,3 +13,6 @@ title_0 30 frame 30 took 20.5, 27.7 s each, 3 done
 title_0 45 frame 45 took 21.6, 26.2 s each, 4 done
 title_0 60 frame 60 took 23.9, 25.7 s each, 5 done
 title_0 75 frame 75 took 24.3, 25.6 s each, 6 done
+legend_0 7 frame 1725 took 15.0, 24.1 s each, 7 done
+legend_0 22 frame 1740 took 14.5, 22.9 s each, 8 done
+legend_0 37 frame 1755 took 15.2, 22.0 s each, 9 done
