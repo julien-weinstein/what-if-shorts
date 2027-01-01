@@ -1,6 +1,3 @@
-air_0 28 frame 3200 took 8.2, 6.9 s each, 29 done
-air_0 29 frame 3201 took 8.4, 7.0 s each, 30 done
-air_0 30 frame 3202 took 8.7, 7.1 s each, 31 done
 air_0 31 frame 3203 took 9.3, 7.1 s each, 32 done
 air_0 32 frame 3204 took 8.9, 7.2 s each, 33 done
 air_0 33 frame 3205 took 9.0, 7.2 s each, 34 done
@@ -23,3 +20,6 @@ air_0 49 frame 3221 took 9.7, 8.1 s each, 50 done
 air_0 50 frame 3222 took 11.8, 8.2 s each, 51 done
 air_0 51 frame 3223 took 13.3, 8.3 s each, 52 done
 air_0 52 frame 3224 took 12.8, 8.4 s each, 53 done
+air_0 53 frame 3225 took 13.7, 8.5 s each, 54 done
+air_0 54 frame 3226 took 13.6, 8.6 s each, 55 done
+air_0 55 frame 3227 took 15.9, 8.7 s each, 56 done
