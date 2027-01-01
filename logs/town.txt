@@ -18,3 +18,4 @@ title_0 70 frame 70 took 23.1, 21.0 s each, 71 done
 legend_0 2 frame 1720 took 15.2, 21.0 s each, 81 done
 legend_0 12 frame 1730 took 15.0, 20.4 s each, 91 done
 legend_0 22 frame 1740 took 15.4, 19.9 s each, 101 done
+legend_0 32 frame 1750 took 16.6, 19.5 s each, 111 done
