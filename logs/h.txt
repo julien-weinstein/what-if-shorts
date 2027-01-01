@@ -1,7 +1,3 @@
-normal_0 77 frame 176 took 12.1, 12.3 s each, 7 done
-normal_0 78 frame 177 took 11.9, 12.3 s each, 8 done
-normal_0 79 frame 178 took 11.8, 12.2 s each, 9 done
-normal_0 80 frame 179 took 11.9, 12.2 s each, 10 done
 normal_0 81 frame 180 took 12.0, 12.2 s each, 11 done
 normal_0 82 frame 181 took 11.8, 12.2 s each, 12 done
 normal_0 83 frame 182 took 11.8, 12.1 s each, 13 done
@@ -23,3 +19,7 @@ normal_1 2 frame 197 took 11.5, 12.0 s each, 28 done
 normal_1 3 frame 198 took 11.5, 12.0 s each, 29 done
 normal_1 4 frame 199 took 11.4, 12.0 s each, 30 done
 normal_1 5 frame 200 took 11.4, 11.9 s each, 31 done
+normal_1 6 frame 201 took 11.3, 11.9 s each, 32 done
+normal_1 7 frame 202 took 11.4, 11.9 s each, 33 done
+normal_1 8 frame 203 took 11.5, 11.9 s each, 34 done
+normal_1 9 frame 204 took 11.5, 11.9 s each, 35 done
