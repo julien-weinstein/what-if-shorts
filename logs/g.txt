@@ -1,4 +1,3 @@
-coast_1 34 frame 2942 took 0.8, 0.9 s each, 131 done
 coast_1 44 frame 2952 took 0.8, 0.9 s each, 141 done
 coast_1 54 frame 2962 took 0.8, 0.9 s each, 151 done
 coast_1 64 frame 2972 took 0.9, 0.9 s each, 161 done
@@ -23,3 +22,4 @@ last_0 95 frame 3662 took 6.8, 6.9 s each, 61 done
 last_0 105 frame 3672 took 6.5, 6.9 s each, 71 done
 last_0 115 frame 3682 took 6.4, 6.9 s each, 81 done
 last_0 125 frame 3692 took 6.9, 6.9 s each, 91 done
+last_1 9 frame 3702 took 6.0, 6.8 s each, 101 done
