@@ -1,25 +1,25 @@
-   Kernel cache:
-     /root/.cache/warp/1.20.1
-built wave 0.9
-vacuum_0 0 frame 1057 took 5.3, 5.3 s each, 1 done
-vacuum_0 10 frame 1067 took 3.9, 4.3 s each, 11 done
-vacuum_0 20 frame 1077 took 3.9, 4.3 s each, 21 done
-vacuum_0 30 frame 1087 took 4.2, 4.2 s each, 31 done
-vacuum_0 40 frame 1097 took 4.7, 4.2 s each, 41 done
-vacuum_0 50 frame 1107 took 4.0, 4.2 s each, 51 done
-vacuum_0 60 frame 1117 took 4.1, 4.2 s each, 61 done
-vacuum_0 70 frame 1127 took 4.0, 4.2 s each, 71 done
-vacuum_0 80 frame 1137 took 4.2, 4.2 s each, 81 done
-vacuum_0 90 frame 1147 took 4.2, 4.2 s each, 91 done
-vacuum_0 100 frame 1157 took 3.9, 4.2 s each, 101 done
-vacuum_0 110 frame 1167 took 3.8, 4.2 s each, 111 done
-vacuum_0 120 frame 1177 took 4.1, 4.2 s each, 121 done
-vacuum_0 130 frame 1187 took 4.2, 4.2 s each, 131 done
-vacuum_0 140 frame 1197 took 3.9, 4.2 s each, 141 done
-vacuum_0 150 frame 1207 took 4.2, 4.2 s each, 151 done
-vacuum_0 160 frame 1217 took 4.0, 4.2 s each, 161 done
-beat_0 7 frame 1227 took 4.4, 4.2 s each, 171 done
-beat_0 17 frame 1237 took 4.1, 4.2 s each, 181 done
-beat_0 27 frame 1247 took 4.6, 4.2 s each, 191 done
-beat_0 37 frame 1257 took 4.2, 4.2 s each, 201 done
-beat_0 47 frame 1267 took 4.1, 4.2 s each, 211 done
+FINISHED 220
+FAILED
+FINISHED 0
+FINISHED 0
+FINISHED 0
+FINISHED 0
+built forty 0.0
+[ WARN:0@2.015] global loadsave.cpp:279 findDecoder imread_('out/mw/earth4k.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/lzshoot.py", line 37, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/lzshoot.py", line 22, in frame
+    if q in ('forty', 'isle', 'tsar', 'coast', 'dino', 'air', 'bare'): L = S.render(q, t, (e, g, fov), D.W, D.H)
+                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/lzspace.py", line 53, in render
+    A.Crash.__init__ = crash; img, dep, s = A.render(1, -1., (tuple(e), tuple(g), fov), W, H, cloud=False, real=1, sun=tuple(SUN)); D = dep * ln; r, p, T = blast(MT); F = []
+                                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/nbair.py", line 152, in render
+    draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, sun, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, world(), nt, rain, FL, CITY, img, dep)
+                                                                                                                                           ~~~~~^^
+  File "/home/user/what-if-shorts/gpu/nbair.py", line 11, in world
+    a = (cv2.imread('out/mw/earth4k.jpg')[..., ::-1].astype('f4') / 255) ** 2.2; g = a.mean(-1, keepdims=True); return np.ascontiguousarray(np.clip(g + (a - g) * 1.1, 0, 1) * .75)
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
