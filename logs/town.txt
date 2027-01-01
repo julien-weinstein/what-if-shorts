@@ -1,4 +1,3 @@
-drop_1 141 frame 2762 took 31.6, 31.1 s each, 43 done
 drop_1 142 frame 2763 took 29.5, 31.1 s each, 44 done
 drop_1 143 frame 2764 took 31.0, 31.1 s each, 45 done
 drop_1 144 frame 2765 took 32.8, 31.1 s each, 46 done
@@ -23,3 +22,4 @@ drop_1 162 frame 2783 took 39.9, 31.6 s each, 64 done
 drop_1 163 frame 2784 took 37.6, 31.7 s each, 65 done
 drop_1 164 frame 2785 took 35.0, 31.7 s each, 66 done
 drop_1 165 frame 2786 took 34.6, 31.8 s each, 67 done
+drop_1 166 frame 2787 took 34.7, 31.8 s each, 68 done
