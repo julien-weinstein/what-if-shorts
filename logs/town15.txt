@@ -18,3 +18,5 @@ weight_1 16 frame 1995 took 23.4, 25.9 s each, 8 done
 weight_1 31 frame 2010 took 23.4, 25.6 s each, 9 done
 weight_1 46 frame 2025 took 26.2, 25.7 s each, 10 done
 weight_1 61 frame 2040 took 26.9, 25.8 s each, 11 done
+weight_1 76 frame 2055 took 24.9, 25.7 s each, 12 done
+weight_1 91 frame 2070 took 25.2, 25.7 s each, 13 done
