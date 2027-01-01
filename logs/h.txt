@@ -19,3 +19,7 @@ normal_0 80 frame 179 took 11.9, 12.2 s each, 10 done
 normal_0 81 frame 180 took 12.0, 12.2 s each, 11 done
 normal_0 82 frame 181 took 11.8, 12.2 s each, 12 done
 normal_0 83 frame 182 took 11.8, 12.1 s each, 13 done
+normal_0 84 frame 183 took 11.9, 12.1 s each, 14 done
+normal_0 85 frame 184 took 11.8, 12.1 s each, 15 done
+normal_0 86 frame 185 took 11.8, 12.1 s each, 16 done
+normal_0 87 frame 186 took 11.8, 12.1 s each, 17 done
