@@ -6,3 +6,4 @@ Warp 1.20.1 initialized:
    Kernel cache:
      /root/.cache/warp/1.20.1
 built city 10.9
+hiro_1 35 frame 2030 took 55.4, 55.4 s each, 1 done
