@@ -8,3 +8,4 @@ Warp 1.20.1 initialized:
 pit 0.3 trees 57440 0.2
 built star 12.3
 title_0 0 frame 0 took 38.8, 38.8 s each, 1 done
+title_0 10 frame 10 took 18.6, 20.6 s each, 11 done
