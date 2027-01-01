@@ -1,1 +1,1 @@
-draw h 1,2,3,4,5,6,7,8,9 plan=h 60 5 c_roof,core,pool,peak,lake,seas,c_city
+end
