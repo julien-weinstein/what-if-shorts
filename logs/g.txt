@@ -1,4 +1,3 @@
-    a = (cv2.imread('out/mw/earth4k.jpg')[..., ::-1].astype('f4') / 255) ** 2.2; g = a.mean(-1, keepdims=True); return np.ascontiguousarray(np.clip(g + (a - g) * 1.1, 0, 1) * .75)
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
 TypeError: 'NoneType' object is not subscriptable
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
@@ -23,3 +22,4 @@ vacuum_0 100 frame 1157 took 3.9, 4.2 s each, 101 done
 vacuum_0 110 frame 1167 took 3.8, 4.2 s each, 111 done
 vacuum_0 120 frame 1177 took 4.1, 4.2 s each, 121 done
 vacuum_0 130 frame 1187 took 4.2, 4.2 s each, 131 done
+vacuum_0 140 frame 1197 took 3.9, 4.2 s each, 141 done
