@@ -1,25 +1,25 @@
-cups_0 95 frame 547 took 14.8, 13.7 s each, 19 done
-cups_0 96 frame 548 took 14.2, 13.8 s each, 20 done
-cups_0 97 frame 549 took 15.1, 13.8 s each, 21 done
-cups_0 98 frame 550 took 13.8, 13.8 s each, 22 done
-cups_0 99 frame 551 took 13.9, 13.8 s each, 23 done
-cups_0 100 frame 552 took 14.5, 13.9 s each, 24 done
-cups_0 101 frame 553 took 14.3, 13.9 s each, 25 done
-cups_0 102 frame 554 took 13.9, 13.9 s each, 26 done
-cups_0 103 frame 555 took 14.0, 13.9 s each, 27 done
-cups_0 104 frame 556 took 15.1, 13.9 s each, 28 done
-cups_0 105 frame 557 took 14.2, 14.0 s each, 29 done
-cups_0 106 frame 558 took 13.9, 14.0 s each, 30 done
-cups_0 107 frame 559 took 14.0, 14.0 s each, 31 done
-cups_0 108 frame 560 took 14.3, 14.0 s each, 32 done
-cups_0 109 frame 561 took 15.9, 14.0 s each, 33 done
-cups_0 110 frame 562 took 14.5, 14.1 s each, 34 done
-cups_0 111 frame 563 took 15.7, 14.1 s each, 35 done
-cups_0 112 frame 564 took 15.2, 14.2 s each, 36 done
-cups_0 113 frame 565 took 15.4, 14.2 s each, 37 done
-cups_0 114 frame 566 took 14.6, 14.2 s each, 38 done
-cups_0 115 frame 567 took 14.9, 14.2 s each, 39 done
 cups_0 116 frame 568 took 14.7, 14.2 s each, 40 done
 cups_0 117 frame 569 took 16.8, 14.3 s each, 41 done
 cups_0 118 frame 570 took 15.7, 14.3 s each, 42 done
 cups_0 119 frame 571 took 16.5, 14.4 s each, 43 done
+cups_0 120 frame 572 took 16.0, 14.4 s each, 44 done
+FINISHED 44
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built lobby 3.6
+glass_0 0 frame 573 took 13.2, 13.2 s each, 1 done
+glass_0 1 frame 574 took 9.4, 11.3 s each, 2 done
+FINISHED 2
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built normal 1.4
