@@ -14,3 +14,5 @@ squeeze_0 70 frame 3510 took 18.6, 23.9 s each, 4 done
 squeeze_0 85 frame 3525 took 20.5, 23.2 s each, 5 done
 squeeze_0 100 frame 3540 took 19.5, 22.7 s each, 6 done
 squeeze_0 115 frame 3555 took 21.2, 22.5 s each, 7 done
+squeeze_0 130 frame 3570 took 20.3, 22.2 s each, 8 done
+squeeze_0 145 frame 3585 took 20.4, 22.0 s each, 9 done
