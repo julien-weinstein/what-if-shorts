@@ -1,6 +1,3 @@
-Warp 1.20.1 initialized:
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
-   Devices:
      "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
@@ -23,3 +20,6 @@ rule_1 30 frame 402 took 17.4, 17.7 s each, 4 done
 rule_1 31 frame 403 took 16.6, 17.5 s each, 5 done
 rule_1 32 frame 404 took 17.5, 17.6 s each, 6 done
 rule_1 33 frame 405 took 19.7, 17.9 s each, 7 done
+rule_1 34 frame 406 took 18.0, 17.9 s each, 8 done
+rule_1 35 frame 407 took 17.8, 17.9 s each, 9 done
+rule_1 36 frame 408 took 16.7, 17.8 s each, 10 done
