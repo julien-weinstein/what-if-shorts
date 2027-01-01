@@ -1,0 +1,18 @@
+built bang 0.0
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/thshoot.py", line 37, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thshoot.py", line 26, in frame
+    else: L = S.bang(t, (e, g, fov), D.W, D.H)
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thearth.py", line 41, in bang
+    f, a = L.gas('out/ox/lake', min(4.6, t * .55 + .12), 63.71 * 1.5, .16 / 1.5 * math.exp(-max(0, t - 3.5) / 2.5), E, g, fov, W, H, D / ln, off=(0, 0, -RE), L=30., box=0.); return img * (1 - a[..., None]) + f
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/lzspace.py", line 32, in gas
+    N = len([q for q in os.listdir(d) if q[0].isdigit()])
+                        ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/ox/lake'
+built cut 0.0
+through_0 0 frame 2791 took 8.7, 8.7 s each, 1 done
+through_0 10 frame 2801 took 0.9, 2.0 s each, 11 done
