@@ -4,10 +4,10 @@ People: 1.75 m tall, falling like an upright rod that gets a push p(r) x area x 
 import sys, os, math, time; H_ = os.path.dirname(os.path.abspath(__file__)); R_ = H_ + '/../'; sys.path[:0] = [H_, R_ + 'blender', R_ + 'long/no-friction']; os.chdir(R_)
 import numpy as np, bpy, oxsets as OS, lzview as LV; from mathutils import Vector; from bkit import *; from models import M_, bx; BEAT = 60 / 84; BEATS = 30
 def fall(r, P0, n=60 * 24, seed=5):      # angle (rad, 0 = upright) of every person in time, 60 steps a second; P0 = pressure at 10 m in Pa
-    q = np.random.default_rng(seed); m = len(r); a = q.normal(0, .02, m); w = np.zeros(m); lim = q.uniform(1.25, 1.5, m); I = 70 * 1.75 ** 2 / 3; o = []; tau = .012 * q.uniform(.7, 1.3, m); up = q.uniform(.0, 1., m)
+    q = np.random.default_rng(seed); m = len(r); a = q.normal(0, .02, m); w = np.zeros(m); lim = q.uniform(1.25, 1.5, m); I = 70 * 1.75 ** 2 / 3; o = []; tau = .030 * q.uniform(.7, 1.3, m); up = q.uniform(.0, 1., m)
     for k in range(n):
         t = k / 60; ph = t - r / 343; b = np.floor(ph / BEAT); hit = (ph > 0) & (np.floor((ph - 1 / 60) / BEAT) < b); w += hit * P0 * 10 / np.maximum(r, 10) * .6 * .95 * tau / I * np.cos(a)      # push on 0.6 m2 at chest height
-        bal = np.where(np.abs(a) < .28, -a * 26 - w * 7, 0.); w += (9.81 * 1.5 / 1.75 * np.sin(a) + bal) / 60; a = a + w / 60; w = np.where(a > lim, 0, w); a = np.minimum(a, lim); o.append(a.copy())
+        dz = np.where(k / 60 > r / 343 + .1, .22, 1.); bal = np.where(np.abs(a) < .28, (-a * 26 - w * 7) * dz, 0.); w += (9.81 * 1.5 / 1.75 * np.sin(a) + bal) / 60; a = a + w / 60; w = np.where(a > lim, 0, w); a = np.minimum(a, lim); o.append(a.copy())
     return np.array(o, 'f4')
 def crowd_places(seed=3):      # floor in front of the stage and the tiers of the bowl
     r = np.random.default_rng(seed); P = []

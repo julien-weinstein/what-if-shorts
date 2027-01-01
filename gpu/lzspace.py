@@ -13,7 +13,7 @@ def shells(L, D, E, R, c, F, ground=None):      # as in lzview.py; D = distance 
         if s < .004: continue
         w = .02 * r; d2 = B * B - qq + r * r; ok = d2 > 0; sq = np.sqrt(np.maximum(d2, 0)); s3 = np.sqrt(np.maximum(0, B * B - qq + (r - w) ** 2))
         for t0, t1 in ((-B - sq, -B - s3), (-B + s3, -B + sq)): hit = ok & (t1 > 0) & (t0 < d); out += s * np.where(hit, 1 - np.exp(-np.maximum(0, np.minimum(t1, d) - np.maximum(t0, 0)) / (3.6 * w)), 0)
-    a = np.clip(.85 * out, 0, .8).reshape(H, W, 1); return L * (1 - a) + a * np.float32([.80, .88, 1.]) * .75
+    a = np.clip(.42 * (1 - np.exp(-2. * out)), 0, .42).reshape(H, W, 1); return L * (1 - a) + a * np.float32([.80, .88, 1.]) * .75
 def rings(L, D, E, R, F, glow=(1.5, 1.05, .74)):      # fronts on the ground seen from space: a bright line with a darker trough behind it
     H, W = L.shape[:2]; P = np.array(E, float) + R * D[..., None]; ok = D < 1e7; x, y, z = P[..., 0], P[..., 1], P[..., 2] + RE; d = RE * np.arctan2(np.hypot(x, y), z); ti = G.tiles(); n = np.zeros((H, W), 'f4'); u = np.stack([x, y, z], -1) / RE * 46; n = noise(ti, u.reshape(-1, 3).astype('f4')).reshape(H, W); o = L.copy()
     n2 = noise(ti, (u * 3.1).reshape(-1, 3).astype('f4')).reshape(H, W)
@@ -62,7 +62,7 @@ def render(kind, t, c, W, H, ring=1.):
             x = t - b * BEAT
             if x > .03: q = far_tsar(x); F.append((q, .85 * min(1, x / .3), .05 * q + .6))
         img = burn(img, D, E, R, far_tsar(t)) if t > .03 else img; img = rings(img, D, E, R, F); f, a = gas('out/ox/peak', t * .8 + .2, .030, .10, e, g, fov, W, H, dep); img = img * (1 - a[..., None]) + f; return shells(img, D, E, R, (0, 0, 0), [(q, .22 * max(0, 1 - q / 90)) for q, _, _ in F if q < 90])
-    K = dict(tsar=(1., .8, .05), coast=(1.25, .8, .02), dino=(1.5, .7, 0.), air=(1., .6, 0.), bare=(1., 0., 0.))[kind]; far = dict(tsar=lambda t: 110 * max(0, t) ** .8, coast=lambda t: 900 * max(0, t) ** .75, dino=lambda t: 3400 * max(0, t) ** .8, air=lambda t: 3e4, bare=lambda t: 3e4)[kind]; fr = far(t); S = SUN if kind != 'bare' else SUN
+    K = dict(tsar=(1., .8, .05), coast=(1.25, .8, .02), dino=(1.5, .7, 0.), air=(1., .6, 0.), bare=(1., 0., 0.))[kind]; far = dict(tsar=lambda t: 110 * max(0, t) ** .8, coast=lambda t: 1500 * max(0, t) ** .75, dino=lambda t: 3400 * max(0, t) ** .8, air=lambda t: 3e4, bare=lambda t: 3e4)[kind]; fr = far(t); S = SUN if kind != 'bare' else SUN
     img = bare(e, g, fov, W, H)[0] if kind == 'air' else G.render('ny', max(t, 0), (e, g, fov), W, H, sun=tuple(SUN), front=fr if t > 0 else 0., heat=K[1] * (math.exp(-max(0, t) / 5.) if kind in ('air',) else 1.) + (.0 if kind != 'dino' else .25), clear=0., fire=False)
     f_ = (g - e) / np.linalg.norm(g - e); B = R @ (E + [0, 0, RE]); disc = B * B - (np.sum((E + [0, 0, RE]) ** 2) - RE * RE); D = np.where((disc > 0) & (B < 0), -B - np.sqrt(np.maximum(disc, 0)), 1e9); dep = D / ln; BE = dict(tsar=3.2, coast=2.2, dino=1.2).get(kind)
     if BE and t > 0:      # merged fronts, one on every second beat of the music
@@ -75,10 +75,10 @@ def render(kind, t, c, W, H, ring=1.):
     if kind == 'coast': f, a = gas('out/ox/peak', t * .7 + .2, .42, .10, e, g, fov, W, H, dep); img = img * (1 - a[..., None]) + f
     if kind == 'dino': f, a = gas('out/ox/lake', t * .8 + .15, 63.71, .16, e, g, fov, W, H, dep, off=(0, 0, -RE), L=30., box=0.); img = img * (1 - a[..., None]) + f
     if kind == 'air':
-        f, a = gas('out/ox/seas', t * .6 + .25, 63.71, .0075, e, g, fov, W, H, dep, off=(0, 0, -RE), sun=(1.1, 1.2, 1.35), sky=(.05, .07, .12), cold=420., L=46., e0=.02, box=262.); img = img * (1 - a[..., None]) + f * np.float32([.72, .88, 1.1]); F = []
+        f, a = gas('out/ox/seas', t * .6 + .25, 63.71, .0042 * max(.02, 1 - t / 6.6) ** 1.3, e, g, fov, W, H, dep, off=(0, 0, -RE), sun=(1.1, 1.2, 1.35), sky=(.05, .07, .12), cold=420., L=46., e0=.02, box=262.); img = img * (1 - a[..., None]) + f * np.float32([.72, .88, 1.1]); F = []
         for b in range(int((t + 6) / BEAT) + 1):
             x = t + 6 - b * BEAT; r = RE * (1.02 + .62 * x)
-            if .1 < x and r < 9 * RE: F.append((r, .13 * ring * min(1, x / .3) * (RE * 1.5 / r) ** 1.7))
+            if .1 < x and r < .72 * np.linalg.norm(E + [0, 0, RE]): F.append((r, .13 * 1.8 * ring * min(1, x / .3) * (RE * 1.5 / r) ** 1.7 * max(0, 1 - t / 6.6)))
         img = shells(img, D, E, R, (0, 0, -RE), F)
     return img
 if __name__ == '__main__':
