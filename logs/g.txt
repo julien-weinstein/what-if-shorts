@@ -20,3 +20,4 @@ roof_1 70 frame 1050 took 23.3, 24.0 s each, 101 done
 beat_1 3 frame 1280 took 23.2, 23.9 s each, 111 done
 beat_1 13 frame 1290 took 23.3, 23.9 s each, 121 done
 beat_1 23 frame 1300 took 22.9, 23.8 s each, 131 done
+beat_1 33 frame 1310 took 24.2, 23.8 s each, 141 done
