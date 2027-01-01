@@ -9,3 +9,4 @@ built roof 11.3
 roof_0 42 frame 950 took 45.1, 45.1 s each, 1 done
 roof_0 52 frame 960 took 23.7, 25.5 s each, 11 done
 roof_0 62 frame 970 took 22.9, 24.8 s each, 21 done
+roof_1 0 frame 980 took 24.8, 24.5 s each, 31 done
