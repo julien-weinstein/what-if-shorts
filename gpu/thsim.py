@@ -48,7 +48,7 @@ def bridge(K):      # steel truss bridge over a gorge: 96 m long, 10 m wide, roa
     return dict(fix=lambda X: np.array([q == B.NAMES.index('brick') for q in K.mat]), r=.16, reach=.16, jf=jf, flex=(.02, .02), tj=dict(steel=(6.0e6, 5.0e5, .05)), hollow=.16, shear=1.3, z0=34. + 11. + 42., xy=(0.6, -5.), plan=[(400, 1.)], dt=2e-4, tame=22., vm=45.)
 def tower(K):      # forty storeys; the hammer comes down on one line of columns
     import wsim; wsim.tower(K, (0., 0.), 30., 30., int(os.environ.get('FLOORS', 40)), 3.6, 4, 1, 2); xy = eval(os.environ.get('XY', '(-7.5,-7.5)'))
-    return dict(fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), hollow=.3, shear=2.2, buckle=3.6, ground=17., z0=3.6 * int(os.environ.get('FLOORS', 40)) + 12., xy=xy, plan=[(600, 1.)], dt=2e-4, tame=40., vm=70.)
+    return dict(fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), hollow=.3, shear=2.2, buckle=3.6, ground=27.5, z0=3.6 * int(os.environ.get('FLOORS', 40)) + 12., xy=xy, plan=[(600, 1.)], dt=2e-4, tame=40., vm=70.)
 def street(K):      # two brick houses on either side of a street, cars along it, the hammer hangs between them
     import fast
     for s, y in ((-1, 0.), (1, 0.)):
