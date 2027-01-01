@@ -1,5 +1,3 @@
-     "cpu"      : "x86_64"
-   Kernel cache:
      /root/.cache/warp/1.20.1
 built lobby 3.6
 glass_0 0 frame 573 took 13.2, 13.2 s each, 1 done
@@ -23,3 +21,5 @@ rule_1 33 frame 405 took 19.7, 17.9 s each, 7 done
 rule_1 34 frame 406 took 18.0, 17.9 s each, 8 done
 rule_1 35 frame 407 took 17.8, 17.9 s each, 9 done
 rule_1 36 frame 408 took 16.7, 17.8 s each, 10 done
+rule_1 37 frame 409 took 17.7, 17.8 s each, 11 done
+rule_1 38 frame 410 took 17.8, 17.8 s each, 12 done
