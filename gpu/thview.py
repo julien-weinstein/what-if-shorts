@@ -60,6 +60,10 @@ class Show:
         if z and h1 is not None: [(setattr(co, 'location', e + o + np.array([0, 0, h1 * z * k])), co.keyframe_insert('location', frame=f)) for f, k in ((0, -.5), (1, 0), (2, .5))]; FV.lin(co)
 class Car(FV.Parked):      # stage 2, gpu/thcar.py
     def __init__(S, name='car', run=None): FV.ROOT = 'out/th'; FV.Parked.__init__(S, run or name); [setattr(o, 'location', (0, 0, -500)) for o in [S.car, *S.wh]]; S.ham, S.glow = hammer(); S.N = S.last() + 1
+    def bend(S, k, x):      # a car nobody touches must look untouched: what the mapping loses at rest is added back
+        if not hasattr(S, 'co_'): S.co_ = {}
+        if k not in S.co_: S.co_[k] = S.C[k][6] - FV.Parked.bend(S, k, S.R0)
+        return FV.Parked.bend(S, k, x) + S.co_[k]
     def pose(S, f, rate, glow=0.):
         S.draw(S.nodes(f)[0], S.nodes(f + 1)[0], min(max(f, 0.), S.last())); S.ham.animation_data_clear(); L = lambda t: (lambda t, i: np.load(f'{S.d}/{i:04d}.npz')['car'] * (1 - t + i) + np.load(f'{S.d}/{min(i + 1, S.last()):04d}.npz')['car'] * (t - i))(min(max(t, 0.), S.last()), int(min(max(t, 0.), S.last()))); h = L(f)
         for k, e in ((0, -.5), (1, 0), (2, .5)): S.ham.location = tuple(L(f + e * rate)); S.ham.keyframe_insert('location', frame=k)

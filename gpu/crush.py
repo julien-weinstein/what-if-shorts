@@ -37,7 +37,7 @@ class Body:      # collects sheets and solids into one list of nodes, springs an
     def arrays(S): return dict(X=np.concatenate(S.X), M=np.concatenate(S.M), part=np.concatenate(S.K).astype(np.int16), F=np.concatenate(S.F).astype(np.int32), I=np.concatenate(S.I).astype(np.int32), J=np.concatenate(S.J).astype(np.int32), k=np.concatenate(S.k), y=np.concatenate(S.y), b=np.concatenate(S.b), T=np.concatenate(S.T).astype(np.int32))
 @wp.struct
 class Tool:      # twin-shaft shredder: shafts along y at x = -a and +a, height z0, discs alternate between them
-    a: wp.float32; z0: wp.float32; R: wp.float32; hook: wp.float32; w: wp.float32; n: wp.int32; Rs: wp.float32; L: wp.float32; slope: wp.float32; top: wp.float32; kc: wp.float32; mu: wp.float32; floor: wp.float32; on: wp.int32
+    a: wp.float32; z0: wp.float32; R: wp.float32; hook: wp.float32; w: wp.float32; n: wp.int32; Rs: wp.float32; L: wp.float32; slope: wp.float32; top: wp.float32; kc: wp.float32; mu: wp.float32; floor: wp.float32; on: wp.int32; hx: wp.float32; hy: wp.float32; hr: wp.float32
 @wp.kernel
 def springs(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), I: wp.array(dtype=wp.int32), J: wp.array(dtype=wp.int32), k: wp.array(dtype=wp.float32), y: wp.array(dtype=wp.float32), b: wp.array(dtype=wp.float32), L0: wp.array(dtype=wp.float32), L: wp.array(dtype=wp.float32), c: wp.array(dtype=wp.float32), alive: wp.array(dtype=wp.int32), T: wp.array(dtype=wp.int32), f: wp.array(dtype=wp.vec3)):
     s = wp.tid()
@@ -92,6 +92,10 @@ def tool(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), m: wp.array(dty
             p = X[1] * sg - t.L
             if p > 0.0 and p < .3 * t.R: n = wp.vec3(0.0, -sg, 0.0); vn = wp.dot(v[i], n); F = F + n * (k * wp.min(p, .02 * t.R) - .2 * g * wp.min(vn, 0.0))
     p = t.floor - X[2]
+    if t.hr > 0.0:      # the ground gives way under the hammer: a shaft of radius hr at (hx, hy)
+        e = wp.vec3(X[0] - t.hx, X[1] - t.hy, 0.0); rr = wp.length(e)
+        if rr < t.hr: p = 0.0
+        elif p > .10: f[i] = f[i] - e * (m[i] * ((rr - t.hr) * 4.0e5 / rr)) - wp.vec3(v[i][0], v[i][1], 0.0) * (m[i] * 400.0); p = 0.0
     if p > 0.0: F = F + wp.vec3(0.0, 0.0, k * wp.min(p, .02 * t.R) - .3 * g * wp.min(v[i][2], 0.0)) - wp.vec3(v[i][0], v[i][1], 0.0) * (.05 * g)
     wp.atomic_add(f, i, F)
 @wp.kernel

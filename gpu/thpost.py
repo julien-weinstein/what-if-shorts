@@ -1,6 +1,6 @@
 # Long-form #18: lettering, loudness meter, colour, shake, sound, film.   python3 gpu/thpost.py still 10,200 OUT.jpg | sheet STEP OUT.jpg A B | sound | part K N | join      env FD = folder of frames
 import sys, os, re, subprocess, math; H0 = os.path.dirname(os.path.abspath(__file__)); os.chdir(H0 + '/..'); sys.path[:0] = [H0, 'cine', 'blender']
-import numpy as np, cv2; from functools import lru_cache; from PIL import Image, ImageDraw, ImageFont; import thfilm as F; W, H = 1920, 1080; IN = os.environ.get('FD', 'out/th/g'); OUT = 'videos/long-19-hammer.mp4'; PD_ = os.environ.get('PARTS', 'out/th/p'); BEAT = F.BEAT
+import numpy as np, cv2; from functools import lru_cache; from PIL import Image, ImageDraw, ImageFont; import thfilm as F; W, H = 1920, 1080; IN = os.environ.get('FD', 'out/th/g'); OUT = 'videos/long-19-hammer.mp4'; PD_ = os.environ.get('PARTS', 'out/th/p'); HITS = {}
 S = F.shots(); TOT = S[-1]['i0'] + S[-1]['n']; TOTAL = TOT / 30; FR = [(s, k) for s in S for k in range(s['n'])]; BY = {s['id']: s for s in S}
 def voices(): return [(n, *F.VO[n], next(s['voice'] for s in S if s['scene'] == n)) for n in dict.fromkeys(s['scene'] for s in S)]
 def phrases():
@@ -16,30 +16,26 @@ def phrases():
     return P
 FT = lru_cache(None)(lambda z: ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', int(z)))
 YL, WT, INK, RD = (255, 214, 64), (255, 255, 255), (16, 16, 26), (255, 92, 52)
-SH = dict(title=7, normal=1.2, cups=3, glass=5, crowd=6, roof=7, beat=8, saturn=9, block=9, midtown=10, hiro=12, forty=7, island=7, tsar=5, coast=3, dino=5, air=2)      # shake on every beat (pixels)
+SH = dict(normal_1=(.28, 7, .35), car_0=(.55, 9, .4), car_1=(.1, 7, .4), bridge_1=(.05, 8, .5), bridge_2=(1.9, 11, 1.2), tower_1=(.35, 8, 1.0), tower_2=(1.0, 8, 2.), weight_0=(1., 4, 3.), midtown_0=(.2, 5, 3.), midtown_1=(.2, 6, 3.), touch_0=(.3, 6, 2.5), touch_1=(.1, 4, 3.), drop_1=(1.2, 12, 1.6), iowa_0=(1.5, 9, 2.), iowa_1=(.0, 6, 2.), squeeze_0=(3.5, 5, 3.), bang_0=(.0, 10, 2.), bang_1=(.0, 9, 2.5), world_0=(.0, 4, 3.))      # the camera shakes: from second .. of the shot, pixels, how long it takes to fade
 yy, xx = np.mgrid[0:H, 0:W].astype('f4'); VIG = (1 - .13 * np.clip(np.hypot((xx / W - .5) * 1.05, (yy / H - .5) * .95) * 1.55 - .35, 0, 1) ** 1.6)[..., None] * (1 - np.clip((yy / H - .82) / .18, 0, 1) ** 1.2 * .28)[..., None]
 @lru_cache(None)
 def levels(i):      # black level of a hazy daylight shot: one value for the whole shot, so nothing pumps
     s = S[i]
-    if s['set'] not in ('city', 'roof'): return 0.
+    if s['set'] not in ('star', 'throw', 'drop', 'iowa'): return 0.
     v = [np.percentile(cv2.resize(one(s['i0'] + int(u * (s['n'] - 1))), (320, 180), interpolation=cv2.INTER_AREA).mean(-1), 1.5) / 255 for u in (.02, .25, .5, .75, .98)]; return min(.30, max(0., min(v) - .03)) * .9
 def grade(im, n):
-    x = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4) if im.shape[1] != W else im; t = n / 30; a = SH.get(FR[n][0]['scene'], 0) * math.exp(-(t % BEAT) / .16) * (FR[n][0]['set'] not in ('wave', 'knob'))
-    if a > .3: b = int(t / BEAT); g = lambda p: math.sin(b * 2.4 + p + (t % BEAT) * 46); k = 1 + 2.4 * a / W; x = cv2.warpAffine(x, np.float32([[k, 0, W / 2 * (1 - k) + a * .7 * g(1.)], [0, k, H / 2 * (1 - k) + a * .7 * g(4.)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    x = x[..., ::-1].astype('f4') / 255; lo = levels(S.index(FR[n][0])); x = np.clip((x - lo) / (1 - lo), 0, 1) ** (1 - .5 * lo); g = x.mean(-1, keepdims=True); x = np.clip(g + (x - g) * 1.12, 0, 1); x = x + .22 * (x * x * (3 - 2 * x) - x); return np.clip(x * VIG * 255, 0, 255).astype('u1')
-def db(n):      # the meter climbs to the new value in the first third of a second of a scene
-    s, k = FR[n]; v = F.opt(s, 'db', k / max(1, s['n'] - 1)); i = S.index(s)
-    if i and S[i - 1]['scene'] != s['scene'] and s['scene'] not in ('normal', 'title'): p = F.opt(S[i - 1], 'db', 1.); u = min(1, k / 11); u = u * u * (3 - 2 * u); v = p + (v - p) * u if s['scene'] != 'silence' else v
-    return v
+    x = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4) if im.shape[1] != W else im; t = n / 30; s, k_ = FR[n]; t0, am, fa = SH.get(s['id'], (0, 0, 1)); u = k_ / 30 - t0; a = am * min(1, max(0, u) / .07) * math.exp(-max(0, u) / fa) if u > 0 else 0
+    if a > .3: g = lambda p: .6 * math.sin(u * 47 + p) + .4 * math.sin(u * 29 + 2.3 * p); k = 1 + 2.4 * a / W; x = cv2.warpAffine(x, np.float32([[k, 0, W / 2 * (1 - k) + a * .7 * g(1.)], [0, k, H / 2 * (1 - k) + a * .7 * g(4.)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    x = x[..., ::-1].astype('f4') / 255; lo = levels(S.index(FR[n][0])); x = np.clip((x - lo) / (1 - lo), 0, 1) ** (1 - .5 * lo); g = x.mean(-1, keepdims=True); x = np.clip(g + (x - g) * 1.12, 0, 1); x = x + .22 * (x * x * (3 - 2 * x) - x); w_ = s['o'].get('white'); x = x * VIG; q_ = 0. if not w_ else min(1, max(0, 1 - (s['n'] - 1 - k_) / 30 / w_)) ** 2; q_ = max(q_, 1 - k_ / 16) if s['id'] == 'bang_1' and k_ < 16 else q_; x = x + (1 - x) * q_; return np.clip(x * 255, 0, 255).astype('u1')
 def letter(im, n, P):
     t = n / 30; im = Image.fromarray(im).convert('RGBA'); l = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(l); s, k = FR[n]; sc = s['scene']
     def T(x, y, q, z, c=WT, a=1., an='mm', st=.07): d.text((x, y), q, font=FT(round(z)), fill=(*c, int(255 * a)), anchor=an, stroke_width=max(1, int(z * st)), stroke_fill=(*INK, int(235 * a)))
-    if sc == 'title': T(W / 2, 100, 'WHAT IF A LED ZEPPELIN CONCERT', 82); T(W / 2, 222, 'KEPT GETTING LOUDER?', 124, YL)
-    else:
-        v = db(n); b = math.exp(-(t % BEAT) / .18) if v > 1 else 0.; c = WT if v < 191 and v > 1 else YL if 1 < v < 229 else RD if v > 1 else (150, 170, 200); z = 128 * (1 + .05 * b * min(1, v / 200)); w = d.textlength(str(round(v)), font=FT(128)); T(66, 48, str(round(v)), z, c, 1, 'lt'); T(66 + w + 22, 98, 'dB', 62, c, 1, 'lt')
-    if sc in ('tsar', 'coast', 'dino', 'air', 'stairway'): T(W - 60, 66, 'sped up', 38, WT, .8, 'rt')
-    if s['id'] == 'coast_1':      # where London is: 5,570 km from the Garden
-        from thfilm import cam; e, g, fv = cam(s, k / max(1, s['n'] - 1)); e, g = np.array(e), np.array(g); f_ = (g - e) / np.linalg.norm(g - e); r_ = np.cross(f_, [0, 0, 1.]); r_ /= np.linalg.norm(r_); u_ = np.cross(r_, f_); p = np.array([3797., 3075., -2280.]) - e; q_ = W / 2 / math.tan(math.radians(fv) / 2) / (p @ f_); x_, y_ = W / 2 + p @ r_ * q_, H / 2 - p @ u_ * q_; d.ellipse((x_ - 9, y_ - 9, x_ + 9, y_ + 9), fill=(*YL, 255), outline=(*INK, 255), width=3); T(x_ + 20, y_, 'London', 46, WT, 1, 'lm')
+    if sc == 'title': T(W / 2, 96, "WHAT IF THOR'S HAMMER", 92); T(W / 2, 214, 'KEPT GETTING HEAVIER?', 124, YL)
+    elif s['o'].get('w'):      # the weight, a little larger at the moment it changes
+        q = s['o']['w']; i0 = next(x['i0'] for x in S if x['o'].get('w') == q); u = (n - i0) / 30; z = 104 * (1 + .22 * math.exp(-u / .12)); T(64, 50, q, z, WT if 'KG' in q or q == F.W2 else YL if q in (F.W3, F.W4) else RD, 1, 'lt')
+    sl = dict(table='3x slower', car='4x slower', street='1.5x slower').get(s['set']) or ('slow motion' if sc == 'squeeze' or s['id'] == 'bang_0' else 'sped up' if s['set'] in ('cut', 'bang') else None)
+    if sl and sc not in ('title', 'rule'): T(W - 60, 66, sl, 38, WT, .8, 'rt')
+    if s['set'] == 'cut': m = s['f0'] + s['rate'] * k; T(64, 50, f'{min(76.6, m):.0f} MIN', 104, WT, 1, 'lt')
     if sc != 'title':
         for a, b, x in P:
             if a <= t < b: T(W / 2, H - 88, x, 54 if len(x) < 52 else 44, st=.11)
@@ -49,11 +45,7 @@ def one(n):
     if a is None and os.environ.get('NEAR'): s, k = FR[n]; i = next((n + e for e in sorted(range(-30, 31), key=abs) if os.path.exists(f'{IN}/{n + e:05d}.jpg') and s['i0'] <= n + e < s['i0'] + s['n']), None); a = cv2.imread(f'{IN}/{i:05d}.jpg') if i is not None else np.zeros((540, 960, 3), 'u1')
     if a is None: raise SystemExit(f'frame {n} is missing')
     return a
-def calm(n):      # a front sweeping over the camera whitens single frames: soften them
-    a = one(n)
-    if FR[n][0]['id'] != 'saturn_0': return a
-    s = FR[n][0]; q = [m for m in (n - 4, n + 4) if s['i0'] <= m < s['i0'] + s['n']]; b = sum(one(m).astype('f4') for m in q) / len(q); return a if a.mean() < b.mean() + 6 else (a * .3 + one(min(max(n + (2 if FR[n][1] < 4 else -1), s['i0']), s['i0'] + s['n'] - 1)) * .2 + b * .5).astype('u1')
-def full(n, P): return letter(grade(calm(n), n), n, P)
+def full(n, P): return letter(grade(one(n), n), n, P)
 if __name__ == '__main__':
     m = sys.argv[1]; P = phrases(); os.makedirs(PD_, exist_ok=True)
     if m in ('still', 'sheet'):

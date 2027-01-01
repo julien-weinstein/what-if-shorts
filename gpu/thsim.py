@@ -98,7 +98,10 @@ def main(sc, n):
         if t - last[0] >= 1 / 240:
             last[0] = t; bk and bk(s)
             if o.get('ground') and z < .8 and not globals().get('HITG'):      # 15 GJ go into the foundation, as much as 3.6 tonnes of TNT: a crater of some 13 m in published tables for charges that size
-                globals()['HITG'] = 1; x, q = s.x.numpy(), s.q.numpy(); u, w_ = q[pa, :3], q[pa, 3:]; l = jl.numpy(); tt = 2 * np.cross(u, l); p = x[pa] + l + w_ * tt + np.cross(u, tt); on = s.on.numpy(); on[np.linalg.norm(p - [hv[0], hv[1], 0.], axis=1) < o['ground'] * np.random.default_rng(1).uniform(.8, 1.1, len(p))] = 0; s.on.assign(on); print('ground hit', flush=True)
+                globals()['HITG'] = 1; x, q = s.x.numpy(), s.q.numpy(); u, w_ = q[pa, :3], q[pa, 3:]; l = jl.numpy(); tt = 2 * np.cross(u, l); p = x[pa] + l + w_ * tt + np.cross(u, tt); on = s.on.numpy(); on[np.linalg.norm(p - [hv[0], hv[1], 0.], axis=1) < o['ground'] * np.random.default_rng(1).uniform(.8, 1.1, len(p))] = 0; 
+                if bk:      # columns and walls of the core inside the blast are broken up and thrown out: they carry nothing any more
+                    L_ = np.zeros(len(x), bool); L_[np.concatenate(bk.L)] = True; d_ = x - [hv[0], hv[1], 0.]; g_ = L_ & ~bk.gone & (np.linalg.norm(d_, axis=1) < o['ground']); bk.gone |= g_; v = s.v.numpy(); v[g_] = d_[g_] / np.linalg.norm(d_[g_], axis=1)[:, None] * 24 + [0, 0, 6.]; s.v.assign(v); on[bk.gone[A['ja']] | bk.gone[A['jb']]] = 0; rd = s.rad.numpy(); rd[bk.gone[A['so']]] = -A['r']; s.rad.assign(rd); print('broken up:', int(g_.sum()), 'pieces')
+                s.on.assign(on); print('ground hit', flush=True)
             if 'shear' in o and z > -3:      # steel in its path is cut
                 x, q = s.x.numpy(), s.q.numpy(); u, w_ = q[pa, :3], q[pa, 3:]; l = jl.numpy(); tt = 2 * np.cross(u, l); p = x[pa] + l + w_ * tt + np.cross(u, tt); d = p - [hv[0], hv[1], z]; hit = (np.hypot(d[:, 0], d[:, 1]) < o['shear']) & (d[:, 2] > -.6) & (d[:, 2] < 9.81 * t / 200 + .8); on = s.on.numpy()
                 if (on[hit] != 0).any(): on[hit] = 0; s.on.assign(on)
@@ -106,7 +109,12 @@ def main(sc, n):
                     st_ = (A['mat'] == B.NAMES.index('steel')) & ~bk.gone & (np.arange(len(x)) != c) & (np.hypot(x[:, 0] - hv[0], x[:, 1] - hv[1]) < .6) & (x[:, 2] > z - .3)
                     if st_.any(): bk.gone |= st_; v = s.v.numpy(); a = np.random.default_rng(int(t * 1e3)).uniform(0, 6.28, st_.sum()); v[st_] = np.c_[7 * np.cos(a), 7 * np.sin(a), np.full(len(a), -6.)]; s.v.assign(v); on[bk.gone[A['ja']] | bk.gone[A['jb']]] = 0; s.on.assign(on); rd = s.rad.numpy(); rd[bk.gone[A['so']]] = -A['r']; s.rad.assign(rd)
     on0 = W.on.numpy() != 0
-    for f in range(n):
+    f0 = 0
+    if os.environ.get('RESUME'):      # FOLDER:FRAME of an earlier run with the same parts
+        import shutil; d_, f0 = os.environ['RESUME'].split(':'); f0 = int(f0); z0, z1 = [np.load(f'out/th/{d_}/{f0 + k:04d}.npz') for k in (-1, 0)]; h_ = float(z1['t'] - z0['t']); A_q0 = W.q.numpy().copy(); W.x.assign(z1['x']); W.q.assign(z1['q']); W.v.assign(((z1['x'] - z0['x']) / h_).astype('f4')); W.w.assign(W.w.numpy() * 0); W.on.assign(np.unpackbits(z1['on'])[:len(A['ja'])].astype(W.on.numpy().dtype)); W.t = float(z1['t'])
+        if bk: bk.q0 = A_q0; on_ = W.on.numpy(); alive = np.bincount(np.r_[A['ja'], A['jb']], np.r_[on_, on_] != 0, minlength=W.n) > 0; L_ = np.zeros(W.n, bool); L_[np.concatenate(bk.L)] = True; bk.gone |= L_ & ~alive; rd = W.rad.numpy(); rd[bk.gone[A['so']]] = -A['r']; W.rad.assign(rd)
+        [shutil.copy(f'out/th/{d_}/{k:04d}.npz', out) for k in range(f0) if d_ != os.path.basename(out)]; print('goes on from', f0, 'gone', int(bk.gone.sum()) if bk else 0, flush=True)
+    for f in range(f0, n):
         act(W, W.t); x, q, on = W.state(); np.savez(f'{out}/{f:04d}.npz', x=x, q=q, on=np.packbits(on.astype(bool)), car=x[c], cq=q[c], t=W.t); v = np.linalg.norm(W.v.numpy()[:c], axis=1)
         if f % 15 == 0: print(f, f'{time.time() - t0:.0f}s t {W.t:.2f} hammer z {x[c][2]:.1f} broken {1 - on[on0].astype(bool).mean():.3f} middle height {np.average(x[:c, 2], weights=A["M"][:c]):.1f} of {np.average(A["X"][:c, 2], weights=A["M"][:c]):.1f} fastest {np.percentile(v, 99):.0f}/{v.max():.0f}' + (f' folded {bk.n}' if bk else ''), flush=True)
         W.run(1 / 30 / ph[f], act=act)

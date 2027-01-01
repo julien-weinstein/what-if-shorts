@@ -5,7 +5,7 @@ where the pull upward beats gravity. Crossing streams of rubble hit each other (
 import sys, os, math, time; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 import numpy as np, warp as wp, nbcity as NC, nbmap as NM, landing as L; from dust import Air, splat
 V3, F1, I1, F3 = L.V3, L.F1, L.I1, NC.F3; GM = 6.674e-11 * 1.568e16; g = 9.81; NM.P['ia'] = (40.7570, -93.3188); AV = (math.sin(math.radians(29)), math.cos(math.radians(29))); BP = (573., 2068.)
-RUN = dict(star=dict(map='nyc', c=BP, R0=430., R1=2300., pit=(300., 130.), box=760., top=560.), drop=dict(map='nyc', c=BP, R0=430., R1=2300., pit=(300., 130.), box=700., top=560.), throw=dict(map='nyc', c=(BP[0] - 60, BP[1] - 60), R0=560., R1=2600., pit=(0, 0), box=1150., top=420.), iowa=dict(map='ia', c=(0., 0.), R0=420., R1=2000., pit=(300., 90.), box=640., top=420.))
+RUN = dict(star=dict(map='nyc', c=BP, R0=430., R1=2300., pit=(300., 130.), box=760., top=560.), drop=dict(map='nyc', c=BP, R0=430., R1=2300., pit=(300., 130.), box=700., top=560.), throw=dict(map='nyc', c=(BP[0] + 117, BP[1] - 158), R0=560., R1=2600., pit=(0, 0), box=1150., top=420.), iowa=dict(map='ia', c=(0., 0.), R0=420., R1=2000., pit=(300., 90.), box=640., top=420.))
 def path(run, t):      # where the hammer is, and how much of its weight it has
     c = RUN[run]['c']
     if run == 'star': return (*c, 150.), min(1., max(0., t) / 5.) ** 2
