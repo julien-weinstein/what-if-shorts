@@ -2,3 +2,11 @@ built air 0.0
 air_0 0 frame 3172 took 23.2, 23.2 s each, 1 done
 air_0 1 frame 3173 took 4.5, 13.8 s each, 2 done
 air_0 2 frame 3174 took 4.0, 10.5 s each, 3 done
+air_0 3 frame 3175 took 3.9, 8.9 s each, 4 done
+air_0 4 frame 3176 took 3.9, 7.9 s each, 5 done
+air_0 5 frame 3177 took 4.4, 7.4 s each, 6 done
+air_0 6 frame 3178 took 4.6, 7.0 s each, 7 done
+air_0 7 frame 3179 took 4.9, 6.7 s each, 8 done
+air_0 8 frame 3180 took 5.4, 6.6 s each, 9 done
+air_0 9 frame 3181 took 6.1, 6.5 s each, 10 done
+air_0 10 frame 3182 took 6.4, 6.5 s each, 11 done
