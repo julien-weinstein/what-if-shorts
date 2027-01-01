@@ -20,3 +20,4 @@ touch_0 78 frame 2415 took 43.6, 35.1 s each, 10 done
 touch_1 3 frame 2430 took 40.8, 35.6 s each, 11 done
 touch_1 18 frame 2445 took 41.8, 36.2 s each, 12 done
 touch_1 33 frame 2460 took 38.1, 36.3 s each, 13 done
+touch_1 48 frame 2475 took 41.0, 36.7 s each, 14 done
