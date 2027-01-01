@@ -1,0 +1,12 @@
+"""Thumbnail of long-form #17, third version (the owner's idea): the film's own oxygen nucleus in front of the exploding Eiffel Tower, the ninth proton flying in.
+   blender-env python gpu/oxthumb3.py BACKDROP.jpg OUT.png PCT SPP 'ball x,y,z' 'aim x,z' FOV"""
+import sys, os; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]; import oxout, bpy, numpy as np, cv2, oxmore as OM, oxsets as OS; from mathutils import Vector
+back, out, pct, spp, ball, aim, fov = sys.argv[1:8]; S = OM.Nucleus(int(pct), int(spp)); sc = S.sc; out = os.path.abspath(out); sc.use_nodes = False; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0; sc.render.film_transparent = True; sc.cycles.use_denoising = True
+x = S.X[int(4.2 * S.fps)]; ball = eval(ball); [setattr(o, 'location', tuple(p - x[:16].mean(0))) for o, p in zip(S.B, x)]; S.B[16].location = ball
+b = sc.world.node_tree.nodes['Background']; b.inputs[0].default_value = (.45, .62, .95, 1); b.inputs[1].default_value = .22
+def lamp(p, col, e, r): d = bpy.data.lights.new('l', 'AREA'); d.energy = e; d.color = col; d.size = r; o = bpy.data.objects.new('l', d); sc.collection.objects.link(o); o.location = p; o.rotation_euler = (-Vector(p)).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False
+lamp((8, 4, .5), (1, .42, .10), 1500, 5); lamp((-7, -9, 9), (1, .96, .9), 620, 3)      # the fire behind to the right, the sun in front to the left
+for m, c in ((S.pm, (.90, .035, .02, 1)), (S.nm, (.36, .42, .50, 1))): m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = c
+S.xm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (1., .42, .015, 1); OM.OP.setglow((S.xm,), .16); ax, az = eval(aim); OS.look(S.co, (ax, -30, az + 1.2), (ax, 0, az), float(fov)); sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.filepath = out; sc.frame_set(1); bpy.ops.render.render(write_still=True)
+f = cv2.imread(out, -1).astype('f4') / 255; h, w = f.shape[:2]; B = cv2.resize(cv2.imread(back), (w, h), interpolation=cv2.INTER_AREA).astype('f4') / 255; a = f[..., 3:]; s = cv2.GaussianBlur(a[..., 0], (0, 0), w / 60)[..., None]; B = B * (1 - .35 * s); r = B * (1 - a) + f[..., :3] * a      # a soft dark edge lifts it off the background
+cv2.imwrite(out, (r * 255 + .5).clip(0, 255).astype('u1')); print('SAVED', w, h)
