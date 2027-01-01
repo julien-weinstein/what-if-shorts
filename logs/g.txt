@@ -1,4 +1,3 @@
-air_0 63 frame 3235 took 19.3, 9.9 s each, 64 done
 air_0 64 frame 3236 took 15.4, 9.9 s each, 65 done
 air_0 65 frame 3237 took 16.2, 10.0 s each, 66 done
 air_0 66 frame 3238 took 15.4, 10.1 s each, 67 done
@@ -23,3 +22,4 @@ built roof 15.5
 beat_1 109 frame 1386 took 69.0, 69.0 s each, 1 done
 saturn_0 9 frame 1396 took 39.6, 41.7 s each, 11 done
 saturn_0 19 frame 1406 took 33.0, 37.9 s each, 21 done
+saturn_0 29 frame 1416 took 33.4, 36.5 s each, 31 done
