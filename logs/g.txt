@@ -17,3 +17,4 @@ block_1 7 frame 1675 took 21.6, 23.6 s each, 71 done
 block_1 17 frame 1685 took 22.8, 23.5 s each, 81 done
 block_1 27 frame 1695 took 22.8, 23.5 s each, 91 done
 block_1 37 frame 1705 took 23.0, 23.4 s each, 101 done
+block_1 47 frame 1715 took 23.0, 23.3 s each, 111 done
