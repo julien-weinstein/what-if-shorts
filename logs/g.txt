@@ -1,4 +1,12 @@
-                                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/lzshoot.py", line 37, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/lzshoot.py", line 22, in frame
+    if q in ('forty', 'isle', 'tsar', 'coast', 'dino', 'air', 'bare'): L = S.render(q, t, (e, g, fov), D.W, D.H)
+                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/lzspace.py", line 60, in render
+    A.Crash.__init__ = crash; r, p, T = blast(300.); x_ = float(np.interp(far_tsar(t), r, T)) if t > 0 else -1.; img, dep, s = A.render(1, -1., (tuple(e), tuple(g), fov), W, H, cloud=False, real=1, sun=tuple(SUN)); D = dep * ln; F = []
+                                                                                                                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/nbair.py", line 152, in render
     draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, sun, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, world(), nt, rain, FL, CITY, img, dep)
                                                                                                                                            ~~~~~^^
@@ -13,13 +21,5 @@ Warp 1.20.1 initialized:
      "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
-built knob 0.9
-rule_0 0 frame 282 took 6.0, 6.0 s each, 1 done
-rule_0 10 frame 292 took 4.9, 5.1 s each, 11 done
-rule_0 20 frame 302 took 4.9, 5.1 s each, 21 done
-rule_0 30 frame 312 took 5.3, 5.1 s each, 31 done
-rule_0 40 frame 322 took 5.2, 5.1 s each, 41 done
-rule_0 50 frame 332 took 5.1, 5.1 s each, 51 done
-rule_0 60 frame 342 took 6.3, 5.1 s each, 61 done
-rule_0 70 frame 352 took 5.0, 5.1 s each, 71 done
-rule_0 80 frame 362 took 5.1, 5.1 s each, 81 done
+built wave 0.9
+vacuum_0 0 frame 1057 took 5.3, 5.3 s each, 1 done
