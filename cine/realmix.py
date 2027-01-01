@@ -11,6 +11,7 @@ def mix(C, T, out, peak=.84):
         x = load(n)
         if o.get('rate', 1) != 1: k = np.arange(0, len(x) - 1, o['rate']); x = np.stack([np.interp(k, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
         if o.get('at'): x = x[int(o['at'] * SR):]
+        if o.get('voice') and o.get('len') and len(x) < o['len'] * SR: x = np.concatenate([x, np.zeros((int(o['len'] * SR) + 1 - len(x), 2), x.dtype)])      # speech is never looped, only followed by silence: looping garbled the last line of every chapter (long-forms #16 v2, #17 v1)
         if o.get('len') and len(x) < o['len'] * SR:      # loop with a smooth overlap
             f = min(SR, len(x) // 3); w = np.linspace(0, 1, f)[:, None]; wa, wb = np.cos(w * np.pi / 2), np.sin(w * np.pi / 2)      # equal power: no dip in the seam
             while len(x) < o['len'] * SR + f: x = np.concatenate([x[:-f], x[-f:] * wa + x[:f] * wb, x[f:]])
