@@ -1,21 +1,25 @@
-built forty 0.0
-forty_0 0 frame 2153 took 43.0, 43.0 s each, 1 done
-forty_0 10 frame 2163 took 1.0, 4.8 s each, 11 done
-forty_0 20 frame 2173 took 1.1, 3.0 s each, 21 done
-forty_0 30 frame 2183 took 1.2, 2.4 s each, 31 done
-forty_0 40 frame 2193 took 1.4, 2.2 s each, 41 done
-forty_0 50 frame 2203 took 1.5, 2.0 s each, 51 done
-forty_0 60 frame 2213 took 1.7, 2.0 s each, 61 done
-forty_0 70 frame 2223 took 1.7, 1.9 s each, 71 done
-forty_0 80 frame 2233 took 1.8, 1.9 s each, 81 done
-forty_1 0 frame 2243 took 1.6, 1.9 s each, 91 done
-forty_1 10 frame 2253 took 1.4, 1.9 s each, 101 done
-forty_1 20 frame 2263 took 1.3, 1.8 s each, 111 done
-forty_1 30 frame 2273 took 1.5, 1.8 s each, 121 done
-forty_1 40 frame 2283 took 1.5, 1.8 s each, 131 done
-forty_1 50 frame 2293 took 1.5, 1.8 s each, 141 done
-forty_1 60 frame 2303 took 1.6, 1.7 s each, 151 done
-forty_1 70 frame 2313 took 1.6, 1.7 s each, 161 done
 forty_1 80 frame 2323 took 1.5, 1.7 s each, 171 done
 forty_1 90 frame 2333 took 1.6, 1.7 s each, 181 done
 forty_1 100 frame 2343 took 1.7, 1.7 s each, 191 done
+forty_1 110 frame 2353 took 1.7, 1.7 s each, 201 done
+FINISHED 203
+built isle 0.0
+island_0 0 frame 2356 took 12.8, 12.8 s each, 1 done
+island_0 1 frame 2357 took 0.9, 6.9 s each, 2 done
+island_0 2 frame 2358 took 0.9, 4.9 s each, 3 done
+island_0 3 frame 2359 took 1.0, 3.9 s each, 4 done
+island_0 4 frame 2360 took 0.6, 3.3 s each, 5 done
+island_0 5 frame 2361 took 1.1, 3.0 s each, 6 done
+island_0 6 frame 2362 took 1.0, 2.7 s each, 7 done
+island_0 7 frame 2363 took 1.0, 2.5 s each, 8 done
+island_0 8 frame 2364 took 1.1, 2.3 s each, 9 done
+island_0 9 frame 2365 took 1.0, 2.2 s each, 10 done
+island_0 10 frame 2366 took 1.0, 2.1 s each, 11 done
+island_0 11 frame 2367 took 1.1, 2.0 s each, 12 done
+island_0 12 frame 2368 took 1.0, 2.0 s each, 13 done
+island_0 13 frame 2369 took 1.0, 1.9 s each, 14 done
+island_0 14 frame 2370 took 0.7, 1.8 s each, 15 done
+island_0 15 frame 2371 took 1.0, 1.8 s each, 16 done
+island_0 16 frame 2372 took 1.0, 1.7 s each, 17 done
+island_0 17 frame 2373 took 1.0, 1.7 s each, 18 done
+island_0 18 frame 2374 took 1.1, 1.7 s each, 19 done
