@@ -20,3 +20,4 @@ squeeze_0 72 frame 3512 took 19.7, 17.2 s each, 91 done
 squeeze_0 82 frame 3522 took 18.6, 17.4 s each, 101 done
 squeeze_0 92 frame 3532 took 18.7, 17.5 s each, 111 done
 squeeze_0 102 frame 3542 took 18.6, 17.6 s each, 121 done
+squeeze_0 112 frame 3552 took 20.0, 17.8 s each, 131 done
