@@ -9,3 +9,4 @@ pit 0.3 trees 57440 0.2
 built star 11.9
 legend_0 145 frame 1863 took 35.9, 35.9 s each, 1 done
 legend_0 155 frame 1873 took 17.9, 18.9 s each, 11 done
+weight_0 6 frame 1883 took 17.5, 18.0 s each, 21 done
