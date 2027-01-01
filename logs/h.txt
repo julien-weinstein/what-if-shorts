@@ -1,5 +1,3 @@
-normal_1 11 frame 206 took 11.4, 11.9 s each, 37 done
-normal_1 12 frame 207 took 11.5, 11.9 s each, 38 done
 normal_1 13 frame 208 took 11.7, 11.8 s each, 39 done
 normal_1 14 frame 209 took 11.7, 11.8 s each, 40 done
 normal_1 15 frame 210 took 11.5, 11.8 s each, 41 done
@@ -23,3 +21,5 @@ saturn_1 71 frame 1527 took 22.0, 23.5 s each, 8 done
 saturn_1 72 frame 1528 took 22.1, 23.4 s each, 9 done
 saturn_1 73 frame 1529 took 22.6, 23.3 s each, 10 done
 saturn_1 74 frame 1530 took 21.3, 23.1 s each, 11 done
+saturn_1 75 frame 1531 took 21.8, 23.0 s each, 12 done
+saturn_1 76 frame 1532 took 21.9, 22.9 s each, 13 done
