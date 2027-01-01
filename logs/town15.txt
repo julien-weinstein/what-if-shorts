@@ -9,3 +9,14 @@ pit 0.3 trees 57440 4.6
 built drop 20.2
 drop_1 139 frame 2760 took 63.7, 63.7 s each, 1 done
 drop_1 154 frame 2775 took 34.7, 49.2 s each, 2 done
+drop_1 169 frame 2790 took 34.5, 44.3 s each, 3 done
+FINISHED 3
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+pit 0.1 trees 11543 1.1
+built iowa 11.5
