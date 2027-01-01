@@ -20,4 +20,5 @@ if st == 'neverr': T(1870, 50, 'NEVER', 300, '#ffd23c', 'rt'); T(1870, 350, 'STO
 if st == 'tsar': T(60, 45, 'TSAR', 300, '#ffd23c'); T(60, 325, 'BOMBA', 300, '#ffd23c'); T(66, 622, 'NEVER STOPS', 146, '#ffffff'); im.convert('RGB').save(out, quality=92)
 if st == 'proton': T(55, 20, '+1', 390, '#ffd23c'); T(62, 398, 'PROTON', 185, '#ffffff'); im.convert('RGB').save(out, quality=92)
 if st == 'glass': T(700, 800, '+1', 205, '#ffd23c'); T(960, 800, 'PROTON', 205, '#ffffff'); im.convert('RGB').save(out, quality=93)
+if st == 'loud': T(960, 30, 'LED ZEPPELIN', 216, '#ffffff', 'mt'); T(960, 250, 'AT 300 DECIBELS', 128, '#ffd23c', 'mt'); im.convert('RGB').save(out, quality=93)
 if st == 'atom': T(600, 822, '+1', 232, '#ffd23c'); T(895, 822, 'PROTON', 232, '#ffffff'); im.convert('RGB').save(out, quality=93)
