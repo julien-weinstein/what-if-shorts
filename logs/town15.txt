@@ -7,3 +7,6 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 pit 0.1 trees 11543 1.1
 built iowa 11.0
+squeeze_0 25 frame 3465 took 38.3, 38.3 s each, 1 done
+squeeze_0 40 frame 3480 took 18.6, 28.4 s each, 2 done
+squeeze_0 55 frame 3495 took 20.1, 25.7 s each, 3 done
