@@ -14,3 +14,4 @@ hiro_1 39 frame 2034 took 33.3, 37.9 s each, 5 done
 hiro_1 40 frame 2035 took 33.7, 37.3 s each, 6 done
 hiro_1 41 frame 2036 took 32.5, 36.6 s each, 7 done
 hiro_2 65 frame 2147 took 33.3, 36.2 s each, 8 done
+hiro_2 66 frame 2148 took 33.4, 35.9 s each, 9 done
