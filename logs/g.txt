@@ -1,0 +1,11 @@
+built bare 0.0
+silence_0 0 frame 3467 took 5.4, 5.4 s each, 1 done
+silence_0 10 frame 3477 took 0.3, 0.8 s each, 11 done
+silence_0 20 frame 3487 took 0.3, 0.6 s each, 21 done
+silence_0 30 frame 3497 took 0.3, 0.5 s each, 31 done
+silence_0 40 frame 3507 took 0.3, 0.5 s each, 41 done
+silence_0 50 frame 3517 took 0.3, 0.4 s each, 51 done
+silence_0 60 frame 3527 took 0.3, 0.4 s each, 61 done
+silence_0 70 frame 3537 took 0.3, 0.4 s each, 71 done
+silence_0 80 frame 3547 took 0.3, 0.4 s each, 81 done
+silence_0 90 frame 3557 took 0.3, 0.4 s each, 91 done
