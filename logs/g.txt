@@ -9,3 +9,9 @@ silence_0 60 frame 3527 took 0.3, 0.4 s each, 61 done
 silence_0 70 frame 3537 took 0.3, 0.4 s each, 71 done
 silence_0 80 frame 3547 took 0.3, 0.4 s each, 81 done
 silence_0 90 frame 3557 took 0.3, 0.4 s each, 91 done
+FINISHED 100
+built coast 0.0
+coast_0 0 frame 2812 took 13.4, 13.4 s each, 1 done
+coast_0 10 frame 2822 took 0.4, 2.0 s each, 11 done
+coast_0 20 frame 2832 took 0.4, 1.4 s each, 21 done
+coast_0 30 frame 2842 took 0.4, 1.2 s each, 31 done
