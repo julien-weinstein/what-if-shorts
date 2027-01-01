@@ -1,4 +1,3 @@
-crowd_0 80 frame 799 took 14.9, 15.3 s each, 81 done
 crowd_1 0 frame 809 took 15.4, 15.3 s each, 91 done
 crowd_1 10 frame 819 took 15.8, 15.3 s each, 101 done
 crowd_1 20 frame 829 took 16.0, 15.4 s each, 111 done
@@ -23,3 +22,4 @@ cups_0 10 frame 462 took 14.2, 14.6 s each, 11 done
 cups_0 20 frame 472 took 15.8, 14.7 s each, 21 done
 cups_0 30 frame 482 took 14.3, 14.8 s each, 31 done
 cups_0 40 frame 492 took 14.2, 14.8 s each, 41 done
+cups_0 50 frame 502 took 14.6, 14.7 s each, 51 done
