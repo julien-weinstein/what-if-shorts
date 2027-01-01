@@ -1,7 +1,3 @@
-  File "/home/user/what-if-shorts/gpu/lzspace.py", line 60, in render
-    A.Crash.__init__ = crash; r, p, T = blast(300.); x_ = float(np.interp(far_tsar(t), r, T)) if t > 0 else -1.; img, dep, s = A.render(1, -1., (tuple(e), tuple(g), fov), W, H, cloud=False, real=1, sun=tuple(SUN)); D = dep * ln; F = []
-                                                                                                                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/what-if-shorts/gpu/nbair.py", line 152, in render
     draw(W, H, e, F, X, Y, math.tan(math.radians(f) / 2) * H / W, sun, D, off, dim, info, tile(), tile(False), P, cur, cr, cz, fl, fa, fd, world(), nt, rain, FL, CITY, img, dep)
                                                                                                                                            ~~~~~^^
   File "/home/user/what-if-shorts/gpu/nbair.py", line 11, in world
@@ -23,3 +19,7 @@ tsar_0 70 frame 2725 took 1.2, 1.6 s each, 71 done
 tsar_0 80 frame 2735 took 1.2, 1.6 s each, 81 done
 tsar_0 90 frame 2745 took 1.3, 1.6 s each, 91 done
 tsar_0 100 frame 2755 took 1.2, 1.5 s each, 101 done
+tsar_0 110 frame 2765 took 1.2, 1.5 s each, 111 done
+tsar_0 120 frame 2775 took 1.4, 1.5 s each, 121 done
+FINISHED 130
+FINISHED all
