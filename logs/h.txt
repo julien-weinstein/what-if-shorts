@@ -1,5 +1,3 @@
-cups_0 119 frame 571 took 16.5, 14.4 s each, 43 done
-cups_0 120 frame 572 took 16.0, 14.4 s each, 44 done
 FINISHED 44
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
 Warp 1.20.1 initialized:
@@ -23,3 +21,5 @@ built normal 1.4
 rule_1 27 frame 399 took 19.7, 19.7 s each, 1 done
 rule_1 28 frame 400 took 16.5, 18.1 s each, 2 done
 rule_1 29 frame 401 took 17.4, 17.8 s each, 3 done
+rule_1 30 frame 402 took 17.4, 17.7 s each, 4 done
+rule_1 31 frame 403 took 16.6, 17.5 s each, 5 done
