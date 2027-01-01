@@ -54,7 +54,24 @@ class Show:
     def pose(S, f, rate, glow=0.):
         A, M, Z = [S.at(f + e * rate) for e in (-.5, 0, .5)]; S.P.set(M[0], M[1], M[0] + (Z[0] - A[0]), M[1]); d = lambda o, i: [(setattr(o, 'location', tuple(p)), setattr(o, 'rotation_quaternion', (q[3], q[0], q[1], q[2])), o.keyframe_insert('location', frame=g), o.keyframe_insert('rotation_quaternion', frame=g)) for g, (p, q) in ((0, i(A)), (1, i(M)), (2, i(Z)))]; d(S.ham, lambda w: (w[2], w[3])); [d(o, lambda w, k=k: (w[0][k], w[1][k])) for o, k in zip(S.C, S.cars)]
         for o in (S.ham, *S.C): FV.lin(o)
-        S.glow.default_value = glow; g = min(max(f, 0), S.N - 2); S.dust(int(g), g - int(g)); return M[2]
+        S.trees(f, rate) if S.k == 'street' else None; S.glow.default_value = glow; g = min(max(f, 0), S.N - 2); S.dust(int(g), g - int(g)); return M[2]
+    def trees(S, f, rate):      # trees the hammer pulls on harder than half their own weight come out of the ground crown first and fall to the ball like everything else: r'' = -GM / r^2
+        H = np.array([0., 0., 6.5])
+        if not hasattr(S, 'tr'):
+            S.tr = []; g = {}; r = np.random.default_rng(3); soil = solid2('soil', (.055, .035, .022), .9); [g.setdefault(tuple(np.round(o.location, 3)), []).append(o) for o in bpy.data.objects if o.name.startswith(('crown', 'trunk'))]
+            for loc, O_ in g.items():
+                B_ = np.array(loc); h = O_[0].scale[0]; C = B_ + [0, 0, .55 * h]; d = np.linalg.norm(C - H)
+                if 6674. / d ** 2 < 5.: continue
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.); k = bpy.context.object; V = np.array([v.co for v in k.data.vertices]); V = V * (1 + .22 * np.sin(V @ r.normal(0, 4, (3, 4)) + r.uniform(0, 6, 4)).mean(1, keepdims=True) * 2) * [.085, .085, .035]; k.data.vertices.foreach_set('co', V.astype('f4').ravel()); k.data.materials.append(soil); k.scale = (h,) * 3
+                wait = .25 + 1.1 * (1 - 6674. / d ** 2 / 14.) + r.uniform(0, .25); t, x, v, T, X_ = 0., d, 0., [0.], [d]; end = 4.6 + .62 * h * r.uniform(.8, 1.)
+                while x > end: v += 6674. / x ** 2 / 240; x -= v / 240; t += 1 / 240; T.append(t); X_.append(x)
+                S.tr.append((O_ + [k], B_, C, h, d, max(.1, wait), np.array(T), np.array(X_), r.uniform(0, 6.28)))
+        for O_, B_, C, h, d, wait, T, X_, ro in S.tr:
+            for o in O_: o.animation_data_clear(); o.rotation_mode = 'QUATERNION'
+            for g, e in ((0, -.5), (1, 0), (2, .5)):
+                t = (f + e * rate) / 45; u = (H - C) / d; a = np.clip(t / (wait + .5 * T[-1]), 0, 1) ** 2; x = np.interp(t - wait, T, X_); up = Vector((0, 0, 1)); q = up.rotation_difference(Vector(u)); q = Vector((0, 0, 1)).rotation_difference(Vector(u)).__class__().slerp(q, float(a)); c = H - u * x; p = c - np.array(q @ up) * .55 * h * 1.
+                for o in O_: o.rotation_quaternion = q; o.location = tuple(p); o.keyframe_insert('location', frame=g); o.keyframe_insert('rotation_quaternion', frame=g)
+            for o in O_: FV.lin(o)
     def cam(S, co, c, h, h1=None):      # h = where the hammer is
         e, t, v, *z = c.split(':'); z = float(z[0]) if z else 0.; e, t = [np.array([float(q) for q in s.split(',')]) for s in (e, t)]; co.animation_data_clear(); o = np.array([0, 0, h[2] * z]); co.location = e + o; co.rotation_mode = 'XYZ'; co.rotation_euler = (Vector(t + o) - Vector(e + o)).to_track_quat('-Z', 'Y').to_euler(); co.data.sensor_fit = 'HORIZONTAL'; co.data.angle = math.radians(float(v))
         if z and h1 is not None: [(setattr(co, 'location', e + o + np.array([0, 0, h1 * z * k])), co.keyframe_insert('location', frame=f)) for f, k in ((0, -.5), (1, 0), (2, .5))]; FV.lin(co)
