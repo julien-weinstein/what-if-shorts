@@ -13,3 +13,4 @@ midtown_0 7 frame 1779 took 38.7, 37.3 s each, 31 done
 midtown_0 17 frame 1789 took 39.5, 38.5 s each, 41 done
 midtown_0 27 frame 1799 took 37.9, 38.3 s each, 51 done
 midtown_0 37 frame 1809 took 41.2, 39.0 s each, 61 done
+midtown_0 47 frame 1819 took 41.5, 39.0 s each, 71 done
