@@ -1,5 +1,3 @@
-     "cpu"      : "x86_64"
-   Kernel cache:
      /root/.cache/warp/1.20.1
 built roof 9.0
 roof_0 0 frame 908 took 36.4, 36.4 s each, 1 done
@@ -23,3 +21,5 @@ roof_0 17 frame 925 took 22.0, 21.3 s each, 18 done
 roof_0 18 frame 926 took 21.1, 21.3 s each, 19 done
 roof_0 19 frame 927 took 20.9, 21.3 s each, 20 done
 roof_0 20 frame 928 took 21.0, 21.3 s each, 21 done
+roof_0 21 frame 929 took 20.8, 21.3 s each, 22 done
+roof_0 22 frame 930 took 20.5, 21.2 s each, 23 done
