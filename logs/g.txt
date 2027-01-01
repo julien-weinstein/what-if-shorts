@@ -20,3 +20,5 @@ hiro_0 94 frame 1993 took 33.2, 30.7 s each, 101 done
 hiro_1 8 frame 2003 took 32.4, 30.9 s each, 111 done
 hiro_1 18 frame 2013 took 32.5, 31.0 s each, 121 done
 hiro_1 28 frame 2023 took 32.2, 31.1 s each, 131 done
+FINISHED early: job withdrawn 137
+FINISHED 137
