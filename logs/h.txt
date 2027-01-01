@@ -13,3 +13,4 @@ normal_1 46 frame 241 took 11.5, 12.0 s each, 31 done
 normal_1 56 frame 251 took 11.7, 11.9 s each, 41 done
 normal_1 66 frame 261 took 11.3, 11.9 s each, 51 done
 normal_1 76 frame 271 took 12.7, 11.9 s each, 61 done
+normal_1 86 frame 281 took 12.7, 12.0 s each, 71 done
