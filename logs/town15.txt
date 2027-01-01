@@ -16,3 +16,5 @@ weight_0 88 frame 1965 took 27.1, 27.3 s each, 6 done
 weight_1 1 frame 1980 took 19.7, 26.2 s each, 7 done
 weight_1 16 frame 1995 took 23.4, 25.9 s each, 8 done
 weight_1 31 frame 2010 took 23.4, 25.6 s each, 9 done
+weight_1 46 frame 2025 took 26.2, 25.7 s each, 10 done
+weight_1 61 frame 2040 took 26.9, 25.8 s each, 11 done
