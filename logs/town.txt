@@ -11,3 +11,4 @@ drop_1 99 frame 2720 took 58.8, 58.8 s each, 1 done
 drop_1 100 frame 2721 took 32.8, 45.8 s each, 2 done
 drop_1 101 frame 2722 took 31.6, 41.1 s each, 3 done
 drop_1 102 frame 2723 took 31.4, 38.7 s each, 4 done
+drop_1 103 frame 2724 took 31.0, 37.1 s each, 5 done
