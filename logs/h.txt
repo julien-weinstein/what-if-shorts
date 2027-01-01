@@ -7,3 +7,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built lobby 4.4
 glass_0 2 frame 575 took 15.7, 15.7 s each, 1 done
+glass_0 12 frame 585 took 11.1, 11.4 s each, 11 done
