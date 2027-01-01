@@ -8,3 +8,4 @@ Warp 1.20.1 initialized:
 pit 0.3 trees 57440 4.6
 built drop 20.2
 drop_1 139 frame 2760 took 63.7, 63.7 s each, 1 done
+drop_1 154 frame 2775 took 34.7, 49.2 s each, 2 done
