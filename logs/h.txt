@@ -1,18 +1,3 @@
-last_0 4 frame 3571 took 6.9, 7.2 s each, 5 done
-last_0 5 frame 3572 took 6.8, 7.2 s each, 6 done
-last_0 6 frame 3573 took 6.8, 7.2 s each, 7 done
-last_0 7 frame 3574 took 7.0, 7.1 s each, 8 done
-last_0 8 frame 3575 took 7.0, 7.1 s each, 9 done
-last_0 9 frame 3576 took 7.0, 7.1 s each, 10 done
-last_0 10 frame 3577 took 6.8, 7.1 s each, 11 done
-last_0 11 frame 3578 took 6.9, 7.1 s each, 12 done
-last_0 12 frame 3579 took 6.9, 7.1 s each, 13 done
-last_0 13 frame 3580 took 6.8, 7.1 s each, 14 done
-last_0 14 frame 3581 took 7.0, 7.1 s each, 15 done
-last_0 15 frame 3582 took 6.8, 7.1 s each, 16 done
-last_0 16 frame 3583 took 6.8, 7.0 s each, 17 done
-last_0 17 frame 3584 took 6.8, 7.1 s each, 18 done
-last_0 18 frame 3585 took 6.6, 7.0 s each, 19 done
 last_0 19 frame 3586 took 6.5, 7.0 s each, 20 done
 last_0 20 frame 3587 took 6.5, 7.0 s each, 21 done
 last_0 21 frame 3588 took 6.8, 7.0 s each, 22 done
@@ -23,3 +8,18 @@ last_0 25 frame 3592 took 6.5, 7.0 s each, 26 done
 last_0 26 frame 3593 took 6.7, 7.0 s each, 27 done
 last_0 27 frame 3594 took 6.9, 6.9 s each, 28 done
 last_0 28 frame 3595 took 6.9, 6.9 s each, 29 done
+last_0 29 frame 3596 took 6.8, 7.0 s each, 30 done
+last_0 30 frame 3597 took 6.5, 6.9 s each, 31 done
+last_0 31 frame 3598 took 6.6, 6.9 s each, 32 done
+last_0 32 frame 3599 took 6.6, 6.9 s each, 33 done
+last_0 33 frame 3600 took 6.7, 6.9 s each, 34 done
+last_0 34 frame 3601 took 6.7, 6.9 s each, 35 done
+FINISHED 35
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built lobby 2.9
