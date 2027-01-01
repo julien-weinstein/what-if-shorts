@@ -10,3 +10,5 @@ built iowa 11.0
 squeeze_0 25 frame 3465 took 38.3, 38.3 s each, 1 done
 squeeze_0 40 frame 3480 took 18.6, 28.4 s each, 2 done
 squeeze_0 55 frame 3495 took 20.1, 25.7 s each, 3 done
+squeeze_0 70 frame 3510 took 18.6, 23.9 s each, 4 done
+squeeze_0 85 frame 3525 took 20.5, 23.2 s each, 5 done
