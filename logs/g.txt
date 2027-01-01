@@ -1,5 +1,3 @@
-   Devices:
-     "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
 built wave 0.9
@@ -23,3 +21,5 @@ vacuum_0 160 frame 1217 took 4.0, 4.2 s each, 161 done
 beat_0 7 frame 1227 took 4.4, 4.2 s each, 171 done
 beat_0 17 frame 1237 took 4.1, 4.2 s each, 181 done
 beat_0 27 frame 1247 took 4.6, 4.2 s each, 191 done
+beat_0 37 frame 1257 took 4.2, 4.2 s each, 201 done
+beat_0 47 frame 1267 took 4.1, 4.2 s each, 211 done
