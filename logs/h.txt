@@ -7,3 +7,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built normal 1.0
 normal_1 16 frame 211 took 13.7, 13.7 s each, 1 done
+normal_1 26 frame 221 took 12.0, 12.3 s each, 11 done
