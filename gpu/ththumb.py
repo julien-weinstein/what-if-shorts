@@ -1,0 +1,5 @@
+"""Thumbnail of long-form #19: the two houses torn towards the hammer, the hammer itself large in front.   python3 gpu/ththumb.py PICTURE OUT.jpg [size x y turn]"""
+import sys, cv2, numpy as np; a = cv2.imread(sys.argv[1]); a = cv2.resize(a, (1920, 1080)).astype('f4') / 255; z, x, y, ro = map(float, sys.argv[3:7]) if len(sys.argv) > 3 else (1080, 960, 620, -18)
+s = cv2.imread('gpu/data/hammer.png', -1).astype('f4') / 255; s[..., :3] *= s[..., 3:]; k = z / 900; M = cv2.getRotationMatrix2D((450, 560), ro, k); M[:, 2] += [x - 450, y - 560]; s = cv2.warpAffine(s, M, (1920, 1080), flags=cv2.INTER_CUBIC); al = np.clip(s[..., 3:], 0, 1)
+a = a * (1 - .45 * cv2.GaussianBlur(al[..., 0], (0, 0), 30)[..., None]); c = s[..., :3]; c = c * 1.12; r = np.clip(c.min(-1) - .78, 0, 1) * 5 * al[..., 0]; x_ = a * (1 - al) + c; g = cv2.GaussianBlur(np.clip(r, 0, 1), (0, 0), 22)[..., None]; x_ = x_ + g * np.float32([1., .75, .35]) * 1.1
+cv2.imwrite(sys.argv[2], (np.clip(x_, 0, 1) * 255).astype('u1'), [1, 96])

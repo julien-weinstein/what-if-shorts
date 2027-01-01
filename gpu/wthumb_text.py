@@ -22,3 +22,5 @@ if st == 'proton': T(55, 20, '+1', 390, '#ffd23c'); T(62, 398, 'PROTON', 185, '#
 if st == 'glass': T(700, 800, '+1', 205, '#ffd23c'); T(960, 800, 'PROTON', 205, '#ffffff'); im.convert('RGB').save(out, quality=93)
 if st == 'loud': T(960, 30, 'LED ZEPPELIN', 216, '#ffffff', 'mt'); T(960, 250, 'AT 300 DECIBELS', 128, '#ffd23c', 'mt'); im.convert('RGB').save(out, quality=93)
 if st == 'atom': T(600, 822, '+1', 232, '#ffd23c'); T(895, 822, 'PROTON', 232, '#ffffff'); im.convert('RGB').save(out, quality=93)
+if st == 'heavy': T(1880, 690, '16 TRILLION', 205, '#ffd23c', 'rt'); T(1880, 885, 'TONS', 190, '#ffffff', 'rt'); im.convert('RGB').save(out, quality=93)
+if st == 'heavy2': T(960, 22, '100 BILLION TONS', 205, '#ffd23c', 'mt'); im.convert('RGB').save(out, quality=93)
