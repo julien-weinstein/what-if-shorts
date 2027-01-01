@@ -22,3 +22,4 @@ crowd_1 30 frame 839 took 17.0, 15.5 s each, 121 done
 crowd_1 40 frame 849 took 18.4, 15.7 s each, 131 done
 crowd_1 50 frame 859 took 19.7, 15.9 s each, 141 done
 crowd_1 60 frame 869 took 18.1, 16.0 s each, 151 done
+crowd_1 70 frame 879 took 16.2, 16.1 s each, 161 done
