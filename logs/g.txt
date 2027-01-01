@@ -1,4 +1,3 @@
-air_0 65 frame 3237 took 16.2, 10.0 s each, 66 done
 air_0 66 frame 3238 took 15.4, 10.1 s each, 67 done
 air_0 67 frame 3239 took 13.8, 10.2 s each, 68 done
 air_0 68 frame 3240 took 14.1, 10.2 s each, 69 done
@@ -23,3 +22,4 @@ saturn_0 9 frame 1396 took 39.6, 41.7 s each, 11 done
 saturn_0 19 frame 1406 took 33.0, 37.9 s each, 21 done
 saturn_0 29 frame 1416 took 33.4, 36.5 s each, 31 done
 saturn_0 39 frame 1426 took 31.4, 36.1 s each, 41 done
+saturn_0 49 frame 1436 took 32.5, 35.6 s each, 51 done
