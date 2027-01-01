@@ -1,9 +1,3 @@
-last_0 3 frame 3570 took 7.3, 8.1 s each, 4 done
-last_0 4 frame 3571 took 7.4, 7.9 s each, 5 done
-FINISHED early: job withdrawn 5
-FINISHED 5
-Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
-Warp 1.20.1 initialized:
    CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
    Devices:
      "cpu"      : "x86_64"
@@ -23,3 +17,9 @@ Warp 1.20.1 initialized:
 built normal 1.1
 rule_1 28 frame 400 took 17.4, 17.4 s each, 1 done
 rule_1 29 frame 401 took 16.1, 16.8 s each, 2 done
+rule_1 30 frame 402 took 15.8, 16.4 s each, 3 done
+rule_1 31 frame 403 took 15.7, 16.3 s each, 4 done
+rule_1 32 frame 404 took 15.6, 16.1 s each, 5 done
+FINISHED early: job withdrawn 5
+FINISHED 5
+FINISHED all
