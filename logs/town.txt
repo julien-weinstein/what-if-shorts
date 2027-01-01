@@ -9,3 +9,4 @@ pit 0.0 trees 48952 0.3
 built throw 12.3
 throw_0 0 frame 2269 took 42.6, 42.6 s each, 1 done
 throw_0 10 frame 2279 took 20.1, 22.2 s each, 11 done
+throw_0 20 frame 2289 took 20.2, 21.5 s each, 21 done
