@@ -1,5 +1,3 @@
-beat_1 92 frame 1369 took 44.7, 39.1 s each, 16 done
-beat_1 93 frame 1370 took 41.2, 39.2 s each, 17 done
 beat_1 94 frame 1371 took 44.2, 39.5 s each, 18 done
 beat_1 95 frame 1372 took 38.3, 39.5 s each, 19 done
 beat_1 96 frame 1373 took 37.4, 39.4 s each, 20 done
@@ -23,3 +21,5 @@ saturn_1 31 frame 1487 took 35.3, 38.4 s each, 37 done
 saturn_1 32 frame 1488 took 33.6, 38.3 s each, 38 done
 saturn_1 33 frame 1489 took 35.9, 38.2 s each, 39 done
 saturn_1 34 frame 1490 took 36.4, 38.2 s each, 40 done
+saturn_1 35 frame 1491 took 36.7, 38.1 s each, 41 done
+saturn_1 36 frame 1492 took 36.1, 38.1 s each, 42 done
