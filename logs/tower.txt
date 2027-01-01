@@ -1,0 +1,25 @@
+Module build e996808 load on device 'cpu' took 4357.59 ms  (compiled)
+standing by itself: broken 0.0132 speed 2.90 moved 0.538
+0 117s t 0.00 hammer z 156.0 broken 0.000 middle height 73.0 of 73.3 fastest 3/4 folded 0
+15 212s t 0.50 hammer z 154.8 broken 0.005 middle height 73.1 of 73.3 fastest 1/5 folded 0
+30 310s t 1.00 hammer z 151.1 broken 0.006 middle height 73.1 of 73.3 fastest 1/10 folded 0
+45 403s t 1.50 hammer z 145.0 broken 0.007 middle height 73.0 of 73.3 fastest 2/15 folded 0
+60 497s t 2.00 hammer z 136.4 broken 0.085 middle height 73.0 of 73.3 fastest 4/20 folded 0
+75 597s t 2.50 hammer z 125.3 broken 0.095 middle height 72.9 of 73.3 fastest 9/24 folded 0
+90 698s t 3.00 hammer z 111.9 broken 0.163 middle height 72.8 of 73.3 fastest 13/29 folded 1
+105 797s t 3.50 hammer z 95.9 broken 0.202 middle height 72.6 of 73.3 fastest 17/31 folded 5
+120 898s t 4.00 hammer z 77.5 broken 0.282 middle height 72.3 of 73.3 fastest 21/44 folded 7
+135 998s t 4.50 hammer z 56.7 broken 0.331 middle height 71.8 of 73.3 fastest 25/37 folded 17
+150 1097s t 5.00 hammer z 33.4 broken 0.392 middle height 71.1 of 73.3 fastest 29/39 folded 31
+165 1196s t 5.50 hammer z 7.6 broken 0.432 middle height 70.0 of 73.3 fastest 32/43 folded 58
+180 1292s t 6.00 hammer z -20.6 broken 0.447 middle height 68.7 of 73.3 fastest 36/44 folded 61
+195 1391s t 6.50 hammer z -51.2 broken 0.452 middle height 67.2 of 73.3 fastest 39/49 folded 65
+210 1488s t 7.00 hammer z -84.3 broken 0.457 middle height 65.4 of 73.3 fastest 43/50 folded 70
+225 1591s t 7.50 hammer z -119.9 broken 0.469 middle height 63.7 of 73.3 fastest 43/53 folded 70
+240 1691s t 8.00 hammer z -157.9 broken 0.480 middle height 63.0 of 73.3 fastest 40/48 folded 70
+255 1795s t 8.50 hammer z -198.4 broken 0.485 middle height 62.4 of 73.3 fastest 39/45 folded 70
+270 1899s t 9.00 hammer z -241.3 broken 0.486 middle height 61.9 of 73.3 fastest 38/47 folded 70
+285 2003s t 9.50 hammer z -286.7 broken 0.488 middle height 61.6 of 73.3 fastest 34/49 folded 70
+300 2113s t 10.00 hammer z -334.5 broken 0.488 middle height 61.5 of 73.3 fastest 30/46 folded 70
+315 2238s t 10.50 hammer z -384.8 broken 0.489 middle height 61.4 of 73.3 fastest 10/45 folded 70
+DONE
