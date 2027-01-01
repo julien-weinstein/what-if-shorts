@@ -17,3 +17,5 @@ forty_1 50 frame 2293 took 1.5, 1.8 s each, 141 done
 forty_1 60 frame 2303 took 1.6, 1.7 s each, 151 done
 forty_1 70 frame 2313 took 1.6, 1.7 s each, 161 done
 forty_1 80 frame 2323 took 1.5, 1.7 s each, 171 done
+forty_1 90 frame 2333 took 1.6, 1.7 s each, 181 done
+forty_1 100 frame 2343 took 1.7, 1.7 s each, 191 done
