@@ -8,3 +8,5 @@ Warp 1.20.1 initialized:
 built city 10.9
 hiro_1 35 frame 2030 took 55.4, 55.4 s each, 1 done
 hiro_1 36 frame 2031 took 34.2, 44.8 s each, 2 done
+hiro_1 37 frame 2032 took 32.9, 40.8 s each, 3 done
+hiro_1 38 frame 2033 took 33.6, 39.0 s each, 4 done
