@@ -19,3 +19,4 @@ stairway_0 127 frame 3408 took 17.3, 14.4 s each, 161 done
 stairway_0 137 frame 3418 took 17.7, 14.6 s each, 171 done
 stairway_0 147 frame 3428 took 16.9, 14.8 s each, 181 done
 stairway_0 157 frame 3438 took 17.2, 14.8 s each, 191 done
+stairway_0 167 frame 3448 took 9.2, 14.9 s each, 201 done
