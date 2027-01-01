@@ -16,3 +16,6 @@ FileNotFoundError: [Errno 2] No such file or directory: 'out/ox/lake'
 built cut 0.0
 through_0 0 frame 2791 took 8.7, 8.7 s each, 1 done
 through_0 10 frame 2801 took 0.9, 2.0 s each, 11 done
+through_0 20 frame 2811 took 0.9, 1.6 s each, 21 done
+through_0 30 frame 2821 took 1.0, 1.5 s each, 31 done
+through_0 40 frame 2831 took 1.2, 1.4 s each, 41 done
