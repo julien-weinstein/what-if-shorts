@@ -1,25 +1,25 @@
-forty_1 80 frame 2323 took 1.5, 1.7 s each, 171 done
-forty_1 90 frame 2333 took 1.6, 1.7 s each, 181 done
-forty_1 100 frame 2343 took 1.7, 1.7 s each, 191 done
-forty_1 110 frame 2353 took 1.7, 1.7 s each, 201 done
-FINISHED 203
-built isle 0.0
-island_0 0 frame 2356 took 12.8, 12.8 s each, 1 done
-island_0 1 frame 2357 took 0.9, 6.9 s each, 2 done
-island_0 2 frame 2358 took 0.9, 4.9 s each, 3 done
-island_0 3 frame 2359 took 1.0, 3.9 s each, 4 done
-island_0 4 frame 2360 took 0.6, 3.3 s each, 5 done
-island_0 5 frame 2361 took 1.1, 3.0 s each, 6 done
-island_0 6 frame 2362 took 1.0, 2.7 s each, 7 done
-island_0 7 frame 2363 took 1.0, 2.5 s each, 8 done
-island_0 8 frame 2364 took 1.1, 2.3 s each, 9 done
-island_0 9 frame 2365 took 1.0, 2.2 s each, 10 done
-island_0 10 frame 2366 took 1.0, 2.1 s each, 11 done
-island_0 11 frame 2367 took 1.1, 2.0 s each, 12 done
-island_0 12 frame 2368 took 1.0, 2.0 s each, 13 done
-island_0 13 frame 2369 took 1.0, 1.9 s each, 14 done
-island_0 14 frame 2370 took 0.7, 1.8 s each, 15 done
-island_0 15 frame 2371 took 1.0, 1.8 s each, 16 done
-island_0 16 frame 2372 took 1.0, 1.7 s each, 17 done
-island_0 17 frame 2373 took 1.0, 1.7 s each, 18 done
-island_0 18 frame 2374 took 1.1, 1.7 s each, 19 done
+island_0 21 frame 2377 took 1.1, 1.6 s each, 22 done
+island_0 22 frame 2378 took 1.1, 1.6 s each, 23 done
+island_0 23 frame 2379 took 1.1, 1.6 s each, 24 done
+island_0 24 frame 2380 took 0.7, 1.5 s each, 25 done
+island_0 25 frame 2381 took 1.1, 1.5 s each, 26 done
+island_0 26 frame 2382 took 1.1, 1.5 s each, 27 done
+island_0 27 frame 2383 took 1.1, 1.5 s each, 28 done
+island_0 28 frame 2384 took 1.2, 1.5 s each, 29 done
+island_0 29 frame 2385 took 1.2, 1.5 s each, 30 done
+island_0 30 frame 2386 took 1.2, 1.5 s each, 31 done
+island_0 31 frame 2387 took 1.2, 1.5 s each, 32 done
+island_0 32 frame 2388 took 1.2, 1.5 s each, 33 done
+island_0 33 frame 2389 took 1.2, 1.5 s each, 34 done
+island_0 34 frame 2390 took 0.8, 1.4 s each, 35 done
+island_0 35 frame 2391 took 1.2, 1.4 s each, 36 done
+island_0 36 frame 2392 took 1.2, 1.4 s each, 37 done
+island_0 37 frame 2393 took 1.3, 1.4 s each, 38 done
+island_0 38 frame 2394 took 1.3, 1.4 s each, 39 done
+FINISHED 39
+built tsar 0.0
+tsar_0 130 frame 2785 took 13.2, 13.2 s each, 1 done
+tsar_0 131 frame 2786 took 1.3, 7.2 s each, 2 done
+tsar_0 132 frame 2787 took 1.3, 5.3 s each, 3 done
+tsar_0 133 frame 2788 took 1.3, 4.3 s each, 4 done
+tsar_0 134 frame 2789 took 1.3, 3.7 s each, 5 done
