@@ -1,0 +1,23 @@
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+nodes 14663 springs 114505 dt 1.1849291172997063e-05
+0 0s t 0.000 hammer z 4.20 torn 0.000 fastest 0 middle of the roof 1.45 ends 0.98
+Module crush ecffd50 load on device 'cpu' took 4398.38 ms  (compiled)
+10 57s t 0.083 hammer z 2.97 torn 0.000 fastest 1 middle of the roof 1.42 ends 0.95
+20 110s t 0.167 hammer z 1.67 torn 0.000 fastest 1 middle of the roof 1.41 ends 0.94
+30 174s t 0.250 hammer z 0.31 torn 0.002 fastest 17 middle of the roof 1.31 ends 0.87
+40 229s t 0.333 hammer z -1.13 torn 0.003 fastest 13 middle of the roof 1.39 ends 0.96
+50 281s t 0.417 hammer z -2.63 torn 0.003 fastest 7 middle of the roof 1.48 ends 1.03
+60 336s t 0.500 hammer z -4.20 torn 0.003 fastest 4 middle of the roof 1.50 ends 1.03
+70 392s t 0.583 hammer z -5.84 torn 0.003 fastest 3 middle of the roof 1.44 ends 0.94
+80 458s t 0.667 hammer z -7.55 torn 0.003 fastest 3 middle of the roof 1.33 ends 0.83
+90 514s t 0.750 hammer z -9.32 torn 0.003 fastest 3 middle of the roof 1.35 ends 0.84
+100 572s t 0.833 hammer z -11.17 torn 0.003 fastest 2 middle of the roof 1.39 ends 0.91
+110 630s t 0.917 hammer z -13.08 torn 0.003 fastest 2 middle of the roof 1.40 ends 0.92
+120 681s t 1.000 hammer z -15.06 torn 0.003 fastest 2 middle of the roof 1.36 ends 0.87
+DONE
