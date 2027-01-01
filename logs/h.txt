@@ -17,3 +17,4 @@ glass_0 72 frame 645 took 12.0, 11.7 s each, 71 done
 glass_0 82 frame 655 took 11.2, 11.7 s each, 81 done
 glass_0 92 frame 665 took 10.8, 11.6 s each, 91 done
 glass_0 102 frame 675 took 10.1, 11.5 s each, 101 done
+glass_0 112 frame 685 took 9.5, 11.4 s each, 111 done
