@@ -13,3 +13,4 @@ glass_0 32 frame 605 took 11.3, 11.2 s each, 31 done
 glass_0 42 frame 615 took 11.8, 11.4 s each, 41 done
 glass_0 52 frame 625 took 12.1, 11.5 s each, 51 done
 glass_0 62 frame 635 took 12.4, 11.6 s each, 61 done
+glass_0 72 frame 645 took 12.0, 11.7 s each, 71 done
