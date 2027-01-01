@@ -1,5 +1,3 @@
-cups_0 93 frame 545 took 13.9, 13.6 s each, 17 done
-cups_0 94 frame 546 took 15.5, 13.7 s each, 18 done
 cups_0 95 frame 547 took 14.8, 13.7 s each, 19 done
 cups_0 96 frame 548 took 14.2, 13.8 s each, 20 done
 cups_0 97 frame 549 took 15.1, 13.8 s each, 21 done
@@ -23,3 +21,5 @@ cups_0 114 frame 566 took 14.6, 14.2 s each, 38 done
 cups_0 115 frame 567 took 14.9, 14.2 s each, 39 done
 cups_0 116 frame 568 took 14.7, 14.2 s each, 40 done
 cups_0 117 frame 569 took 16.8, 14.3 s each, 41 done
+cups_0 118 frame 570 took 15.7, 14.3 s each, 42 done
+cups_0 119 frame 571 took 16.5, 14.4 s each, 43 done
