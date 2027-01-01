@@ -1,7 +1,3 @@
-rule_1 53 frame 425 took 17.3, 17.2 s each, 27 done
-rule_1 54 frame 426 took 15.8, 17.1 s each, 28 done
-rule_1 55 frame 427 took 16.5, 17.1 s each, 29 done
-rule_1 56 frame 428 took 15.9, 17.1 s each, 30 done
 rule_1 57 frame 429 took 16.4, 17.0 s each, 31 done
 rule_1 58 frame 430 took 15.3, 17.0 s each, 32 done
 rule_1 59 frame 431 took 15.7, 17.0 s each, 33 done
@@ -23,3 +19,7 @@ rule_1 74 frame 446 took 15.7, 16.7 s each, 48 done
 rule_1 75 frame 447 took 15.8, 16.7 s each, 49 done
 rule_1 76 frame 448 took 15.7, 16.6 s each, 50 done
 rule_1 77 frame 449 took 15.4, 16.6 s each, 51 done
+rule_1 78 frame 450 took 15.7, 16.6 s each, 52 done
+rule_1 79 frame 451 took 16.0, 16.6 s each, 53 done
+FINISHED 53
+FINISHED all
