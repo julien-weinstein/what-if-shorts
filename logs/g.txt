@@ -15,3 +15,8 @@ coast_0 0 frame 2812 took 13.4, 13.4 s each, 1 done
 coast_0 10 frame 2822 took 0.4, 2.0 s each, 11 done
 coast_0 20 frame 2832 took 0.4, 1.4 s each, 21 done
 coast_0 30 frame 2842 took 0.4, 1.2 s each, 31 done
+coast_0 40 frame 2852 took 0.4, 1.1 s each, 41 done
+coast_0 50 frame 2862 took 0.5, 1.0 s each, 51 done
+coast_0 60 frame 2872 took 0.5, 1.0 s each, 61 done
+coast_0 70 frame 2882 took 0.5, 1.0 s each, 71 done
+coast_0 80 frame 2892 took 0.5, 0.9 s each, 81 done
