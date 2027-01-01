@@ -3,7 +3,7 @@ Each place has its own flat map (metres, x east, y north, from its centre). DIR 
 import sys, os, math; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_]; os.chdir(H_ + '/..')
 import numpy as np, t2map as T; from pyproj import Transformer
 NY = (40.7549, -73.9840); V = 686. * 3.6      # km/h, Mach 2
-P = dict(nyr=(40.7549, -73.9840), nyx=(40.7549, -73.9840), lev=(40.7259, -73.5143), nyc=(40.735, -73.990), chi=(41.880, -87.632), sfo=(37.8199, -122.4783), par=(48.8584, 2.2945), tun=(60.886, 101.894), giz=(29.9792, 31.1342), tok=(35.6586, 139.7454), dxb=(25.1972, 55.2744), eve=(27.9881, 86.9250), syd=(-33.8568, 151.2153), per=(-31.9535, 115.8570))
+P = dict(nyr=(40.7549, -73.9840), nyx=(40.7549, -73.9840), lev=(40.7259, -73.5143), nyc=(40.735, -73.990), chi=(41.880, -87.632), sfo=(37.8199, -122.4783), par=(48.8584, 2.2945), tun=(60.886, 101.894), giz=(29.9792, 31.1342), tok=(35.6586, 139.7454), dxb=(25.1972, 55.2744), eve=(27.9881, 86.9250), syd=(-33.8568, 151.2153), per=(-31.9535, 115.8570), ia=(40.7570, -93.3188))
 HALF = dict(nyr=(150000, 60), nyx=(520000, 240), eve=(16000, 10), sfo=(9000, 6), tun=(9000, 8)); OUT = 'out/nb/map'
 def use(n):
     b = n.split('_')[0]; la, lo = P[b]; A = f'+proj=aeqd +lat_0={la} +lon_0={lo} +R=6371000 +units=m'; T.LAT, T.LON = la, lo; T.TO = Transformer.from_crs('EPSG:4326', A, always_xy=True); T.BACK = Transformer.from_crs(A, 'EPSG:4326', always_xy=True); T.AE = A; T.OUT = OUT; T.A[b] = ((la, lo), *HALF.get(b, (6000, 5))); T.A[b + 'w'] = ((la, lo), 30000, 15); return b

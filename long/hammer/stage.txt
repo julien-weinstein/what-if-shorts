@@ -1,0 +1,3 @@
+sim th/tower 1 $PY gpu/thsim.py tower 330
+sim th/street 2 $PY gpu/thsim.py street 200
+sim th/car 3 $PY gpu/thcar.py out/th/car 130 .07 4
