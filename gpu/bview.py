@@ -122,9 +122,9 @@ def trees(P, r, dens=1.):      # crowns made of thousands of leaves
         for k in range(16):
             a = k * 2.4; ra = .30 * math.sqrt(k / 16); c = np.array([math.cos(a) * ra, math.sin(a) * ra, .66 + .24 * (1 - (ra / .3) ** 2) * r.uniform(.2, 1) - .12 * r.random()]); m = int(700 * dens); d = r.normal(0, 1, (m, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True); p = c + d * (r.uniform(.5, 1, m) ** .4)[:, None] * r.uniform(.10, .15); u = r.normal(0, 1, (m, 3)); u /= np.linalg.norm(u, axis=1, keepdims=True); w = np.cross(u, d + .3 * r.normal(0, 1, (m, 3))); w /= np.linalg.norm(w, axis=1, keepdims=True); z = r.uniform(.007, .013, m)[:, None] / dens ** .5; V.append(np.stack([p - u * z, p + w * z * .6, p + u * z, p - w * z * .6], 1)); T.append(np.repeat(np.clip(.5 * r.random(m) + .5 * d[:, 2] + .15, 0, 1), 4))
         V = np.concatenate(V).reshape(-1, 3); o = mesh('crown', V, np.arange(len(V)).reshape(-1, 4), lm); attr(o, 'tone', np.concatenate(T)); u = lathe('trunk', [(.03, 0), (.02, .4), (.008, .8)], tr, 10); proto.append((o, u))
-    for i, (x, y, h) in enumerate(P):
+    for i, (x, y, h, *z) in enumerate(P):
         for o in proto[i % 3]:
-            n = o if i < 3 else o.copy(); i < 3 or link(n); n.location = (x, y, 0); n.scale = (h,) * 3; n.rotation_euler = (0, 0, i * 1.7)
+            n = o if i < 3 else o.copy(); i < 3 or link(n); n.location = (x, y, z[0] if z else 0); n.scale = (h,) * 3; n.rotation_euler = (0, 0, i * 1.7)
 @sets
 def cara(): sky(36, 205, .09); flat('g', solid2('tarmac', (.075, .075, .08), 1.2), -300, -300, 300, 300); boxes('line', [(x, y, .003) for x in np.arange(-60, 60, 5.2) for y in (-1.7, 1.7)], [(3., .12, .004)] * 48, mat('ln', (.75, .75, .72), .7)[0]); trees([(x, 26 + 4 * math.sin(x), 8 + 2 * math.sin(x * 3)) for x in np.arange(-70, 90, 7.)], np.random.default_rng(1), .7); return dict(metal='car')
 @sets
