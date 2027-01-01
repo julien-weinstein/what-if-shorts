@@ -1,0 +1,25 @@
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+nodes 65550 springs 545508 dt 2.0322879469593484e-05
+0 0s t 0.000 hammer x -4.20 at 140 km/h torn 0.000 fastest 0 cars at [0.0, 2.7, 5.5, 8.2, 11.0, 13.8]
+Module crush 09fadb2 load on device 'cpu' took 4484.76 ms  (compiled)
+10 22s t 0.083 hammer x -0.96 at 140 km/h torn 0.000 fastest 9 cars at [0.0, 2.7, 5.5, 8.2, 11.0, 13.8]
+20 166s t 0.167 hammer x 2.23 at 135 km/h torn 0.010 fastest 35 cars at [1.4, 3.0, 5.5, 8.2, 11.0, 13.8]
+30 323s t 0.250 hammer x 5.31 at 131 km/h torn 0.019 fastest 39 cars at [3.6, 4.8, 6.4, 8.3, 11.0, 13.8]
+40 478s t 0.333 hammer x 8.29 at 126 km/h torn 0.026 fastest 33 cars at [5.5, 6.1, 7.9, 9.6, 11.4, 13.8]
+50 640s t 0.417 hammer x 11.16 at 122 km/h torn 0.032 fastest 33 cars at [7.4, 7.2, 9.2, 10.9, 12.6, 14.4]
+60 795s t 0.500 hammer x 13.94 at 118 km/h torn 0.037 fastest 33 cars at [9.3, 8.3, 10.2, 12.4, 14.1, 15.9]
+70 955s t 0.583 hammer x 16.65 at 117 km/h torn 0.039 fastest 32 cars at [11.2, 9.3, 11.2, 14.0, 16.0, 17.7]
+80 1123s t 0.667 hammer x 19.36 at 117 km/h torn 0.041 fastest 36 cars at [13.1, 10.2, 12.3, 15.7, 18.2, 19.9]
+90 1297s t 0.750 hammer x 22.07 at 117 km/h torn 0.042 fastest 34 cars at [15.0, 11.2, 13.3, 17.3, 20.6, 22.1]
+100 1466s t 0.833 hammer x 24.77 at 117 km/h torn 0.043 fastest 46 cars at [16.9, 12.1, 14.4, 18.9, 22.7, 24.5]
+110 1649s t 0.917 hammer x 27.48 at 117 km/h torn 0.044 fastest 44 cars at [18.8, 13.0, 15.5, 20.6, 24.8, 27.4]
+120 1830s t 1.000 hammer x 30.18 at 117 km/h torn 0.044 fastest 43 cars at [20.7, 14.0, 16.6, 22.2, 26.9, 30.6]
+130 2003s t 1.083 hammer x 32.89 at 117 km/h torn 0.044 fastest 37 cars at [22.6, 14.9, 17.6, 23.8, 29.0, 33.6]
+140 2184s t 1.167 hammer x 35.60 at 117 km/h torn 0.044 fastest 34 cars at [24.5, 15.9, 18.7, 25.4, 31.0, 36.2]
+150 2367s t 1.250 hammer x 38.30 at 117 km/h torn 0.045 fastest 41 cars at [26.4, 16.8, 19.8, 27.1, 33.1, 38.7]
+160 2544s t 1.333 hammer x 41.01 at 117 km/h torn 0.045 fastest 40 cars at [28.3, 17.8, 20.8, 28.7, 35.2, 41.1]
+170 2721s t 1.417 hammer x 43.71 at 117 km/h torn 0.045 fastest 41 cars at [30.2, 18.7, 21.9, 30.3, 37.3, 44.0]
+180 2906s t 1.500 hammer x 46.42 at 117 km/h torn 0.045 fastest 33 cars at [32.1, 19.7, 23.0, 31.9, 39.3, 46.8]
+DONE
