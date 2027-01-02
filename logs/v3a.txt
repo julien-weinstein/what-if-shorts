@@ -1,13 +1,3 @@
-island_0 90 frame 5404 took 3.9, 4.3 s each, 29 done
-island_0 91 frame 5405 took 3.5, 4.3 s each, 30 done
-island_0 92 frame 5406 took 2.8, 4.3 s each, 31 done
-island_0 93 frame 5407 took 2.7, 4.2 s each, 32 done
-island_0 94 frame 5408 took 2.9, 4.2 s each, 33 done
-island_0 95 frame 5409 took 3.7, 4.2 s each, 34 done
-island_0 96 frame 5410 took 3.9, 4.1 s each, 35 done
-island_0 97 frame 5411 took 3.6, 4.1 s each, 36 done
-island_0 98 frame 5412 took 3.5, 4.1 s each, 37 done
-island_0 99 frame 5413 took 2.7, 4.1 s each, 38 done
 island_0 100 frame 5414 took 3.2, 4.1 s each, 39 done
 island_0 101 frame 5415 took 3.6, 4.1 s each, 40 done
 island_0 102 frame 5416 took 4.0, 4.1 s each, 41 done
@@ -23,3 +13,13 @@ island_0 111 frame 5425 took 3.0, 3.9 s each, 50 done
 island_0 112 frame 5426 took 3.0, 3.9 s each, 51 done
 island_0 113 frame 5427 took 3.4, 3.9 s each, 52 done
 island_0 114 frame 5428 took 3.4, 3.9 s each, 53 done
+island_0 115 frame 5429 took 4.3, 3.9 s each, 54 done
+island_0 116 frame 5430 took 4.1, 3.9 s each, 55 done
+island_0 117 frame 5431 took 4.1, 3.9 s each, 56 done
+island_0 118 frame 5432 took 4.1, 3.9 s each, 57 done
+island_0 119 frame 5433 took 4.1, 3.9 s each, 58 done
+island_0 120 frame 5434 took 3.8, 3.9 s each, 59 done
+island_0 121 frame 5435 took 3.7, 3.9 s each, 60 done
+island_0 122 frame 5436 took 3.9, 3.9 s each, 61 done
+island_0 123 frame 5437 took 3.9, 3.9 s each, 62 done
+island_0 124 frame 5438 took 3.9, 3.9 s each, 63 done
