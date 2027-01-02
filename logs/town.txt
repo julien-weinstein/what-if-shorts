@@ -17,3 +17,4 @@ drop_1 15 frame 2636 took 26.9, 25.1 s each, 61 done
 drop_1 25 frame 2646 took 29.2, 25.5 s each, 71 done
 drop_1 35 frame 2656 took 29.3, 25.8 s each, 81 done
 drop_1 45 frame 2666 took 28.9, 26.3 s each, 91 done
+drop_1 55 frame 2676 took 33.6, 27.0 s each, 101 done
