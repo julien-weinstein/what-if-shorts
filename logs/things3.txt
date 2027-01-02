@@ -12,3 +12,4 @@ bridge_1 20 frame 691 took 8.8, 10.7 s each, 21 done
 bridge_1 30 frame 701 took 10.0, 10.4 s each, 31 done
 bridge_1 40 frame 711 took 10.0, 10.2 s each, 41 done
 bridge_1 50 frame 721 took 9.5, 10.1 s each, 51 done
+bridge_1 60 frame 731 took 9.7, 10.1 s each, 61 done
