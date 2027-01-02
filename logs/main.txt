@@ -1,7 +1,3 @@
-FINISHED early: job withdrawn 83
-FINISHED 83
-Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
-Warp 1.20.1 initialized:
    CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
    Devices:
      "cpu"      : "x86_64"
@@ -23,3 +19,7 @@ ship_1 150 frame 1451 took 14.5, 14.5 s each, 1 done
 ship_1 151 frame 1452 took 12.3, 13.4 s each, 2 done
 ship_1 152 frame 1453 took 12.1, 13.0 s each, 3 done
 ship_1 153 frame 1454 took 12.2, 12.8 s each, 4 done
+ship_1 154 frame 1455 took 12.2, 12.7 s each, 5 done
+FINISHED early: job withdrawn 5
+FINISHED 5
+FINISHED all
