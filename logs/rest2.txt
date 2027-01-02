@@ -9,3 +9,4 @@ pit 0.1 trees 11543 0.1
 built iowa 10.3
 iowa_1 19 frame 3363 took 36.8, 36.8 s each, 1 done
 iowa_1 29 frame 3373 took 14.7, 18.6 s each, 11 done
+iowa_1 39 frame 3383 took 17.2, 17.3 s each, 21 done
