@@ -17,3 +17,4 @@ throw_0 60 frame 2329 took 26.5, 24.6 s each, 61 done
 touch_0 75 frame 2412 took 38.0, 25.4 s each, 71 done
 touch_0 85 frame 2422 took 35.5, 27.0 s each, 81 done
 touch_1 5 frame 2432 took 35.5, 28.1 s each, 91 done
+touch_1 15 frame 2442 took 33.4, 28.8 s each, 101 done
