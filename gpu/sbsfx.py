@@ -1,0 +1,40 @@
+"""Recordings for long-form #20, made with cine/sfxgen.py, and how bright each one is (a city must not sound like coins).   python3 gpu/sbsfx.py"""
+import sys, os; H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H + '/..'); sys.path[:0] = ['cine', H]; import numpy as np; from concurrent.futures import ThreadPoolExecutor as Ex; from sfxgen import gen; from realmix import load, SR
+Q = 'close, heavy, dense, deep, realistic recording, no metal ringing, no small clinking debris, no music'
+L = [('sb_hum', 10, 'A powerful plasma beam weapon humming steadily, deep electric hum with a slight throb, constant, no music'),
+ ('sb_buzz', 10, 'Electric transformer buzz, bright warm steady 200 Hz mains hum with many harmonics, slightly wavering, close microphone, constant, no music'),
+ ('sb_birds', 8, 'Small songbirds singing in a tall quiet forest, light breeze in needles, no music'),
+ ('sb_gulls', 8, 'Harbour, seagulls calling, small waves slapping and a distant crane motor, no music'),
+ ('sb_wind', 9, 'Cold steady wind blowing over a bare mountain ridge, whistling a little, no music'),
+ ('sb_on', 2, 'A plasma blade switches on, short rising electric snap that settles into a deep hum, no music'),
+ ('sb_off', 2, 'A plasma blade switches off, short falling electric hum that stops, no music'),
+ ('sb_swing', 2, 'A humming plasma blade sweeps past quickly, deep electric whoosh, no music'),
+ ('sb_swingbig', 4, 'A gigantic humming energy beam sweeps slowly overhead, very deep electric whoosh with a strong low hum, no music'),
+ ('sb_fruit', 2, 'A watermelon is sliced cleanly in two and splashes wet onto grass, juicy, wet, close, with a short sizzle, no music'),
+ ('sb_sizzle', 4, 'Red hot metal hisses and sizzles as it cools, steady crackling heat, close, no music'),
+ ('sb_knight', 4, 'A suit of plate armour collapses onto a stone floor in a castle hall, heavy dull thuds and clanks, no music'),
+ ('sb_melt', 3, 'A white hot cutting torch burns through thick steel plate, loud deep roaring and spitting sparks, no music'),
+ ('sb_room', 5, 'A kitchen is wrecked: cupboards crash down, a big window breaks, furniture topples onto a wooden floor, ' + Q),
+ ('sb_car', 4, 'Two heavy pieces of a car tip over and scrape along an asphalt road to a stop, deep dragging and thuds, ' + Q),
+ ('sb_forest', 8, 'Ambience of a deep quiet redwood forest, soft wind high in the trees, a few distant birds, no music'),
+ ('sb_trees', 9, 'Dozens of giant redwood trees fall at the same time, deep wood creaking and groaning, rushing branches, then many huge heavy thuds on the forest floor, no music'),
+ ('sb_dock', 8, 'Ambience of a large shipyard, distant machines, wind and a few far seagulls, no music'),
+ ('sb_ship', 9, 'A huge steel ship breaks open and its two halves slowly topple over, very deep groaning of steel plates and heavy booming crashes, ' + Q),
+ ('sb_sonic', 3, 'A sonic boom cracks over the landscape, one deep sharp double boom with a long rolling echo, no music'),
+ ('sb_cityam', 9, 'A big city at dusk heard from a hill above it, soft distant traffic, wind, no music'),
+ ('sb_slide', 7, 'The tops of many skyscrapers slide and grind slowly across concrete, extremely deep heavy grinding and groaning, ' + Q),
+ ('sb_topple', 9, 'Many skyscrapers topple over one after another and crash into a city, long deep thunderous collapse, ' + Q),
+ ('sb_rockcut', 4, 'A huge beam burns through a whole mountain, deep roaring, cracking stone, low rumble, no music'),
+ ('sb_mountain', 11, 'The top of a mountain slides away, a gigantic landslide of rock, very deep rolling thunder and heavy boulders, growing, ' + Q),
+ ('sb_erupt', 10, 'A volcano erupts violently, an enormous deep explosion followed by a continuous roaring column of ash, no music'),
+ ('sb_land', 8, 'A whole country is burned through by a huge beam heard from high above, distant very deep thunder rolling on and on, no music'),
+ ('sb_station', 5, 'The inside of a space station: steady fans and soft electronic hum, no voices, no beeps, no music'),
+ ('sb_break', 4, 'Heard through the hull of a spacecraft: metal structure tears apart, muffled deep bangs and a groan, no music'),
+ ('sb_planet', 10, 'A planet is split apart, an overwhelming deep cracking roar inside the earth, rolls on and on, no music'),
+ ('sb_glow', 9, 'Standing above a canyon of glowing molten rock, deep steady furnace roar, hot wind, low rumble, no music'),
+ ('sb_closing', 7, 'Two enormous cliffs of rock rush towards each other, deep rumble and wind growing louder and louder, no music'),
+ ('sb_slam', 9, 'Two halves of a planet slam together, one colossal deep impact, the ground heaves, rocks are thrown up, long low thunder, ' + Q),
+ ('sb_moon', 8, 'An enormous muffled deep blow through solid rock, followed by a long low grinding rumble that slowly fades, no music')]
+if __name__ == '__main__':
+    list(Ex(4).map(lambda q: gen(*q), L))
+    for n, *_ in L: x = load(n).mean(1); f = np.abs(np.fft.rfft(x)) ** 2; h = np.fft.rfftfreq(len(x), 1 / SR); e = np.sqrt(np.convolve(x * x, np.ones(SR // 10) / (SR // 10), 'same')); print(f'{n:12s} {len(x) / SR:4.1f}s  above 2 kHz {f[h > 2000].sum() / f.sum():.0%}  below 150 Hz {f[h < 150].sum() / f.sum():.0%}  loudest at {np.argmax(e) / SR:.1f}s')
