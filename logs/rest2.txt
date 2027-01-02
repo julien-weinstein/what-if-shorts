@@ -1,7 +1,3 @@
-rule_0 28 frame 313 took 9.6, 12.7 s each, 29 done
-rule_0 29 frame 314 took 8.5, 12.6 s each, 30 done
-rule_0 30 frame 315 took 9.7, 12.5 s each, 31 done
-rule_0 31 frame 316 took 9.7, 12.4 s each, 32 done
 rule_0 32 frame 317 took 8.5, 12.3 s each, 33 done
 rule_0 33 frame 318 took 8.6, 12.1 s each, 34 done
 rule_0 34 frame 319 took 8.9, 12.1 s each, 35 done
@@ -23,3 +19,7 @@ rule_0 49 frame 334 took 9.4, 11.2 s each, 50 done
 rule_0 50 frame 335 took 10.1, 11.1 s each, 51 done
 rule_0 51 frame 336 took 8.6, 11.1 s each, 52 done
 rule_0 52 frame 337 took 10.0, 11.1 s each, 53 done
+rule_0 53 frame 338 took 8.7, 11.0 s each, 54 done
+rule_0 54 frame 339 took 7.6, 11.0 s each, 55 done
+rule_0 55 frame 340 took 9.1, 10.9 s each, 56 done
+rule_0 56 frame 341 took 8.2, 10.9 s each, 57 done
