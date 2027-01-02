@@ -9,3 +9,4 @@ puffs 71440
 built fuji 79.0
 slide_0 1 frame 2117 took 102.1, 102.1 s each, 1 done
 slide_0 11 frame 2127 took 13.7, 21.9 s each, 11 done
+slide_0 21 frame 2137 took 14.7, 18.5 s each, 21 done
