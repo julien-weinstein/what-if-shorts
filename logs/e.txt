@@ -13,3 +13,6 @@ fall_1 104 frame 1887 took 15.5, 20.3 s each, 3 done
 fall_1 105 frame 1888 took 15.9, 19.2 s each, 4 done
 fall_1 106 frame 1889 took 16.2, 18.6 s each, 5 done
 fall_1 107 frame 1890 took 16.2, 18.3 s each, 6 done
+fall_1 108 frame 1891 took 16.6, 18.0 s each, 7 done
+fall_1 109 frame 1892 took 16.2, 17.8 s each, 8 done
+fall_1 110 frame 1893 took 16.3, 17.6 s each, 9 done
