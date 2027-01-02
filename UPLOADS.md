@@ -4454,19 +4454,29 @@ Hypothetical. Nobody was worthy.
 
 ```
 Swing one: 1 meter. A normal lightsaber. Every swing after that, it doubles.
-(We skip a few swings along the way, or we'd be here all day.)
 
 Swing 2: a knight tries to block it. With steel.
 Swing 4: 8 meters. A moving car, the long way.
+Swing 5: 16 meters. A tourist asks where the bus stop is. You point.
+Swing 6: 32 meters. The Ferris wheel would like to leave.
 Swing 7: 64 meters. 93 redwoods in one spin.
+Swing 8: 128 meters. Grand opening this Friday. Maybe.
 Swing 9: 256 meters. One cruise ship becomes two.
+Swing 10: 512 meters. If your lights just went out, sorry.
+Swing 11: 1 km. Every flight is delayed.
 Swing 12: 2 km. The skyline of Hong Kong.
+Swing 13: 4 km. A traffic jam full of new convertibles.
 Swing 14: 8 km. The top of Mount Fuji. Which is a volcano.
+Swing 15: 16 km. A second Grand Canyon, in one second.
+Swing 18: 131 km. The Alps get a haircut.
+Swing 19: 262 km. Florida becomes an island.
 Swing 21: 1,000 km. Italy loses the boot.
+Swing 24: 8,400 km. There go the satellites.
 Swing 25: 16,800 km. Longer than the Earth is wide.
 Swing 30: 537,000 km. And now your lightsaber bends, because nothing is faster than light.
+Swing 37: 69 million km. So much for plan B.
 
-How it was made: the falling trees, the ship, the towers and the sliding mountain are computer simulations. Hong Kong, Mount Fuji and Italy are based on real map data. The gap through the Earth, the energy of the slam and the bending blade are worked out with real physics, with rounded numbers. The blade itself is pretend: it cuts anything and weighs nothing. Some shots are slowed down or sped up, as marked. The lightsaber is our own design. Not affiliated with or endorsed by Lucasfilm or Disney.
+How it was made: the falling trees, towers, ship, planes, cars, Ferris wheel and the sliding mountain are computer simulations. Hong Kong, Mount Fuji, the Grand Canyon, the Alps, Florida and Italy are based on real map data. The gap through the Earth, the energy of the slam and the bending blade are worked out with real physics, with rounded numbers. The blade itself is pretend: it cuts anything and weighs nothing. Some shots are slowed down or sped up, as marked. The lightsaber is our own design. Not affiliated with or endorsed by Lucasfilm or Disney.
 
 Hypothetical. Please switch it off after swing three.
 

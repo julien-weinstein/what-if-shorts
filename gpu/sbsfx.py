@@ -34,7 +34,29 @@ L = [('sb_hum', 10, 'A powerful plasma beam weapon humming steadily, deep electr
  ('sb_glow', 9, 'Standing above a canyon of glowing molten rock, deep steady furnace roar, hot wind, low rumble, no music'),
  ('sb_closing', 7, 'Two enormous cliffs of rock rush towards each other, deep rumble and wind growing louder and louder, no music'),
  ('sb_slam', 9, 'Two halves of a planet slam together, one colossal deep impact, the ground heaves, rocks are thrown up, long low thunder, ' + Q),
- ('sb_moon', 8, 'An enormous muffled deep blow through solid rock, followed by a long low grinding rumble that slowly fades, no music')]
+ ('sb_moon', 8, 'An enormous muffled deep blow through solid rock, followed by a long low grinding rumble that slowly fades, no music'),
+ ('sb_street', 9, 'Quiet town street by day, a few cars passing, sparrows, a bus engine idling softly nearby, no voices, no music'),
+ ('sb_bus', 5, 'A city bus is cut apart and its top half slides off and crashes onto the road, heavy steel body crunching, windows breaking, ' + Q),
+ ('sb_fairam', 9, 'Small funfair seen from outside, distant happy crowd murmur, generators and a turning ferris wheel creaking softly, no music, no melody'),
+ ('sb_wheelroll', 9, 'A giant steel ferris wheel rolls over grass, slow deep creaking steel and heavy rolling rumble, getting closer, ' + Q),
+ ('sb_stalls', 6, 'A huge heavy wheel crushes wooden market stalls one after another, planks and timber splintering and snapping, deep crunches, ' + Q),
+ ('sb_siteam', 9, 'Building site ambience, a distant excavator, a diesel generator and city traffic, no voices, no music'),
+ ('sb_crane', 5, 'A tall tower crane buckles and crashes down, very deep groaning steel and a heavy thud, ' + Q),
+ ('sb_site', 8, 'The top half of an unfinished concrete skyscraper tips over and smashes onto the ground, long deep groan, then one colossal dull crash and crumbling concrete, ' + Q),
+ ('sb_powam', 9, 'Large power station at night from a distance, steady deep mains hum and steam hiss, crickets, no music'),
+ ('sb_towers', 8, 'Two huge concrete cooling towers crack and collapse, deep muffled cracks and a long heavy roar of falling concrete, ' + Q),
+ ('sb_powerdown', 6, 'Huge electric machines lose power: heavy turbines spin down, the hum falls lower and lower until it stops, with dull relay thumps, no music'),
+ ('sb_airport', 9, 'Airport apron ambience, a distant idling jet engine and wind, no voices, no beeps, no music'),
+ ('sb_planes', 7, 'A whole row of parked airliners is cut in half one after another, the heavy aluminium bodies drop onto concrete with big dull booms, ' + Q),
+ ('sb_jamam', 9, 'Huge traffic jam on a hot highway, hundreds of idling engines and a few impatient car horns far away, no voices, no music'),
+ ('sb_roofs', 6, 'Hundreds of car roofs are torn off and land on asphalt and on other cars, a long run of heavy dull sheet steel thuds and crunches, ' + Q),
+ ('sb_gantry', 4, 'A big steel road sign bridge falls onto a highway, one deep heavy steel crash, ' + Q),
+ ('sb_canyon', 9, 'A huge canyon wall breaks away and falls, gigantic rockfall, very deep thunder echoing between cliffs, ' + Q),
+ ('sb_alps', 11, 'Many mountain ranges collapse at the same time, endless enormous avalanches of rock and snow, extremely deep rolling thunder, ' + Q),
+ ('sb_flood', 8, 'The sea pours into a red hot trench, enormous waterfall roar with explosive hissing steam, deep, no music'),
+ ('sb_shore', 9, 'High above a coast, soft distant surf and wind, no birds, no music'),
+ ('sb_sats', 7, 'Muffled, as if heard through a hull: hundreds of satellites break apart one after another, soft deep thumps spreading into a dense rumble, no music'),
+ ('sb_mars', 8, 'A dry planet is sliced through, one deep crack and a long low grinding rumble with rushing dust, no music')]
 if __name__ == '__main__':
     list(Ex(4).map(lambda q: gen(*q), L))
     for n, *_ in L: x = load(n).mean(1); f = np.abs(np.fft.rfft(x)) ** 2; h = np.fft.rfftfreq(len(x), 1 / SR); e = np.sqrt(np.convolve(x * x, np.ones(SR // 10) / (SR // 10), 'same')); print(f'{n:12s} {len(x) / SR:4.1f}s  above 2 kHz {f[h > 2000].sum() / f.sum():.0%}  below 150 Hz {f[h < 150].sum() / f.sum():.0%}  loudest at {np.argmax(e) / SR:.1f}s')

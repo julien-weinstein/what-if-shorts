@@ -16,7 +16,7 @@ def phrases():
     return P
 FT = lru_cache(None)(lambda z: ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', int(z)))
 YL, WT, INK, RD = (255, 214, 64), (255, 255, 255), (16, 16, 26), (255, 92, 52)
-SH = dict(title_0=(.3, 7, 1.2), knight_0=(2.3, 5, .6), room_0=(.6, 4, .6), car_0=(1.2, 8, .8), wood_1=(1.6, 6, 2.5), ship_1=(2.5, 6, 2.5), fall_0=(.3, 4, 2.5), fall_1=(2.3, 7, 1.5), slide_0=(.3, 5, 4.), lid_0=(.1, 6, 4.), slam_0=(.63, 14, 2.2), gap_1=(3.2, 6, 1.5))      # the camera shakes: from second .. of the shot, pixels, how long it takes to fade
+SH = dict(title_0=(.3, 7, 1.2), knight_0=(2.3, 5, .6), room_0=(.6, 4, .6), car_0=(1.2, 8, .8), wood_1=(1.6, 6, 2.5), ship_1=(2.5, 6, 2.5), fall_0=(.3, 4, 2.5), fall_1=(2.3, 7, 1.5), slide_0=(.3, 5, 4.), lid_0=(.1, 6, 4.), slam_0=(.63, 14, 2.2), gap_1=(3.2, 6, 1.5), roll_1=(.3, 4, 3.), friday_0=(3.5, 9, 1.5), power_0=(3.6, 4, 2.), gate_1=(.1, 4, 1.2), jam_0=(4.6, 5, 1.2), second_0=(.5, 6, 2.), second_1=(.1, 4, 3.), flat_0=(.1, 5, 4.), island_0=(.1, 4, 3.), mars_0=(6., 4, 1.))      # the camera shakes: from second .. of the shot, pixels, how long it takes to fade
 GR = (92, 255, 128)
 def size(n): v = 2 ** n; return f'{v} METER' + 'S' * (v > 1) if n < 10 else f'{v / 1000:.0f} KM' if n < 14 else f'{round(v / 1000):,} KM' if n < 17 else f'{float(f"{v / 1000:.3g}"):,.0f} KM' if n < 30 else f'{float(f"{v / 1e9:.3g}"):g} MILLION KM'
 yy, xx = np.mgrid[0:H, 0:W].astype('f4'); VIG = (1 - .13 * np.clip(np.hypot((xx / W - .5) * 1.05, (yy / H - .5) * .95) * 1.55 - .35, 0, 1) ** 1.6)[..., None] * (1 - np.clip((yy / H - .82) / .18, 0, 1) ** 1.2 * .28)[..., None]
