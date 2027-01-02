@@ -11,3 +11,4 @@ bend_1 184 frame 4389 took 4.0, 4.3 s each, 81 done
 bend_1 194 frame 4399 took 3.9, 4.3 s each, 91 done
 bend_1 204 frame 4409 took 4.0, 4.3 s each, 101 done
 bend_1 214 frame 4419 took 4.1, 4.3 s each, 111 done
+bend_1 224 frame 4429 took 4.1, 4.3 s each, 121 done
