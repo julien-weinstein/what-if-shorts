@@ -1,9 +1,3 @@
-mars_0 180 frame 8235 took 0.9, 0.8 s each, 181 done
-mars_0 190 frame 8245 took 0.7, 0.8 s each, 191 done
-planb_0 7 frame 8255 took 1.0, 0.9 s each, 201 done
-planb_0 17 frame 8265 took 0.9, 0.9 s each, 211 done
-planb_0 27 frame 8275 took 1.1, 0.9 s each, 221 done
-planb_0 37 frame 8285 took 1.2, 0.9 s each, 231 done
 planb_0 47 frame 8295 took 1.2, 0.9 s each, 241 done
 planb_0 57 frame 8305 took 1.6, 0.9 s each, 251 done
 planb_0 67 frame 8315 took 1.4, 0.9 s each, 261 done
@@ -23,3 +17,9 @@ sats_0 50 frame 6114 took 0.3, 0.7 s each, 51 done
 sats_0 60 frame 6124 took 0.4, 0.6 s each, 61 done
 sats_0 70 frame 6134 took 0.3, 0.6 s each, 71 done
 sats_0 80 frame 6144 took 0.3, 0.6 s each, 81 done
+sats_0 90 frame 6154 took 0.7, 0.6 s each, 91 done
+sats_0 100 frame 6164 took 0.7, 0.6 s each, 101 done
+sats_0 110 frame 6174 took 0.7, 0.6 s each, 111 done
+sats_0 120 frame 6184 took 0.9, 0.6 s each, 121 done
+sats_0 130 frame 6194 took 0.8, 0.6 s each, 131 done
+sats_0 140 frame 6204 took 0.7, 0.7 s each, 141 done
