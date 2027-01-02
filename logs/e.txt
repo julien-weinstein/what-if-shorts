@@ -8,3 +8,6 @@ Warp 1.20.1 initialized:
 dust puffs 1530
 built hk 6.0
 fall_1 68 frame 1851 took 30.9, 30.9 s each, 1 done
+fall_1 69 frame 1852 took 16.1, 23.5 s each, 2 done
+fall_1 70 frame 1853 took 16.3, 21.1 s each, 3 done
+fall_1 71 frame 1854 took 15.6, 19.7 s each, 4 done
