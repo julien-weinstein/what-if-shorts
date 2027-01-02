@@ -16,3 +16,4 @@ fuji_0 50 frame 1982 took 11.6, 13.3 s each, 51 done
 fuji_0 60 frame 1992 took 14.3, 13.2 s each, 61 done
 fuji_0 70 frame 2002 took 12.9, 13.2 s each, 71 done
 fuji_0 80 frame 2012 took 12.0, 13.0 s each, 81 done
+fuji_0 90 frame 2022 took 12.1, 12.9 s each, 91 done
