@@ -1,7 +1,3 @@
-bend_0 72 frame 4151 took 18.5, 18.5 s each, 1 done
-bend_0 82 frame 4161 took 4.2, 5.6 s each, 11 done
-bend_0 92 frame 4171 took 4.2, 5.0 s each, 21 done
-bend_0 102 frame 4181 took 4.3, 4.8 s each, 31 done
 bend_0 112 frame 4191 took 4.3, 4.7 s each, 41 done
 bend_0 122 frame 4201 took 4.3, 4.6 s each, 51 done
 bend_1 6 frame 4211 took 4.3, 4.6 s each, 61 done
@@ -23,3 +19,7 @@ bend_1 156 frame 4361 took 5.1, 4.5 s each, 211 done
 FINISHED early: job withdrawn 215
 FINISHED 215
 built italy 0.0
+italy_0 0 frame 2456 took 11.7, 11.7 s each, 1 done
+FINISHED early: job withdrawn 5
+FINISHED 5
+FINISHED all
