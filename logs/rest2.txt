@@ -1,7 +1,3 @@
-iowa_1 49 frame 3393 took 17.2, 17.2 s each, 31 done
-iowa_1 59 frame 3403 took 16.3, 17.3 s each, 41 done
-iowa_1 69 frame 3413 took 18.0, 17.4 s each, 51 done
-bang_0 0 frame 3650 took 24.8, 17.7 s each, 61 done
 bang_0 10 frame 3660 took 25.1, 18.7 s each, 71 done
 bang_0 20 frame 3670 took 25.4, 19.5 s each, 81 done
 bang_0 30 frame 3680 took 25.7, 20.2 s each, 91 done
@@ -23,3 +19,7 @@ sideways_0 54 frame 1508 took 12.3, 14.0 s each, 5 done
 sideways_0 55 frame 1509 took 12.4, 13.8 s each, 6 done
 sideways_0 56 frame 1510 took 12.2, 13.6 s each, 7 done
 sideways_0 57 frame 1511 took 12.3, 13.4 s each, 8 done
+sideways_0 58 frame 1512 took 12.5, 13.3 s each, 9 done
+sideways_0 59 frame 1513 took 12.2, 13.2 s each, 10 done
+sideways_0 60 frame 1514 took 12.2, 13.1 s each, 11 done
+sideways_0 61 frame 1515 took 12.3, 13.1 s each, 12 done
