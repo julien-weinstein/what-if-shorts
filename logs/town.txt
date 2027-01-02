@@ -1,4 +1,3 @@
-     /root/.cache/warp/1.20.1
 pit 0.1 trees 11543 0.1
 built iowa 9.3
 iowa_1 78 frame 3422 took 34.0, 34.0 s each, 1 done
@@ -23,3 +22,4 @@ squeeze_0 162 frame 3602 took 22.5, 18.8 s each, 181 done
 squeeze_0 172 frame 3612 took 23.1, 19.0 s each, 191 done
 squeeze_0 182 frame 3622 took 23.4, 19.2 s each, 201 done
 squeeze_0 192 frame 3632 took 23.9, 19.4 s each, 211 done
+squeeze_0 202 frame 3642 took 22.9, 19.5 s each, 221 done
