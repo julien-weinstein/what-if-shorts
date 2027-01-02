@@ -1,8 +1,3 @@
-built ship 2.2
-title_0 0 frame 0 took 14.5, 14.5 s each, 1 done
-title_0 10 frame 10 took 8.9, 9.4 s each, 11 done
-title_0 20 frame 20 took 8.9, 9.2 s each, 21 done
-title_0 30 frame 30 took 8.8, 9.1 s each, 31 done
 title_0 40 frame 40 took 8.8, 9.0 s each, 41 done
 title_0 50 frame 50 took 9.1, 9.0 s each, 51 done
 title_0 60 frame 60 took 9.4, 9.1 s each, 61 done
@@ -23,3 +18,8 @@ built wood 3.1
 wood_1 125 frame 1169 took 19.4, 19.4 s each, 1 done
 wood_1 126 frame 1170 took 16.3, 17.8 s each, 2 done
 wood_1 127 frame 1171 took 16.0, 17.2 s each, 3 done
+wood_1 128 frame 1172 took 15.4, 16.8 s each, 4 done
+wood_1 129 frame 1173 took 15.1, 16.4 s each, 5 done
+FINISHED early: job withdrawn 5
+FINISHED 5
+FINISHED all
