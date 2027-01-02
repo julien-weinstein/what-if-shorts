@@ -1,4 +1,3 @@
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
    Devices:
      "cpu"      : "x86_64"
    Kernel cache:
@@ -23,3 +22,4 @@ gap_1 46 frame 3568 took 6.0, 5.9 s each, 151 done
 gap_1 56 frame 3578 took 5.9, 5.9 s each, 161 done
 gap_1 66 frame 3588 took 5.9, 5.9 s each, 171 done
 gap_1 76 frame 3598 took 5.7, 5.9 s each, 181 done
+gap_1 86 frame 3608 took 5.6, 5.9 s each, 191 done
