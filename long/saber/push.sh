@@ -1,0 +1,3 @@
+#!/bin/bash
+# Puts folders of out/ on the temporary branch claude/sb-data-NAME.   bash long/saber/push.sh NAME th/c_star ..
+cd /home/user/what-if-shorts; n=$1; shift; D=/home/user/sb-out-$n; rm -rf $D; mkdir -p $D; tar ch -C out "$@" | split -b 90m - $D/data.tar.; cd $D; sha256sum data.tar.* > sums; git init -q -b claude/sb-data-$n; R=/home/user/what-if-shorts; git config user.name "$(git -C $R config user.name)"; git config user.email "$(git -C $R config user.email)"; git config commit.gpgsign false; git add -A; git commit -qm "Temporary render data: $n"; git push -qf "$(git -C $R remote get-url origin)" claude/sb-data-$n 2>/dev/null && echo "$n sent"; cd; rm -rf $D

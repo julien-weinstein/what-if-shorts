@@ -26,7 +26,7 @@ def draw(W, H, E, F, X, Y, q, A, Lm, C, B, NZ, sea, t, tb, S0, SD, SL, lit, tc, 
                 mu = max(.05, -(d * n).sum()); k = 1.
                 if t > tb + bo: k = 0.
                 elif t > tb + bo - .35: k = .25 + .75 * (math.sin(t * 9. + bo * 50.) > 0)
-                e = ld * ins * k * (1 - .8 * cl); e = min(e, 9.) * .8; r += e * 1.0; g += e * .66; bl += e * .34; m = al * .30; hv = MO - d; hv /= math.sqrt((hv * hv).sum()); sp = max(0., (hv * n).sum()) ** 900 * .055 * (1 - cl); se = (1. if al == 0 else 0.); r += m * .55 + se * (.0016 + sp); g += m * .68 + se * (.0036 + sp); bl += m * 1.0 + se * (.0085 + sp * 1.1); c_ = cl * .050; gl = e * 0.; r += c_ * .6; g += c_ * .72; bl += c_
+                e = ld * ins * k * (1 - .8 * cl); e = min(e, 9.) * .8; r += e * 1.0; g += e * .66; bl += e * .34; m = al * .30; hv = MO - d; hv /= math.sqrt((hv * hv).sum()); sp = max(0., (hv * n).sum()) ** 120 * .012 * (1 - cl); se = (1. if al == 0 else 0.); r += m * .55 + se * (.0016 + sp); g += m * .68 + se * (.0036 + sp); bl += m * 1.0 + se * (.0085 + sp * 1.1); c_ = cl * .050; gl = e * 0.; r += c_ * .6; g += c_ * .72; bl += c_
                 if lit > 0:      # light of the blade
                     w = p - S0; s = min(max((w * SD).sum(), 0.), SL); v = w - SD * s; h2 = (v * v).sum(); u = lit * 5.5 / (math.sqrt(h2) + 9.) * (.25 + .75 * max(0., -(v * n).sum() / math.sqrt(h2 + 1e-6))); f = (al * 2.2 + se * .05 + cl * .7 + .02) * u; r += f * .12; g += f; bl += f * .25
                 s = (x - p2[0]) * d2[0] + (y - p2[1]) * d2[1]; v = (x - p2[0]) * -d2[1] + (y - p2[1]) * d2[0]; ag = t - tc

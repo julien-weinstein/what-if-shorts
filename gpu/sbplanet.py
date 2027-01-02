@@ -68,7 +68,10 @@ def spiral(t, L=536871., off=None, n=420):      # segments of the blade at time 
     return o
 def wide(t, c, W, H, off=None, done=True):
     e, F, X, Y, q = cam(c); I = np.zeros((H, W, 3), 'f4'); r = np.random.default_rng(3); s = r.normal(0, 1, (5200, 3)); s /= np.linalg.norm(s, axis=1, keepdims=True); m = .035 * r.pareto(1.4, 5200).clip(0, 12) + .02; v = s @ F; k = v > .05; px = (W / 2 + s[k] @ X / v[k] / q * W / 2).astype(int); py = (H / 2 - s[k] @ Y / v[k] / q * W / 2).astype(int); ok = (px >= 0) & (py >= 0) & (px < W) & (py < H); np.add.at(I, (py[ok], px[ok]), m[k][ok][:, None] * np.float32([.95, .97, 1.])); z = np.full((H, W), 1e9); SU = np.array([-.25, -.75, .55]); SU /= np.linalg.norm(SU); tm = moment(0.) + DM / C
-    for mid, R, col, hot in (((0, 0, 0), RE, (.20, .36, .70), 1.), ((DM, 0, 0), RM, (.50, .49, .47), 1. if t > tm else 0.)):
+    near = RE / np.linalg.norm(e) / q * W / 2 > 9
+    if near: J, zj, _ = earth('ring', 11.5, (e + [0, 0, -RE], np.array(c[1], float) + [0, 0, -RE], c[2]), W, H); h = zj < 1e8; h2 = cv2.GaussianBlur(h.astype('f4'), (0, 0), 3) > .02; I = np.where(h2[..., None], J, I); z = np.where(h, zj, z)
+    for mid, R, col, hot in (((0, 0, 0), RE, (.40, .25, .16), 1.), ((DM, 0, 0), RM, (.50, .49, .47), 1. if t > tm else 0.)):
+        if near and R > 3000: continue
         mid = np.array(mid, float); ro = mid - e; f = ro @ F; x, y = W / 2 + ro @ X / f / q * W / 2, H / 2 - ro @ Y / f / q * W / 2; pr = R / f / q * W / 2; b = int(pr + 4); x0, y0 = int(x) - b, int(y) - b
         if x0 < 0 or y0 < 0 or x0 + 2 * b >= W or y0 + 2 * b >= H: continue
         ss = 4; g = (np.arange(2 * b * ss) + .5) / ss; U, V_ = np.meshgrid((g + x0 - x) / pr, -(g + y0 - y) / pr); rr = U * U + V_ * V_; w = np.sqrt(np.clip(1 - rr, 0, 1)); nn = U[..., None] * X + V_[..., None] * Y - w[..., None] * F; mu = np.clip(nn @ SU, 0, 1); n1 = nz(nn * 1000, 1400.); al = np.array(col)[None, None] * (1 + (.55 if R > 3000 else .18) * n1)[..., None].clip(.25, 2) + (np.clip(n1 - .6, 0, 1) * .5)[..., None] * (R > 3000); cl = al * (mu * 1.7 + .003)[..., None]; sq = np.abs(nn @ (N if R > 3000 else np.array([0, 0, 1.]))); cl += (np.exp(-(sq / (.05 if R < 3000 else .035)) ** 2) * 7 * hot + np.exp(-sq / .16) * .7 * hot)[..., None] * np.array([1., .42, .09]); a = (rr < 1).astype('f4'); cs = cv2.resize(cl * a[..., None], (2 * b, 2 * b), interpolation=cv2.INTER_AREA); A = cv2.resize(a, (2 * b, 2 * b), interpolation=cv2.INTER_AREA); I[y0:y0 + 2 * b, x0:x0 + 2 * b] = I[y0:y0 + 2 * b, x0:x0 + 2 * b] * (1 - A[..., None]) + cs; z[y0:y0 + 2 * b, x0:x0 + 2 * b][A > .5] = f
@@ -80,6 +83,10 @@ def render(kind, t, c, W, H, dt=1 / 30, on=1.):
         k = 1 if t + dt < T0 or t - dt > T0 + TS else 14; B = []
         for s in (np.linspace(-.5, .5, k) if k > 1 else (0.,)): a = prog(t + dt * s * .5); u = D * math.cos(a) - np.array([0, 0, 1.]) * math.sin(a); B.append((np.array([0, 0, 2.]), u, 16777.2, .8))
         return SB.blade(I, z, e, np.array(c[1], float), c[2], B, rmin=1.8)
+    if kind == 'sun':      # from behind the burning Earth; the blade leaves at the speed of light towards the Sun
+        I, z, e = earth('ring', 9 + t, c, W, H); S = np.array(SUN) / np.linalg.norm(SUN); _, F, X, Y, q = cam(c); f = S @ F; x, y = W / 2 + S @ X / f / q * W / 2, H / 2 - S @ Y / f / q * W / 2; u, v = np.meshgrid(np.arange(W) + .5 - x, np.arange(H) + .5 - y); r = np.hypot(u, v) / (W / 1920); open_ = z > 1e8; g_ = (60 / (1 + (r / 5.) ** 2.6)) * open_ + .05 * np.exp(-r / 130) + .010 * np.exp(-r / 500); I = I + np.where(open_, g_, g_ * .25)[..., None] * np.float32([1., .93, .80])
+        d0 = np.array([0., 0., 60.]); l = 1.496e8 * min(1., max(0., t - .5)) if t > .5 else 0.
+        return SB.blade(I, z, e, np.array(c[1], float), c[2], [(d0, S, min(l, 4e6), .8)], rmin=1.8) if l > 1 else I
     if kind == 'wide': return wide(t, c, W, H)
     if kind == 'off': return wide(50., c, W, H, off=50. - t) if t > 0 else wide(50., c, W, H)
     if kind == 'moon':      # t = seconds after the blade reaches the middle; the sheet crosses in under a hundredth of a second, shown 100 times slower at first is not needed: one frame of light
