@@ -9,3 +9,4 @@ bang_1 60 frame 3755 took 2.6, 1.7 s each, 61 done
 bang_1 70 frame 3765 took 3.0, 1.9 s each, 71 done
 bang_1 80 frame 3775 took 3.1, 2.0 s each, 81 done
 bang_1 90 frame 3785 took 3.3, 2.1 s each, 91 done
+bang_1 100 frame 3795 took 3.0, 2.2 s each, 101 done
