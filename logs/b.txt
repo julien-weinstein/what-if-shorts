@@ -1,6 +1,3 @@
-fall_1 45 frame 1828 took 18.1, 17.4 s each, 50 done
-fall_1 46 frame 1829 took 18.4, 17.4 s each, 51 done
-fall_1 47 frame 1830 took 17.9, 17.5 s each, 52 done
 fall_1 48 frame 1831 took 17.7, 17.5 s each, 53 done
 fall_1 49 frame 1832 took 17.8, 17.5 s each, 54 done
 fall_1 50 frame 1833 took 18.9, 17.5 s each, 55 done
@@ -23,3 +20,6 @@ fall_1 133 frame 1916 took 17.5, 17.5 s each, 71 done
 fall_1 134 frame 1917 took 18.1, 17.5 s each, 72 done
 fall_1 135 frame 1918 took 18.2, 17.6 s each, 73 done
 fall_1 136 frame 1919 took 18.4, 17.6 s each, 74 done
+fall_1 137 frame 1920 took 17.5, 17.6 s each, 75 done
+fall_1 138 frame 1921 took 17.3, 17.6 s each, 76 done
+fall_1 139 frame 1922 took 17.1, 17.6 s each, 77 done
