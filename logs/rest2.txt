@@ -12,3 +12,4 @@ weight_1 76 frame 2055 took 29.2, 32.1 s each, 11 done
 weight_1 86 frame 2065 took 29.9, 30.4 s each, 21 done
 weight_1 96 frame 2075 took 27.8, 30.1 s each, 31 done
 midtown_0 5 frame 2085 took 29.4, 29.8 s each, 41 done
+midtown_0 15 frame 2095 took 25.9, 29.4 s each, 51 done
