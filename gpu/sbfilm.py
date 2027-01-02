@@ -34,8 +34,12 @@ def voice():
     o = {}
     for c in json.load(open(D + '/timing.json')):
         for s in c['scenes']: o[s['scene']] = (c['chapter'], s['start'], s['end'], [w for w in c['words'] if s['start'] - .02 <= w[1] < s['end']])
+    import re; t = open(D + '/script.md').read()      # lines that have not been narrated yet: a guessed length, so that the pictures can be made already
+    for ch in re.split(r'^## ', t, flags=re.M)[1:]:
+        for n, x in re.findall(r'^\[(\w+)\] (.*)$', ch, flags=re.M):
+            if n not in o: o[n] = (None, 0., len(x) / 15.5, []); GUESS.append(n)
     return o
-VO = voice()
+GUESS = []; VO = voice()
 def shots():
     o, t = [], 0.
     for nm, lead, S in SC:
