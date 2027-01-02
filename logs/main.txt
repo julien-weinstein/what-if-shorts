@@ -7,3 +7,13 @@ earth_0 40 frame 3100 took 0.4, 0.6 s each, 41 done
 earth_0 50 frame 3110 took 0.3, 0.6 s each, 51 done
 earth_0 60 frame 3120 took 0.4, 0.5 s each, 61 done
 earth_0 70 frame 3130 took 0.3, 0.5 s each, 71 done
+earth_0 80 frame 3140 took 0.4, 0.5 s each, 81 done
+earth_0 90 frame 3150 took 0.3, 0.5 s each, 91 done
+earth_0 100 frame 3160 took 0.4, 0.5 s each, 101 done
+earth_0 110 frame 3170 took 0.3, 0.5 s each, 111 done
+earth_0 120 frame 3180 took 0.4, 0.5 s each, 121 done
+earth_0 130 frame 3190 took 0.3, 0.5 s each, 131 done
+earth_0 140 frame 3200 took 0.4, 0.5 s each, 141 done
+earth_0 150 frame 3210 took 0.4, 0.5 s each, 151 done
+earth_0 160 frame 3220 took 0.4, 0.5 s each, 161 done
+earth_0 170 frame 3230 took 0.3, 0.5 s each, 171 done
