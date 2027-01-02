@@ -18,3 +18,4 @@ bridge_1 80 frame 751 took 9.7, 10.3 s each, 81 done
 bridge_1 90 frame 761 took 10.9, 10.3 s each, 91 done
 bridge_1 100 frame 771 took 10.9, 10.3 s each, 101 done
 bridge_1 110 frame 781 took 10.7, 10.4 s each, 111 done
+bridge_1 120 frame 791 took 9.8, 10.3 s each, 121 done
