@@ -1,5 +1,3 @@
-ring_0 48 frame 3875 took 0.8, 0.5 s each, 361 done
-ring_0 58 frame 3885 took 0.6, 0.5 s each, 371 done
 ring_0 68 frame 3895 took 0.8, 0.5 s each, 381 done
 ring_0 78 frame 3905 took 0.6, 0.5 s each, 391 done
 ring_0 88 frame 3915 took 0.7, 0.5 s each, 401 done
@@ -23,3 +21,5 @@ bend_0 6 frame 4085 took 3.1, 0.6 s each, 571 done
 bend_0 16 frame 4095 took 4.0, 0.7 s each, 581 done
 bend_0 26 frame 4105 took 3.1, 0.7 s each, 591 done
 bend_0 36 frame 4115 took 3.1, 0.7 s each, 601 done
+bend_0 46 frame 4125 took 3.0, 0.8 s each, 611 done
+bend_0 56 frame 4135 took 3.0, 0.8 s each, 621 done
