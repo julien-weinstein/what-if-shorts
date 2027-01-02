@@ -1,7 +1,7 @@
 """Hong Kong under a 2,048 m lightsaber, swung from Victoria Peak (long-form #20).   python gpu/sbhk.py SECONDS  -> out/sb/hk.npz
 Real outlines and heights; the blade sweeps one plane that falls away from the Peak. Above it every tower is a stack of 12 m storeys-blocks held by joints that snap; it slides off on the molten cut, tips, and breaks on what it hits. Everything else stands still and is hit."""
 import numpy as np, math, sys, os; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_]; os.chdir(H_ + '/..')
-EYE = np.array([-1040., -1190.]); DOWN = math.radians(12.5); TO = np.array([965., 1578.]); TO /= np.linalg.norm(TO); L, BH, R_, T0, TS = 2048., 12., 4.2, .5, 2.2; SWEEP = math.radians(170)
+EYE = np.array([-1040., -1190.]); TO = np.array([965., 1578.]); TO /= np.linalg.norm(TO); GR = .22 * TO + .16 * np.array([TO[1], -TO[0]]); L, BH, R_, T0, TS = 2048., 12., 4.2, .5, 2.2; SWEEP = math.radians(170)
 def area(P): x, y = P.T; return ((x * np.roll(y, -1) - np.roll(x, -1) * y).sum()) / 2
 def town():
     z = np.load('out/nb/map/hkg_b.npz', allow_pickle=True); P, O, H = z['P'], z['O'], z['H'].copy(); [H.__setitem__(np.flatnonzero(np.char.find(z['NM'], n) >= 0), h) for n, h in (('Bank of China Tower', 315.), ('Standard Chartered Bank Building', 185.), ('Entertainment Building', 150.), ('Bank of China Building', 68.), ('Agricultural Bank of China', 120.))]; D = np.load('out/nb/map/hkg_z.npy'); PL = [P[O[i]:O[i + 1]].astype(float) for i in range(len(H))]; PL = [p[:-1] if len(p) > 3 and np.allclose(p[0], p[-1]) else p for p in PL]; PL = [p if area(p) > 0 else p[::-1] for p in PL]; C = np.array([p.mean(0) for p in PL]); A = np.array([area(p) for p in PL]); r = np.random.default_rng(4)
@@ -15,7 +15,7 @@ def town():
             if b > a and A[i[b]] < 1.4 * A[i[a]]: gone[b] = True
     i = np.array(keep); return [PL[q] for q in i], C[i], A[i], H[i], g[i]
 Z0 = 436.
-def plane(p): return Z0 - math.tan(DOWN) * ((np.atleast_2d(p) - EYE) @ TO)
+def plane(p): return Z0 - (np.atleast_2d(p) - EYE) @ GR
 def when(p): d = np.atleast_2d(p) - EYE; a = np.arctan2(d @ np.array([-TO[1], TO[0]]), d @ TO); return T0 + (a + SWEEP / 2) / SWEEP * TS      # from right to left
 def inside(P, G):
     ins = np.zeros(len(G), bool)
@@ -48,7 +48,7 @@ def main(T):
     fix = np.zeros(N, int); fix[-1] = 1; j = list(zip(*J)); hw = np.sqrt(np.array(ar)[:, 2]); sq = [np.array([[-a, -a], [a, -a], [a, a], [-a, a]]) / 2 for a in hw]; A_ = dict(X=X, R=np.tile(np.eye(3), (N, 1, 1)), M=np.array(M), I=np.array(I), T=np.full(N, BH), A=np.array(ar)[:, 2], poly=np.concatenate(sq), po=np.arange(N + 1) * 4, s=S, so=so, w=S + X[so], ja=np.array(j[0]), jb=np.array(j[1]), jp=np.array(j[2]), js=np.c_[j[3], j[4], j[5]], r=R_, fix=fix, flex=(.5, .02)); dt = 2.5e-3; W = B.World(A_, dt=dt, mu=.45, floor=-1e5); W.vm = 90.; W.wl.assign(np.full(N, 1.3, 'f4'))
     f3 = lambda a, t=wp.float32: wp.array(np.asarray(a), dtype=t); gs = 4.; lo = np.array([-3300., -2000.]); nx = 1500; stub = np.zeros((nx, nx), 'i4'); D = np.load('out/nb/map/hkg_z.npy')
     for b in cut: P = PL[b]; a0 = ((P.min(0) - lo) / gs).astype(int) - 1; a1 = ((P.max(0) - lo) / gs).astype(int) + 2; g = np.stack(np.meshgrid(np.arange(a0[0], a1[0]), np.arange(a0[1], a1[1]), indexing='ij'), -1).reshape(-1, 2); k = inside(P, lo + (g + .5) * gs); g = g[k]; stub[g[:, 0], g[:, 1]] = 1
-    hm = f3(np.maximum(D, 2.).astype('f4')); stub = f3(stub, wp.int32); cp, co = f3(np.array(cp, 'f4'), wp.vec3), np.array(co); nc = f3(np.bincount(co, minlength=N)[co].astype('f4')); co = f3(co.astype('i4'), wp.int32); nn = np.array([math.sin(DOWN) * TO[0], math.sin(DOWN) * TO[1], math.cos(DOWN)]); tcut = when(C[np.array(bid)]); first = np.array(lv) == 0; go = np.zeros(N, bool); go[-1] = True; x0 = X.copy()
+    hm = f3(np.maximum(D, 2.).astype('f4')); stub = f3(stub, wp.int32); cp, co = f3(np.array(cp, 'f4'), wp.vec3), np.array(co); nc = f3(np.bincount(co, minlength=N)[co].astype('f4')); co = f3(co.astype('i4'), wp.int32); nn = np.array([*GR, 1.]) / math.sqrt(1 + GR @ GR); tcut = when(C[np.array(bid)]); first = np.array(lv) == 0; go = np.zeros(N, bool); go[-1] = True; x0 = X.copy()
     Q, E = [], []; fps = 30; t = 0.; n = int(T * fps); sub = max(1, int(round(1 / fps / dt))); fx = W.fix.numpy(); fx[:nb] = 1; W.fix.assign(fx); on0 = None
     for f in range(n):
         x, q, on = W.state(); Q.append(np.c_[x[:nb], q[:nb]].astype('f4')); E.append(on.copy())

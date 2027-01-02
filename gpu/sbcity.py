@@ -1,6 +1,6 @@
 """Hong Kong at dusk, cut by the 2,048 m lightsaber (gpu/sbhk.py).   blender-env python gpu/sbcity.py OUT PCT SPP EX 't|ex,ey,ez:tx,ty,tz:FOV' ..   x, y from EYE are absolute metres on the map"""
 import sys, os, math, time; H_ = os.path.dirname(os.path.abspath(__file__)); R_ = H_ + '/../'; sys.path[:0] = [H_, R_ + 'blender', R_ + 'long/no-friction']; os.chdir(R_)
-import numpy as np, cv2, bpy, sbview as V, sbblade as SB, oxsets as OS, oxlook as O, sbhk as HK, sbhilt as HI; from bkit import *; from bview import solid2, flat, haze, trees; from scipy.spatial.transform import Rotation as R3; from scipy import ndimage as ND
+import numpy as np, cv2, bpy, sbview as V, sbblade as SB, oxsets as OS, oxlook as O, sbhk as HK, sbhilt as HI, sbdust as SD; from bkit import *; from bview import solid2, flat, haze, trees; from scipy.spatial.transform import Rotation as R3; from scipy import ndimage as ND
 def M_(t, op, x, y=0.): n = nd(t, 'ShaderNodeMath', operation=op); [t.links.new(q, n.inputs[i]) if hasattr(q, 'links') else setattr(n.inputs[i], 'default_value', q) for i, q in enumerate((x, y))]; return n.outputs[0]
 def facade():      # windows by distance along the wall and height; 'bd' = (random number of the building, kind, moment the power goes), 'uz' = (along, up)
     m, t, b = mat('facade', (.1, .1, .1), .25, spec=.6, emit=1.); a = nd(t, 'ShaderNodeAttribute', attribute_name='uz'); bd = nd(t, 'ShaderNodeAttribute', attribute_name='bd'); s = nd(t, 'ShaderNodeSeparateXYZ'); q = nd(t, 'ShaderNodeSeparateXYZ'); t.links.new(a.outputs['Vector'], s.inputs[0]); t.links.new(bd.outputs['Vector'], q.inputs[0]); now = nd(t, 'ShaderNodeValue'); now.outputs[0].default_value = -1
@@ -42,7 +42,7 @@ class City:
             for j in np.flatnonzero(S.on[f - 1] & ~S.on[f]): S.E.append((f / S.fps, *S.Q[f, S.jb[j], :3], 1.))
             if f < len(mv): dv = mv[f - 1] - mv[f]; [S.E.append((f / S.fps, *S.Q[f, k, :3], min(3., dv[k] / 5))) for k in np.flatnonzero(dv > 4.)]
         S.E = np.array(S.E) if S.E else np.zeros((0, 5)); S.ev = r.normal(0, 1, (len(S.E), 3)) * [1, 1, .4]; print('dust puffs', len(S.E), flush=True)
-    def dir(S, t): a = -HK.SWEEP / 2 + HK.SWEEP * min(1., max(0., (t - HK.T0) / HK.TS)); u = HK.TO; c = np.array([u[0] * math.cos(a) - u[1] * math.sin(a), u[1] * math.cos(a) + u[0] * math.sin(a)]); q = np.array([*c, -math.tan(HK.DOWN) * (c @ u)]); return q / np.linalg.norm(q)
+    def dir(S, t): a = -HK.SWEEP / 2 + HK.SWEEP * min(1., max(0., (t - HK.T0) / HK.TS)); u = HK.TO; c = np.array([u[0] * math.cos(a) - u[1] * math.sin(a), u[1] * math.cos(a) + u[0] * math.sin(a)]); q = np.array([*c, -(c @ HK.GR)]); return q / np.linalg.norm(q)
     def dust(S, t):
         E = S.E; k = E[:, 0] < t; E, v = E[k], S.ev[k]; h = 16.; lo = np.array([-2500., -1300., -10.]); n = (220, 180, 36); d = np.zeros(n, 'f4')
         if not len(E): return None
@@ -53,8 +53,7 @@ class City:
     def draw(S, t, dt, e, g, fov, out, on=1.):
         def pose(t): f = min(max(t * S.fps, 0), len(S.Q) - 1.001); i = int(f); w = f - i; A, B = S.Q[i], S.Q[i + 1]; q = A[:, 3:] * (1 - w) + np.where((A[:, 3:] * B[:, 3:]).sum(1, keepdims=True) < 0, -1, 1) * B[:, 3:] * w; return A[:, :3] * (1 - w) + B[:, :3] * w, R3.from_quat(q / np.linalg.norm(q, axis=1, keepdims=True))
         p, R = pose(t); [setco(o, (R[w].apply(v - S.x0[w]) + p[w]).astype('f4')) for o, v, w in ((S.tp, S.tv, S.to), (S.cp, S.cv, S.cow))]; S.now.default_value = t; S.hnow.default_value = t; d = S.dir(t); V.point(S.tb, 1., S.P, d); S.tb.hide_render = on <= 0; S.hi.put(S.P, d, None, e); [setattr(o, 'hide_render', on != 1) for o in S.hi.o]; OS.look(S.co, e, g, fov); S.sc.frame_set(1); L, z = OS.shoot(S.sc, out); u = S.dust(t); H, W = L.shape[:2]
-        if u:
-            q = dict(T=np.full((8,) * 3, 290, 'f4'), so=np.zeros((8,) * 3, 'f4'), h=1., lo=np.array([0, 0, -9000.]), d0=np.zeros((3, 4, 4, 4), 'f4'), d1=np.zeros((3, 4, 4, 4), 'f4'), wt=1., cyc=np.zeros(2)); F, a = O.view(q, np.array(e, float), np.array(g, float), fov, W, H, .1, dep=z, sund=(-.9, .2, .25), sun=(.16, .10, .07), sky=(.10, .11, .16), tmax=5000., stp=1., dust=(u[0].astype('f4'), u[1], u[2], float(os.environ.get('DK', .02)), (.62, .56, .50), 0., (0, 0, 0, 1.))); L = L * (1 - a[..., None]) + F
+        if u: L = SD.lay(L, z, e, g, fov, *u, float(os.environ.get('DK', .006)), (-.9, .2, .22), (.50, .27, .17), (.095, .105, .15), .5, 90., lift=(-3.5 * t, 0, 0), tmax=5200.)
         s = t - S.st; k = (s > 0) & (s < S.sl); u = s[k][:, None]
         if k.any(): L = SB.sparks(L, z, e, g, fov, S.sp[k] + S.sv[k] * u - np.array([0, 0, 4.905]) * u * u, (S.sv[k] - [0, 0, 9.81] * u) * dt * .5, np.float32([9., 3.2, .6]) * (.25 + (1 - u / S.sl[k][:, None])) ** 1.5, S.sr[k])
         n = 1 if t + dt < HK.T0 or t - dt > HK.T0 + HK.TS else 16; return SB.blade(L, z, e, g, fov, [(S.P, S.dir(t + dt * .5 * s), HK.L, .016, .00034) for s in (np.linspace(-.5, .5, n) if n > 1 else (0.,))]) if on > 0 else L
