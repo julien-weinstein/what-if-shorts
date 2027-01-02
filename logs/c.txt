@@ -1,6 +1,3 @@
-fall_0 80 frame 1767 took 14.3, 16.0 s each, 12 done
-fall_0 81 frame 1768 took 13.9, 15.8 s each, 13 done
-fall_0 82 frame 1769 took 15.1, 15.8 s each, 14 done
 fall_0 83 frame 1770 took 14.7, 15.7 s each, 15 done
 fall_0 84 frame 1771 took 14.0, 15.6 s each, 16 done
 fall_0 85 frame 1772 took 15.0, 15.6 s each, 17 done
@@ -23,3 +20,6 @@ wood_0 18 frame 972 took 20.3, 20.3 s each, 1 done
 wood_0 19 frame 973 took 14.2, 17.2 s each, 2 done
 wood_0 20 frame 974 took 13.8, 16.1 s each, 3 done
 wood_0 21 frame 975 took 14.6, 15.7 s each, 4 done
+wood_0 22 frame 976 took 13.6, 15.3 s each, 5 done
+wood_0 23 frame 977 took 13.8, 15.1 s each, 6 done
+wood_0 24 frame 978 took 14.2, 15.0 s each, 7 done
