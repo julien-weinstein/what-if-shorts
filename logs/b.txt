@@ -10,3 +10,4 @@ car_0 82 frame 786 took 13.1, 13.1 s each, 1 done
 car_0 92 frame 796 took 4.3, 5.2 s each, 11 done
 car_1 9 frame 806 took 4.6, 5.1 s each, 21 done
 car_1 19 frame 816 took 4.9, 5.0 s each, 31 done
+car_1 29 frame 826 took 4.7, 5.0 s each, 41 done
