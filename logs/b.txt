@@ -1,7 +1,3 @@
-knight_0 78 frame 370 took 12.7, 12.7 s each, 21 done
-knight_0 88 frame 380 took 11.1, 12.3 s each, 31 done
-knight_1 8 frame 390 took 11.7, 12.3 s each, 41 done
-knight_1 18 frame 400 took 11.2, 12.1 s each, 51 done
 knight_1 28 frame 410 took 11.1, 11.9 s each, 61 done
 knight_1 38 frame 420 took 10.8, 11.8 s each, 71 done
 knight_1 48 frame 430 took 11.0, 11.7 s each, 81 done
@@ -23,3 +19,7 @@ title_0 81 frame 81 took 13.8, 13.8 s each, 1 done
 title_0 91 frame 91 took 9.6, 9.9 s each, 11 done
 title_0 101 frame 101 took 9.3, 9.8 s each, 21 done
 title_0 111 frame 111 took 9.7, 9.7 s each, 31 done
+ship_0 9 frame 1214 took 9.4, 9.6 s each, 41 done
+FINISHED early: job withdrawn 41
+FINISHED 41
+FINISHED all
