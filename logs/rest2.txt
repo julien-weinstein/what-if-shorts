@@ -21,3 +21,4 @@ car_0 30 frame 465 took 18.8, 19.9 s each, 101 done
 car_0 40 frame 475 took 17.4, 19.6 s each, 111 done
 car_0 50 frame 485 took 15.3, 19.3 s each, 121 done
 car_0 60 frame 495 took 17.9, 19.2 s each, 131 done
+car_0 70 frame 505 took 17.7, 19.1 s each, 141 done
