@@ -1,8 +1,3 @@
-italy_0 16 frame 2472 took 0.2, 1.2 s each, 12 done
-italy_0 17 frame 2473 took 0.2, 1.1 s each, 13 done
-italy_0 18 frame 2474 took 0.2, 1.1 s each, 14 done
-italy_0 19 frame 2475 took 0.2, 1.0 s each, 15 done
-italy_0 20 frame 2476 took 0.2, 1.0 s each, 16 done
 italy_0 21 frame 2477 took 0.2, 0.9 s each, 17 done
 italy_0 22 frame 2478 took 0.2, 0.9 s each, 18 done
 italy_0 23 frame 2479 took 0.2, 0.9 s each, 19 done
@@ -23,3 +18,8 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built room 1.1
 room_1 87 frame 677 took 15.5, 15.5 s each, 1 done
+room_1 88 frame 678 took 10.6, 13.1 s each, 2 done
+room_1 89 frame 679 took 9.3, 11.8 s each, 3 done
+room_1 90 frame 680 took 9.4, 11.2 s each, 4 done
+room_1 91 frame 681 took 9.0, 10.8 s each, 5 done
+room_1 92 frame 682 took 8.9, 10.5 s each, 6 done
