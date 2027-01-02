@@ -22,3 +22,4 @@ everest_1 36 frame 1394 took 17.0, 13.4 s each, 121 done
 everest_1 46 frame 1404 took 12.9, 13.5 s each, 131 done
 everest_1 56 frame 1414 took 16.2, 13.5 s each, 141 done
 everest_1 66 frame 1424 took 14.5, 13.7 s each, 151 done
+everest_1 76 frame 1434 took 17.2, 13.8 s each, 161 done
