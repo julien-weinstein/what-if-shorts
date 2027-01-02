@@ -58,7 +58,31 @@ def ship(K):      # 256 m: a cruise ship in dry dock, chopped from bow to stern
     import sbship as H; H.ship(K); return dict(pl=[Plane((-136., .07, 1.7), (math.cos(.62), 0, math.sin(.62)), (0, 1., 0), 72, .3, .8, .48, 256.)], fix=lambda X: X[:, 2] < 1.2, r=.55, reach=.6, jf=H.jship, flex=(.05, .02), hollow=.35, dt=2e-4, tame=40., vm=60., slow=1., low=0, tough=1.)
 def room(K):      # 4 m: a full turn in your own living room
     import sbroom as H; H.room(K); n = tilt(0, 15, math.radians(-100)); return dict(pl=[Plane((0., 0., 1.34), unit((0, 1., 0) - n * n[1]), n, -359, .35, .55, .03, 4.8)], fix=lambda X: X[:, 2] < .04, r=.05, reach=.05, jf=H.jroom, dt=1e-4, tame=12., vm=12., slow=2., tough=1.5, dmax=.15)
-SC = dict(room=room, tower=tower, ship=ship)
+def jsite(a, b):      # a steel frame with concrete floors; crane pieces ('soft') are bolted box lattices
+    s = {a, b}
+    if s == {'soft'}: return (2.4e6, 7e6, .06)
+    if s == {'soft', 'slab'}: return (1.5e6, 2.5e6, .05)
+    if s == {'white', 'stud'} or s == {'stud'}: return (4e4, 6e4, .06)
+    import wsim; return wsim.jt(a, b)
+def crane_(K, x, y, H, yaw, J=44., C=14.):      # tower crane: mast, jib, counter-jib with its weights
+    a = math.radians(yaw); d = np.array([math.cos(a), math.sin(a), 0]); n = int(H / 6); [K.box((x, y, 6 * k + 3), (2., 2., 5.98), 'soft') for k in range(n)]; z = 6 * n; K.box((x, y, z + 1.5), (2.4, 2.4, 2.98), 'soft'); o = np.array([x, y, z + 1.6]); m = int(J / 5.5); [K.box(o + d * (1.25 + 5.5 * (k + .5)), (5.48, 1.3, 1.5), 'soft', yaw) for k in range(m)]; m = int(C / 5.5) + 1; [K.box(o - d * (1.25 + 5.5 * (k + .5)), (5.48, 1.5, 1.3), 'soft', yaw) for k in range(m)]; K.box(o - d * (1.25 + 5.5 * m - 1.5) - [0, 0, 1.75], (2.6, 1.6, 2.1), 'slab', yaw); K.box((x, y, z + 5.), (1.2, 1.2, 3.98), 'soft')
+def site(K):      # 128 m: a tower that would have been finished on Friday, two cranes; the swing rises away from the holder, so everything above it slides towards you
+    import wsim; W, nf, fh = 20., 23, 3.6; wsim.tower(K, (0., 0.), W, W, nf, fh, 4, 1, 0)
+    for k in range(9):      # the part that already has its front
+        for i in range(4):
+            a = (i + .5) * W / 4 - W / 2; z = (k + .5) * fh
+            for o, ex in (((a, -W / 2 - .6, z), (1., 0, 0)), ((a, W / 2 + .6, z), (1., 0, 0)), ((-W / 2 - .6, a, z), (0, 1., 0)), ((W / 2 + .6, a, z), (0, 1., 0))): w, h = W / 8 * .98, fh * .48; K.part([(-w, -h), (w, -h), (w, h), (-w, h)], .07, o, ex, (0, 0, 1.), 'glass')
+    crane_(K, -19., 4., 96., -62.); crane_(K, 20., -2., 84., 200., 38.)
+    for s in (-1, 1): [K.box((s * 7., -33., 1. + 2 * k), (.5, .5, 1.98), 'stud') for k in range(4)]
+    K.part([(-9.5, 0), (9.5, 0), (9.5, 5.4), (-9.5, 5.4)], .25, (0, -33.45, 3.4), (1., 0, 0), (0, 0, 1.), 'white'); e = math.radians(25); return dict(pl=[Plane((0., -84., 1.5), (0, math.cos(e), math.sin(e)), (0, -math.sin(e), math.cos(e)), 64, .3, .55, .35, 128.)], fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.75, jf=jsite, flex=(.05, .02), hollow=.3, dt=2e-4, tame=35., vm=60., slow=1., sink=.6, ck=.0015)
+def jpow(a, b): return (7e6, 1.6e6, .02) if {a, b} == {'slab'} else (4e6, 1.5e6, .02)
+def power(K):      # half a kilometre: two cooling towers and a chimney
+    def ring(x, y, R, Z, n, t, m='slab', tw=0.):
+        for k in range(len(Z) - 1):
+            for i in range(n):
+                a0, a1 = 2 * math.pi * (i + tw * k) / n, 2 * math.pi * (i + 1 + tw * k) / n; am = (a0 + a1) / 2; c = math.cos(math.pi / n); r0, r1 = R[k] * c, R[k + 1] * c; u = np.array([math.cos(am), math.sin(am), 0]); e = np.array([-math.sin(am), math.cos(am), 0]); p0, p1 = u * r0 + [x, y, Z[k]], u * r1 + [x, y, Z[k + 1]]; ey = p1 - p0; L = np.linalg.norm(ey); ey /= L; w0, w1 = R[k] * math.sin(math.pi / n) * .995, R[k + 1] * math.sin(math.pi / n) * .995; K.part([(-w0, 0), (w0, 0), (w1, L * .995), (-w1, L * .995)], t, p0, e, ey, m)
+    Z = np.linspace(0, 118, 15); hyp = lambda z: 27 * np.sqrt(1 + ((z - 88) / (66 if 0 else 62.)) ** 2); [ring(x, y, hyp(Z), Z, 22, .5, tw=.5) for x, y in ((-62, 0.), (64, 12.))]; Zc = np.linspace(0, 190, 25); ring(4., 62., 8.5 - Zc * .018, Zc, 8, .7, 'brick'); e = math.radians(22); return dict(pl=[Plane((0., -160., 1.5), (0, math.cos(e), math.sin(e)), (0, -math.sin(e), math.cos(e)), 84, .3, .7, 1., 512.)], fix=lambda X: X[:, 2] < 5.5, r=.8, reach=1.3, jf=jpow, flex=(.05, .02), dt=3e-4, tame=45., vm=75., slow=1., cell=.8, sink=.7, ck=.0015)
+SC = dict(room=room, tower=tower, ship=ship, site=site, power=power)
 # ---- the world with a molten cut
 @wp.kernel
 def touch2(grid: wp.uint64, y: B.V3, y0: B.V3, so: B.I1, rad: B.F1, rm: wp.float32, x: B.V3, v: B.V3, w: B.V3, m: B.F1, ns: B.F1, ck: wp.float32, dt: wp.float32, mu: wp.float32, floor: wp.float32, f: B.V3, tq: B.V3, gmu: wp.float32, side: B.I1, pn: wp.vec3, pd: wp.float32, th: wp.float32):      # build.touch, but parts above the cut don't feel the lumps of those below it
@@ -119,13 +143,13 @@ def main(sc, n):
     sv = lambda: np.savez(out + '/geo.npz', cars=cs, car=-1, slow=o['slow'], plan=np.full(n, o['slow']), kmh=0, plane=pl.pack(), side=side, hot=ho, **whole(), **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')}); sv()
     if E('GEO'): return
     dt = o['dt']; W = B.World(A, dt=dt, mu=o.get('mu', .5)); d = W.d; W.tame(o['tame']); W.vm = o['vm']; f3 = lambda a, t=wp.float32: wp.array(np.asarray(a, 'i4' if t == wp.int32 else 'f4'), dtype=t, device=d); ui = up[:, 0].astype(int); cp = f3(np.einsum('nji,nj->ni', A['R'][ui], up[:, 1:] - A['X'][ui]), wp.vec3); co = f3(ui, wp.int32); nc = f3(np.bincount(ui, minlength=N)[ui]); gi = wp.array(ids, dtype=wp.int32, device=d); sd = f3(side, wp.int32); v3 = lambda a: wp.vec3(*map(float, a)); ud = float(pl.n @ pl.P) - pl.th / 2      # contact where the lower faces are
-    print(sc, 'parts', N, 'joints', nj, 'welds', len(wa), 'cut joints', int(cross.sum()), 'balls', len(A['s']), 'mass t', round(A['M'].sum() / 1e3, 1), 'cut points', len(up), f'{time.time() - t0:.0f}s', flush=True); ck = .06 / dt ** 2; g = 9.81; lc = [False]; x0 = f3(A['X'], wp.vec3); free = f3(np.zeros(N), wp.int32)
+    print(sc, 'parts', N, 'joints', nj, 'welds', len(wa), 'cut joints', int(cross.sum()), 'balls', len(A['s']), 'mass t', round(A['M'].sum() / 1e3, 1), 'cut points', len(up), f'{time.time() - t0:.0f}s', flush=True); ck = o.get('ck', .06) / dt ** 2; W.ck = ck if 'ck' in o else W.ck; g = 9.81; lc = [False]; x0 = f3(A['X'], wp.vec3); free = f3(np.zeros(N), wp.int32)
     def run(T, soft=1., calm=1.):
         for i in range(max(1, int(round(T / dt)))):
             S = W; L = lambda k, m, a: wp.launch(k, m, a, device=d); L(B.joints, len(S.J[0]), [*S.J, S.x, S.q, S.v, S.w, S.bent, S.used, S.on, S.f, S.tq, soft]); L(B.place, len(S.s), [S.s, S.so, S.x, S.q, S.y])
             if i % 10 == 0: S.g.build(S.y, 2.05 * S.rm)
             L(touch2, len(S.s), [S.g.id, S.y, S.y0, S.so, S.rad, S.rm, S.x, S.v, S.w, S.m, S.ns, S.ck, S.dt, S.mu, S.floor, S.f, S.tq, .65, sd, v3(pl.n), ud, pl.th])
-            if lc[0]: L(bear, len(ui), [cp, co, S.x, S.q, S.v, S.w, S.m, nc, v3(pl.n), ud, v3(pl.P), v3(pl.e1), v3(pl.e2), wp.vec2(*map(float, lo)), float(cell), gi, ck, dt, o.get('slip', .06), 4 * o['r'] + pl.th, S.f, S.tq])
+            if lc[0]: L(bear, len(ui), [cp, co, S.x, S.q, S.v, S.w, S.m, nc, v3(pl.n), ud, v3(pl.P), v3(pl.e1), v3(pl.e2), wp.vec2(*map(float, lo)), float(cell), gi, ck, dt, o.get('slip', .06), o.get('sink', 4 * o['r'] + pl.th), S.f, S.tq])
             L(hold, S.n, [S.x, x0, S.v, S.m, sd, int(o.get('low', 1)), free, o.get('dmax', .4), S.ext]); L(B.move, S.n, [S.x, S.q, S.v, S.w, S.m, S.I, S.fix, S.ext, S.ar, wp.vec3(0.), S.f, S.tq, dt, g, calm, S.etq, S.own, S.wl, S.wd, S.vm])
     run(o.get('calm', .12), 1e6, 1 - 40 * dt); W.v.zero_(); W.w.zero_(); W.bent.assign(np.zeros((len(A['ja']), 3), 'f4')); W.used.zero_(); run(.05); print('standing: broken %.4f speed %.2f max %.1f' % ((W.on.numpy() == 0).mean(), np.percentile(np.linalg.norm(W.v.numpy(), axis=1), 99), np.linalg.norm(W.v.numpy(), axis=1).max()), flush=True); 
     if os.environ.get('WHO'):

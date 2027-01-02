@@ -40,14 +40,28 @@ def tube(U, r, L, e=60.):      # the light the blade throws; the camera does not
 def point(o, U, p, u): o.location = tuple(np.asarray(p) * U); o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(u))
 # ---- sets made of metres
 import sbsets
+class Dust:      # the powder carried by the air (gpu/fdust.py), drawn k times as thick as it was worked out
+    def __init__(S, d, k, col, name='dv'):
+        S.d, S.k, S.nk, S.vo = d, name, 0, None; v = S.dm = bpy.data.materials.new(name); v.use_nodes = True; t = v.node_tree; t.nodes.clear(); o = nd(t, 'ShaderNodeOutputMaterial'); p = nd(t, 'ShaderNodeVolumePrincipled'); a = nd(t, 'ShaderNodeAttribute', attribute_name='density'); q = nd(t, 'ShaderNodeMath', operation='MULTIPLY'); q.inputs[1].default_value = 57. * k; t.links.new(a.outputs['Fac'], q.inputs[0]); t.links.new(q.outputs[0], p.inputs['Density']); p.inputs['Density Attribute'].default_value = ''; p.inputs['Color'].default_value = (*np.clip(np.array(col) ** .35, 0, .95), 1); p.inputs['Anisotropy'].default_value = .3; t.links.new(p.outputs[0], o.inputs['Volume'])
+    dust = FV.Show.dust
+class Follow:      # drawn things that ride on parts of a simulation
+    def __init__(S, c, L): S.c, S.L = c, L; [setattr(o, 'rotation_mode', 'QUATERNION') for o, *_ in L]; S.i = np.array([i for _, i in L])
+    def pose(S, t, dt):
+        Z = [S.c.state(u) for u in (t - dt, t, t + dt)]
+        for o, i in S.L:
+            o.animation_data_clear()
+            for k, (x, q) in enumerate(Z): o.location = S.c.w(x[i]); o.rotation_quaternion = (float(q[i][3]), *map(float, q[i][:3])); o.keyframe_insert('location', frame=k); o.keyframe_insert('rotation_quaternion', frame=k)
 class Small:
     U = 1.
     def __init__(S, name, pct, spp, runs=None):
-        import thview as TV; S.sc, S.co = TV.begin(pct, spp); K = S.K = sbsets.SETS[name](); K.get('haze') and haze(K['haze']); S.C = [Cut(r, K['pal'], 1., *a) for r, *a in (runs or K.get('runs') or [(name,)])]; c = S.C[0]; S.tb, S.te = tube(1., max(c.th, .05) * 1.5, c.L if c.L < 500 else 500, K.get('light', 40.)); S.cars = TV.carcopies(len(c.cars)) if len(c.cars) else []; S.sc.render.motion_blur_shutter = .5
+        import thview as TV; S.sc, S.co = TV.begin(pct, spp); K = S.K = sbsets.SETS[name](); K.get('haze') and haze(K['haze']); S.C = [Cut(r, K['pal'], 1., *a) for r, *a in (runs or K.get('runs') or [(name,)])]; c = S.C[0]; S.tb, S.te = tube(1., max(c.th, .05) * 1.5, c.L if c.L < 500 else 500, K.get('light', 40.)); S.cars = TV.carcopies(len(c.cars)) if len(c.cars) else []; S.sc.render.motion_blur_shutter = .5; S.fo = Follow(c, K['after'](c)) if K.get('after') else None; S.du = Dust(c.d, *K['dust']) if K.get('dust') else None
     def draw(S, t, dt, e, g, fov, out, on=1., **o):
         for c in S.C: c.pose(t, dt)
         c = S.C[0]
         if S.cars: x, q = c.state(t); [(setattr(a, 'location', tuple(c.w(x[i]))), setattr(a, 'rotation_quaternion', (q[i][3], *q[i][:3]))) for a, i in zip(S.cars, c.cars)]
+        if S.fo: S.fo.pose(t, dt)
+        if S.du: f = min(max(t / c.ft, 0), c.n - 1.001); S.du.dust(int(f), f - int(f))
+        S.K.get('tick') and S.K['tick'](t)
         point(S.tb, S.U, c.w(c.piv), c.dir(t)); S.tb.hide_render = on <= 0; OS.look(S.co, e, g, fov); S.sc.frame_set(1); L, z = OS.shoot(S.sc, out); return S.light(L, z / S.U, t, dt, e, g, fov, on)
     def light(S, L, z, t, dt, e, g, fov, on=1.):
         for c in S.C: p, v, col, r = c.spark(t, dt); L = SB.sparks(L, z, e, g, fov, p, v, col, r) if len(p) else L
