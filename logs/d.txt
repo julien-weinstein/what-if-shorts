@@ -17,3 +17,7 @@ gap_0 36 frame 3408 took 10.2, 11.6 s each, 8 done
 gap_0 37 frame 3409 took 10.0, 11.4 s each, 9 done
 gap_0 38 frame 3410 took 10.0, 11.3 s each, 10 done
 gap_0 39 frame 3411 took 9.8, 11.2 s each, 11 done
+gap_0 40 frame 3412 took 10.1, 11.1 s each, 12 done
+gap_0 41 frame 3413 took 10.7, 11.1 s each, 13 done
+gap_0 42 frame 3414 took 10.2, 11.0 s each, 14 done
+gap_0 43 frame 3415 took 10.5, 11.0 s each, 15 done
