@@ -16,3 +16,6 @@ room_1 92 frame 677 took 10.4, 12.7 s each, 7 done
 room_1 93 frame 678 took 10.1, 12.3 s each, 8 done
 room_1 94 frame 679 took 10.4, 12.1 s each, 9 done
 room_1 95 frame 680 took 11.8, 12.1 s each, 10 done
+room_1 96 frame 681 took 11.7, 12.1 s each, 11 done
+room_1 97 frame 682 took 12.6, 12.1 s each, 12 done
+room_1 98 frame 683 took 11.0, 12.0 s each, 13 done
