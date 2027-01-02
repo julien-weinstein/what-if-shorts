@@ -13,19 +13,26 @@ class Draw:
     def set(D, q):
         if q == D.now: return
         t0 = time.time(); D.now = q; D.S = None; a = (D.pct, D.spp)
-        if q in ('fruit', 'knight', 'car'): import sbrigs; D.S = sbrigs.Small(q, *a)
-        elif q in ('room', 'ship'): import sbview; D.S = sbview.Small(q, *a)
+        if q in ('fruit', 'knight', 'car', 'street'): import sbrigs; D.S = sbrigs.Small(q, *a)
+        elif q in ('room', 'ship', 'site', 'power'): import sbview; D.S = sbview.Small(q, *a)
         elif q == 'wood': import sbforest; D.S = sbforest.Forest(*a)
         elif q == 'hk': import sbcity; D.S = sbcity.City(*a, 'hk')
         elif q == 'fuji': import sbmount; D.S = sbmount.Mount(*a)
         elif q == 'iss': import sbiss; D.S = sbiss.Iss(*a)
         elif q == 'slam': import sbslam; D.S = sbslam.Slam(*a)
+        elif q == 'jam': import sbjam; D.S = sbjam.Jam(*a)
+        elif q == 'port': import sbport; D.S = sbport.Port(*a)
+        elif q == 'fair': import sbfair; D.S = sbfair.Fair(*a)
+        elif q in ('canyon', 'alps', 'florida'): import sbland; D.S = sbland.K[q]()
+        elif q in ('sats', 'mars'): import sbmore; D.S = sbmore
         elif q == 'italy': import sbitaly; D.S = sbitaly
         else: import sbplanet; D.S = sbplanet
         print('built', q, round(time.time() - t0, 1), flush=True)
     def frame(D, s, k, out):
         u = k / max(1, s['n'] - 1); dt = s['rate']; t = s['f0'] + dt * k; e, g, fov, _ = F.cam(s, u); q, kind = (s['set'].split(':') + [''])[:2]; o = s['o']; D.set(q); S = D.S; ex = F.opt(s, 'ex', u, 1.); on = o.get('on', 1)
         if q == 'italy': L = S.render(t, (e, g, fov), D.W, D.H, dt=dt)
+        elif q in ('canyon', 'alps', 'florida'): L = S.render(t, (e, g, fov), D.W, D.H, on=on > 0, dt=dt)
+        elif q in ('sats', 'mars'): L = S.render(q, t, (e, g, fov), D.W, D.H, dt=dt)
         elif q == 'earth': L = S.render(kind, t, (e, g, fov), D.W, D.H, dt=dt)
         elif q == 'iss': L = S.draw((kind, t), 1 / 30, e, g, fov, out)
         else: L = S.draw(t, dt, e, g, fov, out, on=on)

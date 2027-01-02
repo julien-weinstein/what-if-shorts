@@ -77,11 +77,16 @@ def site(K):      # 128 m: a tower that would have been finished on Friday, two 
     K.part([(-9.5, 0), (9.5, 0), (9.5, 5.4), (-9.5, 5.4)], .25, (0, -33.45, 3.4), (1., 0, 0), (0, 0, 1.), 'white'); e = math.radians(25); return dict(pl=[Plane((0., -84., 1.5), (0, math.cos(e), math.sin(e)), (0, -math.sin(e), math.cos(e)), 64, .3, .55, .35, 128.)], fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.75, jf=jsite, flex=(.05, .02), hollow=.3, dt=2e-4, tame=35., vm=60., slow=1., sink=.6, ck=.0015)
 def jpow(a, b): return (7e6, 1.6e6, .02) if {a, b} == {'slab'} else (4e6, 1.5e6, .02)
 def power(K):      # half a kilometre: two cooling towers and a chimney
-    def ring(x, y, R, Z, n, t, m='slab', tw=0.):
-        for k in range(len(Z) - 1):
+    def ring(x, y, R, Z, n, t, m='slab', tw=0.):      # a shell cracked along jagged lines that neighbours share
+        r = K.r; nz = len(Z) - 1; A = np.arange(n) * 2 * math.pi / n; da = 2 * math.pi / n; C_ = np.zeros((nz + 1, n, 2)); C_[..., 0] = A + r.uniform(-.24, .24, (nz + 1, n)) * da; C_[..., 1] = Z[:, None] + r.uniform(-.26, .26, (nz + 1, n)) * (Z[1] - Z[0]); C_[0, :, 1], C_[-1, :, 1] = Z[0], Z[-1]; Rf = lambda z: np.interp(z, Z, R); dz = Z[1] - Z[0]
+        def edge(p, q, flat_): k = 4; u = np.linspace(0, 1, k + 1)[1:-1, None]; e = p + (q - p) * u + (0 if flat_ else r.uniform(-.13, .13, (k - 1, 2)) * [da, dz]); return e
+        Hh = [[None] * n for _ in range(nz + 1)]; Vv = [[None] * n for _ in range(nz)]; nx = lambda k, i: C_[k, (i + 1) % n] + [2 * math.pi * (i + 1 == n), 0]
+        for k in range(nz + 1):
+            for i in range(n): Hh[k][i] = edge(C_[k, i], nx(k, i), k in (0, nz)); k < nz and Vv[k].__setitem__(i, edge(C_[k, i], C_[k + 1, i], False))
+        for k in range(nz):
             for i in range(n):
-                a0, a1 = 2 * math.pi * (i + tw * k) / n, 2 * math.pi * (i + 1 + tw * k) / n; am = (a0 + a1) / 2; c = math.cos(math.pi / n); r0, r1 = R[k] * c, R[k + 1] * c; u = np.array([math.cos(am), math.sin(am), 0]); e = np.array([-math.sin(am), math.cos(am), 0]); p0, p1 = u * r0 + [x, y, Z[k]], u * r1 + [x, y, Z[k + 1]]; ey = p1 - p0; L = np.linalg.norm(ey); ey /= L; w0, w1 = R[k] * math.sin(math.pi / n) * .995, R[k + 1] * math.sin(math.pi / n) * .995; K.part([(-w0, 0), (w0, 0), (w1, L * .995), (-w1, L * .995)], t, p0, e, ey, m)
-    Z = np.linspace(0, 118, 15); hyp = lambda z: 27 * np.sqrt(1 + ((z - 88) / (66 if 0 else 62.)) ** 2); [ring(x, y, hyp(Z), Z, 22, .5, tw=.5) for x, y in ((-62, 0.), (64, 12.))]; Zc = np.linspace(0, 190, 25); ring(4., 62., 8.5 - Zc * .018, Zc, 8, .7, 'brick'); e = math.radians(22); return dict(pl=[Plane((0., -160., 1.5), (0, math.cos(e), math.sin(e)), (0, -math.sin(e), math.cos(e)), 84, .3, .7, 1., 512.)], fix=lambda X: X[:, 2] < 5.5, r=.8, reach=1.3, jf=jpow, flex=(.05, .02), dt=3e-4, tame=45., vm=75., slow=1., cell=.8, sink=.7, ck=.0015)
+                j = (i + 1) % n; w = np.array([2 * math.pi * (i + 1 == n), 0]); Q = np.concatenate([C_[k, i][None], Hh[k][i], nx(k, i)[None], Vv[k][j] + w, nx(k + 1, i)[None], Hh[k + 1][i][::-1], C_[k + 1, i][None], Vv[k][i][::-1]]); rr = Rf(Q[:, 1]); p = np.c_[x + rr * np.cos(Q[:, 0]), y + rr * np.sin(Q[:, 0]), Q[:, 1]]; c = p.mean(0); nn = np.linalg.svd(p - c)[2][2]; ex = unit(np.cross((0, 0, 1.), nn)); ey = np.cross(nn, ex); K.part(np.c_[(p - c) @ ex, (p - c) @ ey] * .995, t, c, ex, ey, m)
+    Z = np.linspace(0, 118, 17); hyp = lambda z: 27 * np.sqrt(1 + ((z - 88) / (66 if 0 else 62.)) ** 2); [ring(x, y, hyp(Z), Z, 24, .5) for x, y in ((-62, 0.), (64, 12.))]; Zc = np.linspace(0, 190, 25); ring(4., 62., 8.5 - Zc * .018, Zc, 8, .7, 'brick'); e = math.radians(22); return dict(pl=[Plane((0., -160., 1.5), (0, math.cos(e), math.sin(e)), (0, -math.sin(e), math.cos(e)), 84, .3, .7, 1., 512.)], fix=lambda X: X[:, 2] < 5.5, r=.8, reach=1.3, jf=jpow, flex=(.05, .02), dt=3e-4, tame=45., vm=75., slow=1., cell=.8, sink=.7, ck=.0015)
 SC = dict(room=room, tower=tower, ship=ship, site=site, power=power)
 # ---- the world with a molten cut
 @wp.kernel

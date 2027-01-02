@@ -56,7 +56,7 @@ def site():
     P = CV.palette(); hid = mat('hid', (0, 0, 0), .5)[0]; hid.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.; P.update(soft=hid, steel=solid2('girder', (.38, .10, .045), 1.2), slab=solid2('deckc', (.50, .48, .44), 2.), glass=mat('facade', (.05, .13, .17), .12, spec=.8)[0], white=mat('bill', (.86, .84, .78), .4)[0], stud=solid2('bpost', (.30, .30, .31), .5))
     def after(c):
         G = c.G; L = cranes(c, mat('crany', (.86, .50, .02), .4)[0], hid); i = int(np.flatnonzero(G['mat'] == B.NAMES.index('white'))[0]); T_ = J.text('GRAND OPENING\nTHIS FRIDAY!', 1.75, (0, 0, 0), (0, 0, 0), mat('billr', (.66, .03, .02), .5)[0]); T_.data.align_y = 'CENTER'; bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(T_.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(T_); me.transform(__import__('mathutils').Matrix.Translation((0, 0, .15 if G['R'][i][1, 2] < 0 else -.15))); L.append((link(bpy.data.objects.new('bt', me)), i)); return L
-    return dict(pal=P, haze=2600., light=40., after=after, dust=(.02, (.50, .45, .38)))
+    return dict(pal=P, haze=2600., light=40., after=after, dust=(.010, (.66, .60, .52)))
 def power():      # dusk; the town's lights hang on this plant
     r = np.random.default_rng(6); sky(5.5, 250, .055, turb=3.); g, t, b = mat('field', rough=.95, spec=.1); t.links.new(ramp(t, noise(t, .012, 12., .7), [(.3, (.05, .075, .02)), (.5, (.09, .11, .035)), (.7, (.15, .13, .06))]), b.inputs['Base Color']); flat('fld', g, -30000, -30000, 30000, 30000, -.05); flat('yard', solid2('yardp', (.20, .195, .185), 9.), -170, -110, 190, 190, 0.)
     n = 2600; P_ = np.c_[r.normal(0, 1500, n), 900 + r.gamma(2., 620, n)]; h = r.lognormal(2.45, .5, n) + 2; S_ = np.c_[r.uniform(12, 30, (n, 2)), h]; boxes('town', np.c_[P_, h / 2], S_, solid2('townp', (.24, .22, .21), 8.)); W, V_, tl = [], [], []
@@ -74,8 +74,8 @@ def power():      # dusk; the town's lights hang on this plant
     trees([(r.choice([-1, 1]) * r.uniform(230, 900), r.uniform(-120, 800), r.uniform(10, 18)) for _ in range(260)], r)
     fl = mat('flood', (0, 0, 0), .5, emit=1.)[0]; L_ = []      # floodlights at the foot of the towers
     for x, y in ((-62, 0), (64, 12)):
-        for a in (-2.4, -1.57, -.74): l = bpy.data.lights.new('fl', 'SPOT'); l.energy = 9e5; l.color = (1., .78, .5); l.spot_size = 1.5; l.shadow_soft_size = 2.; o = link(bpy.data.objects.new('fl', l)); q = np.array([x + 92 * math.cos(a), y + 92 * math.sin(a), 2.]); o.location = q; o.rotation_euler = Vector((x - q[0], y - q[1], 62)).to_track_quat('-Z', 'Y').to_euler(); L_.append(l)
+        for a in (-2.4, -1.57, -.74): l = bpy.data.lights.new('fl', 'SPOT'); l.energy = 3.5e5; l.color = (1., .78, .5); l.spot_size = 1.5; l.shadow_soft_size = 2.; o = link(bpy.data.objects.new('fl', l)); q = np.array([x + 92 * math.cos(a), y + 92 * math.sin(a), 2.]); o.location = q; o.rotation_euler = Vector((x - q[0], y - q[1], 62)).to_track_quat('-Z', 'Y').to_euler(); L_.append(l)
     T1 = 4.2
-    def tick(s): u = max(0., s - T1); now.outputs[0].default_value = -1. if s < T1 else u / 2.6; [setattr(l, 'energy', 9e5 if s < T1 else 0.) for l in L_]
-    P = CV.palette(); P.update(slab=solid2('ctw', (.52, .50, .46), 6.), brick=solid2('chim', (.48, .33, .27), 4.)); return dict(pal=P, haze=7000., light=70., tick=tick, dust=(.02, (.50, .46, .40)))
+    def tick(s): u = max(0., s - T1); now.outputs[0].default_value = -1. if s < T1 else u / 2.6; [setattr(l, 'energy', 3.5e5 if s < T1 else 0.) for l in L_]
+    P = CV.palette(); P.update(slab=solid2('ctw', (.52, .50, .46), 6.), brick=solid2('chim', (.48, .33, .27), 4.)); return dict(pal=P, haze=7000., light=70., tick=tick, dust=(.0016, (.62, .57, .50)))
 SETS = dict(ship=dock, room=room, site=site, power=power)
