@@ -1,11 +1,3 @@
-built canyon 4.5
-canyon_0 0 frame 4474 took 18.6, 18.6 s each, 1 done
-canyon_0 1 frame 4475 took 3.4, 11.0 s each, 2 done
-canyon_0 2 frame 4476 took 3.1, 8.4 s each, 3 done
-canyon_0 3 frame 4477 took 3.0, 7.0 s each, 4 done
-canyon_0 4 frame 4478 took 3.0, 6.2 s each, 5 done
-canyon_0 5 frame 4479 took 3.2, 5.8 s each, 6 done
-canyon_0 6 frame 4480 took 3.1, 5.4 s each, 7 done
 canyon_0 7 frame 4481 took 3.2, 5.1 s each, 8 done
 canyon_0 8 frame 4482 took 3.2, 4.9 s each, 9 done
 canyon_0 9 frame 4483 took 3.0, 4.7 s each, 10 done
@@ -18,3 +10,16 @@ canyon_0 15 frame 4489 took 3.5, 4.2 s each, 16 done
 canyon_0 16 frame 4490 took 3.2, 4.2 s each, 17 done
 canyon_0 17 frame 4491 took 3.5, 4.2 s each, 18 done
 canyon_0 18 frame 4492 took 3.5, 4.1 s each, 19 done
+canyon_0 19 frame 4493 took 3.3, 4.1 s each, 20 done
+FINISHED 20
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built port 3.0
+exits_0 41 frame 3163 took 13.4, 13.4 s each, 1 done
+exits_0 42 frame 3164 took 9.8, 11.6 s each, 2 done
+exits_0 43 frame 3165 took 9.2, 10.8 s each, 3 done
