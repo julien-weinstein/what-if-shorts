@@ -40,7 +40,7 @@ class Mount:
         a = (t - TV) * 30 / math.sqrt(MA)
         if a > 0:
             n = len(os.listdir('out/ox/ash')); a = min(a, n - 1.001); z_ = np.load(f'out/ox/ash/{int(round(a)):04d}.npz'); Q = {k: z_[k].astype('f4') if z_[k].dtype == np.float16 else z_[k] for k in z_.files}
-            o = np.array([0, 0, F.ZC]); E_, J = (np.array(e) - o) / MA, (np.array(g) - o) / MA; Fl, al = O.view(Q, E_, J, fov, W, H, float(os.environ.get('AK', .9)), dep=np.minimum(z / MA, 1e7).astype('f4'), sund=su, sun=(1.05, .84, .64), sky=(.15, .18, .24), alb=.26, L=14., aS=.75, e0=.02, tmax=2400., stp=.7); I = I * (1 - al[..., None]) + Fl
+            o = np.array([0, 0, F.ZC]); E_, J = (np.array(e) - o) / MA, (np.array(g) - o) / MA; Fl, al = O.view(Q, E_, J, fov, W, H, float(os.environ.get('AK', .9)), dep=np.minimum(z / MA, 1e7).astype('f4'), sund=su, sun=(3.0, 2.6, 2.15), sky=(.14, .16, .20), alb=float(os.environ.get('AA', .10)), L=30., aS=float(os.environ.get('AS_', .95)), e0=.02, tmax=2400., stp=.7); I = I * (1 - al[..., None]) + Fl
         n = 1 if t + dt < T0 or t - dt > T0 + TS else 16; return SB.blade(I, z, e, g, fov, [(EYE, S.dir(t + dt * .5 * s), L_, .016, .0002) for s in (np.linspace(-.5, .5, n) if n > 1 else (0.,))]) if on > 0 else I
 if __name__ == '__main__':
     out, pct, spp, ex = sys.argv[1:5]; t0 = time.time(); S = Mount(pct, spp); print('built', round(time.time() - t0), flush=True)
