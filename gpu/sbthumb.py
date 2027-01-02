@@ -1,0 +1,4 @@
+"""Picture for the thumbnail of long-form #20: the lightsaber over Hong Kong while the cut tops slide off.   blender-env python gpu/sbthumb.py OUT PCT SPP EX 't of the towers|t of the blade|ex,ey,ez:tx,ty,tz:FOV' .."""
+import sys, time, numpy as np, sbcity as C, sbhk as HK; V = C.V
+out, pct, spp, ex = sys.argv[1:5]; S = C.City(pct, spp); G = [o for o in S.hi.o if 'glove' in o.name or 'sleeve' in o.name]; S.hi.o = [o for o in S.hi.o if o not in G]; [setattr(o, 'hide_render', True) for o in G]; d = S.dir; print('P', S.P)
+for j, a in enumerate(sys.argv[5:]): t, b, c = a.split('|'); e, g, v = c.split(':')[:3]; S.dir = lambda _: d(float(b)); t0 = time.time(); V.save(S.draw(float(t), 1e-3, eval(e), eval(g), float(v), out, float(c.split(':')[3]) if c.count(':') > 2 else 2.), float(ex), f'{out}{j}'); print('SAVED', j, round(time.time() - t0, 1), flush=True)
