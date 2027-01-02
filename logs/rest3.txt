@@ -1,25 +1,25 @@
-touch_1 23 frame 2450 took 35.1, 38.2 s each, 13 done
-touch_1 24 frame 2451 took 33.2, 37.8 s each, 14 done
-touch_1 25 frame 2452 took 33.3, 37.5 s each, 15 done
-touch_1 123 frame 2550 took 33.7, 37.3 s each, 16 done
-touch_1 124 frame 2551 took 34.0, 37.1 s each, 17 done
-touch_1 125 frame 2552 took 33.7, 36.9 s each, 18 done
-touch_1 126 frame 2553 took 34.2, 36.8 s each, 19 done
-touch_1 127 frame 2554 took 34.1, 36.7 s each, 20 done
-touch_1 128 frame 2555 took 34.5, 36.6 s each, 21 done
-touch_1 129 frame 2556 took 34.3, 36.5 s each, 22 done
-touch_1 130 frame 2557 took 35.5, 36.4 s each, 23 done
-touch_1 131 frame 2558 took 36.7, 36.4 s each, 24 done
-touch_1 132 frame 2559 took 34.2, 36.4 s each, 25 done
-touch_1 133 frame 2560 took 33.2, 36.2 s each, 26 done
-touch_1 134 frame 2561 took 34.5, 36.2 s each, 27 done
-touch_1 135 frame 2562 took 35.6, 36.1 s each, 28 done
-touch_1 136 frame 2563 took 36.7, 36.2 s each, 29 done
-touch_1 137 frame 2564 took 35.5, 36.2 s each, 30 done
-touch_1 138 frame 2565 took 34.6, 36.1 s each, 31 done
-touch_1 139 frame 2566 took 36.8, 36.1 s each, 32 done
-touch_1 140 frame 2567 took 34.0, 36.1 s each, 33 done
-touch_1 141 frame 2568 took 33.2, 36.0 s each, 34 done
-touch_1 142 frame 2569 took 32.6, 35.9 s each, 35 done
-touch_1 143 frame 2570 took 33.2, 35.8 s each, 36 done
-touch_1 144 frame 2571 took 33.7, 35.8 s each, 37 done
+     /root/.cache/warp/1.20.1
+built table 8.0
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/thshoot.py", line 37, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thshoot.py", line 23, in frame
+    import bpy; h = S.pose(t, s['rate'], glow); S.cam(D.co, ':'.join((','.join(map(str, e)), ','.join(map(str, g)), str(fov), '1' if rel else '0')), h, (S.at(t + s['rate'])[2] - S.at(t)[2])[2] if rel else None); D.sc.frame_set(1); D.sc.render.filepath = os.path.abspath(out + '.jpg'); D.sc.render.image_settings.quality = 94; bpy.ops.render.render(write_still=True); return
+                    ~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thview.py", line 55, in pose
+    A, M, Z = [S.at(f + e * rate) for e in (-.5, 0, .5)]; S.P.set(M[0], M[1], M[0] + (Z[0] - A[0]), M[1]); d = lambda o, i: [(setattr(o, 'location', tuple(p)), setattr(o, 'rotation_quaternion', (q[3], q[0], q[1], q[2])), o.keyframe_insert('location', frame=g), o.keyframe_insert('rotation_quaternion', frame=g)) for g, (p, q) in ((0, i(A)), (1, i(M)), (2, i(Z)))]; d(S.ham, lambda w: (w[2], w[3])); [
+               ~~~~^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thview.py", line 53, in at
+    b = S.ld(i + 1); mix = lambda p, q: (lambda s: s / np.linalg.norm(s, axis=-1, keepdims=True))(p * (1 - u) + q * np.sign((p * q).sum(-1, keepdims=True)) * u); return a['x'] * (1 - u) + b['x'] * u, mix(a['q'], b['q']), a['car'] * (1 - u) + b['car'] * u, mix(a['cq'], b['cq'])
+                                                                                                                                                                         ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (53,3) (347,3) 
+FINISHED 0
+FAILED
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
