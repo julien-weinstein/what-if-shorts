@@ -1,25 +1,25 @@
-   Devices:
-     "cpu"      : "x86_64"
-   Kernel cache:
-     /root/.cache/warp/1.20.1
-built iss 0.6
-iss_0 0 frame 2736 took 6.6, 6.6 s each, 1 done
-iss_0 1 frame 2737 took 1.1, 3.8 s each, 2 done
-iss_0 2 frame 2738 took 1.1, 2.9 s each, 3 done
-iss_0 3 frame 2739 took 1.1, 2.5 s each, 4 done
-iss_0 4 frame 2740 took 1.1, 2.2 s each, 5 done
-iss_0 5 frame 2741 took 1.1, 2.1 s each, 6 done
-iss_0 6 frame 2742 took 1.2, 2.0 s each, 7 done
-iss_0 7 frame 2743 took 1.2, 1.9 s each, 8 done
-iss_0 8 frame 2744 took 1.2, 1.8 s each, 9 done
-iss_0 9 frame 2745 took 1.2, 1.8 s each, 10 done
-iss_0 10 frame 2746 took 1.2, 1.7 s each, 11 done
-iss_0 11 frame 2747 took 1.2, 1.7 s each, 12 done
-iss_0 12 frame 2748 took 1.2, 1.7 s each, 13 done
-iss_0 13 frame 2749 took 1.2, 1.6 s each, 14 done
 iss_0 14 frame 2750 took 1.2, 1.6 s each, 15 done
 iss_0 15 frame 2751 took 1.2, 1.6 s each, 16 done
 iss_0 16 frame 2752 took 1.2, 1.5 s each, 17 done
 iss_0 17 frame 2753 took 1.1, 1.5 s each, 18 done
 iss_0 18 frame 2754 took 1.1, 1.5 s each, 19 done
 iss_0 19 frame 2755 took 1.2, 1.5 s each, 20 done
+iss_0 20 frame 2756 took 1.4, 1.5 s each, 21 done
+iss_0 21 frame 2757 took 1.3, 1.5 s each, 22 done
+iss_0 22 frame 2758 took 1.2, 1.5 s each, 23 done
+iss_0 23 frame 2759 took 1.2, 1.5 s each, 24 done
+iss_0 24 frame 2760 took 1.2, 1.5 s each, 25 done
+iss_0 25 frame 2761 took 1.2, 1.5 s each, 26 done
+FINISHED 26
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built knight 0.8
+knight_1 103 frame 485 took 10.1, 10.1 s each, 1 done
+knight_1 104 frame 486 took 7.6, 8.8 s each, 2 done
+knight_1 105 frame 487 took 6.7, 8.1 s each, 3 done
+knight_1 106 frame 488 took 6.7, 7.8 s each, 4 done
