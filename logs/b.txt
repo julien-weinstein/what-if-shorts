@@ -1,9 +1,3 @@
-iss_0 14 frame 2750 took 1.2, 1.6 s each, 15 done
-iss_0 15 frame 2751 took 1.2, 1.6 s each, 16 done
-iss_0 16 frame 2752 took 1.2, 1.5 s each, 17 done
-iss_0 17 frame 2753 took 1.1, 1.5 s each, 18 done
-iss_0 18 frame 2754 took 1.1, 1.5 s each, 19 done
-iss_0 19 frame 2755 took 1.2, 1.5 s each, 20 done
 iss_0 20 frame 2756 took 1.4, 1.5 s each, 21 done
 iss_0 21 frame 2757 took 1.3, 1.5 s each, 22 done
 iss_0 22 frame 2758 took 1.2, 1.5 s each, 23 done
@@ -23,3 +17,9 @@ knight_1 103 frame 485 took 10.1, 10.1 s each, 1 done
 knight_1 104 frame 486 took 7.6, 8.8 s each, 2 done
 knight_1 105 frame 487 took 6.7, 8.1 s each, 3 done
 knight_1 106 frame 488 took 6.7, 7.8 s each, 4 done
+knight_1 107 frame 489 took 6.8, 7.6 s each, 5 done
+knight_1 108 frame 490 took 6.7, 7.5 s each, 6 done
+knight_1 109 frame 491 took 6.9, 7.4 s each, 7 done
+knight_1 110 frame 492 took 6.6, 7.3 s each, 8 done
+knight_1 111 frame 493 took 6.6, 7.2 s each, 9 done
+knight_1 112 frame 494 took 6.6, 7.2 s each, 10 done
