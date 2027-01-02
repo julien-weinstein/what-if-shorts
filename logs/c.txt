@@ -1,5 +1,3 @@
-wood_1 87 frame 1131 took 16.1, 16.8 s each, 5 done
-wood_1 88 frame 1132 took 15.8, 16.7 s each, 6 done
 wood_1 89 frame 1133 took 15.8, 16.5 s each, 7 done
 wood_1 90 frame 1134 took 15.7, 16.4 s each, 8 done
 wood_1 91 frame 1135 took 15.3, 16.3 s each, 9 done
@@ -23,3 +21,5 @@ wood_1 108 frame 1152 took 15.2, 15.6 s each, 26 done
 wood_1 109 frame 1153 took 15.4, 15.6 s each, 27 done
 wood_1 110 frame 1154 took 15.2, 15.6 s each, 28 done
 wood_1 111 frame 1155 took 15.0, 15.6 s each, 29 done
+wood_1 112 frame 1156 took 14.9, 15.6 s each, 30 done
+wood_1 113 frame 1157 took 16.1, 15.6 s each, 31 done
