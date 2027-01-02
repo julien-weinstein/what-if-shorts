@@ -5,3 +5,4 @@ bang_1 20 frame 3715 took 0.8, 1.5 s each, 21 done
 bang_1 30 frame 3725 took 1.1, 1.4 s each, 31 done
 bang_1 40 frame 3735 took 1.5, 1.4 s each, 41 done
 bang_1 50 frame 3745 took 2.3, 1.5 s each, 51 done
+bang_1 60 frame 3755 took 2.6, 1.7 s each, 61 done
