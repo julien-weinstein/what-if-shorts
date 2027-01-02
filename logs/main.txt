@@ -11,3 +11,4 @@ bend_1 26 frame 4231 took 5.7, 4.6 s each, 81 done
 bend_1 36 frame 4241 took 5.5, 4.6 s each, 91 done
 bend_1 46 frame 4251 took 4.4, 4.6 s each, 101 done
 bend_1 56 frame 4261 took 4.4, 4.6 s each, 111 done
+bend_1 66 frame 4271 took 4.2, 4.6 s each, 121 done
