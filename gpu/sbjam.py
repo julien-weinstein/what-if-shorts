@@ -57,11 +57,17 @@ def joined(name, ms, off):      # several meshes -> one object in no collection,
 from mathutils import Matrix, Vector
 def coll(name, meshes):
     c = bpy.data.collections.new(name); [c.objects.link(bpy.data.objects.new(f'{name}{k:02d}', m)) for k, m in enumerate(meshes)]; return c
+SHELL = ('cabin',)
+def opened(m):      # no lid of bodywork over the seats
+    import bmesh; b = bmesh.new(); b.from_mesh(m); f = [q for q in b.faces if (lambda c: abs(c.y) < .70 and -1.72 < c.x < .84 and c.z > .84)(q.calc_center_median())]; bmesh.ops.delete(b, geom=f, context='FACES'); b.to_mesh(m); b.free(); return m
 def hero(hot):      # the detailed car with seats, cut level
     root, wh = HC.car(COLS[0]); M = HC.mats(COLS[0]); B_ = lambda c, s, m, bev=.02, rot=(0, 0, 0): HC.box(M, root, c, s, m, bev, rot); sea = mat('seatj', (.36, .20, .10), .7)[0]; M['seat'] = sea
     for s in (-1, 1): B_((-.02, s * .40, .46), (.54, .50, .20), 'seat', .06); B_((-.34, s * .40, .78), (.17, .48, .58), 'seat', .06, (0, -.22, 0)); B_((-.45, s * .40, 1.17), (.10, .26, .17), 'seat', .04, (0, -.2, 0))
     B_((-1.02, 0, .48), (.55, 1.32, .20), 'seat', .06); B_((-1.38, 0, .78), (.16, 1.32, .52), 'seat', .06, (0, -.28, 0)); B_((.86, 0, .78), (.34, 1.46, .24), 'dark', .05); B_((.0, 0, .36), (2.4, 1.5, .06), 'dark', .02); bpy.ops.mesh.primitive_torus_add(major_radius=.185, minor_radius=.016, location=(.60, .40, .93), rotation=(0, -1.15, 0)); o = bpy.context.object; o.data.materials.append(M['dark']); o.parent = root; bpy.context.view_layer.update()
-    O = [o for o in root.children_recursive if o.type == 'MESH']; W = [C.split(C.baked(o), (0, 0, CUT), (0, 0, 1.), .03, hot) for o in O]; lo = joined('lo', [w[1] for w in W if w[1]], (0, 0, 0)); up = joined('up', [w[0] for w in W if w[0]], (0, 0, -(CUT + UP[0][2] / 2))); [bpy.data.objects.remove(o) for o in O]; return lo, up
+    O = [o for o in root.children_recursive if o.type == 'MESH']
+    for o in O:
+        if o.name.split('.')[0] in SHELL: q = o.modifiers.new('sh', 'SOLIDIFY'); q.thickness = .045; q.offset = -1
+    W = [C.split(opened(C.baked(o)) if o.name.startswith('body') else C.baked(o), (0, 0, CUT), (0, 0, 1.), .03, hot) for o in O]; lo = joined('lo', [w[1] for w in W if w[1]], (0, 0, 0)); up = joined('up', [w[0] for w in W if w[0]], (0, 0, -(CUT + UP[0][2] / 2))); [bpy.data.objects.remove(o) for o in O]; return lo, up
 def coloured(m, k):
     import shview as SV; d = m.copy(); p = SV.paint(f'jc{k}', COLS[k], 1.); [d.materials.__setitem__(i, p) for i, q in enumerate(d.materials) if q and q.name.startswith('hc_paint')]; return d
 def big(kind, hot):      # truck or bus, as (below, above) the cut
@@ -94,7 +100,7 @@ class Jam:
         r = np.random.default_rng(7); nn = S.near[V[S.near, 3] < 8]; n = 9000; i = r.choice(nn, n); u = r.random(n); side = r.choice([-1, 1], n); S.sp = np.c_[V[i, 0] + r.uniform(-1.1, .9, n), V[i, 1] + side * r.uniform(.5, .8, n), np.full(n, CUT)]; S.st = when(S.sp[:, 0], S.sp[:, 1]); S.sv = np.c_[r.normal(0, 2.4, (n, 2)), r.gamma(2., 1.5, n)]; S.sl = r.uniform(.3, 1., n); S.sr = r.uniform(.3, 1, n) * .016
     def at(S, t): f = np.clip(np.asarray(t) * S.fps, 0, len(S.Q) - 1.001); return f
     def draw(S, t, dt, e, g, fov, out, on=1.):
-        V = S.V; i = S.src; f = S.at(np.where(S.far, t - S.tv + S.tc[i], t)); a = f.astype(int); u = (f - a)[:, None]; A, B = S.Q[a, i], S.Q[np.minimum(a + 1, len(S.Q) - 1), i]; p = A[:, :3] * (1 - u) + B[:, :3] * u; sg = np.where((A[:, 3:] * B[:, 3:]).sum(1, keepdims=True) < 0, -1, 1); q = A[:, 3:] * (1 - u) + sg * B[:, 3:] * u; o0 = V[S.near][i]; base = S.Q[0, i, :2]; p[:, :2] += np.where(S.far[:, None], V[:, :2] - o0[:, :2], 0); flip = S.far & (np.cos(V[:, 2] - o0[:, 2]) < 0); R = R3.from_quat(q[:, [1, 2, 3, 0]]); R = R * R3.from_euler('z', np.where(flip, math.pi, 0)); pts(S.iu, p, R.as_euler('xyz'), np.ones(len(V)), V[:, 3].astype(int)); S.hot.default_value = 7. * math.exp(-max(0, t - T0) / 3.5) if t > T0 else 0.
+        V = S.V; i = S.src; f = S.at(np.where(S.far, t - S.tv + S.tc[i], t)); a = f.astype(int); u = (f - a)[:, None]; A, B = S.Q[a, i], S.Q[np.minimum(a + 1, len(S.Q) - 1), i]; p = A[:, :3] * (1 - u) + B[:, :3] * u; sg = np.where((A[:, 3:] * B[:, 3:]).sum(1, keepdims=True) < 0, -1, 1); q = A[:, 3:] * (1 - u) + sg * B[:, 3:] * u; o0 = V[S.near][i]; base = S.Q[0, i, :2]; p[:, :2] += np.where(S.far[:, None], V[:, :2] - o0[:, :2], 0); flip = S.far & (np.cos(V[:, 2] - o0[:, 2]) < 0); R = R3.from_quat(q[:, [1, 2, 3, 0]]); R = R * R3.from_rotvec(np.c_[0 * p[:, :2], np.where(flip, math.pi, 0)]); pts(S.iu, p, R.as_euler('xyz'), np.ones(len(V)), V[:, 3].astype(int)); S.hot.default_value = 7. * math.exp(-max(0, t - T0) / 3.5) if t > T0 else 0.
         for k, E in enumerate(S.E):
             E.animation_data_clear()
             for fr, tt in enumerate((t - dt, t, t + dt)): f = float(S.at(tt)); a = int(f); w = S.Q[a, S.nr + k] * (1 - f + a) + S.Q[a + 1, S.nr + k] * (f - a); E.location = w[:3]; E.rotation_quaternion = w[3:] / np.linalg.norm(w[3:]); E.keyframe_insert('location', frame=fr); E.keyframe_insert('rotation_quaternion', frame=fr)
