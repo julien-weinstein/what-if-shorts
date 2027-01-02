@@ -17,3 +17,6 @@ hk_0 6 frame 1528 took 14.6, 16.7 s each, 7 done
 hk_0 7 frame 1529 took 14.7, 16.5 s each, 8 done
 hk_0 8 frame 1530 took 14.3, 16.2 s each, 9 done
 hk_0 9 frame 1531 took 14.4, 16.0 s each, 10 done
+hk_0 10 frame 1532 took 14.5, 15.9 s each, 11 done
+hk_0 11 frame 1533 took 14.6, 15.8 s each, 12 done
+hk_0 12 frame 1534 took 14.5, 15.7 s each, 13 done
