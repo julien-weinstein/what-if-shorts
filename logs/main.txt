@@ -1,7 +1,3 @@
-hk_0 27 frame 1549 took 14.7, 15.1 s each, 28 done
-hk_0 28 frame 1550 took 14.7, 15.1 s each, 29 done
-hk_0 29 frame 1551 took 14.6, 15.1 s each, 30 done
-hk_0 30 frame 1552 took 15.2, 15.1 s each, 31 done
 hk_0 31 frame 1553 took 14.7, 15.1 s each, 32 done
 hk_0 32 frame 1554 took 14.7, 15.1 s each, 33 done
 hk_0 33 frame 1555 took 14.8, 15.1 s each, 34 done
@@ -23,3 +19,7 @@ gap_1 94 frame 3616 took 20.2, 20.2 s each, 1 done
 gap_1 104 frame 3626 took 9.9, 10.9 s each, 11 done
 gap_1 114 frame 3636 took 9.7, 10.4 s each, 21 done
 slam_0 3 frame 3646 took 9.6, 10.1 s each, 31 done
+slam_0 13 frame 3656 took 9.3, 9.9 s each, 41 done
+FINISHED early: job withdrawn 41
+FINISHED 41
+FINISHED all
