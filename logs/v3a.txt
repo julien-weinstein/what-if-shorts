@@ -18,3 +18,4 @@ canyon_0 170 frame 4644 took 3.2, 3.3 s each, 151 done
 second_0 6 frame 4654 took 3.4, 3.3 s each, 161 done
 second_0 16 frame 4664 took 3.1, 3.3 s each, 171 done
 second_0 26 frame 4674 took 3.8, 3.3 s each, 181 done
+second_0 36 frame 4684 took 4.7, 3.4 s each, 191 done
