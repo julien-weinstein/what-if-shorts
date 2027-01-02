@@ -21,6 +21,10 @@ def clip(P, g, c):      # the part of outline P where g.p > c
     k = np.linalg.norm(o - np.roll(o, 1, 0), axis=1) > 1e-5; o = o[k]
     if len(o) < 3: return None
     x, y = o.T; A = ((x * np.roll(y, -1) - np.roll(x, -1) * y).sum()) / 2; return o if A > 1e-6 + 1e-4 * abs(((P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1]).sum()) / 2) else None
+CUT = []      # the parts as they were before the blade came: shown until then
+def whole():
+    if not CUT: return {}
+    P, t, X, R, m, me, u, a, b = zip(*CUT); return dict(o_poly=np.concatenate(P), o_po=np.r_[0, np.cumsum([len(p) for p in P])], o_T=np.array(t, float), o_X=np.array(X), o_R=np.array(R), o_mat=np.array(m), o_mem=np.array(me), o_uv0=np.array(u), o_ch=np.array(a), o_lo=np.array(b))
 def slice_(K, pl, keep=()):      # splits every part of K that pl goes through; returns welds (a, b, where)
     o = K.__dict__.copy(); K.poly, K.t, K.X, K.Q, K.mat, K.mem, K.J, K.uv0 = [], [], [], [], [], [], [], []; ch = []; W = []; h = pl.th / 2; new = {}
     for i in range(len(o['poly'])):
@@ -31,7 +35,7 @@ def slice_(K, pl, keep=()):      # splits every part of K that pl goes through; 
             p, q = clip(P, g, h - c0), clip(P, -g, h + c0); a = cp(p) if p is not None else -1; b = cp(q) if q is not None else -1
             if a < 0 and b < 0: a = cp(P)
             elif a >= 0 and b >= 0: W.append((a, b, (K.X[a] + K.X[b]) / 2 - pl.n * pl.f((K.X[a] + K.X[b]) / 2)))
-        ch.append((a, b))
+        ch.append((a, b)); a >= 0 and b >= 0 and CUT.append((P, o['t'][i], X, R, o['mat'][i], o['mem'][i], o['uv0'][i], a, b))
     for i, j, p, *s in o['J']:
         q = (o['X'][i] + o['X'][j]) / 2 if p is None else np.asarray(p, float); (ia, ib), (ja, jb) = ch[i], ch[j]; sd = pl.f(q) > 0; both = (ia >= 0 and ja >= 0, ib >= 0 and jb >= 0)
         for up, ok, u, v in ((1, both[0], ia, ja), (0, both[1], ib, jb)):
@@ -50,7 +54,7 @@ def tilt(az, deg, toward):      # normal of a plane that falls `deg` degrees tow
     a = math.radians(deg); return np.array([math.sin(a) * math.cos(toward), math.sin(a) * math.sin(toward), math.cos(a)])
 def house(K):      # 16 m: the brick house of gpu/fast.py (x = depth, y = width), cut from front left low to back right high; the top slides towards the street
     import fast; fast.brick(K); n = tilt(0, 24, math.radians(-62)); C = np.array([0, 0, 4.0])
-    return dict(pl=[Plane(C + unit(np.cross(n, (0, 0, 1.))) * 0 + unit(np.array([-1, 0, 0]) - n * (-n[0])) * 11., -unit(np.array([-1, 0, 0]) - n * (-n[0])), n, -75, .25, .55, .12, 16.)], fix=lambda X: X[:, 2] < .1, r=.08, reach=.05, dt=1e-4, tame=14., vm=18., slow=1.5)
+    return dict(pl=[Plane(C + unit(np.cross(n, (0, 0, 1.))) * 0 + unit(np.array([-1, 0, 0]) - n * (-n[0])) * 11., -unit(np.array([-1, 0, 0]) - n * (-n[0])), n, -75, .25, .55, .07, 16.)], tough=8, fix=lambda X: X[:, 2] < .1, r=.08, reach=.05, dt=1e-4, tame=14., vm=18., slow=1.5)
 def tower(K):      # 512 m: an office tower; FLOORS, AT (share of the height), TILT, TO (degrees)
     import wsim; E = os.environ.get; nf = int(E('FLOORS', 40)); wd = float(E('WIDE', 30)); wsim.tower(K, (0., 0.), wd, wd, nf, 3.6, 4, 1, 2); H = 3.6 * nf; to = math.radians(float(E('TO', -90))); n = tilt(0, float(E('TILT', 30)), to); C = np.array([0, 0, H * float(E('AT', .58))]); e = unit(np.cross(n, (0, 0, 1.))); return dict(pl=[Plane(C + e * 150., -e, n, float(E('ARC', 50)), float(E('T0', .3)), .6, .7, 512.)], fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), hollow=.3, dt=2e-4, tame=40., vm=70., slow=1.)
 def bridge(K):      # 64 m: steel truss bridge over a gorge, chopped through at a third of its length
@@ -99,10 +103,11 @@ def hold(x: B.V3, x0: B.V3, v: B.V3, m: B.F1, side: B.I1, low: wp.int32, free: B
     ext[i] = wp.vec3(0.0, 0.0, m[i] * 9.81)
 def main(sc, n):
     t0 = time.time(); K = B.Kit(3); o = SC[sc](K); out = f'out/sb/{os.environ.get("AS", sc)}'; os.makedirs(out, exist_ok=True); cars = o.get('cars', []); weld = []; E = os.environ.get
-    for pl in o['pl']: ch, W_ = slice_(K, pl, cars); weld = [(max(ch[a]), max(ch[b]), p, k) for a, b, p, k in weld]; weld += [(*q, 0) for q in W_]; cars = [max(ch[c]) for c in cars]
+    for pl in o['pl']: ch, W_ = slice_(K, pl, cars); weld = [(max(ch[a]), max(ch[b]), p, k) for a, b, p, k in weld]; weld += [(*q, 0) for q in W_]; len(o['pl']) > 1 and CUT.clear(); cars = [max(ch[c]) for c in cars]
     A = K.arrays(**{k: o[k] for k in ('r', 'reach', 'jf') if k in o}); cs = np.array(cars, int); N = len(A['X']); pl = o['pl'][0]; side = np.where(pl.f(A['X']) > 0, 1, -1)
     for nm, (a, b_, e) in o.get('tj', {}).items(): q = (A['mat'][A['ja']] == B.NAMES.index(nm)) & (A['mat'][A['jb']] == B.NAMES.index(nm)); J_ = A['js']; J_[q, 0] = np.minimum(J_[q, 0], a * K.r.lognormal(0, .12, q.sum())); J_[q, 1] = np.minimum(J_[q, 1], b_ * K.r.lognormal(0, .12, q.sum())); J_[q, 2] = np.minimum(J_[q, 2], e)
     if len(cs): ok = ~(np.isin(A['ja'], cs) | np.isin(A['jb'], cs)); [A.__setitem__(k, A[k][ok]) for k in ('ja', 'jb', 'jp', 'js')]; A['M'][cs] = 1500.; A['I'][cs] = np.array([1.7 ** 2 + 1.3 ** 2, 4.4 ** 2 + 1.3 ** 2, 4.4 ** 2 + 1.7 ** 2]) * 1500 / 12
+    A['js'][:, :2] *= float(E('TOUGH', o.get('tough', 1)))
     A['fix'] = o['fix'](A['X']) if sc != 'bridge' else A['mat'] == B.NAMES.index('brick'); nj = len(A['ja']); wa, wb, wp_ = np.array([w[0] for w in weld]), np.array([w[1] for w in weld]), np.array([w[2] for w in weld]); A['ja'], A['jb'], A['jp'] = np.r_[A['ja'], wa], np.r_[A['jb'], wb], np.r_[A['jp'], wp_]; A['js'] = np.r_[A['js'], np.tile([1e12, 1e12, 9.], (len(wa), 1))]
     st = A['mat'] == B.NAMES.index('steel'); A['M'][st] *= o.get('hollow', 1.); A['I'][st] *= o.get('hollow', 1.); 'flex' in o and A.__setitem__('flex', o['flex']); cross = side[A['ja']] != side[A['jb']]; tc = np.where(cross, pl.when(A['jp']), 1e9)
     # the cut faces: points on the upper ones, a raster of the lower ones
@@ -115,6 +120,8 @@ def main(sc, n):
                 for z in np.linspace(-.9, .9, max(1, int(A['T'][i] / cell) + 1)) if A['T'][i] > cell else (0.,): (up if side[i] > 0 else lowc).append((i, *(p + (q - p) * s + tz * z)))
     up, lowc = np.array(up), np.array(lowc); c2 = np.c_[(lowc[:, 1:] - pl.P) @ pl.e1, (lowc[:, 1:] - pl.P) @ pl.e2]; lo = c2.min(0) - 3 * cell; sh = ((c2.max(0) - lo) / cell).astype(int) + 4; ids = np.full(sh, -1, 'i4'); hv = np.argsort(A['M'][lowc[:, 0].astype(int)])
     for d in ((1, 0), (-1, 0), (0, 1), (0, -1), (0, 0)): u = ((c2[hv] - lo) / cell).astype(int) + d; ids[u[:, 0], u[:, 1]] = lowc[hv, 0].astype(int)
+    sv = lambda: np.savez(out + '/geo.npz', cars=cs, car=-1, slow=o['slow'], plan=np.full(n, o['slow']), kmh=0, plane=pl.pack(), side=side, hot=ho, **whole(), **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')}); sv()
+    if E('GEO'): return
     dt = o['dt']; W = B.World(A, dt=dt, mu=o.get('mu', .5)); d = W.d; W.tame(o['tame']); W.vm = o['vm']; f3 = lambda a, t=wp.float32: wp.array(np.asarray(a, 'i4' if t == wp.int32 else 'f4'), dtype=t, device=d); ui = up[:, 0].astype(int); cp = f3(np.einsum('nji,nj->ni', A['R'][ui], up[:, 1:] - A['X'][ui]), wp.vec3); co = f3(ui, wp.int32); nc = f3(np.bincount(ui, minlength=N)[ui]); gi = wp.array(ids, dtype=wp.int32, device=d); sd = f3(side, wp.int32); v3 = lambda a: wp.vec3(*map(float, a)); ud = float(pl.n @ pl.P) - pl.th / 2      # contact where the lower faces are
     print(sc, 'parts', N, 'joints', nj, 'welds', len(wa), 'cut joints', int(cross.sum()), 'balls', len(A['s']), 'mass t', round(A['M'].sum() / 1e3, 1), 'cut points', len(up), f'{time.time() - t0:.0f}s', flush=True); ck = .06 / dt ** 2; g = 9.81; lc = [False]; x0 = f3(A['X'], wp.vec3); free = f3(np.zeros(N), wp.int32)
     def run(T, soft=1., calm=1.):
@@ -128,7 +135,7 @@ def main(sc, n):
     if os.environ.get('WHO'):
         from collections import Counter; b = W.on.numpy() == 0; nm = lambda i: B.NAMES[A['mat'][i]]; print(Counter(tuple(sorted((nm(i), nm(j)))) for i, j in zip(A['ja'][b], A['jb'][b]))); cu = np.zeros(N, bool); cu[wa] = cu[wb] = True; print('with a cut part', cu[A['ja'][b]].mean(), cu[A['jb'][b]].mean()); d = np.abs(pl.f(A['jp'][b])); print('distance from cut', np.percentile(d, [5, 50, 95]), 'lightest', np.sort(A['M'])[:8]); v = np.linalg.norm(W.v.numpy(), axis=1); k = np.argsort(-v)[:10]; print([(nm(i), round(float(A['M'][i]), 2), round(float(v[i]), 1), np.round(A['X'][i], 1).tolist()) for i in k]); return
     W.v.zero_(); W.w.zero_(); rel = pl.t0 + .8 * pl.T; done = False
-    np.savez(out + '/geo.npz', cars=cs, car=-1, slow=o['slow'], plan=np.full(n, o['slow']), kmh=0, plane=pl.pack(), side=side, hot=ho, **{k: A[k] for k in ('X', 'R', 'mat', 'mem', 'T', 'poly', 'po', 'uv0', 'ja', 'jb', 'jp', 'M')}); T_ = 0.; lc[0] = True; FT = 1 / 30 / o['slow']; sub = 4; base = W.on.numpy() != 0
+    T_ = 0.; lc[0] = True; FT = 1 / 30 / o['slow']; sub = 4; base = W.on.numpy() != 0
     for f in range(n):
         x, q, on = W.state(); np.savez(f'{out}/{f:04d}.npz', x=x, q=q, on=np.packbits(on.astype(bool)), t=T_)
         if f % 10 == 0: v = np.linalg.norm(W.v.numpy(), axis=1); u = side > 0; M = A['M']; print(f, f'{time.time() - t0:.0f}s t {T_:.2f} broken {1 - on[base & ~cross].astype(bool).mean():.3f} top at {np.round((x[u] * M[u, None]).sum(0) / M[u].sum(), 1).tolist()} bottom {np.round((x[~u] * M[~u, None]).sum(0) / M[~u].sum(), 1).tolist()} speed 99% {np.percentile(v, 99):.0f} max {v.max():.0f}', flush=True)
