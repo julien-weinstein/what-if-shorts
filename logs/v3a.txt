@@ -8,3 +8,4 @@ Warp 1.20.1 initialized:
 built port 3.5
 gate_0 0 frame 2930 took 18.0, 18.0 s each, 1 done
 gate_0 10 frame 2940 took 9.4, 10.1 s each, 11 done
+gate_0 20 frame 2950 took 10.5, 9.8 s each, 21 done
