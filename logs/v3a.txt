@@ -10,3 +10,4 @@ roll_1 31 frame 1568 took 13.7, 13.7 s each, 1 done
 roll_1 41 frame 1578 took 7.0, 7.0 s each, 11 done
 roll_1 51 frame 1588 took 7.1, 7.0 s each, 21 done
 roll_1 61 frame 1598 took 7.0, 7.0 s each, 31 done
+roll_1 71 frame 1608 took 5.8, 6.8 s each, 41 done
