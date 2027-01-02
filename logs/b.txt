@@ -1,6 +1,3 @@
-fall_1 9 frame 1792 took 18.2, 18.1 s each, 14 done
-fall_1 10 frame 1793 took 17.8, 18.1 s each, 15 done
-fall_1 11 frame 1794 took 17.4, 18.0 s each, 16 done
 fall_1 12 frame 1795 took 16.9, 18.0 s each, 17 done
 fall_1 13 frame 1796 took 16.8, 17.9 s each, 18 done
 fall_1 14 frame 1797 took 16.8, 17.9 s each, 19 done
@@ -23,3 +20,6 @@ fall_1 30 frame 1813 took 16.9, 17.3 s each, 35 done
 fall_1 31 frame 1814 took 17.0, 17.3 s each, 36 done
 fall_1 32 frame 1815 took 17.4, 17.3 s each, 37 done
 fall_1 33 frame 1816 took 17.3, 17.3 s each, 38 done
+fall_1 34 frame 1817 took 16.9, 17.3 s each, 39 done
+fall_1 35 frame 1818 took 16.5, 17.3 s each, 40 done
+fall_1 36 frame 1819 took 17.1, 17.3 s each, 41 done
