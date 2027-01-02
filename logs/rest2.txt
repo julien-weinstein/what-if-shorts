@@ -9,3 +9,4 @@ pit 0.3 trees 57440 0.2
 built star 13.3
 weight_1 66 frame 2045 took 51.3, 51.3 s each, 1 done
 weight_1 76 frame 2055 took 29.2, 32.1 s each, 11 done
+weight_1 86 frame 2065 took 29.9, 30.4 s each, 21 done
