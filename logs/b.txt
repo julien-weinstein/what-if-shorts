@@ -22,3 +22,4 @@ fuji_1 8 frame 2042 took 13.6, 12.8 s each, 111 done
 fuji_1 18 frame 2052 took 13.1, 12.9 s each, 121 done
 fuji_1 28 frame 2062 took 12.9, 12.9 s each, 131 done
 fuji_1 38 frame 2072 took 13.1, 12.9 s each, 141 done
+fuji_1 48 frame 2082 took 13.4, 12.9 s each, 151 done
