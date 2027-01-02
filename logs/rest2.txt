@@ -6,3 +6,6 @@ Warp 1.20.1 initialized:
    Kernel cache:
      /root/.cache/warp/1.20.1
 car body 42371 points 81966 triangles
+built car 95.8
+rule_0 0 frame 285 took 103.9, 103.9 s each, 1 done
+rule_0 1 frame 286 took 8.6, 56.2 s each, 2 done
