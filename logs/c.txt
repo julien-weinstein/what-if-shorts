@@ -1,15 +1,3 @@
-   Devices:
-     "cpu"      : "x86_64"
-   Kernel cache:
-     /root/.cache/warp/1.20.1
-built ship 1.6
-ship_0 1 frame 1206 took 14.6, 14.6 s each, 1 done
-ship_0 2 frame 1207 took 9.4, 12.0 s each, 2 done
-ship_0 3 frame 1208 took 9.6, 11.2 s each, 3 done
-ship_0 4 frame 1209 took 9.7, 10.8 s each, 4 done
-ship_0 5 frame 1210 took 9.6, 10.6 s each, 5 done
-ship_0 6 frame 1211 took 9.4, 10.4 s each, 6 done
-ship_0 7 frame 1212 took 9.7, 10.3 s each, 7 done
 ship_0 8 frame 1213 took 9.8, 10.3 s each, 8 done
 ship_0 9 frame 1214 took 9.4, 10.2 s each, 9 done
 ship_0 10 frame 1215 took 9.4, 10.1 s each, 10 done
@@ -23,3 +11,15 @@ ship_0 17 frame 1222 took 10.3, 10.0 s each, 17 done
 ship_0 18 frame 1223 took 9.8, 10.0 s each, 18 done
 ship_0 19 frame 1224 took 9.7, 10.0 s each, 19 done
 ship_0 20 frame 1225 took 9.6, 10.0 s each, 20 done
+ship_0 21 frame 1226 took 9.9, 10.0 s each, 21 done
+ship_0 22 frame 1227 took 9.9, 10.0 s each, 22 done
+FINISHED 22
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built wood 3.1
+wood_1 83 frame 1127 took 20.1, 20.1 s each, 1 done
