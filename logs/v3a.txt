@@ -22,3 +22,4 @@ second_0 36 frame 4684 took 4.7, 3.4 s each, 191 done
 second_0 46 frame 4694 took 4.9, 3.5 s each, 201 done
 second_0 56 frame 4704 took 4.8, 3.5 s each, 211 done
 second_1 9 frame 4714 took 7.2, 3.7 s each, 221 done
+second_1 19 frame 4724 took 6.5, 3.8 s each, 231 done
