@@ -17,3 +17,7 @@ fall_1 71 frame 1854 took 10.6, 12.1 s each, 7 done
 fall_1 72 frame 1855 took 11.4, 12.0 s each, 8 done
 fall_1 73 frame 1856 took 10.1, 11.8 s each, 9 done
 fall_1 74 frame 1857 took 10.1, 11.6 s each, 10 done
+fall_1 75 frame 1858 took 10.1, 11.5 s each, 11 done
+fall_1 76 frame 1859 took 10.0, 11.4 s each, 12 done
+fall_1 77 frame 1860 took 10.1, 11.3 s each, 13 done
+fall_1 78 frame 1861 took 10.1, 11.2 s each, 14 done
