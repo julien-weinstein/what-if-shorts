@@ -1,4 +1,3 @@
-  File "/home/user/what-if-shorts/gpu/thview.py", line 55, in pose
     A, M, Z = [S.at(f + e * rate) for e in (-.5, 0, .5)]; S.P.set(M[0], M[1], M[0] + (Z[0] - A[0]), M[1]); d = lambda o, i: [(setattr(o, 'location', tuple(p)), setattr(o, 'rotation_quaternion', (q[3], q[0], q[1], q[2])), o.keyframe_insert('location', frame=g), o.keyframe_insert('rotation_quaternion', frame=g)) for g, (p, q) in ((0, i(A)), (1, i(M)), (2, i(Z)))]; d(S.ham, lambda w: (w[2], w[3])); [
                ~~~~^^^^^^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/thview.py", line 53, in at
@@ -23,3 +22,4 @@ touch_1 16 frame 2443 took 34.9, 41.3 s each, 6 done
 touch_1 17 frame 2444 took 34.7, 40.3 s each, 7 done
 touch_1 18 frame 2445 took 37.8, 40.0 s each, 8 done
 touch_1 19 frame 2446 took 35.2, 39.5 s each, 9 done
+touch_1 20 frame 2447 took 36.4, 39.2 s each, 10 done
