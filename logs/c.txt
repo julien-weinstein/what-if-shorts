@@ -1,9 +1,3 @@
-ship_1 182 frame 1483 took 7.4, 7.2 s each, 13 done
-ship_1 183 frame 1484 took 7.2, 7.2 s each, 14 done
-ship_1 184 frame 1485 took 6.9, 7.2 s each, 15 done
-ship_1 185 frame 1486 took 6.9, 7.2 s each, 16 done
-ship_1 186 frame 1487 took 7.2, 7.2 s each, 17 done
-ship_1 187 frame 1488 took 7.2, 7.2 s each, 18 done
 ship_1 188 frame 1489 took 7.0, 7.2 s each, 19 done
 ship_1 189 frame 1490 took 7.2, 7.2 s each, 20 done
 ship_1 190 frame 1491 took 7.2, 7.2 s each, 21 done
@@ -23,3 +17,9 @@ ship_1 203 frame 1504 took 6.9, 7.2 s each, 34 done
 ship_1 204 frame 1505 took 7.1, 7.2 s each, 35 done
 ship_1 205 frame 1506 took 7.1, 7.2 s each, 36 done
 ship_1 206 frame 1507 took 7.4, 7.2 s each, 37 done
+ship_1 207 frame 1508 took 7.2, 7.2 s each, 38 done
+ship_1 208 frame 1509 took 7.1, 7.2 s each, 39 done
+ship_1 209 frame 1510 took 7.2, 7.2 s each, 40 done
+ship_1 210 frame 1511 took 7.1, 7.2 s each, 41 done
+ship_1 211 frame 1512 took 7.1, 7.2 s each, 42 done
+ship_1 212 frame 1513 took 7.4, 7.2 s each, 43 done
