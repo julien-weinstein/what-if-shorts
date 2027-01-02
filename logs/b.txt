@@ -1,17 +1,3 @@
-     /root/.cache/warp/1.20.1
-built knight 0.8
-knight_1 103 frame 485 took 10.1, 10.1 s each, 1 done
-knight_1 104 frame 486 took 7.6, 8.8 s each, 2 done
-knight_1 105 frame 487 took 6.7, 8.1 s each, 3 done
-knight_1 106 frame 488 took 6.7, 7.8 s each, 4 done
-knight_1 107 frame 489 took 6.8, 7.6 s each, 5 done
-knight_1 108 frame 490 took 6.7, 7.5 s each, 6 done
-knight_1 109 frame 491 took 6.9, 7.4 s each, 7 done
-knight_1 110 frame 492 took 6.6, 7.3 s each, 8 done
-knight_1 111 frame 493 took 6.6, 7.2 s each, 9 done
-knight_1 112 frame 494 took 6.6, 7.2 s each, 10 done
-knight_1 113 frame 495 took 7.1, 7.2 s each, 11 done
-knight_1 114 frame 496 took 7.0, 7.2 s each, 12 done
 knight_1 115 frame 497 took 6.6, 7.1 s each, 13 done
 knight_1 116 frame 498 took 6.7, 7.1 s each, 14 done
 knight_1 117 frame 499 took 6.9, 7.1 s each, 15 done
@@ -23,3 +9,17 @@ knight_1 122 frame 504 took 6.6, 7.0 s each, 20 done
 knight_1 123 frame 505 took 6.6, 7.0 s each, 21 done
 knight_1 124 frame 506 took 6.6, 7.0 s each, 22 done
 knight_1 125 frame 507 took 6.7, 7.0 s each, 23 done
+knight_1 126 frame 508 took 6.9, 7.0 s each, 24 done
+knight_1 127 frame 509 took 6.7, 7.0 s each, 25 done
+knight_1 128 frame 510 took 6.7, 7.0 s each, 26 done
+knight_1 129 frame 511 took 6.7, 6.9 s each, 27 done
+FINISHED 27
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+built room 0.7
+room_0 0 frame 512 took 8.4, 8.4 s each, 1 done
