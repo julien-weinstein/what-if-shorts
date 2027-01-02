@@ -1,11 +1,3 @@
-room_0 51 frame 563 took 5.6, 6.1 s each, 11 done
-room_0 52 frame 564 took 5.9, 6.1 s each, 12 done
-room_0 53 frame 565 took 5.7, 6.1 s each, 13 done
-room_0 54 frame 566 took 5.9, 6.0 s each, 14 done
-room_0 55 frame 567 took 5.7, 6.0 s each, 15 done
-room_0 56 frame 568 took 6.3, 6.0 s each, 16 done
-room_0 57 frame 569 took 5.8, 6.0 s each, 17 done
-room_0 58 frame 570 took 5.7, 6.0 s each, 18 done
 room_0 59 frame 571 took 5.8, 6.0 s each, 19 done
 room_0 60 frame 572 took 5.6, 6.0 s each, 20 done
 room_0 61 frame 573 took 5.8, 6.0 s each, 21 done
@@ -23,3 +15,11 @@ room_0 72 frame 584 took 5.8, 6.0 s each, 32 done
 room_0 73 frame 585 took 5.7, 5.9 s each, 33 done
 room_0 74 frame 586 took 5.7, 5.9 s each, 34 done
 room_0 75 frame 587 took 5.8, 5.9 s each, 35 done
+room_0 76 frame 588 took 5.9, 5.9 s each, 36 done
+room_0 77 frame 589 took 5.8, 5.9 s each, 37 done
+room_1 0 frame 590 took 4.8, 5.9 s each, 38 done
+room_1 1 frame 591 took 4.8, 5.9 s each, 39 done
+room_1 2 frame 592 took 4.8, 5.9 s each, 40 done
+room_1 3 frame 593 took 4.8, 5.8 s each, 41 done
+room_1 4 frame 594 took 4.9, 5.8 s each, 42 done
+room_1 5 frame 595 took 5.0, 5.8 s each, 43 done
