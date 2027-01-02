@@ -27,6 +27,7 @@ def rim(P, st):      # points along the outline, a little inside
     q = np.concatenate(o); d = c - q; l = np.linalg.norm(d, axis=1, keepdims=True); return q + d / np.maximum(l, 1e-6) * np.minimum(R_ * .8, .6 * l)
 def stacks(PL, C, A, H, G):      # the cut towers
     d = np.linalg.norm(C - EYE, axis=1); top = G + H; pz = plane(C); cut = np.flatnonzero((d < L - 20) & (d > 150) & (top > pz + 10) & (pz > G + 4) & ((C - EYE) @ TO > 0)); return cut
+SF = float(os.environ.get('SF', 1))      # strength of the joints between the 12 m pieces
 def main(T):
     import warp as wp, build as B; from scipy.spatial import cKDTree; PL, C, A, H, G = town(); cut = stacks(PL, C, A, H, G); print('buildings', len(C), 'cut', len(cut), 'tallest top', np.sort((G + H - plane(C))[cut])[-8:].round()); rn = np.random.default_rng(1)
     X, M, I, S, so, J, base, bid, lv, ar = [], [], [], [], [], [], [], [], [], []; cp, co = [], []
@@ -37,7 +38,7 @@ def main(T):
             z = zb + (e[k] + e[k + 1]) / 2; X.append([*c, z]); M.append(m_); t = h / n; I.append([m_ * (iy + t * t / 12), m_ * (ix + t * t / 12), m_ * (ix + iy)]); bid.append(b); lv.append(k); ar.append([W * t, W * t, A[b]]); i = len(X) - 1
             s = np.c_[Q - c, np.zeros(len(Q))]; lo = np.maximum(0, plane(Q) - zb) if k == 0 else 0; s[:, 2] += lo * .5; S.append(s); so += [i] * len(s)
             if k == n - 1: S.append([[0, 0, t / 2 - R_]]); so += [i]
-            if k: ab = (n - k) * m_ * 9.81; J.append((i - 1, i, [*c, zb + e[k]], ab * 3.5 * rn.lognormal(0, .3) + 2e7, ab * W * 1.5 * rn.lognormal(0, .3) + 2e8, .03))
+            if k: ab = (n - k) * m_ * 9.81; J.append((i - 1, i, [*c, zb + e[k]], SF * (ab * 3.5 * rn.lognormal(0, .3) + 2e7), SF * (ab * W * 1.5 * rn.lognormal(0, .3) + 2e8), .03))
         g = np.stack(np.meshgrid(np.arange(P[:, 0].min(), P[:, 0].max() + 3, 5.), np.arange(P[:, 1].min(), P[:, 1].max() + 3, 5.)), -1).reshape(-1, 2); g = np.r_[g[inside(P, g)], rim(P, 5.)]; cp += np.c_[g - c, plane(g) - (zb + e[1] / 2)].tolist(); co += [i0] * len(g)
     nb = len(X); st = np.setdiff1d(np.arange(len(C)), []); dd = cKDTree(C[cut]).query(C)[0]; ahead = ((C - EYE) @ TO > 0) & (np.linalg.norm(C - EYE, axis=1) < L + 250); st = st[(dd < 230) & ahead]; fixp = []
     for b in st:      # what stands still
