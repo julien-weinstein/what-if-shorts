@@ -17,3 +17,7 @@ fall_1 57 frame 1840 took 11.2, 12.5 s each, 7 done
 fall_1 58 frame 1841 took 10.8, 12.3 s each, 8 done
 fall_1 59 frame 1842 took 10.5, 12.1 s each, 9 done
 fall_1 60 frame 1843 took 10.6, 12.0 s each, 10 done
+fall_1 61 frame 1844 took 11.0, 11.9 s each, 11 done
+fall_1 62 frame 1845 took 10.8, 11.8 s each, 12 done
+fall_1 63 frame 1846 took 11.8, 11.8 s each, 13 done
+fall_1 64 frame 1847 took 10.7, 11.7 s each, 14 done
