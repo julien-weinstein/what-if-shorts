@@ -19,3 +19,4 @@ slide_0 81 frame 2197 took 16.3, 15.7 s each, 81 done
 slide_0 91 frame 2207 took 15.3, 15.6 s each, 91 done
 slide_0 101 frame 2217 took 15.0, 15.6 s each, 101 done
 lid_0 0 frame 2227 took 17.7, 15.7 s each, 111 done
+lid_0 10 frame 2237 took 16.8, 15.8 s each, 121 done
