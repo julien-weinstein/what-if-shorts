@@ -9,3 +9,8 @@ italy_0 91 frame 2547 took 0.3, 0.4 s each, 61 done
 italy_0 101 frame 2557 took 0.3, 0.4 s each, 71 done
 italy_0 111 frame 2567 took 0.3, 0.4 s each, 81 done
 italy_0 121 frame 2577 took 0.3, 0.4 s each, 91 done
+italy_0 131 frame 2587 took 0.3, 0.4 s each, 101 done
+italy_0 141 frame 2597 took 0.7, 0.4 s each, 111 done
+italy_0 151 frame 2607 took 0.7, 0.5 s each, 121 done
+boot_0 3 frame 2617 took 0.7, 0.5 s each, 131 done
+FINISHED 134
