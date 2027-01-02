@@ -1,0 +1,6 @@
+across 8.974104165314573 254.9340884373147
+built florida 12.4
+island_0 62 frame 5376 took 22.8, 22.8 s each, 1 done
+island_0 63 frame 5377 took 4.3, 13.5 s each, 2 done
+island_0 64 frame 5378 took 3.3, 10.1 s each, 3 done
+island_0 65 frame 5379 took 3.9, 8.6 s each, 4 done
