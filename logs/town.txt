@@ -1,4 +1,3 @@
-Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
 Warp 1.20.1 initialized:
    CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
    Devices:
@@ -22,3 +21,5 @@ touch_0 42 frame 2379 took 34.1, 26.5 s each, 111 done
 touch_0 52 frame 2389 took 37.5, 27.5 s each, 121 done
 touch_0 62 frame 2399 took 34.9, 28.3 s each, 131 done
 touch_0 72 frame 2409 took 35.8, 28.9 s each, 141 done
+FINISHED early: job withdrawn 149
+FINISHED 149
