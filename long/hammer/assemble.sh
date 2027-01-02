@@ -1,6 +1,6 @@
 #!/bin/bash
 # All finished frames into out/th/g, newer versions of a shot on top.   bash long/hammer/assemble.sh
-cd /home/user/what-if-shorts; T=out/th/all; mkdir -p $T out/th/g; for j in town earth bang earth2 throw2 streetd things1 things3 cars; do bash long/hammer/gather.sh $j $T/$j 1 2 3 4 5 6 7 8 9 2>/dev/null | tail -1; done
+cd /home/user/what-if-shorts; T=out/th/all; mkdir -p $T out/th/g; for j in town earth streetd things3 rest; do bash long/hammer/gather.sh $j $T/$j 1 2 3 4 5 6 7 8 9 2>/dev/null | tail -1; done
 python3 - <<'P'
 import sys, os; sys.path.insert(0, 'gpu'); import thfilm as F; J = dict(star='town', throw='town', drop='town', iowa='town', table='things1', car='cars', street='streetd', cut='earth', bang='bang', bridge='things3'); m = {}
 os.system('rm -f out/th/g/*.jpg')
@@ -8,6 +8,8 @@ for s in F.shots():
     j = {'bridge_0': 'things1', 'through_0': 'earth2', 'turned_0': 'earth2', 'throw_0': 'throw2'}.get(s['id'], J.get(s['set']))
     for n in range(s['i0'], s['i0'] + s['n']):
         p = f'out/th/g2/{n:05d}.jpg'; q = p if s['set'] == 'tower' or s['id'] == 'car_1' else f'out/th/all/{j}/{n:05d}.jpg'
+        r = f'out/th/all/rest/{n:05d}.jpg'; q = r if os.path.exists(r) and q != p else q
+        if s['id'] in ('throw_0', 'through_0', 'turned_0') and q != r: q = '-'
         if os.path.exists(q): os.link(q, f'out/th/g/{n:05d}.jpg')
         else: m[s['id']] = m.get(s['id'], 0) + 1
 print('missing', sum(m.values()), m)
