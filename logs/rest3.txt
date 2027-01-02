@@ -1,5 +1,12 @@
+FAILED
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
      /root/.cache/warp/1.20.1
-built table 8.0
+built table 8.5
 Traceback (most recent call last):
   File "/home/user/what-if-shorts/gpu/thshoot.py", line 37, in <module>
     t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
@@ -16,10 +23,3 @@ Traceback (most recent call last):
 ValueError: operands could not be broadcast together with shapes (53,3) (347,3) 
 FINISHED 0
 FAILED
-Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
-Warp 1.20.1 initialized:
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
-   Devices:
-     "cpu"      : "x86_64"
-   Kernel cache:
-     /root/.cache/warp/1.20.1
