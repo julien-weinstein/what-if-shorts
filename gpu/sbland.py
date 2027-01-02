@@ -10,7 +10,9 @@ NZ = noise(1024, 90, 31, 5); NZ = np.ascontiguousarray(NZ * 1.)
 def mixc(stops, v): s = np.array([q[0] for q in stops], float); c = np.array([q[1] for q in stops], float); return np.stack([np.interp(v, s, c[:, k]) for k in range(3)], -1).astype('f4')
 lerp = lambda a, b, k: a + (b - a) * k[..., None]; ss = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
 @njit(fastmath=True)
-def smp(a, x, y, hf): n = a.shape[0]; u = min(max((x + hf) / (2 * hf) * n - .5, 0.), n - 1.01); v = min(max((hf - y) / (2 * hf) * n - .5, 0.), n - 1.01); i = int(u); j = int(v); f = u - i; g = v - j; return (a[j, i] * (1 - f) + a[j, i + 1] * f) * (1 - g) + (a[j + 1, i] * (1 - f) + a[j + 1, i + 1] * f) * g
+def fold(x, hf): x = (x + hf) % (4 * hf); return (x if x < 2 * hf else 4 * hf - x) - hf      # beyond the map the land goes on, mirrored
+@njit(fastmath=True)
+def smp(a, x, y, hf): x = fold(x, hf); y = fold(y, hf); n = a.shape[0]; u = min(max((x + hf) / (2 * hf) * n - .5, 0.), n - 1.01); v = min(max((hf - y) / (2 * hf) * n - .5, 0.), n - 1.01); i = int(u); j = int(v); f = u - i; g = v - j; return (a[j, i] * (1 - f) + a[j, i + 1] * f) * (1 - g) + (a[j + 1, i] * (1 - f) + a[j + 1, i + 1] * f) * g
 @njit(fastmath=True)
 def nz(a, u, v): u = u % 1022.; v = v % 1022.; i = int(u); j = int(v); f = u - i; g = v - j; return (a[j, i] * (1 - f) + a[j, i + 1] * f) * (1 - g) + (a[j + 1, i] * (1 - f) + a[j + 1, i + 1] * f) * g
 @njit(parallel=True, fastmath=True)
@@ -30,7 +32,7 @@ def draw(W, H, E, F, X, Y, q, h, al, wat, heat, hf, top, sun, fog, amb, cl, cz, 
                 for k in range(900):
                     x = E[0] + d[0] * t; y = E[1] + d[1] * t; z = E[2] + d[2] * t + (x * x + y * y) / (2 * Rk)
                     if z > top + .01 or t > 40 * hf: break
-                    f = z - smp(h, x, y, hf) * (1. if abs(x) < hf and abs(y) < hf else 0.)
+                    f = z - smp(h, x, y, hf)
                     if f < 0:
                         lo = last; hi = t
                         for _ in range(7):
@@ -42,7 +44,7 @@ def draw(W, H, E, F, X, Y, q, h, al, wat, heat, hf, top, sun, fog, amb, cl, cz, 
             S = 0.
             if hit:
                 dist = t; x = E[0] + d[0] * t; y = E[1] + d[1] * t; zc = smp(h, x, y, hf); e = max(cell, .7 * t * q / (W / 2)); nx = -(smp(h, x + e, y, hf) - smp(h, x - e, y, hf)) / (2 * e); ny = -(smp(h, x, y + e, hf) - smp(h, x, y - e, hf)) / (2 * e); nl = math.sqrt(nx * nx + ny * ny + 1); nx /= nl; ny /= nl; nn = 1 / nl
-                u = min(max(int((x + hf) / (2 * hf) * al.shape[0]), 0), al.shape[0] - 1); v = min(max(int((hf - y) / (2 * hf) * al.shape[0]), 0), al.shape[0] - 1); w = wat[v, u]
+                fx = fold(x, hf); fy = fold(y, hf); u = min(max(int((fx + hf) / (2 * hf) * al.shape[0]), 0), al.shape[0] - 1); v = min(max(int((hf - fy) / (2 * hf) * al.shape[0]), 0), al.shape[0] - 1); w = wat[v, u]
                 if t * q / (W / 2) < 1.5 * cell: c0 = smp(al[..., 0], x, y, hf); c1 = smp(al[..., 1], x, y, hf); c2 = smp(al[..., 2], x, y, hf)
                 else: c0 = al[v, u, 0]; c1 = al[v, u, 1]; c2 = al[v, u, 2]
                 mu = max(0., nx * sun[0] + ny * sun[1] + nn * sun[2])
@@ -60,7 +62,7 @@ def draw(W, H, E, F, X, Y, q, h, al, wat, heat, hf, top, sun, fog, amb, cl, cz, 
                 L = 2.5 * mu * min(S, 1.) * (1 - .75 * cs); sk = amb * (.6 + .4 * nn); hz = smp(hm, x, y, hf); sk *= min(1.15, max(.45, 1 + hz))
                 r = c0 * (L + sk * .80); g = c1 * (L * .93 + sk * .95); bl = c2 * (L * .82 + sk * 1.2)
                 if w > .5: hx = sun[0] - d[0]; hy = sun[1] - d[1]; hv = sun[2] - d[2]; sp = (hv / math.sqrt(hx * hx + hy * hy + hv * hv)) ** 260 * 1.2 * (1 - cs) * (1 + .3 * nz(N_, x / cell * .7, y / cell * .7)); fr = .02 + .5 * (1 - min(1., abs(d[2]))) ** 5; r += sp + fr * .35; g += sp + fr * .50; bl += sp + fr * .75
-                he = smp(heat, x, y, hf)
+                he = smp(heat, x, y, hf) if abs(x) < hf and abs(y) < hf else 0.
                 if he > 0: n1 = nz(N_, x / cell * .30, y / cell * .30); n2 = nz(N_, x / cell * 1.3, y / cell * 1.3); he *= max(.08, 1 + .5 * n1 + .35 * n2); r += he; g += he * (.16 + .24 * min(1., he / 3)); bl += he * (.02 + .07 * min(1., he / 3))
                 if lit > 0:
                     w0 = x - S0[0]; w1 = y - S0[1]; w2 = zc - (x * x + y * y) / (2 * Rk) - S0[2]; s = min(max(w0 * SD[0] + w1 * SD[1] + w2 * SD[2], 0.), SL); w0 -= SD[0] * s; w1 -= SD[1] * s; w2 -= SD[2] * s; h2 = math.sqrt(w0 * w0 + w1 * w1 + w2 * w2) + .02 * rl; u_ = lit * rl / h2 * math.exp(-h2 / rl) * max(.15, -(w0 * nx + w1 * ny + w2 * nn) / h2); r += c0 * u_ * .12; g += (c1 + .02) * u_; bl += c2 * u_ * .25
@@ -73,7 +75,7 @@ def draw(W, H, E, F, X, Y, q, h, al, wat, heat, hf, top, sun, fog, amb, cl, cz, 
             if cz > 0 and d[2] < 0:      # clouds seen from above
                 t1 = (cz - E[2]) / d[2]
                 if 0 < t1 < dist:
-                    x = E[0] + d[0] * t1; y = E[1] + d[1] * t1; a_ = smp(cl, x, y, hf) if abs(x) < hf and abs(y) < hf else 0.
+                    x = E[0] + d[0] * t1; y = E[1] + d[1] * t1; a_ = smp(cl, x, y, hf)
                     if a_ > .004: sh = smp(cl, x + sun[0] * 2.2, y + sun[1] * 2.2, hf); m = max(.55, 1.15 - .6 * max(0., sh - a_ * .8)) * 1.5; r = r * (1 - a_) + a_ * m; g = g * (1 - a_) + a_ * m; bl = bl * (1 - a_) + a_ * m * 1.02
             if cu[0] > 0:      # the curtain of vapour over the cut
                 dx = -d[0] * d2[1] + d[1] * d2[0]; ex = -(E[0] - p2[0]) * d2[1] + (E[1] - p2[1]) * d2[0]; wd = cu[1]; tp = cu[2]; sc = cu[5]
@@ -84,9 +86,9 @@ def draw(W, H, E, F, X, Y, q, h, al, wat, heat, hf, top, sun, fog, amb, cl, cz, 
                     for k in range(n_):
                         tt = t0 + (k + ph) * st; x = E[0] + d[0] * tt; y = E[1] + d[1] * tt; s = (x - p2[0]) * d2[0] + (y - p2[1]) * d2[1]
                         if s < 0 or s > cu[0]: continue
-                        z = E[2] + d[2] * tt + (x * x + y * y) / (2 * Rk) - cu[7]; v = ex + dx * tt; n1 = nz(N_, s / sc * 30 + 7 * z / sc, v / sc * 30 - cu[6] * 18 + z / sc * 24); n2 = nz(N_, s / sc * 105 + 31 * z / sc, v / sc * 105 + z / sc * 80 - cu[6] * 46); tl = tp * (1 + .34 * nz(N_, s / sc * 22, 40.) + .14 * n1); en = min(1., min(s, cu[0] - s) / (1.2 * wd)); tl *= en
+                        z = E[2] + d[2] * tt + (x * x + y * y) / (2 * Rk) - cu[7]; v = ex + dx * tt; n1 = nz(N_, s / sc * 30 + 7 * z / sc, v / sc * 30 - cu[6] * 18 + z / sc * 24); n2 = nz(N_, s / sc * 105 + 31 * z / sc, v / sc * 105 + z / sc * 80 - cu[6] * 46) * .75 + .6 * nz(N_, s / sc * 330 - 90 * z / sc, v / sc * 300 + z / sc * 260 - cu[6] * 90); tl = tp * (1 + .34 * nz(N_, s / sc * 22, 40.) + .14 * n1); en = min(1., min(s, cu[0] - s) / (1.2 * wd)); tl *= en
                         if z > tl or z < -1.9: continue
-                        zu = max(0., z / tp); we = wd * (.42 + .58 * zu) * (1 + .25 * n1); de = math.exp(-(v / we) ** 2) * min(1., (tl - z) / (.3 * tp)) * max(0., 1 + .8 * n1 + .55 * n2) * cu[4] / wd; a_ = 1 - math.exp(-de * st); w = T * a_; T *= 1 - a_; gl = cu[3] * math.exp(-3.2 * zu) * (.5 + .5 * max(0., 1 - abs(v) / we)) * max(.1, 1 - .6 * n2); m = max(.18, .80 + .32 * n1 + .22 * n2 + .35 * v / we * (-sun[0] * d2[1] + sun[1] * d2[0])); rr += w * (m * cu[8] + gl); gg += w * (m * cu[9] + gl * .36); b_ += w * (m * cu[10] + gl * .07)
+                        zu = max(0., z / tp); we = wd * (.42 + .58 * zu) * (1 + .25 * n1); de = math.exp(-(v / we) ** 2) * min(1., (tl - z) / (.3 * tp)) * max(0., .75 + .9 * n1 + .8 * n2) * 1.3 * cu[4] / wd; a_ = 1 - math.exp(-de * st); w = T * a_; T *= 1 - a_; gl = cu[3] * math.exp(-3.2 * zu) * (.5 + .5 * max(0., 1 - abs(v) / we)) * max(.1, 1 - .6 * n2); m = max(.10, .72 + .34 * n1 + .34 * n2 + .35 * v / we * (-sun[0] * d2[1] + sun[1] * d2[0])); rr += w * (m * cu[8] + gl); gg += w * (m * cu[9] + gl * .36); b_ += w * (m * cu[10] + gl * .07)
                     r = r * T + rr; g = g * T + gg; bl = bl * T + b_
             out[j, i, 0] = r; out[j, i, 1] = g; out[j, i, 2] = bl; dep[j, i] = dist / l if dist < 1e8 else 1e9
 class Land:
@@ -114,8 +116,8 @@ class Florida(Land):
     def state(S, t):
         g = t - S.T0 - S.TS * .96
         if g <= 0: return S.h, S.al, S.heat, S.CU
-        w = 1.5 + 1.0 * min(1, g / 2) + .30 * S.n2[..., :] * 1.; k = (np.abs(S.v) < 40) & (S.s > 0) & (S.s < S.L); al = S.al.copy(); he = np.zeros_like(S.heat); v = np.abs(S.v[k] + .5 * S.n1[k]); wk = w[k]; cut = ss(1.0, .75, v / wk) * S.land[k]; fl = S.flood(t); ds = np.minimum(S.s[k] - S.s0, S.s1 - S.s[k]); wet = ss(fl + 2, fl - 2, ds) if fl > 0 else 0 * ds; a = al[k]; a *= (1 - .55 * np.exp(-v / 14) * S.land[k])[:, None]; a = a * (1 - cut[:, None]) + cut[:, None] * (np.float32([.03, .02, .016]) * (1 - wet[:, None]) + wet[:, None] * np.float32([.022, .13, .17])); front = np.exp(-((ds - fl) / 5.) ** 2) * (fl > 0) * ss(2.2, 1., v / wk); a = a * (1 - front[:, None]) + front[:, None] * .85; al[k] = a; hot = (cut * 5.5 + .9 * np.exp(-v / 3.2) * S.land[k]) * (1 - wet) * (1 if fl <= 0 else .8); he[k] = hot * min(1, g * 5); S.last = fl
-        cu = [S.L * .985, 3.2 + 7.5 * (1 - math.exp(-g / 2.2)), 3 + 26 * (1 - math.exp(-g / 2.5)), 1.5 * math.exp(-g / 7), .9 * math.exp(-max(0, g - 2.5) / 2.2), 24., g, 0., .95, .95, .97]; return S.h, al, he, cu
+        w = 2.4 + 2.4 * min(1, g / 2) + .55 * S.n2[..., :] * 1.; k = (np.abs(S.v) < 40) & (S.s > 0) & (S.s < S.L); al = S.al.copy(); he = np.zeros_like(S.heat); v = np.abs(S.v[k] + .8 * S.n1[k]); wk = w[k]; cut = ss(1.0, .75, v / wk) * S.land[k]; fl = S.flood(t); ds = np.minimum(S.s[k] - S.s0, S.s1 - S.s[k]); wet = ss(fl + 2, fl - 2, ds) if fl > 0 else 0 * ds; a = al[k]; a *= (1 - .55 * np.exp(-v / 14) * S.land[k])[:, None]; a = a * (1 - cut[:, None]) + cut[:, None] * (np.float32([.03, .02, .016]) * (1 - wet[:, None]) + wet[:, None] * np.float32([.022, .13, .17])); front = np.exp(-((ds - fl) / 2.5) ** 2) * .7 * (fl > 0) * ss(2.2, 1., v / wk); a = a * (1 - front[:, None]) + front[:, None] * .85; al[k] = a; hot = (cut * 5.5 + .9 * np.exp(-v / 3.2) * S.land[k]) * (1 - wet) * (1 if fl <= 0 else .8); he[k] = hot * min(1, g * 5); S.last = fl
+        cu = [S.L * .985, 4.5 + 10 * (1 - math.exp(-g / 2.2)), 4 + 38 * (1 - math.exp(-g / 2.5)), 1.5 * math.exp(-g / 7), .9 * math.exp(-max(0, g - 2.5) / 2.2), 24., g, 0., .95, .95, .97]; return S.h, al, he, cu
     def flood(S, t): return max(0., t - 5.) * 24.      # km from each coast, sped up
 class Canyon(Land):
     def __init__(S):
@@ -153,7 +155,7 @@ def flow(b, H, hu, hv, X0, Y0, mu, dx, dt, Hn, un, vn, Xn, Yn):      # one step;
 class Alps(Land):
     Q = 3
     def __init__(S):
-        S.start('alps'); S.P = np.array(MP.fwd(46.94, 7.44, S.LA, S.LO), float); S.L, S.T0, S.TS, S.th = 131.072, .7, 2.2, .03; S.aim = math.atan2(-60, 40.); S.arc = math.radians(150); S.fog, S.amb, S.rl = 420., .55, 9.; S.sun = unit((.62, -.42, .52)); S.z0, S.fall = 1.75, -.0045; h = S.h0; S.PIV = np.array([*S.P, S.z0 - S.P @ S.P / 12742]); S.D = np.array([0., -1.]); S.n1, S.n2, n3 = noise(S.N, 260, 3), noise(S.N, 22, 4), noise(S.N, 7, 5, 3); z = h * 1000 + 90 * S.n1 + 60 * S.n2; sl = S.slope
+        S.start('alps'); S.P = np.array(MP.fwd(46.94, 7.44, S.LA, S.LO), float); S.L, S.T0, S.TS, S.th = 131.072, .7, 2.2, .03; S.aim = math.atan2(-60, 40.); S.arc = math.radians(150); S.fog, S.amb, S.rl = 420., .55, 9.; S.sun = unit((.62, -.42, .52)); S.z0, S.fall = 1.75, -.0045; h = S.h0; S.PIV = np.array([*S.P, S.z0 - S.P @ S.P / 12742]); S.D = np.array([0., -1.]); S.n1, S.n2, n3 = noise(S.N, 260, 3), noise(S.N, 22, 4), noise(S.N, 7, 5, 3); S.n3 = n3; z = h * 1000 + 90 * S.n1 + 60 * S.n2; sl = S.slope
         a = mixc([(0, (.10, .145, .045)), (.5, (.15, .18, .065)), (1, (.24, .22, .11))], .5 + .2 * S.n2 + .15 * n3); wood = ss(.16, .34, sl) * ss(1950, 1700, z) + .35 * ss(.3, 1.1, S.n2 + .4 * S.n1) * ss(1900, 1500, z); a = lerp(a, np.float32([.022, .042, .018]), np.clip(wood, 0, .92)); a = lerp(a, mixc([(0, (.13, .13, .07)), (1, (.19, .17, .10))], .5 + .25 * S.n2), ss(1800, 2150, z)); rock = mixc([(0, (.13, .125, .12)), (1, (.27, .255, .235))], .5 + .22 * S.n2 + .15 * n3); a = lerp(a, rock, np.clip(ss(2200, 2600, z) + ss(.75, 1.1, sl), 0, 1)); a = lerp(a, np.float32([.80, .83, .88]), ss(2500, 2950, z - 500 * ss(.7, 1.3, sl) - 110 * np.sign(0))); f = ND.uniform_filter(h, 9); lake = ND.uniform_filter(h * h, 9) - f * f < 4e-9; lab, n = ND.label(lake); sz = np.bincount(lab.ravel()); lake &= sz[lab] > 260; lake = ND.binary_dilation(lake, iterations=4) & (np.abs(h - ND.grey_closing(f, 9)) < .004); a[lake] = (.020, .070, .095); S.wat = lake.astype('f4'); S.al0 = a.astype('f4'); S.hm0 = S.hollow(h, 9); S.hm = S.hm0; S.plane(); S.sim()
     def dir(S, t): a = min(1., max(0., (t - S.T0) / S.TS)); a = S.aim + S.arc * (.5 - a) ; return unit((math.cos(a), math.sin(a), S.fall))
     def plane(S): u = S.gx[None] - S.P[0]; v = S.gy[:, None] - S.P[1]; r = np.hypot(u, v); a = (np.arctan2(v, u) - S.aim + math.pi) % (2 * math.pi) - math.pi; S.tc = np.where((np.abs(a) < S.arc / 2) & (r < S.L), S.T0 + (.5 - a / S.arc) * S.TS, 1e9).astype('f4'); S.pl = (S.z0 + S.fall * r + r * r / 12742).astype('f4'); S.cut = (S.h0 > S.pl) & (S.tc < 1e8)
@@ -172,8 +174,8 @@ class Alps(Land):
     def state(S, t):      # t up to T0+TS: the swing; then the flow, in real seconds
         up = lambda a, i=cv2.INTER_LINEAR: cv2.resize(a.astype('f4'), (S.N, S.N), interpolation=i); g = t - S.T0 - S.TS; done = S.tc < t
         if g <= 0: he = np.zeros_like(S.heat); e = np.abs(S.h0 - S.pl) / (S.slope * S.cell + .012); he = (np.exp(-(e / 1.3) ** 2) * 5. * done).astype('f4') * (S.h0 > S.pl - .05); S.hm = S.hm0; return S.h0, S.al0, he, S.CU
-        Z = S.Z; f = min(g / 3., len(Z['t']) - 1.001); i = int(f); u = f - i; L = lambda k: up(Z[k][i]) * (1 - u) + up(Z[k][i + 1]) * u; H = L('H') / 1000; X, Y = L('X'), L('Y'); q = S.Q; n = S.N // q; gx, gy = np.meshgrid((np.arange(S.N) + .5) / q - .5, (np.arange(S.N) + .5) / q - .5); mx = ((X + .5) * q - .5 + 0).astype('f4'); my = ((Y + .5) * q - .5).astype('f4'); mov = ss(.15, 1.5, np.hypot(X - gx, Y - gy)); lo = ss(.012, .06, H); k = lo * np.maximum(mov, S.cut); b = np.where(S.cut, S.pl, S.h0); det = cv2.remap(S.det, mx, my, cv2.INTER_LINEAR); crumb = .018 * S.n2 * np.clip(H * 4, 0, 1)
-        h = np.where(S.cut | (H > .004), b + H + k * (det * (1 - .45 * np.clip(mov, 0, 1)) + crumb * mov), S.h0).astype('f4'); al = S.al0 * (1 - 0) ; A2 = cv2.remap(S.al0, mx, my, cv2.INTER_LINEAR); rub = np.float32([.20, .17, .145]) * (1 + .22 * S.n2)[..., None]; A2 = A2 * (1 - .6 * np.clip(mov, 0, 1))[..., None] + rub * (.6 * np.clip(mov, 0, 1))[..., None]; al = lerp(S.al0, A2, k); bare = S.cut * (1 - lo); al = lerp(al, np.float32([.045, .030, .024]), bare); he = bare * (3.8 * math.exp(-g / 90)) + S.cut * np.exp(-H / .03) * .8; S.hm = S.hollow(h, 9); return h, al.astype('f4'), he.astype('f4'), S.CU
+        Z = S.Z; f = min(g / 3., len(Z['t']) - 1.001); i = int(f); u = f - i; L = lambda k: up(Z[k][i]) * (1 - u) + up(Z[k][i + 1]) * u; H = L('H') / 1000; X, Y = L('X'), L('Y'); q = S.Q; n = S.N // q; gx, gy = np.meshgrid((np.arange(S.N) + .5) / q - .5, (np.arange(S.N) + .5) / q - .5); mx = ((X + .5) * q - .5 + 0).astype('f4'); my = ((Y + .5) * q - .5).astype('f4'); mov = ss(.15, 1.5, np.hypot(X - gx, Y - gy)); lo = ss(.012, .06, H); k = lo * np.maximum(mov, S.cut); b = np.where(S.cut, S.pl, S.h0); det = cv2.remap(S.det, mx, my, cv2.INTER_LINEAR); crumb = (.030 * S.n2 + .034 * S.n3) * np.clip(H * 4, 0, 1)
+        h = np.where(S.cut | (H > .004), b + H + k * (det * (1 - .45 * np.clip(mov, 0, 1)) + crumb * mov), S.h0).astype('f4'); al = S.al0 * (1 - 0) ; A2 = cv2.remap(S.al0, mx, my, cv2.INTER_LINEAR); rk = np.clip(mov * (.66 + .30 * S.n2 + .22 * S.n3), 0, .92)[..., None]; rub = np.float32([.155, .135, .118]) * (1 + .30 * S.n2 + .25 * S.n3).clip(.3, 2)[..., None]; A2 = A2 * (1 - rk) + rub * rk; al = lerp(S.al0, A2, k); bare = S.cut * (1 - lo); al = lerp(al, np.float32([.045, .030, .024]), bare); he = bare * (3.8 * math.exp(-g / 90)) + S.cut * np.exp(-H / .03) * .8; S.hm = S.hollow(h, 9); return h, al.astype('f4'), he.astype('f4'), S.CU
 K = dict(alps=Alps, canyon=Canyon, florida=Florida)
 if __name__ == '__main__':
     n, out, W, ex = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4]); t0 = time.time(); S = K[n](); print('built', round(time.time() - t0, 1), flush=True)
