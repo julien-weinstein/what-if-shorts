@@ -10,3 +10,4 @@ ship_0 23 frame 1228 took 16.2, 16.2 s each, 1 done
 ship_0 33 frame 1238 took 10.5, 11.2 s each, 11 done
 ship_0 43 frame 1248 took 10.7, 11.1 s each, 21 done
 ship_0 53 frame 1258 took 10.9, 11.1 s each, 31 done
+ship_0 63 frame 1268 took 11.3, 11.1 s each, 41 done
