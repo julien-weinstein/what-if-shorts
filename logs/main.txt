@@ -1,8 +1,3 @@
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
-   Devices:
-     "cpu"      : "x86_64"
-   Kernel cache:
-     /root/.cache/warp/1.20.1
 dust puffs 498
 built hk 5.1
 fall_1 65 frame 1848 took 22.0, 22.0 s each, 1 done
@@ -23,3 +18,8 @@ fall_1 79 frame 1862 took 10.5, 11.2 s each, 15 done
 fall_1 80 frame 1863 took 10.4, 11.1 s each, 16 done
 fall_1 81 frame 1864 took 10.4, 11.1 s each, 17 done
 fall_1 82 frame 1865 took 10.3, 11.1 s each, 18 done
+fall_1 83 frame 1866 took 10.1, 11.0 s each, 19 done
+fall_1 84 frame 1867 took 10.1, 11.0 s each, 20 done
+fall_1 85 frame 1868 took 10.2, 10.9 s each, 21 done
+fall_1 86 frame 1869 took 10.4, 10.9 s each, 22 done
+fall_1 87 frame 1870 took 10.3, 10.9 s each, 23 done
