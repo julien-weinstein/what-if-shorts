@@ -11,3 +11,6 @@ iowa_1 5 frame 3349 took 31.0, 31.0 s each, 1 done
 iowa_1 6 frame 3350 took 13.5, 22.3 s each, 2 done
 iowa_1 7 frame 3351 took 13.5, 19.3 s each, 3 done
 iowa_1 8 frame 3352 took 13.2, 17.8 s each, 4 done
+iowa_1 9 frame 3353 took 13.0, 16.8 s each, 5 done
+iowa_1 10 frame 3354 took 13.3, 16.3 s each, 6 done
+iowa_1 11 frame 3355 took 13.7, 15.9 s each, 7 done
