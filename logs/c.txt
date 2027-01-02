@@ -11,3 +11,4 @@ wood_1 3 frame 1047 took 9.3, 10.2 s each, 11 done
 wood_1 13 frame 1057 took 9.5, 9.9 s each, 21 done
 wood_1 23 frame 1067 took 9.2, 9.8 s each, 31 done
 wood_1 33 frame 1077 took 9.3, 9.7 s each, 41 done
+wood_1 43 frame 1087 took 9.8, 9.7 s each, 51 done
