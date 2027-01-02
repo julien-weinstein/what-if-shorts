@@ -11,3 +11,4 @@ touch_1 26 frame 2453 took 53.8, 53.8 s each, 1 done
 touch_1 36 frame 2463 took 32.9, 35.8 s each, 11 done
 touch_1 46 frame 2473 took 37.7, 36.0 s each, 21 done
 touch_1 56 frame 2483 took 36.1, 36.7 s each, 31 done
+touch_1 66 frame 2493 took 33.5, 35.9 s each, 41 done
