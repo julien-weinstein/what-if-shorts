@@ -1,8 +1,3 @@
-across 8.974104165314573 254.9340884373147
-built florida 12.4
-island_0 62 frame 5376 took 22.8, 22.8 s each, 1 done
-island_0 63 frame 5377 took 4.3, 13.5 s each, 2 done
-island_0 64 frame 5378 took 3.3, 10.1 s each, 3 done
 island_0 65 frame 5379 took 3.9, 8.6 s each, 4 done
 island_0 66 frame 5380 took 3.4, 7.5 s each, 5 done
 island_0 67 frame 5381 took 3.3, 6.9 s each, 6 done
@@ -16,3 +11,15 @@ island_0 74 frame 5388 took 3.1, 5.0 s each, 13 done
 island_0 75 frame 5389 took 3.6, 4.9 s each, 14 done
 island_0 76 frame 5390 took 3.9, 4.8 s each, 15 done
 island_0 77 frame 5391 took 3.5, 4.8 s each, 16 done
+island_0 78 frame 5392 took 4.1, 4.7 s each, 17 done
+island_0 79 frame 5393 took 3.6, 4.7 s each, 18 done
+island_0 80 frame 5394 took 3.4, 4.6 s each, 19 done
+island_0 81 frame 5395 took 2.8, 4.5 s each, 20 done
+island_0 82 frame 5396 took 2.9, 4.5 s each, 21 done
+island_0 83 frame 5397 took 4.1, 4.4 s each, 22 done
+island_0 84 frame 5398 took 3.7, 4.4 s each, 23 done
+island_0 85 frame 5399 took 3.2, 4.4 s each, 24 done
+island_0 86 frame 5400 took 3.7, 4.4 s each, 25 done
+island_0 87 frame 5401 took 4.2, 4.3 s each, 26 done
+island_0 88 frame 5402 took 4.2, 4.3 s each, 27 done
+island_0 89 frame 5403 took 4.2, 4.3 s each, 28 done
