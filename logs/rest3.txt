@@ -1,5 +1,3 @@
-  File "/home/user/what-if-shorts/gpu/thview.py", line 53, in at
-    b = S.ld(i + 1); mix = lambda p, q: (lambda s: s / np.linalg.norm(s, axis=-1, keepdims=True))(p * (1 - u) + q * np.sign((p * q).sum(-1, keepdims=True)) * u); return a['x'] * (1 - u) + b['x'] * u, mix(a['q'], b['q']), a['car'] * (1 - u) + b['car'] * u, mix(a['cq'], b['cq'])
                                                                                                                                                                          ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
 ValueError: operands could not be broadcast together with shapes (53,3) (347,3) 
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
@@ -23,3 +21,5 @@ touch_1 19 frame 2446 took 35.2, 39.5 s each, 9 done
 touch_1 20 frame 2447 took 36.4, 39.2 s each, 10 done
 touch_1 21 frame 2448 took 35.1, 38.8 s each, 11 done
 touch_1 22 frame 2449 took 34.3, 38.5 s each, 12 done
+touch_1 23 frame 2450 took 35.1, 38.2 s each, 13 done
+touch_1 24 frame 2451 took 33.2, 37.8 s each, 14 done
