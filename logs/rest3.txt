@@ -1,4 +1,3 @@
-    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
                       ~~~~~~~^^^^^^^^^
   File "/home/user/what-if-shorts/gpu/thshoot.py", line 23, in frame
     import bpy; h = S.pose(t, s['rate'], glow); S.cam(D.co, ':'.join((','.join(map(str, e)), ','.join(map(str, g)), str(fov), '1' if rel else '0')), h, (S.at(t + s['rate'])[2] - S.at(t)[2])[2] if rel else None); D.sc.frame_set(1); D.sc.render.filepath = os.path.abspath(out + '.jpg'); D.sc.render.image_settings.quality = 94; bpy.ops.render.render(write_still=True); return
@@ -23,3 +22,4 @@ touch_1 11 frame 2438 took 66.5, 66.5 s each, 1 done
 touch_1 12 frame 2439 took 37.0, 51.7 s each, 2 done
 touch_1 13 frame 2440 took 37.3, 46.9 s each, 3 done
 touch_1 14 frame 2441 took 36.9, 44.4 s each, 4 done
+touch_1 15 frame 2442 took 34.7, 42.5 s each, 5 done
