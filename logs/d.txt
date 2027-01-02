@@ -17,3 +17,7 @@ room_1 60 frame 650 took 10.3, 10.9 s each, 8 done
 room_1 61 frame 651 took 10.0, 10.8 s each, 9 done
 room_1 62 frame 652 took 10.1, 10.8 s each, 10 done
 room_1 63 frame 653 took 10.2, 10.7 s each, 11 done
+room_1 64 frame 654 took 10.5, 10.7 s each, 12 done
+room_1 65 frame 655 took 10.3, 10.7 s each, 13 done
+room_1 66 frame 656 took 10.2, 10.7 s each, 14 done
+room_1 67 frame 657 took 10.1, 10.6 s each, 15 done
