@@ -21,3 +21,4 @@ lid_0 175 frame 2402 took 11.2, 12.3 s each, 101 done
 lid_0 185 frame 2412 took 11.3, 12.3 s each, 111 done
 lid_0 195 frame 2422 took 11.5, 12.2 s each, 121 done
 lid_0 205 frame 2432 took 11.3, 12.1 s each, 131 done
+lid_0 215 frame 2442 took 11.3, 12.1 s each, 141 done
