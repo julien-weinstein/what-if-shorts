@@ -17,3 +17,4 @@ normal_0 70 frame 148 took 10.9, 9.4 s each, 71 done
 normal_0 80 frame 158 took 13.4, 9.8 s each, 81 done
 normal_1 0 frame 168 took 12.4, 10.1 s each, 91 done
 normal_1 10 frame 178 took 15.4, 10.4 s each, 101 done
+normal_1 20 frame 188 took 14.1, 10.7 s each, 111 done
