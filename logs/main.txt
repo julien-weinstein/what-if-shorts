@@ -1,11 +1,3 @@
-earth_0 20 frame 3080 took 0.3, 0.8 s each, 21 done
-earth_0 30 frame 3090 took 0.3, 0.7 s each, 31 done
-earth_0 40 frame 3100 took 0.4, 0.6 s each, 41 done
-earth_0 50 frame 3110 took 0.3, 0.6 s each, 51 done
-earth_0 60 frame 3120 took 0.4, 0.5 s each, 61 done
-earth_0 70 frame 3130 took 0.3, 0.5 s each, 71 done
-earth_0 80 frame 3140 took 0.4, 0.5 s each, 81 done
-earth_0 90 frame 3150 took 0.3, 0.5 s each, 91 done
 earth_0 100 frame 3160 took 0.4, 0.5 s each, 101 done
 earth_0 110 frame 3170 took 0.3, 0.5 s each, 111 done
 earth_0 120 frame 3180 took 0.4, 0.5 s each, 121 done
@@ -23,3 +15,11 @@ earth_1 8 frame 3290 took 0.5, 0.5 s each, 231 done
 earth_1 18 frame 3300 took 0.5, 0.5 s each, 241 done
 earth_1 28 frame 3310 took 0.5, 0.5 s each, 251 done
 earth_1 38 frame 3320 took 0.4, 0.5 s each, 261 done
+earth_1 48 frame 3330 took 0.5, 0.5 s each, 271 done
+earth_1 58 frame 3340 took 0.4, 0.5 s each, 281 done
+earth_1 68 frame 3350 took 0.4, 0.5 s each, 291 done
+earth_1 78 frame 3360 took 0.4, 0.5 s each, 301 done
+earth_1 88 frame 3370 took 0.4, 0.5 s each, 311 done
+ring_0 8 frame 3835 took 0.7, 0.5 s each, 321 done
+ring_0 18 frame 3845 took 0.7, 0.5 s each, 331 done
+ring_0 28 frame 3855 took 0.6, 0.5 s each, 341 done
