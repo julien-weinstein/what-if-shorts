@@ -1,8 +1,3 @@
-room_1 47 frame 637 took 10.8, 12.1 s each, 3 done
-room_1 48 frame 638 took 9.7, 11.5 s each, 4 done
-room_1 49 frame 639 took 10.5, 11.3 s each, 5 done
-room_1 50 frame 640 took 10.0, 11.2 s each, 6 done
-room_1 51 frame 641 took 9.6, 10.9 s each, 7 done
 room_1 52 frame 642 took 9.4, 10.7 s each, 8 done
 FINISHED 8
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
@@ -23,3 +18,8 @@ slam_0 177 frame 3820 took 10.7, 12.1 s each, 7 done
 slam_0 178 frame 3821 took 11.1, 12.0 s each, 8 done
 slam_0 179 frame 3822 took 10.8, 11.8 s each, 9 done
 slam_0 180 frame 3823 took 11.5, 11.8 s each, 10 done
+slam_0 181 frame 3824 took 10.8, 11.7 s each, 11 done
+slam_0 182 frame 3825 took 10.7, 11.7 s each, 12 done
+slam_0 183 frame 3826 took 10.6, 11.6 s each, 13 done
+FINISHED 13
+FINISHED all
