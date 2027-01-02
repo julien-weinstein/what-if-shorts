@@ -24,4 +24,4 @@ if st == 'loud': T(960, 30, 'LED ZEPPELIN', 216, '#ffffff', 'mt'); T(960, 250, '
 if st == 'atom': T(600, 822, '+1', 232, '#ffd23c'); T(895, 822, 'PROTON', 232, '#ffffff'); im.convert('RGB').save(out, quality=93)
 if st == 'heavy': T(1880, 690, '16 TRILLION', 205, '#ffd23c', 'rt'); T(1880, 885, 'TONS', 190, '#ffffff', 'rt'); im.convert('RGB').save(out, quality=93)
 if st == 'heavy2': T(960, 22, '100 BILLION TONS', 205, '#ffd23c', 'mt'); im.convert('RGB').save(out, quality=93)
-if st == 'saber': T(960, 18, '×2 EVERY SWING', 205, '#ffffff', 'mt'); im.convert('RGB').save(out, quality=93)
+if st == 'saber': T(70, 18, '×2', 205, '#5cff80'); T(372, 18, 'EVERY SWING', 205, '#ffffff'); im.convert('RGB').save(out, quality=93)

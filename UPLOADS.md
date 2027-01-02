@@ -4443,3 +4443,33 @@ Hypothetical. Nobody was worthy.
 ```
 
 **Pinned comment:** Which one would you try to lift: the truck, the jumbo jet or Mount Everest? 🔨👇
+
+## Long-form #20. The lightsaber that doubles
+
+**File:** `videos/long-20-lightsaber.mp4` · **Thumbnail:** `out/thumbs/long-20-lightsaber.jpg` (the lightsaber cutting through Hong Kong's towers, "×2 EVERY SWING")
+
+**Title:** What If Every Swing Made Your Lightsaber TWICE as Long?
+
+**Description:**
+
+```
+Swing one: 1 meter. A normal lightsaber. Every swing after that, it doubles.
+
+Swing 2: a knight tries to block it. With steel.
+Swing 4: 8 meters. A moving car, the long way.
+Swing 7: 64 meters. 93 redwoods in one spin.
+Swing 9: 256 meters. One cruise ship becomes two.
+Swing 12: 2 km. The skyline of Hong Kong.
+Swing 14: 8 km. The top of Mount Fuji. Which is a volcano.
+Swing 21: 1,000 km. Italy loses the boot.
+Swing 25: 16,800 km. Longer than the Earth is wide.
+Swing 30: 537,000 km. And now your lightsaber bends, because nothing is faster than light.
+
+How it was made: the falling trees, the ship, the towers and the sliding mountain are computer simulations. Hong Kong, Mount Fuji and Italy are based on real map data. The gap through the Earth, the energy of the slam and the bending blade are worked out with real physics, with rounded numbers. The blade itself is pretend: it cuts anything and weighs nothing. Some shots are slowed down or sped up, as marked. The lightsaber is our own design. Not affiliated with or endorsed by Lucasfilm or Disney.
+
+Hypothetical. Please switch it off after swing three.
+
+#whatif #lightsaber #physics
+```
+
+**Pinned comment:** Be honest: at which swing would you have stopped? ⚔️👇
