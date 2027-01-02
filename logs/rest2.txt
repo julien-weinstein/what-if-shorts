@@ -1,13 +1,3 @@
-iowa_1 11 frame 3355 took 13.7, 15.9 s each, 7 done
-iowa_1 12 frame 3356 took 13.9, 15.7 s each, 8 done
-iowa_1 13 frame 3357 took 14.0, 15.5 s each, 9 done
-iowa_1 14 frame 3358 took 13.6, 15.3 s each, 10 done
-iowa_1 15 frame 3359 took 13.8, 15.2 s each, 11 done
-iowa_1 16 frame 3360 took 13.9, 15.1 s each, 12 done
-iowa_1 17 frame 3361 took 14.3, 15.0 s each, 13 done
-iowa_1 18 frame 3362 took 13.9, 14.9 s each, 14 done
-FINISHED 14
-Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
 Warp 1.20.1 initialized:
    CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
    Devices:
@@ -23,3 +13,13 @@ midtown_1 18 frame 2194 took 25.0, 27.3 s each, 31 done
 midtown_1 28 frame 2204 took 23.7, 26.6 s each, 41 done
 midtown_1 38 frame 2214 took 23.6, 26.2 s each, 51 done
 midtown_1 48 frame 2224 took 24.2, 25.9 s each, 61 done
+FINISHED 0
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+pit 0.3 trees 57440 0.3
+built star 13.7
