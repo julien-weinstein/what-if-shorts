@@ -4,3 +4,5 @@ canyon_0 30 frame 4504 took 3.0, 4.2 s each, 11 done
 canyon_0 40 frame 4514 took 3.0, 3.7 s each, 21 done
 canyon_0 50 frame 4524 took 2.9, 3.5 s each, 31 done
 canyon_0 60 frame 4534 took 3.0, 3.5 s each, 41 done
+canyon_0 70 frame 4544 took 3.2, 3.4 s each, 51 done
+canyon_0 80 frame 4554 took 3.3, 3.4 s each, 61 done
