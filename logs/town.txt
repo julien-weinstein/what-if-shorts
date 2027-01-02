@@ -1,4 +1,3 @@
-drop_1 168 frame 2789 took 36.0, 32.0 s each, 70 done
 drop_1 169 frame 2790 took 36.8, 32.1 s each, 71 done
 FINISHED 71
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
@@ -23,3 +22,4 @@ iowa_0 90 frame 3308 took 14.8, 15.7 s each, 91 done
 iowa_0 100 frame 3318 took 16.9, 15.8 s each, 101 done
 iowa_0 110 frame 3328 took 17.5, 16.0 s each, 111 done
 iowa_0 120 frame 3338 took 19.1, 16.2 s each, 121 done
+iowa_1 4 frame 3348 took 14.7, 16.3 s each, 131 done
