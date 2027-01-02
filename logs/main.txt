@@ -1,0 +1,9 @@
+built earth 0.0
+earth_0 0 frame 3060 took 9.4, 9.4 s each, 1 done
+earth_0 10 frame 3070 took 0.3, 1.2 s each, 11 done
+earth_0 20 frame 3080 took 0.3, 0.8 s each, 21 done
+earth_0 30 frame 3090 took 0.3, 0.7 s each, 31 done
+earth_0 40 frame 3100 took 0.4, 0.6 s each, 41 done
+earth_0 50 frame 3110 took 0.3, 0.6 s each, 51 done
+earth_0 60 frame 3120 took 0.4, 0.5 s each, 61 done
+earth_0 70 frame 3130 took 0.3, 0.5 s each, 71 done
