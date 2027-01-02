@@ -15,3 +15,4 @@ iowa_1 59 frame 3403 took 16.3, 17.3 s each, 41 done
 iowa_1 69 frame 3413 took 18.0, 17.4 s each, 51 done
 bang_0 0 frame 3650 took 24.8, 17.7 s each, 61 done
 bang_0 10 frame 3660 took 25.1, 18.7 s each, 71 done
+bang_0 20 frame 3670 took 25.4, 19.5 s each, 81 done
