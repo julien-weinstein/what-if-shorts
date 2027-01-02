@@ -18,3 +18,8 @@ moon_0 19 frame 4459 took 0.5, 3.8 s each, 151 done
 moon_0 29 frame 4469 took 0.5, 3.6 s each, 161 done
 moon_0 39 frame 4479 took 0.5, 3.4 s each, 171 done
 moon_0 49 frame 4489 took 0.5, 3.3 s each, 181 done
+moon_1 8 frame 4499 took 0.6, 3.1 s each, 191 done
+moon_1 18 frame 4509 took 0.6, 3.0 s each, 201 done
+moon_1 28 frame 4519 took 0.7, 2.9 s each, 211 done
+moon_1 38 frame 4529 took 0.7, 2.8 s each, 221 done
+moon_1 48 frame 4539 took 0.8, 2.7 s each, 231 done
