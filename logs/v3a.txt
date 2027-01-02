@@ -1,13 +1,3 @@
-mars_0 80 frame 8135 took 0.7, 0.8 s each, 81 done
-mars_0 90 frame 8145 took 0.7, 0.8 s each, 91 done
-mars_0 100 frame 8155 took 0.7, 0.8 s each, 101 done
-mars_0 110 frame 8165 took 0.8, 0.8 s each, 111 done
-mars_0 120 frame 8175 took 0.7, 0.8 s each, 121 done
-mars_0 130 frame 8185 took 0.7, 0.8 s each, 131 done
-mars_0 140 frame 8195 took 0.7, 0.8 s each, 141 done
-mars_0 150 frame 8205 took 0.8, 0.8 s each, 151 done
-mars_0 160 frame 8215 took 0.8, 0.8 s each, 161 done
-mars_0 170 frame 8225 took 0.6, 0.8 s each, 171 done
 mars_0 180 frame 8235 took 0.9, 0.8 s each, 181 done
 mars_0 190 frame 8245 took 0.7, 0.8 s each, 191 done
 planb_0 7 frame 8255 took 1.0, 0.9 s each, 201 done
@@ -23,3 +13,13 @@ planb_0 97 frame 8345 took 1.6, 1.0 s each, 291 done
 planb_0 107 frame 8355 took 1.4, 1.1 s each, 301 done
 FINISHED 301
 built sats 0.0
+swept 1844 of 14000
+sats_0 0 frame 6064 took 11.7, 11.7 s each, 1 done
+sats_0 10 frame 6074 took 0.4, 1.5 s each, 11 done
+sats_0 20 frame 6084 took 0.3, 1.0 s each, 21 done
+sats_0 30 frame 6094 took 0.3, 0.8 s each, 31 done
+sats_0 40 frame 6104 took 0.3, 0.7 s each, 41 done
+sats_0 50 frame 6114 took 0.3, 0.7 s each, 51 done
+sats_0 60 frame 6124 took 0.4, 0.6 s each, 61 done
+sats_0 70 frame 6134 took 0.3, 0.6 s each, 71 done
+sats_0 80 frame 6144 took 0.3, 0.6 s each, 81 done
