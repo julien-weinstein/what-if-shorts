@@ -1,7 +1,3 @@
-drop_0 10 frame 2586 took 19.8, 20.4 s each, 11 done
-drop_0 20 frame 2596 took 24.4, 21.9 s each, 21 done
-drop_0 30 frame 2606 took 26.2, 23.0 s each, 31 done
-drop_0 40 frame 2616 took 30.7, 24.2 s each, 41 done
 drop_1 5 frame 2626 took 27.2, 24.7 s each, 51 done
 drop_1 15 frame 2636 took 26.9, 25.1 s each, 61 done
 drop_1 25 frame 2646 took 29.2, 25.5 s each, 71 done
@@ -23,3 +19,7 @@ Warp 1.20.1 initialized:
 pit 0.4 trees 57440 0.3
 built star 17.0
 midtown_0 58 frame 2138 took 57.7, 57.7 s each, 1 done
+midtown_0 68 frame 2148 took 26.6, 29.8 s each, 11 done
+FINISHED early: job withdrawn 11
+FINISHED 11
+FINISHED all
