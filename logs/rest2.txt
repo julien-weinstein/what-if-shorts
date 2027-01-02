@@ -1,7 +1,3 @@
-   Kernel cache:
-     /root/.cache/warp/1.20.1
-built street 5.2
-sideways_0 50 frame 1504 took 20.8, 20.8 s each, 1 done
 sideways_0 51 frame 1505 took 12.4, 16.6 s each, 2 done
 sideways_0 52 frame 1506 took 12.2, 15.1 s each, 3 done
 sideways_0 53 frame 1507 took 12.4, 14.4 s each, 4 done
@@ -23,3 +19,7 @@ sideways_0 68 frame 1522 took 12.3, 12.8 s each, 19 done
 sideways_0 69 frame 1523 took 12.5, 12.8 s each, 20 done
 sideways_0 70 frame 1524 took 12.7, 12.8 s each, 21 done
 sideways_0 71 frame 1525 took 13.3, 12.8 s each, 22 done
+sideways_0 72 frame 1526 took 12.9, 12.8 s each, 23 done
+sideways_0 73 frame 1527 took 12.2, 12.8 s each, 24 done
+sideways_0 74 frame 1528 took 12.1, 12.8 s each, 25 done
+sideways_0 75 frame 1529 took 12.1, 12.8 s each, 26 done
