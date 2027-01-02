@@ -12,3 +12,4 @@ gate_0 20 frame 2950 took 10.5, 9.8 s each, 21 done
 gate_0 30 frame 2960 took 8.9, 9.8 s each, 31 done
 gate_0 40 frame 2970 took 8.6, 9.7 s each, 41 done
 gate_0 50 frame 2980 took 9.5, 9.7 s each, 51 done
+gate_0 60 frame 2990 took 10.9, 9.6 s each, 61 done
