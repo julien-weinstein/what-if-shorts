@@ -14,4 +14,4 @@ Running joke: a small innocent gesture, a huge wreck, one dry line. No people hu
 |24|8,400 km|`sats`: satellites|There go the satellites. / And the weather forecast. It was going to be bad.|
 |37|69 million km|`mars`: cut in half|You can reach Mars. / So much for plan B.|
 Changed old lines: room (+deposit), ship (now two cruise ships), sun (two more swings).
-**Blocked on the owner:** ElevenLabs Starter credits are used up (41 left, renew Jan 25, 2027; no top-up on this plan). Narrated: all changed old lines, street, fair. Missing: site, power, airport, jam, canyon, alps, florida, sats, mars (~400 credits): then `python3 long/tts_long.py long/saber`. `sbfilm.py` guesses their length until then.
+**Narration complete** (owner moved to the ElevenLabs Creator plan, Jan 2, 2027).

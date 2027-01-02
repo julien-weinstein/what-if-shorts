@@ -67,31 +67,31 @@
  {
   "chapter": "hands",
   "file": "vo/hands.mp3",
-  "duration": 24.764082,
+  "duration": 26.279184,
   "scenes": [
    {
     "scene": "fruit",
     "text": "Swing one. One meter. A normal lightsaber. Sorry, watermelon.",
     "start": 0.0,
-    "end": 5.28
+    "end": 5.44
    },
    {
     "scene": "knight",
     "text": "Swing two. Two meters. He tries to block it. With steel.",
-    "start": 5.493,
-    "end": 12.0
+    "start": 5.587,
+    "end": 11.96
    },
    {
     "scene": "room",
-    "text": "Swing three. Four meters. Maybe don't practice indoors.",
-    "start": 12.12,
-    "end": 17.4
+    "text": "Swing three. Four meters. Maybe don't practice indoors. There goes the security deposit.",
+    "start": 12.06,
+    "end": 18.88
    },
    {
     "scene": "car",
     "text": "Swing four. Eight meters. Now you can cut a moving car in half. The long way.",
-    "start": 17.5,
-    "end": 24.72
+    "start": 19.053,
+    "end": 26.24
    }
   ],
   "words": [
@@ -102,237 +102,262 @@
    ],
    [
     "one.",
-    0.38,
-    0.64
+    0.4,
+    0.72
    ],
    [
     "One",
-    0.9,
-    1.68
+    0.88,
+    1.36
    ],
    [
     "meter.",
-    1.747,
-    2.16
+    1.427,
+    1.84
    ],
    [
     "A",
-    2.48,
-    2.8
+    2.24,
+    2.64
    ],
    [
     "normal",
-    2.857,
-    3.2
+    2.697,
+    3.04
    ],
    [
     "lightsaber.",
-    3.246,
-    3.84
+    3.086,
+    4.2
    ],
    [
     "Sorry,",
-    3.96,
-    4.64
+    4.287,
+    4.8
    ],
    [
     "watermelon.",
-    4.68,
-    5.28
+    4.84,
+    5.44
    ],
    [
     "Swing",
-    5.493,
-    6.56
+    5.587,
+    6.32
    ],
    [
     "two.",
-    6.68,
-    7.12
+    6.42,
+    6.8
    ],
    [
     "Two",
-    7.3,
-    7.84
+    6.98,
+    7.52
    ],
    [
     "meters.",
-    7.92,
-    8.48
+    7.611,
+    8.24
    ],
    [
     "He",
-    8.64,
-    8.96
+    8.4,
+    8.72
    ],
    [
     "tries",
-    9.013,
-    9.28
+    8.787,
+    9.12
    ],
    [
     "to",
-    9.307,
-    9.36
+    9.147,
+    9.2
    ],
    [
     "block",
-    9.413,
-    9.68
+    9.253,
+    9.52
    ],
    [
     "it.",
-    9.733,
-    9.92
+    9.573,
+    10.2
    ],
    [
     "With",
-    10.064,
-    10.64
+    10.304,
+    10.72
    ],
    [
     "steel.",
-    10.747,
-    12.0
+    10.827,
+    11.96
    ],
    [
     "Swing",
-    12.12,
-    12.72
+    12.06,
+    12.56
    ],
    [
     "three.",
-    12.787,
-    13.2
+    12.627,
+    13.04
    ],
    [
     "Four",
-    13.376,
-    14.08
+    13.264,
+    14.16
    ],
    [
     "meters.",
-    14.149,
-    14.72
+    14.251,
+    15.32
    ],
    [
     "Maybe",
-    14.827,
-    15.36
+    15.407,
+    15.84
    ],
    [
     "don't",
-    15.4,
-    15.6
-   ],
-   [
-    "practice",
-    15.644,
+    15.86,
     16.0
    ],
    [
+    "practice",
+    16.044,
+    16.4
+   ],
+   [
     "indoors.",
-    16.1,
-    17.4
+    16.48,
+    17.2
+   ],
+   [
+    "There",
+    17.253,
+    17.52
+   ],
+   [
+    "goes",
+    17.568,
+    17.76
+   ],
+   [
+    "the",
+    17.78,
+    17.84
+   ],
+   [
+    "security",
+    17.884,
+    18.24
+   ],
+   [
+    "deposit.",
+    18.3,
+    18.88
    ],
    [
     "Swing",
-    17.5,
-    18.0
+    19.053,
+    19.92
    ],
    [
     "four.",
-    18.08,
-    18.56
-   ],
-   [
-    "Eight",
-    18.667,
-    19.2
-   ],
-   [
-    "meters.",
-    19.28,
-    19.84
-   ],
-   [
-    "Now",
     20.0,
     20.48
    ],
    [
+    "Eight",
+    20.613,
+    21.28
+   ],
+   [
+    "meters.",
+    21.383,
+    22.48
+   ],
+   [
+    "Now",
+    22.6,
+    22.96
+   ],
+   [
     "you",
-    20.52,
-    20.64
+    23.0,
+    23.12
    ],
    [
     "can",
-    20.68,
-    20.8
+    23.16,
+    23.28
    ],
    [
     "cut",
-    20.84,
-    20.96
+    23.3,
+    23.36
    ],
    [
     "a",
-    21.04,
-    21.12
+    23.44,
+    23.52
    ],
    [
     "moving",
-    21.177,
-    21.52
+    23.566,
+    23.84
    ],
    [
     "car",
-    21.64,
-    22.0
+    23.9,
+    24.08
    ],
    [
     "in",
-    22.107,
-    22.32
-   ],
-   [
-    "half.",
-    22.416,
-    22.88
-   ],
-   [
-    "The",
-    23.14,
-    23.92
-   ],
-   [
-    "long",
-    23.984,
+    24.133,
     24.24
    ],
    [
+    "half.",
+    24.32,
+    25.08
+   ],
+   [
+    "The",
+    25.19,
+    25.52
+   ],
+   [
+    "long",
+    25.584,
+    25.84
+   ],
+   [
     "way.",
-    24.34,
-    24.72
+    25.92,
+    26.24
    ]
   ]
  },
  {
   "chapter": "outside",
   "file": "vo/outside.mp3",
-  "duration": 14.445714,
+  "duration": 12.669388,
   "scenes": [
    {
     "scene": "wood",
     "text": "Swing seven. Sixty-four meters. One spin. Ninety-three redwoods.",
     "start": 0.0,
-    "end": 5.76
+    "end": 5.6
    },
    {
     "scene": "ship",
-    "text": "Swing nine. Two hundred fifty-six meters. The tip is faster than sound. And this was one cruise ship.",
-    "start": 5.973,
-    "end": 14.4
+    "text": "Swing nine. Two hundred fifty-six meters. This was one cruise ship. Good news. Now it's two.",
+    "start": 5.76,
+    "end": 12.64
    }
   ],
   "words": [
@@ -348,123 +373,113 @@
    ],
    [
     "Sixty-four",
-    0.94,
-    1.84
+    0.88,
+    1.68
    ],
    [
     "meters.",
-    1.931,
-    2.56
+    1.76,
+    2.4
    ],
    [
     "One",
-    2.72,
-    3.2
+    2.56,
+    3.04
    ],
    [
     "spin.",
-    3.296,
-    3.76
+    3.136,
+    3.6
    ],
    [
     "Ninety-three",
-    3.94,
-    4.88
+    3.76,
+    4.64
    ],
    [
     "redwoods.",
-    4.96,
-    5.76
+    4.74,
+    5.6
    ],
    [
     "Swing",
-    5.973,
-    7.04
+    5.76,
+    6.56
    ],
    [
     "nine.",
-    7.136,
-    7.84
+    6.656,
+    7.12
    ],
    [
     "Two",
-    7.92,
-    8.16
+    7.22,
+    7.52
    ],
    [
     "hundred",
-    8.2,
-    8.48
+    7.56,
+    7.84
    ],
    [
     "fifty-six",
-    8.547,
-    9.12
+    7.907,
+    8.56
    ],
    [
     "meters.",
-    9.2,
-    9.76
+    8.629,
+    9.2
    ],
    [
-    "The",
-    9.86,
-    10.16
-   ],
-   [
-    "tip",
-    10.22,
-    10.4
-   ],
-   [
-    "is",
-    10.453,
-    10.56
-   ],
-   [
-    "faster",
-    10.617,
-    10.96
-   ],
-   [
-    "than",
-    10.992,
-    11.12
-   ],
-   [
-    "sound.",
-    11.2,
-    11.76
-   ],
-   [
-    "And",
-    11.96,
-    12.56
-   ],
-   [
-    "this",
-    12.624,
-    12.88
+    "This",
+    9.28,
+    9.6
    ],
    [
     "was",
-    12.94,
-    13.12
+    9.64,
+    9.76
    ],
    [
     "one",
-    13.2,
-    13.44
+    9.84,
+    10.08
    ],
    [
     "cruise",
-    13.497,
-    13.84
+    10.126,
+    10.4
    ],
    [
     "ship.",
-    13.92,
-    14.4
+    10.464,
+    10.92
+   ],
+   [
+    "Good",
+    10.96,
+    11.12
+   ],
+   [
+    "news.",
+    11.2,
+    11.6
+   ],
+   [
+    "Now",
+    11.68,
+    11.92
+   ],
+   [
+    "it's",
+    11.947,
+    12.16
+   ],
+   [
+    "two.",
+    12.24,
+    12.64
    ]
   ]
  },
@@ -1291,31 +1306,31 @@
  {
   "chapter": "moon",
   "file": "vo/moon.mp3",
-  "duration": 22.282449,
+  "duration": 21.394286,
   "scenes": [
    {
     "scene": "bend",
     "text": "Swing thirty. Half a million kilometers. And now, your lightsaber bends. Nothing is faster than light. So the far end is still two seconds behind your hand.",
     "start": 0.0,
-    "end": 11.6
+    "end": 10.64
    },
    {
     "scene": "moon",
     "text": "The Moon finds out last.",
-    "start": 11.78,
-    "end": 14.0
+    "start": 10.8,
+    "end": 13.04
    },
    {
     "scene": "off",
     "text": "Even when you switch it off, the far end keeps going.",
-    "start": 14.08,
-    "end": 16.8
+    "start": 13.136,
+    "end": 16.08
    },
    {
     "scene": "sun",
-    "text": "Nine more swings, and you can reach the Sun. It won't notice for eight minutes.",
-    "start": 16.976,
-    "end": 22.24
+    "text": "Two more swings, and you can reach the Sun. It won't notice for eight minutes.",
+    "start": 16.26,
+    "end": 21.36
    }
   ],
   "words": [
@@ -1341,273 +1356,1554 @@
    ],
    [
     "million",
-    1.73,
-    2.08
+    1.72,
+    2.0
    ],
    [
     "kilometers.",
-    2.16,
-    3.12
+    2.073,
+    2.96
    ],
    [
     "And",
-    3.26,
-    3.68
+    3.08,
+    3.44
    ],
    [
     "now,",
-    3.74,
-    4.0
+    3.54,
+    4.08
    ],
    [
     "your",
-    4.144,
-    4.72
+    4.128,
+    4.32
    ],
    [
     "lightsaber",
-    4.777,
-    5.36
+    4.366,
+    4.88
    ],
    [
     "bends.",
-    5.48,
-    6.24
+    4.973,
+    5.52
    ],
    [
     "Nothing",
-    6.39,
-    7.44
+    5.65,
+    6.56
    ],
    [
     "is",
-    7.493,
-    7.6
+    6.613,
+    6.72
    ],
    [
     "faster",
-    7.657,
-    8.0
+    6.766,
+    7.04
    ],
    [
     "than",
-    8.032,
-    8.16
+    7.072,
+    7.2
    ],
    [
     "light.",
-    8.213,
-    8.56
+    7.253,
+    7.6
    ],
    [
     "So",
-    8.747,
-    9.12
+    7.76,
+    8.08
    ],
    [
     "the",
-    9.14,
-    9.2
+    8.1,
+    8.16
    ],
    [
     "far",
-    9.26,
-    9.44
+    8.22,
+    8.4
    ],
    [
     "end",
-    9.5,
-    9.68
+    8.46,
+    8.64
    ],
    [
     "is",
-    9.707,
-    9.76
+    8.667,
+    8.72
    ],
    [
     "still",
-    9.8,
-    10.0
+    8.76,
+    8.96
    ],
    [
     "two",
-    10.06,
-    10.24
+    9.04,
+    9.28
    ],
    [
     "seconds",
-    10.29,
-    10.64
+    9.33,
+    9.68
    ],
    [
     "behind",
-    10.697,
-    11.04
+    9.726,
+    10.0
    ],
    [
     "your",
-    11.056,
-    11.12
+    10.016,
+    10.08
    ],
    [
     "hand.",
-    11.2,
-    11.6
+    10.16,
+    10.64
    ],
    [
     "The",
-    11.78,
-    12.32
+    10.8,
+    11.28
    ],
    [
     "Moon",
-    12.368,
-    12.56
+    11.328,
+    11.52
    ],
    [
     "finds",
-    12.6,
-    12.8
+    11.573,
+    11.84
    ],
    [
     "out",
-    12.86,
-    13.04
+    11.88,
+    12.0
    ],
    [
     "last.",
-    13.152,
-    14.0
+    12.112,
+    13.04
    ],
    [
     "Even",
-    14.08,
-    14.4
+    13.136,
+    13.52
    ],
    [
     "when",
-    14.416,
-    14.48
+    13.536,
+    13.6
    ],
    [
     "you",
-    14.52,
-    14.64
+    13.64,
+    13.76
    ],
    [
     "switch",
-    14.674,
-    14.88
+    13.794,
+    14.0
    ],
    [
     "it",
-    14.907,
-    14.96
+    14.027,
+    14.08
    ],
    [
     "off,",
-    15.04,
-    15.44
+    14.18,
+    14.72
    ],
    [
     "the",
-    15.46,
-    15.52
+    14.74,
+    14.8
    ],
    [
     "far",
-    15.6,
-    15.84
+    14.86,
+    15.04
    ],
    [
     "end",
-    15.88,
-    16.0
+    15.1,
+    15.28
    ],
    [
     "keeps",
-    16.053,
-    16.32
+    15.32,
+    15.52
    ],
    [
     "going.",
-    16.387,
+    15.587,
+    16.08
+   ],
+   [
+    "Two",
+    16.26,
     16.8
    ],
    [
-    "Nine",
-    16.976,
-    17.68
-   ],
-   [
     "more",
-    17.728,
-    17.92
+    16.848,
+    17.04
    ],
    [
     "swings,",
-    17.977,
-    18.36
+    17.097,
+    17.48
    ],
    [
     "and",
-    18.37,
-    18.4
+    17.49,
+    17.52
    ],
    [
     "you",
-    18.44,
-    18.56
+    17.56,
+    17.68
    ],
    [
     "can",
-    18.58,
-    18.64
+    17.7,
+    17.76
    ],
    [
     "reach",
-    18.68,
-    18.88
+    17.813,
+    18.08
    ],
    [
     "the",
-    18.92,
-    19.04
+    18.1,
+    18.16
    ],
    [
     "Sun.",
-    19.14,
-    19.6
+    18.26,
+    18.64
    ],
    [
     "It",
-    19.813,
-    20.24
+    18.907,
+    19.44
    ],
    [
     "won't",
-    20.26,
-    20.4
+    19.48,
+    19.68
    ],
    [
     "notice",
-    20.469,
-    20.88
+    19.749,
+    20.16
    ],
    [
     "for",
-    20.98,
-    21.28
+    20.24,
+    20.48
    ],
    [
     "eight",
-    21.32,
-    21.52
+    20.52,
+    20.72
    ],
    [
     "minutes.",
-    21.59,
-    22.24
+    20.78,
+    21.36
+   ]
+  ]
+ },
+ {
+  "chapter": "street",
+  "file": "vo/street.mp3",
+  "duration": 10.44898,
+  "scenes": [
+   {
+    "scene": "point",
+    "text": "Swing five. Sixteen meters. A tourist asks where the bus stop is. You point.",
+    "start": 0.0,
+    "end": 6.48
+   },
+   {
+    "scene": "was",
+    "text": "Was. Where the bus stop was.",
+    "start": 6.82,
+    "end": 10.4
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.32
+   ],
+   [
+    "five.",
+    0.416,
+    0.88
+   ],
+   [
+    "Sixteen",
+    1.06,
+    1.76
+   ],
+   [
+    "meters.",
+    1.84,
+    2.48
+   ],
+   [
+    "A",
+    2.96,
+    3.44
+   ],
+   [
+    "tourist",
+    3.49,
+    3.84
+   ],
+   [
+    "asks",
+    3.92,
+    4.24
+   ],
+   [
+    "where",
+    4.267,
+    4.4
+   ],
+   [
+    "the",
+    4.42,
+    4.48
+   ],
+   [
+    "bus",
+    4.52,
+    4.64
+   ],
+   [
+    "stop",
+    4.704,
+    4.96
+   ],
+   [
+    "is.",
+    5.067,
+    5.44
+   ],
+   [
+    "You",
+    5.58,
+    6.0
+   ],
+   [
+    "point.",
+    6.067,
+    6.48
+   ],
+   [
+    "Was.",
+    6.82,
+    7.92
+   ],
+   [
+    "Where",
+    8.04,
+    8.64
+   ],
+   [
+    "the",
+    8.66,
+    8.72
+   ],
+   [
+    "bus",
+    8.78,
+    8.96
+   ],
+   [
+    "stop",
+    9.056,
+    9.44
+   ],
+   [
+    "was.",
+    9.64,
+    10.4
+   ]
+  ]
+ },
+ {
+  "chapter": "fair",
+  "file": "vo/fair.mp3",
+  "duration": 7.47102,
+  "scenes": [
+   {
+    "scene": "fair",
+    "text": "Swing six. Thirty-two meters. You take it to the fair.",
+    "start": 0.0,
+    "end": 3.76
+   },
+   {
+    "scene": "roll",
+    "text": "And the Ferris wheel would like to leave.",
+    "start": 4.04,
+    "end": 7.44
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.32
+   ],
+   [
+    "six.",
+    0.42,
+    0.8
+   ],
+   [
+    "Thirty-two",
+    0.891,
+    1.6
+   ],
+   [
+    "meters.",
+    1.68,
+    2.32
+   ],
+   [
+    "You",
+    2.44,
+    2.8
+   ],
+   [
+    "take",
+    2.848,
+    3.04
+   ],
+   [
+    "it",
+    3.067,
+    3.12
+   ],
+   [
+    "to",
+    3.147,
+    3.2
+   ],
+   [
+    "the",
+    3.22,
+    3.28
+   ],
+   [
+    "fair.",
+    3.36,
+    3.76
+   ],
+   [
+    "And",
+    4.04,
+    4.88
+   ],
+   [
+    "the",
+    4.92,
+    5.04
+   ],
+   [
+    "Ferris",
+    5.104,
+    5.44
+   ],
+   [
+    "wheel",
+    5.493,
+    5.76
+   ],
+   [
+    "would",
+    5.813,
+    6.08
+   ],
+   [
+    "like",
+    6.144,
+    6.4
+   ],
+   [
+    "to",
+    6.507,
+    6.72
+   ],
+   [
+    "leave.",
+    6.813,
+    7.44
+   ]
+  ]
+ },
+ {
+  "chapter": "site",
+  "file": "vo/site.mp3",
+  "duration": 8.986122,
+  "scenes": [
+   {
+    "scene": "site",
+    "text": "Swing eight. A hundred and twenty-eight meters. They've been building this for six years. They finish on Friday.",
+    "start": 0.0,
+    "end": 7.36
+   },
+   {
+    "scene": "friday",
+    "text": "Maybe not this Friday.",
+    "start": 7.467,
+    "end": 8.96
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.24
+   ],
+   [
+    "eight.",
+    0.293,
+    0.64
+   ],
+   [
+    "A",
+    0.84,
+    1.04
+   ],
+   [
+    "hundred",
+    1.07,
+    1.28
+   ],
+   [
+    "and",
+    1.32,
+    1.44
+   ],
+   [
+    "twenty-eight",
+    1.474,
+    1.76
+   ],
+   [
+    "meters.",
+    1.84,
+    2.48
+   ],
+   [
+    "They've",
+    2.592,
+    3.12
+   ],
+   [
+    "been",
+    3.136,
+    3.2
+   ],
+   [
+    "building",
+    3.236,
+    3.52
+   ],
+   [
+    "this",
+    3.536,
+    3.6
+   ],
+   [
+    "for",
+    3.66,
+    3.84
+   ],
+   [
+    "six",
+    3.96,
+    4.32
+   ],
+   [
+    "years.",
+    4.453,
+    5.28
+   ],
+   [
+    "They",
+    5.376,
+    5.76
+   ],
+   [
+    "finish",
+    5.806,
+    6.08
+   ],
+   [
+    "on",
+    6.107,
+    6.16
+   ],
+   [
+    "Friday.",
+    6.24,
+    7.36
+   ],
+   [
+    "Maybe",
+    7.467,
+    8.0
+   ],
+   [
+    "not",
+    8.06,
+    8.24
+   ],
+   [
+    "this",
+    8.272,
+    8.4
+   ],
+   [
+    "Friday.",
+    8.469,
+    8.96
+   ]
+  ]
+ },
+ {
+  "chapter": "power",
+  "file": "vo/power.mp3",
+  "duration": 8.437551,
+  "scenes": [
+   {
+    "scene": "power",
+    "text": "Swing ten. Half a kilometer. That's a power station.",
+    "start": 0.0,
+    "end": 4.96
+   },
+   {
+    "scene": "dark",
+    "text": "So if your lights just went out... sorry.",
+    "start": 5.093,
+    "end": 8.4
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.24
+   ],
+   [
+    "ten.",
+    0.36,
+    0.8
+   ],
+   [
+    "Half",
+    1.008,
+    1.84
+   ],
+   [
+    "a",
+    1.88,
+    1.92
+   ],
+   [
+    "kilometer.",
+    1.98,
+    3.08
+   ],
+   [
+    "That's",
+    3.184,
+    3.64
+   ],
+   [
+    "a",
+    3.66,
+    3.68
+   ],
+   [
+    "power",
+    3.733,
+    4.0
+   ],
+   [
+    "station.",
+    4.07,
+    4.96
+   ],
+   [
+    "So",
+    5.093,
+    5.36
+   ],
+   [
+    "if",
+    5.413,
+    5.52
+   ],
+   [
+    "your",
+    5.536,
+    5.6
+   ],
+   [
+    "lights",
+    5.646,
+    5.92
+   ],
+   [
+    "just",
+    5.968,
+    6.16
+   ],
+   [
+    "went",
+    6.192,
+    6.32
+   ],
+   [
+    "out...",
+    6.4,
+    7.76
+   ],
+   [
+    "sorry.",
+    7.84,
+    8.4
+   ]
+  ]
+ },
+ {
+  "chapter": "airport",
+  "file": "vo/airport.mp3",
+  "duration": 9.325714,
+  "scenes": [
+   {
+    "scene": "gate",
+    "text": "Swing eleven. One kilometer. Your flight is delayed. And so is everybody else's.",
+    "start": 0.0,
+    "end": 6.16
+   },
+   {
+    "scene": "exits",
+    "text": "On the bright side, more emergency exits.",
+    "start": 6.427,
+    "end": 9.28
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.24
+   ],
+   [
+    "eleven.",
+    0.297,
+    0.72
+   ],
+   [
+    "One",
+    0.82,
+    1.12
+   ],
+   [
+    "kilometer.",
+    1.18,
+    1.84
+   ],
+   [
+    "Your",
+    1.984,
+    2.56
+   ],
+   [
+    "flight",
+    2.617,
+    2.96
+   ],
+   [
+    "is",
+    3.04,
+    3.2
+   ],
+   [
+    "delayed.",
+    3.26,
+    3.84
+   ],
+   [
+    "And",
+    4.08,
+    4.8
+   ],
+   [
+    "so",
+    4.88,
+    5.04
+   ],
+   [
+    "is",
+    5.067,
+    5.12
+   ],
+   [
+    "everybody",
+    5.168,
+    5.6
+   ],
+   [
+    "else's.",
+    5.648,
+    6.16
+   ],
+   [
+    "On",
+    6.427,
+    6.96
+   ],
+   [
+    "the",
+    6.98,
+    7.04
+   ],
+   [
+    "bright",
+    7.086,
+    7.36
+   ],
+   [
+    "side,",
+    7.424,
+    7.92
+   ],
+   [
+    "more",
+    7.968,
+    8.16
+   ],
+   [
+    "emergency",
+    8.208,
+    8.64
+   ],
+   [
+    "exits.",
+    8.72,
+    9.28
+   ]
+  ]
+ },
+ {
+  "chapter": "jam",
+  "file": "vo/jam.mp3",
+  "duration": 8.986122,
+  "scenes": [
+   {
+    "scene": "jam",
+    "text": "Swing thirteen. Four kilometers. You're stuck in traffic. So you swing.",
+    "start": 0.0,
+    "end": 5.6
+   },
+   {
+    "scene": "cabrio",
+    "text": "Good news, everyone. They're all convertibles now.",
+    "start": 5.744,
+    "end": 8.96
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.24
+   ],
+   [
+    "thirteen.",
+    0.302,
+    0.88
+   ],
+   [
+    "Four",
+    1.008,
+    1.52
+   ],
+   [
+    "kilometers.",
+    1.585,
+    2.32
+   ],
+   [
+    "You're",
+    2.54,
+    3.28
+   ],
+   [
+    "stuck",
+    3.32,
+    3.52
+   ],
+   [
+    "in",
+    3.547,
+    3.6
+   ],
+   [
+    "traffic.",
+    3.66,
+    4.16
+   ],
+   [
+    "So",
+    4.4,
+    4.88
+   ],
+   [
+    "you",
+    4.92,
+    5.04
+   ],
+   [
+    "swing.",
+    5.107,
+    5.6
+   ],
+   [
+    "Good",
+    5.744,
+    6.32
+   ],
+   [
+    "news,",
+    6.368,
+    6.64
+   ],
+   [
+    "everyone.",
+    6.684,
+    7.12
+   ],
+   [
+    "They're",
+    7.232,
+    7.76
+   ],
+   [
+    "all",
+    7.78,
+    7.84
+   ],
+   [
+    "convertibles",
+    7.9,
+    8.56
+   ],
+   [
+    "now.",
+    8.66,
+    8.96
+   ]
+  ]
+ },
+ {
+  "chapter": "canyon",
+  "file": "vo/canyon.mp3",
+  "duration": 8.672653,
+  "scenes": [
+   {
+    "scene": "canyon",
+    "text": "Swing fifteen. Sixteen kilometers. The Grand Canyon took a river five million years.",
+    "start": 0.0,
+    "end": 5.6
+   },
+   {
+    "scene": "second",
+    "text": "You need one second. And yours is straighter.",
+    "start": 5.64,
+    "end": 8.64
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.24
+   ],
+   [
+    "fifteen.",
+    0.3,
+    1.04
+   ],
+   [
+    "Sixteen",
+    1.12,
+    1.52
+   ],
+   [
+    "kilometers.",
+    1.585,
+    2.4
+   ],
+   [
+    "The",
+    2.52,
+    2.88
+   ],
+   [
+    "Grand",
+    2.92,
+    3.12
+   ],
+   [
+    "Canyon",
+    3.177,
+    3.52
+   ],
+   [
+    "took",
+    3.552,
+    3.68
+   ],
+   [
+    "a",
+    3.72,
+    3.76
+   ],
+   [
+    "river",
+    3.827,
+    4.16
+   ],
+   [
+    "five",
+    4.208,
+    4.4
+   ],
+   [
+    "million",
+    4.45,
+    4.8
+   ],
+   [
+    "years.",
+    4.88,
+    5.6
+   ],
+   [
+    "You",
+    5.64,
+    5.76
+   ],
+   [
+    "need",
+    5.824,
+    6.08
+   ],
+   [
+    "one",
+    6.18,
+    6.48
+   ],
+   [
+    "second.",
+    6.537,
+    7.04
+   ],
+   [
+    "And",
+    7.16,
+    7.52
+   ],
+   [
+    "yours",
+    7.573,
+    7.84
+   ],
+   [
+    "is",
+    7.893,
+    8.0
+   ],
+   [
+    "straighter.",
+    8.044,
+    8.64
+   ]
+  ]
+ },
+ {
+  "chapter": "alps",
+  "file": "vo/alps.mp3",
+  "duration": 8.280816,
+  "scenes": [
+   {
+    "scene": "alps",
+    "text": "Swing eighteen. A hundred and thirty kilometers. You give the Alps a haircut.",
+    "start": 0.0,
+    "end": 5.6
+   },
+   {
+    "scene": "flat",
+    "text": "Switzerland is now the Netherlands.",
+    "start": 5.68,
+    "end": 8.24
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.24
+   ],
+   [
+    "eighteen.",
+    0.311,
+    1.16
+   ],
+   [
+    "A",
+    1.3,
+    1.44
+   ],
+   [
+    "hundred",
+    1.49,
+    1.84
+   ],
+   [
+    "and",
+    1.9,
+    2.08
+   ],
+   [
+    "thirty",
+    2.114,
+    2.32
+   ],
+   [
+    "kilometers.",
+    2.393,
+    3.2
+   ],
+   [
+    "You",
+    3.46,
+    4.24
+   ],
+   [
+    "give",
+    4.288,
+    4.48
+   ],
+   [
+    "the",
+    4.5,
+    4.56
+   ],
+   [
+    "Alps",
+    4.64,
+    4.96
+   ],
+   [
+    "a",
+    5.0,
+    5.04
+   ],
+   [
+    "haircut.",
+    5.1,
+    5.6
+   ],
+   [
+    "Switzerland",
+    5.68,
+    6.56
+   ],
+   [
+    "is",
+    6.693,
+    6.96
+   ],
+   [
+    "now",
+    7.02,
+    7.2
+   ],
+   [
+    "the",
+    7.26,
+    7.44
+   ],
+   [
+    "Netherlands.",
+    7.5,
+    8.24
+   ]
+  ]
+ },
+ {
+  "chapter": "florida",
+  "file": "vo/florida.mp3",
+  "duration": 8.829388,
+  "scenes": [
+   {
+    "scene": "florida",
+    "text": "Swing nineteen. Two hundred and sixty kilometers. You saw off Florida.",
+    "start": 0.0,
+    "end": 5.48
+   },
+   {
+    "scene": "island",
+    "text": "It's an island now. Florida is fine with that.",
+    "start": 5.547,
+    "end": 8.8
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.24
+   ],
+   [
+    "nineteen.",
+    0.293,
+    0.88
+   ],
+   [
+    "Two",
+    1.04,
+    1.52
+   ],
+   [
+    "hundred",
+    1.56,
+    1.84
+   ],
+   [
+    "and",
+    1.9,
+    2.08
+   ],
+   [
+    "sixty",
+    2.133,
+    2.4
+   ],
+   [
+    "kilometers.",
+    2.48,
+    3.36
+   ],
+   [
+    "You",
+    3.6,
+    4.32
+   ],
+   [
+    "saw",
+    4.38,
+    4.56
+   ],
+   [
+    "off",
+    4.62,
+    4.8
+   ],
+   [
+    "Florida.",
+    4.86,
+    5.48
+   ],
+   [
+    "It's",
+    5.547,
+    5.76
+   ],
+   [
+    "an",
+    5.787,
+    5.84
+   ],
+   [
+    "island",
+    5.886,
+    6.16
+   ],
+   [
+    "now.",
+    6.22,
+    6.48
+   ],
+   [
+    "Florida",
+    6.57,
+    7.2
+   ],
+   [
+    "is",
+    7.253,
+    7.36
+   ],
+   [
+    "fine",
+    7.392,
+    7.52
+   ],
+   [
+    "with",
+    7.552,
+    7.68
+   ],
+   [
+    "that.",
+    7.728,
+    8.8
+   ]
+  ]
+ },
+ {
+  "chapter": "sats",
+  "file": "vo/sats.mp3",
+  "duration": 9.404082,
+  "scenes": [
+   {
+    "scene": "sats",
+    "text": "Swing twenty-four. Eight thousand kilometers. There go the satellites.",
+    "start": 0.0,
+    "end": 5.2
+   },
+   {
+    "scene": "weather",
+    "text": "And the weather forecast. It was going to be bad anyway.",
+    "start": 5.5,
+    "end": 9.36
+   }
+  ],
+  "words": [
+   [
+    "Swing",
+    0.0,
+    0.24
+   ],
+   [
+    "twenty-four.",
+    0.286,
+    1.04
+   ],
+   [
+    "Eight",
+    1.173,
+    1.84
+   ],
+   [
+    "thousand",
+    1.902,
+    2.4
+   ],
+   [
+    "kilometers.",
+    2.48,
+    3.44
+   ],
+   [
+    "There",
+    3.573,
+    4.24
+   ],
+   [
+    "go",
+    4.293,
+    4.4
+   ],
+   [
+    "the",
+    4.42,
+    4.48
+   ],
+   [
+    "satellites.",
+    4.538,
+    5.2
+   ],
+   [
+    "And",
+    5.5,
+    6.4
+   ],
+   [
+    "the",
+    6.42,
+    6.48
+   ],
+   [
+    "weather",
+    6.51,
+    6.72
+   ],
+   [
+    "forecast.",
+    6.782,
+    7.44
+   ],
+   [
+    "It",
+    7.653,
+    8.08
+   ],
+   [
+    "was",
+    8.1,
+    8.16
+   ],
+   [
+    "going",
+    8.187,
+    8.32
+   ],
+   [
+    "to",
+    8.347,
+    8.4
+   ],
+   [
+    "be",
+    8.427,
+    8.48
+   ],
+   [
+    "bad",
+    8.56,
+    8.8
+   ],
+   [
+    "anyway.",
+    8.857,
+    9.36
+   ]
+  ]
+ },
+ {
+  "chapter": "mars",
+  "file": "vo/mars.mp3",
+  "duration": 8.280816,
+  "scenes": [
+   {
+    "scene": "mars",
+    "text": "Seven more swings. Sixty-nine million kilometers. Now you can reach Mars.",
+    "start": 0.0,
+    "end": 6.0
+   },
+   {
+    "scene": "planb",
+    "text": "So much for plan B.",
+    "start": 6.4,
+    "end": 8.24
+   }
+  ],
+  "words": [
+   [
+    "Seven",
+    0.0,
+    0.16
+   ],
+   [
+    "more",
+    0.208,
+    0.4
+   ],
+   [
+    "swings.",
+    0.48,
+    1.04
+   ],
+   [
+    "Sixty-nine",
+    1.3,
+    2.4
+   ],
+   [
+    "million",
+    2.46,
+    2.88
+   ],
+   [
+    "kilometers.",
+    2.953,
+    3.84
+   ],
+   [
+    "Now",
+    4.12,
+    4.96
+   ],
+   [
+    "you",
+    4.98,
+    5.04
+   ],
+   [
+    "can",
+    5.08,
+    5.2
+   ],
+   [
+    "reach",
+    5.227,
+    5.36
+   ],
+   [
+    "Mars.",
+    5.472,
+    6.0
+   ],
+   [
+    "So",
+    6.4,
+    7.2
+   ],
+   [
+    "much",
+    7.232,
+    7.36
+   ],
+   [
+    "for",
+    7.4,
+    7.52
+   ],
+   [
+    "plan",
+    7.584,
+    7.84
+   ],
+   [
+    "B.",
+    8.0,
+    8.24
    ]
   ]
  }
