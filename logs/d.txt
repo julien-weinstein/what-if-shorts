@@ -15,3 +15,7 @@ slam_0 125 frame 3768 took 11.1, 13.8 s each, 6 done
 slam_0 126 frame 3769 took 11.1, 13.4 s each, 7 done
 slam_0 127 frame 3770 took 11.1, 13.1 s each, 8 done
 slam_0 128 frame 3771 took 11.8, 13.0 s each, 9 done
+slam_0 129 frame 3772 took 11.2, 12.8 s each, 10 done
+slam_0 130 frame 3773 took 10.9, 12.6 s each, 11 done
+slam_0 131 frame 3774 took 10.9, 12.5 s each, 12 done
+slam_0 132 frame 3775 took 10.9, 12.4 s each, 13 done
