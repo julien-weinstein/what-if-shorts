@@ -12,3 +12,9 @@ bend_1 194 frame 4399 took 3.9, 4.3 s each, 91 done
 bend_1 204 frame 4409 took 4.0, 4.3 s each, 101 done
 bend_1 214 frame 4419 took 4.1, 4.3 s each, 111 done
 bend_1 224 frame 4429 took 4.1, 4.3 s each, 121 done
+bend_1 234 frame 4439 took 4.0, 4.3 s each, 131 done
+moon_0 9 frame 4449 took 0.6, 4.0 s each, 141 done
+moon_0 19 frame 4459 took 0.5, 3.8 s each, 151 done
+moon_0 29 frame 4469 took 0.5, 3.6 s each, 161 done
+moon_0 39 frame 4479 took 0.5, 3.4 s each, 171 done
+moon_0 49 frame 4489 took 0.5, 3.3 s each, 181 done
