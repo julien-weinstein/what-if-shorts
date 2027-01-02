@@ -1,8 +1,3 @@
-canyon_0 12 frame 4486 took 3.1, 4.4 s each, 13 done
-canyon_0 13 frame 4487 took 3.5, 4.3 s each, 14 done
-canyon_0 14 frame 4488 took 3.5, 4.3 s each, 15 done
-canyon_0 15 frame 4489 took 3.5, 4.2 s each, 16 done
-canyon_0 16 frame 4490 took 3.2, 4.2 s each, 17 done
 canyon_0 17 frame 4491 took 3.5, 4.2 s each, 18 done
 canyon_0 18 frame 4492 took 3.5, 4.1 s each, 19 done
 canyon_0 19 frame 4493 took 3.3, 4.1 s each, 20 done
@@ -23,3 +18,8 @@ exits_0 45 frame 3167 took 9.5, 10.5 s each, 5 done
 exits_0 46 frame 3168 took 9.5, 10.4 s each, 6 done
 exits_0 47 frame 3169 took 9.5, 10.3 s each, 7 done
 exits_0 48 frame 3170 took 8.7, 10.1 s each, 8 done
+exits_0 49 frame 3171 took 8.8, 9.9 s each, 9 done
+exits_0 50 frame 3172 took 8.8, 9.8 s each, 10 done
+exits_0 51 frame 3173 took 8.3, 9.7 s each, 11 done
+exits_0 52 frame 3174 took 8.7, 9.6 s each, 12 done
+exits_0 53 frame 3175 took 8.9, 9.6 s each, 13 done
