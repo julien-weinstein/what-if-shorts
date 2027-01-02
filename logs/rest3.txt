@@ -1,3 +1,19 @@
+normal_1 40 frame 208 took 11.8, 11.1 s each, 131 done
+normal_1 50 frame 218 took 13.0, 11.2 s each, 141 done
+Traceback (most recent call last):
+  File "/home/user/what-if-shorts/gpu/thshoot.py", line 37, in <module>
+    t1 = time.time(); D.frame(s, k, p); n += 1; (n % 10 == 1 or len(W) < 90) and print(f"{s['id']} {k} frame {s['i0'] + k} took {time.time() - t1:.1f}, {(time.time() - t0) / n:.1f} s each, {n} done", flush=True)
+                      ~~~~~~~^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thshoot.py", line 23, in frame
+    import bpy; h = S.pose(t, s['rate'], glow); S.cam(D.co, ':'.join((','.join(map(str, e)), ','.join(map(str, g)), str(fov), '1' if rel else '0')), h, (S.at(t + s['rate'])[2] - S.at(t)[2])[2] if rel else None); D.sc.frame_set(1); D.sc.render.filepath = os.path.abspath(out + '.jpg'); D.sc.render.image_settings.quality = 94; bpy.ops.render.render(write_still=True); return
+                    ~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thview.py", line 55, in pose
+    A, M, Z = [S.at(f + e * rate) for e in (-.5, 0, .5)]; S.P.set(M[0], M[1], M[0] + (Z[0] - A[0]), M[1]); d = lambda o, i: [(setattr(o, 'location', tuple(p)), setattr(o, 'rotation_quaternion', (q[3], q[0], q[1], q[2])), o.keyframe_insert('location', frame=g), o.keyframe_insert('rotation_quaternion', frame=g)) for g, (p, q) in ((0, i(A)), (1, i(M)), (2, i(Z)))]; d(S.ham, lambda w: (w[2], w[3])); [
+               ~~~~^^^^^^^^^^^^^^
+  File "/home/user/what-if-shorts/gpu/thview.py", line 53, in at
+    b = S.ld(i + 1); mix = lambda p, q: (lambda s: s / np.linalg.norm(s, axis=-1, keepdims=True))(p * (1 - u) + q * np.sign((p * q).sum(-1, keepdims=True)) * u); return a['x'] * (1 - u) + b['x'] * u, mix(a['q'], b['q']), a['car'] * (1 - u) + b['car'] * u, mix(a['cq'], b['cq'])
+                                                                                                                                                                         ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (53,3) (347,3) 
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
 Warp 1.20.1 initialized:
    CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
@@ -5,19 +21,5 @@ Warp 1.20.1 initialized:
      "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
-built table 10.3
-normal_0 0 frame 78 took 18.4, 18.4 s each, 1 done
-normal_0 10 frame 88 took 9.3, 9.3 s each, 11 done
-normal_0 20 frame 98 took 7.9, 8.9 s each, 21 done
-normal_0 30 frame 108 took 8.3, 8.9 s each, 31 done
-normal_0 40 frame 118 took 7.8, 8.8 s each, 41 done
-normal_0 50 frame 128 took 10.0, 8.9 s each, 51 done
-normal_0 60 frame 138 took 10.0, 9.1 s each, 61 done
-normal_0 70 frame 148 took 10.9, 9.4 s each, 71 done
-normal_0 80 frame 158 took 13.4, 9.8 s each, 81 done
-normal_1 0 frame 168 took 12.4, 10.1 s each, 91 done
-normal_1 10 frame 178 took 15.4, 10.4 s each, 101 done
-normal_1 20 frame 188 took 14.1, 10.7 s each, 111 done
-normal_1 30 frame 198 took 14.2, 11.0 s each, 121 done
-normal_1 40 frame 208 took 11.8, 11.1 s each, 131 done
-normal_1 50 frame 218 took 13.0, 11.2 s each, 141 done
+pit 0.0 trees 48952 4.7
+built throw 18.4
