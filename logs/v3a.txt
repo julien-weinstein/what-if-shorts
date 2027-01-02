@@ -10,3 +10,4 @@ fair_0 0 frame 1328 took 22.6, 22.6 s each, 1 done
 fair_0 10 frame 1338 took 10.4, 10.6 s each, 11 done
 fair_0 20 frame 1348 took 11.4, 10.8 s each, 21 done
 fair_0 30 frame 1358 took 10.3, 10.8 s each, 31 done
+fair_0 40 frame 1368 took 10.6, 10.8 s each, 41 done
