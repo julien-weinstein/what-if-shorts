@@ -14,3 +14,4 @@ normal_0 40 frame 118 took 7.8, 8.8 s each, 41 done
 normal_0 50 frame 128 took 10.0, 8.9 s each, 51 done
 normal_0 60 frame 138 took 10.0, 9.1 s each, 61 done
 normal_0 70 frame 148 took 10.9, 9.4 s each, 71 done
+normal_0 80 frame 158 took 13.4, 9.8 s each, 81 done
