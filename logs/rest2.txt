@@ -18,3 +18,5 @@ touch_0 75 frame 2412 took 38.0, 25.4 s each, 71 done
 touch_0 85 frame 2422 took 35.5, 27.0 s each, 81 done
 touch_1 5 frame 2432 took 35.5, 28.1 s each, 91 done
 touch_1 15 frame 2442 took 33.4, 28.8 s each, 101 done
+touch_1 25 frame 2452 took 34.3, 29.5 s each, 111 done
+FINISHED 111
