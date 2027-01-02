@@ -9,3 +9,4 @@ draw earth2 2 through_0,turned_0 60 6 -
 draw throw2 2 throw_0 60 6 throw,iamap
 draw things1 1 normal_0,normal_1,bridge_0 60 6 table,bridge
 draw things3 3 bridge_1,bridge_2 60 6 bridge
+draw cars 3 rule_0,car_0 60 6 car

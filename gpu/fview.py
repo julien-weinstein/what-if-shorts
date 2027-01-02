@@ -141,7 +141,7 @@ class Parked(Show):      # car park: six sheet-metal cars (parked.py), more of t
     def draw(S, x, x1, f):
         S.crumbs(f); [drop(o) for o in S.o]; S.o = []
         for k in range(6):
-            y, y1, P = S.bend(k, x), S.bend(k, x1), S.C[k][6]; e = np.abs(S.E(y) / S.E(P) - 1).max(1); keep = np.ones(len(S.HF), bool); keep[S.HI == S.gi] = S.pn[0][k] > f; w = np.zeros(len(y), 'f4'); np.maximum.at(w, S.HF.ravel(), np.repeat(np.clip(e * 1.0, 0, .8), 3).astype('f4')); o = S.body(f'c{k}', y, S.HF[keep], k, S.HI[keep]); attr(o, 'wear', w); attr(o, 'velocity', ((y1 - y) * 30.).astype('f4'), 'FLOAT_VECTOR'); S.o.append(o)
+            y, y1, P = S.bend(k, x), S.bend(k, x1), S.C[k][6]; e = np.abs(S.E(y) / S.E(P) - 1).max(1); keep = np.ones(len(S.HF), bool); keep[S.HI == S.gi] = S.pn[0][k] > f; keep &= e < getattr(S, 'rip', 1e9); w = np.zeros(len(y), 'f4'); np.maximum.at(w, S.HF.ravel(), np.repeat(np.clip(e * 1.0, 0, .8), 3).astype('f4')); o = S.body(f'c{k}', y, S.HF[keep], k, S.HI[keep]); attr(o, 'wear', w); attr(o, 'velocity', ((y1 - y) * 30.).astype('f4'), 'FLOAT_VECTOR'); S.o.append(o)
     def frame(S, f): S.dust(f); return S.roll(f)
     def way(S, x): return 0., 0., 0.
     def last(S):
