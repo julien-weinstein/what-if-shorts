@@ -7,3 +7,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built fair 7.9
 fair_0 0 frame 1328 took 22.6, 22.6 s each, 1 done
+fair_0 10 frame 1338 took 10.4, 10.6 s each, 11 done
