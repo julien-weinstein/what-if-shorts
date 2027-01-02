@@ -14,3 +14,4 @@ gap_0 40 frame 3412 took 9.7, 10.3 s each, 41 done
 gap_0 50 frame 3422 took 9.4, 10.2 s each, 51 done
 gap_0 60 frame 3432 took 9.2, 10.0 s each, 61 done
 gap_0 70 frame 3442 took 9.4, 10.0 s each, 71 done
+gap_0 80 frame 3452 took 9.4, 9.9 s each, 81 done
