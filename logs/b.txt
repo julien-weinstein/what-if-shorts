@@ -16,3 +16,4 @@ knight_1 28 frame 410 took 11.1, 11.9 s each, 61 done
 knight_1 38 frame 420 took 10.8, 11.8 s each, 71 done
 knight_1 48 frame 430 took 11.0, 11.7 s each, 81 done
 knight_1 58 frame 440 took 11.3, 11.8 s each, 91 done
+knight_1 68 frame 450 took 10.9, 11.7 s each, 101 done
