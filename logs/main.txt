@@ -1,9 +1,3 @@
-earth_0 160 frame 3220 took 0.4, 0.5 s each, 161 done
-earth_0 170 frame 3230 took 0.3, 0.5 s each, 171 done
-earth_0 180 frame 3240 took 0.4, 0.5 s each, 181 done
-earth_0 190 frame 3250 took 0.5, 0.5 s each, 191 done
-earth_0 200 frame 3260 took 0.4, 0.5 s each, 201 done
-earth_0 210 frame 3270 took 0.4, 0.5 s each, 211 done
 earth_0 220 frame 3280 took 0.4, 0.5 s each, 221 done
 earth_1 8 frame 3290 took 0.5, 0.5 s each, 231 done
 earth_1 18 frame 3300 took 0.5, 0.5 s each, 241 done
@@ -23,3 +17,9 @@ ring_0 58 frame 3885 took 0.6, 0.5 s each, 371 done
 ring_0 68 frame 3895 took 0.8, 0.5 s each, 381 done
 ring_0 78 frame 3905 took 0.6, 0.5 s each, 391 done
 ring_0 88 frame 3915 took 0.7, 0.5 s each, 401 done
+ring_0 98 frame 3925 took 0.6, 0.5 s each, 411 done
+ring_0 108 frame 3935 took 0.6, 0.5 s each, 421 done
+ring_0 118 frame 3945 took 0.6, 0.5 s each, 431 done
+ring_0 128 frame 3955 took 0.6, 0.5 s each, 441 done
+ring_0 138 frame 3965 took 0.7, 0.5 s each, 451 done
+ring_0 148 frame 3975 took 0.6, 0.5 s each, 461 done
