@@ -1,7 +1,3 @@
-knight_1 119 frame 501 took 6.6, 7.0 s each, 17 done
-knight_1 120 frame 502 took 6.8, 7.0 s each, 18 done
-knight_1 121 frame 503 took 6.6, 7.0 s each, 19 done
-knight_1 122 frame 504 took 6.6, 7.0 s each, 20 done
 knight_1 123 frame 505 took 6.6, 7.0 s each, 21 done
 knight_1 124 frame 506 took 6.6, 7.0 s each, 22 done
 knight_1 125 frame 507 took 6.7, 7.0 s each, 23 done
@@ -23,3 +19,7 @@ room_0 10 frame 522 took 5.3, 5.6 s each, 11 done
 room_0 20 frame 532 took 5.5, 5.6 s each, 21 done
 room_0 30 frame 542 took 5.6, 5.6 s each, 31 done
 room_0 40 frame 552 took 5.7, 5.6 s each, 41 done
+room_0 50 frame 562 took 5.8, 5.7 s each, 51 done
+FINISHED early: job withdrawn 53
+FINISHED 53
+FINISHED all
