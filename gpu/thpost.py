@@ -45,7 +45,12 @@ def one(n):
     if a is None and os.environ.get('NEAR'): s, k = FR[n]; i = next((n + e for e in sorted(range(-30, 31), key=abs) if os.path.exists(f'{IN}/{n + e:05d}.jpg') and s['i0'] <= n + e < s['i0'] + s['n']), None); a = cv2.imread(f'{IN}/{i:05d}.jpg') if i is not None else np.zeros((540, 960, 3), 'u1')
     if a is None: raise SystemExit(f'frame {n} is missing')
     return a
-def full(n, P): return letter(grade(one(n), n), n, P)
+LONG = dict(title_0=3, throw_0=3, drop_0=3)      # shots with debris right past the lens: average of so many frames, never across a cut, or they flicker
+def soft(n):
+    s, k = FR[n]; m = LONG.get(s['id'], 1) // 2
+    if not m: return one(n)
+    return np.mean([one(s['i0'] + min(s['n'] - 1, max(0, k + e))).astype('f4') for e in range(-m, m + 1)], axis=0).astype('u1')
+def full(n, P): return letter(grade(soft(n), n), n, P)
 if __name__ == '__main__':
     m = sys.argv[1]; P = phrases(); os.makedirs(PD_, exist_ok=True)
     if m in ('still', 'sheet'):
