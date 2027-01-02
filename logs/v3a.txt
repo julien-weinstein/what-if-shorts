@@ -1,9 +1,3 @@
-FINISHED 301
-built sats 0.0
-swept 1844 of 14000
-sats_0 0 frame 6064 took 11.7, 11.7 s each, 1 done
-sats_0 10 frame 6074 took 0.4, 1.5 s each, 11 done
-sats_0 20 frame 6084 took 0.3, 1.0 s each, 21 done
 sats_0 30 frame 6094 took 0.3, 0.8 s each, 31 done
 sats_0 40 frame 6104 took 0.3, 0.7 s each, 41 done
 sats_0 50 frame 6114 took 0.3, 0.7 s each, 51 done
@@ -23,3 +17,9 @@ weather_0 17 frame 6244 took 0.5, 0.7 s each, 181 done
 weather_0 27 frame 6254 took 0.6, 0.7 s each, 191 done
 weather_0 37 frame 6264 took 0.6, 0.6 s each, 201 done
 weather_0 47 frame 6274 took 0.6, 0.6 s each, 211 done
+weather_0 57 frame 6284 took 0.7, 0.6 s each, 221 done
+weather_0 67 frame 6294 took 0.6, 0.7 s each, 231 done
+weather_0 77 frame 6304 took 0.8, 0.7 s each, 241 done
+weather_0 87 frame 6314 took 0.6, 0.7 s each, 251 done
+weather_0 97 frame 6324 took 0.8, 0.7 s each, 261 done
+weather_0 107 frame 6334 took 0.8, 0.7 s each, 271 done
