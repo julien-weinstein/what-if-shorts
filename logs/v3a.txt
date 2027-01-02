@@ -15,3 +15,4 @@ gate_0 50 frame 2980 took 9.5, 9.7 s each, 51 done
 gate_0 60 frame 2990 took 10.9, 9.6 s each, 61 done
 gate_0 70 frame 3000 took 8.8, 9.6 s each, 71 done
 gate_0 80 frame 3010 took 9.2, 9.6 s each, 81 done
+gate_0 90 frame 3020 took 10.0, 9.6 s each, 91 done
