@@ -11,13 +11,13 @@ def core(W, H, E, F, X, Y, q, z, B, ww, rmin, out):      # B rows: start, direct
             for k in range(len(B)):
                 P = B[k, :3]; u = B[k, 3:6]; w0 = E - P; bb = (d * u).sum(); D = max(1e-9, 1 - bb * bb); uw = (u * w0).sum(); dw = (d * w0).sum(); t = min(max((uw - bb * dw) / D, 0.), B[k, 6]); v = P + u * t - E; r = (v * d).sum()
                 if r <= 1e-6: continue
-                h = math.sqrt(max(0., (v * v).sum() - r * r)); px = r * q / (W / 2); R = max(B[k, 7], rmin * px); x = h / R
+                h = math.sqrt(max(0., (v * v).sum() - r * r)); px = r * q / (W / 2); rb = B[k, 7] + B[k, 8] * t; R = max(rb, rmin * px); x = h / R
                 if x > 3.2: continue
                 if z[j, i] < r * c - R * 1.5: continue
-                e = ww[k] * min(1., (B[k, 7] / (rmin * px)) ** .35); aa = min(1., max(0., (1.35 - x) * R / px + .5)); w += e * min(1., max(0., (1. - x) * R / px + .5)) ; s += e * (aa * .5 + .8 * math.exp(-1.1 * x * x))
+                e = ww[k] * min(1., (rb / (rmin * px)) ** .35); aa = min(1., max(0., (1.35 - x) * R / px + .5)); w += e * min(1., max(0., (1. - x) * R / px + .5)) ; s += e * (aa * .5 + .8 * math.exp(-1.1 * x * x))
             out[j, i, 0] = w; out[j, i, 1] = s
-def blade(L, z, e, g, fov, B, ww=None, gain=1., rmin=1.1, tint=COL):      # L = linear picture, z = distance along the view axis (m), B = list of (start, direction, length, radius)
-    H, W = L.shape[:2]; E = np.asarray(e, float); F, X, Y = basis(E, g); q = math.tan(math.radians(fov) / 2); B = np.array([np.r_[p, u, l, r] for p, u, l, r in B], float); ww = np.full(len(B), 1. / len(B)) if ww is None else np.asarray(ww, float); o = np.zeros((H, W, 2)); core(W, H, E, F, X, Y, q, z.astype('f8'), B, ww, rmin * W / 1920, o); o = o.astype('f4') * gain; w, s = o[..., 0], o[..., 1]; k = W / 1920; w_, h_ = W // 4, H // 4; sm = cv2.resize(np.minimum(w + .35 * s, 3), (w_, h_), interpolation=cv2.INTER_AREA)
+def blade(L, z, e, g, fov, B, ww=None, gain=1., rmin=1.1, tint=COL):      # L = linear picture, z = distance along the view axis (m), B = list of (start, direction, length, radius[, how much wider per metre])
+    H, W = L.shape[:2]; E = np.asarray(e, float); F, X, Y = basis(E, g); q = math.tan(math.radians(fov) / 2); B = np.array([np.r_[p, u, l, r, (w_ + [0.])[0]] for p, u, l, r, *w_ in B], float); ww = np.full(len(B), 1. / len(B)) if ww is None else np.asarray(ww, float); o = np.zeros((H, W, 2)); core(W, H, E, F, X, Y, q, z.astype('f8'), B, ww, rmin * W / 1920, o); o = o.astype('f4') * gain; w, s = o[..., 0], o[..., 1]; k = W / 1920; w_, h_ = W // 4, H // 4; sm = cv2.resize(np.minimum(w + .35 * s, 3), (w_, h_), interpolation=cv2.INTER_AREA)
     gl = cv2.GaussianBlur(s, (0, 0), 5 * k) * 1.1 + cv2.resize(cv2.GaussianBlur(sm, (0, 0), 5 * k) * 1.5 + cv2.GaussianBlur(sm, (0, 0), 16 * k) * 1.3 + cv2.GaussianBlur(sm, (0, 0), 50 * k) * .9, (W, H)); a = np.minimum(1, w)[..., None]
     return L * (1 - a) + w[..., None] * np.float32([5.5, 7., 5.8]) + (s * 2.2 * (1 - a[..., 0]) + gl)[..., None] * tint
 def sparks(L, z, e, g, fov, P, V, c, r):      # points P (m), V = their way during the exposure, colours c, radius r

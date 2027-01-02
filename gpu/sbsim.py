@@ -56,7 +56,9 @@ def tower(K):      # 512 m: an office tower; FLOORS, AT (share of the height), T
     import wsim; E = os.environ.get; nf = int(E('FLOORS', 40)); wd = float(E('WIDE', 30)); wsim.tower(K, (0., 0.), wd, wd, nf, 3.6, 4, 1, 2); H = 3.6 * nf; to = math.radians(float(E('TO', -90))); n = tilt(0, float(E('TILT', 30)), to); C = np.array([0, 0, H * float(E('AT', .58))]); e = unit(np.cross(n, (0, 0, 1.))); return dict(pl=[Plane(C + e * 150., -e, n, float(E('ARC', 50)), float(E('T0', .3)), .6, .7, 512.)], fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), hollow=.3, dt=2e-4, tame=40., vm=70., slow=1.)
 def ship(K):      # 256 m: a cruise ship in dry dock, chopped from bow to stern
     import sbship as H; H.ship(K); return dict(pl=[Plane((-136., .07, 1.7), (math.cos(.62), 0, math.sin(.62)), (0, 1., 0), 72, .3, .8, .48, 256.)], fix=lambda X: X[:, 2] < 1.2, r=.55, reach=.6, jf=H.jship, flex=(.05, .02), hollow=.35, dt=2e-4, tame=40., vm=60., slow=1., low=0, tough=1.)
-SC = dict(tower=tower, ship=ship)
+def room(K):      # 4 m: a full turn in your own living room
+    import sbroom as H; H.room(K); n = tilt(0, 15, math.radians(-100)); return dict(pl=[Plane((0., 0., 1.34), unit((0, 1., 0) - n * n[1]), n, -359, .35, .55, .03, 4.8)], fix=lambda X: X[:, 2] < .04, r=.05, reach=.05, jf=H.jroom, dt=1e-4, tame=12., vm=12., slow=2., tough=1.5, dmax=.15)
+SC = dict(room=room, tower=tower, ship=ship)
 # ---- the world with a molten cut
 @wp.kernel
 def touch2(grid: wp.uint64, y: B.V3, y0: B.V3, so: B.I1, rad: B.F1, rm: wp.float32, x: B.V3, v: B.V3, w: B.V3, m: B.F1, ns: B.F1, ck: wp.float32, dt: wp.float32, mu: wp.float32, floor: wp.float32, f: B.V3, tq: B.V3, gmu: wp.float32, side: B.I1, pn: wp.vec3, pd: wp.float32, th: wp.float32):      # build.touch, but parts above the cut don't feel the lumps of those below it
@@ -107,6 +109,7 @@ def main(sc, n):
     up, lowc = [], []; cell = o.get('cell', max(.1, .6 * o['r'])); ho = np.zeros(len(A['poly']), bool)
     for i in range(N):
         a, b = A['po'][i], A['po'][i + 1]; Q = A['poly'][a:b]; w = A['X'][i] + Q @ A['R'][i][:, :2].T; on = np.abs(np.abs(pl.f(w)) - pl.th / 2) < 1e-4; e = on & np.roll(on, -1); ho[a:b] = e
+        if abs(A['R'][i][:, 2] @ pl.n) > .7: continue      # boards lying almost in the plane carry nothing on their edge (their drawn slant is not their simulated one)
         for k in np.flatnonzero(e):
             p, q = w[k], w[(k + 1) % (b - a)]; l = np.linalg.norm(q - p); m = max(2, int(l / cell) + 1); tz = A['R'][i][:, 2] * A['T'][i] / 2
             for s in np.linspace(.02, .98, m):

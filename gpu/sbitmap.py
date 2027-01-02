@@ -1,0 +1,19 @@
+"""Maps for the Italy shot of long-form #20: relief and coast (Terrain Tiles, zoom 7), lights of every town (GeoNames populations).   python3 gpu/sbitmap.py CITIES.json   -> out/sb/italy.npz
+Flat map round 41 N, 14 E (azimuthal, 1,800 km wide, .75 km a pixel; row 0 = north)."""
+import sys, os, json, math, urllib.request; import numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor; from scipy import ndimage as ND; from scipy.spatial import cKDTree
+LA, LO, H, N = 41., 14., 900., 2400; R = 6371.
+def inv(x, y): c = np.hypot(x, y) / R; c = np.maximum(c, 1e-9); r = np.hypot(x, y) + 1e-9; a = math.radians(LA); la = np.arcsin(np.cos(c) * math.sin(a) + y * np.sin(c) * math.cos(a) / r); lo = math.radians(LO) + np.arctan2(x * np.sin(c), r * math.cos(a) * np.cos(c) - y * math.sin(a) * np.sin(c)); return np.degrees(la), np.degrees(lo)
+def fwd(la, lo): la, lo = np.radians(la), np.radians(lo) - math.radians(LO); a = math.radians(LA); c = np.arccos(np.clip(math.sin(a) * np.sin(la) + math.cos(a) * np.cos(la) * np.cos(lo), -1, 1)); k = np.where(c < 1e-9, 1, c / np.maximum(np.sin(c), 1e-9)); return R * k * np.cos(la) * np.sin(lo), R * k * (math.cos(a) * np.sin(la) - math.sin(a) * np.cos(la) * np.cos(lo))
+if __name__ == '__main__':
+    g = (np.arange(N) + .5) * 2 * H / N - H; X, Y = np.meshgrid(g, -g); la, lo = inv(X, Y); z = 7; s = 2 ** z * 256; u = (lo + 180) / 360 * s; r = np.radians(la); v = (1 - np.arcsinh(np.tan(r)) / np.pi) / 2 * s; a0, b0, a1, b1 = int(u.min() // 256), int(v.min() // 256), int(u.max() // 256), int(v.max() // 256); I = np.zeros(((b1 - b0 + 1) * 256, (a1 - a0 + 1) * 256), 'f4')
+    def get(q): a, b = q; t = cv2.imdecode(np.frombuffer(urllib.request.urlopen(f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{a}/{b}.png').read(), 'u1'), 1).astype('f4'); I[(b - b0) * 256:(b - b0 + 1) * 256, (a - a0) * 256:(a - a0 + 1) * 256] = t[..., 2] * 256 + t[..., 1] + t[..., 0] / 256 - 32768
+    list(ThreadPoolExecutor(12).map(get, [(a, b) for a in range(a0, a1 + 1) for b in range(b0, b1 + 1)])); h = cv2.remap(I, (u - a0 * 256 - .5).astype('f4'), (v - b0 * 256 - .5).astype('f4'), cv2.INTER_CUBIC); land = h > .5
+    C = json.load(open(sys.argv[1])); C = list(C.values()) if isinstance(C, dict) else C; q = np.array([(c['latitude'], c['longitude'], c['population']) for c in C], float); x, y = fwd(q[:, 0], q[:, 1]); k = (np.abs(x) < H - 3) & (np.abs(y) < H - 3) & (q[:, 2] > 300) & (np.abs(q[:, 1] - LO) < 20) & (np.abs(q[:, 0] - LA) < 14); x, y, p = x[k], y[k], q[k, 2]; print('towns', len(x), 'biggest', np.sort(p)[-5:]); px = 2 * H / N; rn = np.random.default_rng(1); L = np.zeros((N, N), 'f4')
+    def dab(x, y, w): i, j = ((H - y) / px).astype(int), ((x + H) / px).astype(int); k = (i >= 0) & (j >= 0) & (i < N) & (j < N); np.add.at(L, (i[k], j[k]), w[k])
+    for a, b, c in zip(x, y, p): n = int(min(30000, 4 + c / 130)); sg = .35 * (c / 1000.) ** .40; d = rn.standard_t(3, (n, 2)) * sg * .55; w = rn.pareto(2.2, n) + .2; dab(a + d[:, 0], b + d[:, 1], w * (c / 130) ** .93 / n * .30)
+    tr = cKDTree(np.c_[x, y]); big = np.argsort(-p)      # roads between towns
+    for i in range(len(x)):
+        d, j = tr.query([x[i], y[i]], 4)
+        for dd, e in zip(d[1:], j[1:]):
+            if dd < 45 and e < len(x): n = int(dd / .5) + 1; t = rn.random(n); s_ = math.sin(i) * .12; qx = x[i] + (x[e] - x[i]) * t - (y[e] - y[i]) * s_ * np.sin(t * 3.14); qy = y[i] + (y[e] - y[i]) * t + (x[e] - x[i]) * s_ * np.sin(t * 3.14); dab(qx, qy, .25 * rn.random(n) * min(3, (p[i] * p[e]) ** .25 / 60))
+    L *= land; np.savez_compressed('out/sb/italy.npz', h=h.astype('f2'), L=L.astype('f2')); print('land %.2f' % land.mean(), L.max(), np.percentile(L[land], [50, 90, 99])); v = np.clip(np.dstack([L * .2, L * .5, L]) * .5 + land[..., None] * .12 * np.clip(1 + ND.sobel(h, 1)[..., None] / 400, .2, 2), 0, 1); cv2.imwrite('out/sb/t/italy.jpg', cv2.resize((v ** .5 * 255), (1200, 1200), interpolation=cv2.INTER_AREA))
