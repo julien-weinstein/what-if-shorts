@@ -22,3 +22,4 @@ bridge_1 120 frame 791 took 9.8, 10.3 s each, 121 done
 bridge_2 4 frame 801 took 8.7, 10.2 s each, 131 done
 bridge_2 14 frame 811 took 9.1, 10.2 s each, 141 done
 bridge_2 24 frame 821 took 8.5, 10.1 s each, 151 done
+bridge_2 34 frame 831 took 8.3, 10.0 s each, 161 done
