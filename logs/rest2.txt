@@ -14,3 +14,4 @@ bang_1 110 frame 3805 took 3.5, 2.3 s each, 111 done
 bang_1 120 frame 3815 took 3.9, 2.5 s each, 121 done
 bang_1 130 frame 3825 took 3.7, 2.6 s each, 131 done
 bang_1 140 frame 3835 took 4.1, 2.7 s each, 141 done
+bang_1 150 frame 3845 took 3.8, 2.8 s each, 151 done
