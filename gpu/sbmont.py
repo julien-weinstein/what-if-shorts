@@ -1,0 +1,2 @@
+import sys, cv2, numpy as np      # pictures side by side: OUT COLS a.jpg b.jpg ..
+o, c = sys.argv[1], int(sys.argv[2]); I = [cv2.imread(f) for f in sys.argv[3:]]; h, w = I[0].shape[:2]; k = 900 / w; I = [cv2.resize(i, (900, int(h * k)), interpolation=cv2.INTER_AREA) for i in I]; I += [I[0] * 0] * (-len(I) % c); cv2.imwrite(o, np.vstack([np.hstack(I[i:i + c]) for i in range(0, len(I), c)]), [1, 88])
