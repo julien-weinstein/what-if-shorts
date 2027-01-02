@@ -18,3 +18,4 @@ ship_1 126 frame 1427 took 9.9, 10.3 s each, 81 done
 ship_1 136 frame 1437 took 10.9, 10.3 s each, 91 done
 ship_1 146 frame 1447 took 10.9, 10.4 s each, 101 done
 ship_1 161 frame 1462 took 11.1, 10.4 s each, 111 done
+FINISHED 119
