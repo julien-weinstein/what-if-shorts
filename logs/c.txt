@@ -7,3 +7,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built ship 1.6
 ship_1 46 frame 1347 took 11.1, 11.1 s each, 1 done
+ship_1 56 frame 1357 took 9.9, 9.8 s each, 11 done
