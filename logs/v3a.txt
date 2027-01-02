@@ -1,7 +1,3 @@
-island_0 141 frame 5455 took 3.0, 3.8 s each, 80 done
-island_0 142 frame 5456 took 3.4, 3.8 s each, 81 done
-island_0 143 frame 5457 took 3.3, 3.8 s each, 82 done
-island_0 144 frame 5458 took 3.5, 3.8 s each, 83 done
 island_0 145 frame 5459 took 4.1, 3.8 s each, 84 done
 FINISHED 84
 built mars 0.0
@@ -23,3 +19,7 @@ mars_0 140 frame 8195 took 0.7, 0.8 s each, 141 done
 mars_0 150 frame 8205 took 0.8, 0.8 s each, 151 done
 mars_0 160 frame 8215 took 0.8, 0.8 s each, 161 done
 mars_0 170 frame 8225 took 0.6, 0.8 s each, 171 done
+mars_0 180 frame 8235 took 0.9, 0.8 s each, 181 done
+mars_0 190 frame 8245 took 0.7, 0.8 s each, 191 done
+planb_0 7 frame 8255 took 1.0, 0.9 s each, 201 done
+planb_0 17 frame 8265 took 0.9, 0.9 s each, 211 done
