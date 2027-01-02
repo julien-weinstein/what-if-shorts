@@ -1,2 +1,3 @@
 built earth 0.0
 bend_1 104 frame 4309 took 18.6, 18.6 s each, 1 done
+bend_1 114 frame 4319 took 4.1, 5.5 s each, 11 done
