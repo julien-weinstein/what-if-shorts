@@ -1,6 +1,3 @@
-Warp 1.20.1 initialized:
-   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
-   Devices:
      "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
@@ -23,3 +20,6 @@ pit 0.0 trees 48952 4.8
 built throw 15.6
 touch_1 146 frame 2573 took 59.1, 59.1 s each, 1 done
 touch_1 147 frame 2574 took 33.6, 46.4 s each, 2 done
+touch_1 148 frame 2575 took 35.4, 42.7 s each, 3 done
+FINISHED 3
+FINISHED all
