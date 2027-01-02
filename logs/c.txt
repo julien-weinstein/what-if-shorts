@@ -1,6 +1,3 @@
-fall_0 77 frame 1764 took 14.8, 16.5 s each, 9 done
-fall_0 78 frame 1765 took 14.4, 16.3 s each, 10 done
-fall_0 79 frame 1766 took 14.5, 16.1 s each, 11 done
 fall_0 80 frame 1767 took 14.3, 16.0 s each, 12 done
 fall_0 81 frame 1768 took 13.9, 15.8 s each, 13 done
 fall_0 82 frame 1769 took 15.1, 15.8 s each, 14 done
@@ -23,3 +20,6 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built wood 2.7
 wood_0 18 frame 972 took 20.3, 20.3 s each, 1 done
+wood_0 19 frame 973 took 14.2, 17.2 s each, 2 done
+wood_0 20 frame 974 took 13.8, 16.1 s each, 3 done
+wood_0 21 frame 975 took 14.6, 15.7 s each, 4 done
