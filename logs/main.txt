@@ -10,3 +10,4 @@ knight_0 0 frame 292 took 17.8, 17.8 s each, 1 done
 knight_0 10 frame 302 took 11.8, 12.4 s each, 11 done
 knight_0 20 frame 312 took 11.9, 12.2 s each, 21 done
 knight_0 30 frame 322 took 12.2, 12.2 s each, 31 done
+knight_0 40 frame 332 took 12.0, 12.1 s each, 41 done
