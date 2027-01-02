@@ -7,3 +7,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built slam 0.7
 gap_0 46 frame 3418 took 12.9, 12.9 s each, 1 done
+gap_0 56 frame 3428 took 5.5, 6.1 s each, 11 done
