@@ -9,3 +9,4 @@ built wood 2.6
 wood_0 83 frame 1037 took 15.0, 15.0 s each, 1 done
 wood_1 3 frame 1047 took 9.3, 10.2 s each, 11 done
 wood_1 13 frame 1057 took 9.5, 9.9 s each, 21 done
+wood_1 23 frame 1067 took 9.2, 9.8 s each, 31 done
