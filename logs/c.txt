@@ -13,3 +13,6 @@ fuji_1 57 frame 2091 took 13.5, 37.8 s each, 3 done
 fuji_1 58 frame 2092 took 13.4, 31.7 s each, 4 done
 fuji_1 59 frame 2093 took 13.4, 28.0 s each, 5 done
 fuji_1 60 frame 2094 took 13.7, 25.7 s each, 6 done
+fuji_1 61 frame 2095 took 13.5, 24.0 s each, 7 done
+fuji_1 62 frame 2096 took 13.6, 22.7 s each, 8 done
+fuji_1 63 frame 2097 took 14.2, 21.7 s each, 9 done
