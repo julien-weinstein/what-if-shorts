@@ -1,4 +1,3 @@
-car_1 139 frame 936 took 4.5, 4.8 s each, 151 done
 car_1 149 frame 946 took 4.4, 4.8 s each, 161 done
 FINISHED 168
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
@@ -23,3 +22,4 @@ fruit_0 100 frame 212 took 4.4, 4.5 s each, 101 done
 fruit_0 110 frame 222 took 4.2, 4.5 s each, 111 done
 fruit_0 120 frame 232 took 4.1, 4.5 s each, 121 done
 fruit_0 130 frame 242 took 4.1, 4.4 s each, 131 done
+fruit_0 140 frame 252 took 4.4, 4.4 s each, 141 done
