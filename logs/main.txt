@@ -1,7 +1,3 @@
-bend_0 6 frame 4085 took 3.1, 0.6 s each, 571 done
-bend_0 16 frame 4095 took 4.0, 0.7 s each, 581 done
-bend_0 26 frame 4105 took 3.1, 0.7 s each, 591 done
-bend_0 36 frame 4115 took 3.1, 0.7 s each, 601 done
 bend_0 46 frame 4125 took 3.0, 0.8 s each, 611 done
 bend_0 56 frame 4135 took 3.0, 0.8 s each, 621 done
 bend_0 66 frame 4145 took 3.0, 0.9 s each, 631 done
@@ -23,3 +19,7 @@ iss_0 163 frame 2899 took 1.4, 1.6 s each, 51 done
 iss_0 173 frame 2909 took 1.4, 1.6 s each, 61 done
 oops_0 4 frame 2919 took 0.9, 1.6 s each, 71 done
 oops_0 14 frame 2929 took 1.0, 1.5 s each, 81 done
+oops_0 24 frame 2939 took 0.9, 1.5 s each, 91 done
+oops_1 1 frame 2949 took 1.3, 1.4 s each, 101 done
+oops_1 11 frame 2959 took 1.3, 1.4 s each, 111 done
+oops_1 21 frame 2969 took 1.4, 1.4 s each, 121 done
