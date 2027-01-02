@@ -18,3 +18,6 @@ lid_0 46 frame 2273 took 13.5, 25.1 s each, 8 done
 lid_0 47 frame 2274 took 13.6, 23.8 s each, 9 done
 lid_0 48 frame 2275 took 13.5, 22.8 s each, 10 done
 lid_0 49 frame 2276 took 14.7, 22.1 s each, 11 done
+lid_0 50 frame 2277 took 13.7, 21.4 s each, 12 done
+lid_0 51 frame 2278 took 14.5, 20.9 s each, 13 done
+lid_0 52 frame 2279 took 13.7, 20.4 s each, 14 done
