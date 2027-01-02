@@ -1,4 +1,3 @@
-legend_0 72 frame 1790 took 15.9, 18.7 s each, 151 done
 legend_0 82 frame 1800 took 16.0, 18.6 s each, 161 done
 legend_0 92 frame 1810 took 16.4, 18.5 s each, 171 done
 legend_0 102 frame 1820 took 16.2, 18.4 s each, 181 done
@@ -23,3 +22,4 @@ touch_1 103 frame 2530 took 35.1, 40.6 s each, 4 done
 touch_1 104 frame 2531 took 35.6, 39.6 s each, 5 done
 touch_1 105 frame 2532 took 34.8, 38.9 s each, 6 done
 touch_1 106 frame 2533 took 34.8, 38.3 s each, 7 done
+touch_1 107 frame 2534 took 35.2, 37.9 s each, 8 done
