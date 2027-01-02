@@ -1,4 +1,3 @@
-     "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
 pit 0.3 trees 57440 0.2
@@ -23,3 +22,4 @@ midtown_0 30 frame 2110 took 51.3, 51.3 s each, 1 done
 midtown_0 40 frame 2120 took 28.9, 30.1 s each, 11 done
 midtown_0 50 frame 2130 took 26.2, 28.7 s each, 21 done
 midtown_0 64 frame 2144 took 24.9, 27.9 s each, 31 done
+midtown_0 74 frame 2154 took 25.8, 27.4 s each, 41 done
