@@ -15,3 +15,4 @@ title_0 50 frame 50 took 9.1, 9.0 s each, 51 done
 title_0 60 frame 60 took 9.4, 9.1 s each, 61 done
 title_0 70 frame 70 took 10.1, 9.2 s each, 71 done
 title_0 80 frame 80 took 10.0, 9.3 s each, 81 done
+title_0 90 frame 90 took 10.2, 9.4 s each, 91 done
