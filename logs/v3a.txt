@@ -1,7 +1,3 @@
-exits_0 74 frame 3196 took 9.2, 9.0 s each, 34 done
-exits_0 75 frame 3197 took 9.2, 9.0 s each, 35 done
-exits_0 76 frame 3198 took 10.0, 9.0 s each, 36 done
-exits_0 77 frame 3199 took 10.9, 9.1 s each, 37 done
 exits_0 78 frame 3200 took 10.1, 9.1 s each, 38 done
 exits_0 79 frame 3201 took 9.8, 9.1 s each, 39 done
 exits_0 80 frame 3202 took 11.6, 9.2 s each, 40 done
@@ -23,3 +19,7 @@ exits_0 95 frame 3217 took 10.6, 9.4 s each, 55 done
 exits_0 96 frame 3218 took 10.8, 9.5 s each, 56 done
 exits_0 97 frame 3219 took 8.7, 9.4 s each, 57 done
 exits_0 98 frame 3220 took 9.4, 9.4 s each, 58 done
+exits_0 99 frame 3221 took 9.3, 9.4 s each, 59 done
+exits_0 100 frame 3222 took 10.6, 9.5 s each, 60 done
+exits_0 101 frame 3223 took 10.2, 9.5 s each, 61 done
+exits_0 102 frame 3224 took 9.9, 9.5 s each, 62 done
