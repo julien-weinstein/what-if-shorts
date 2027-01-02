@@ -1,4 +1,3 @@
-Warp 1.20.1 initialized:
    CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
    Devices:
      "cpu"      : "x86_64"
@@ -23,3 +22,4 @@ squeeze_0 112 frame 3552 took 20.0, 17.8 s each, 131 done
 squeeze_0 122 frame 3562 took 20.6, 18.0 s each, 141 done
 squeeze_0 132 frame 3572 took 17.8, 18.2 s each, 151 done
 squeeze_0 142 frame 3582 took 22.1, 18.4 s each, 161 done
+squeeze_0 152 frame 3592 took 20.5, 18.6 s each, 171 done
