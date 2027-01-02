@@ -1,10 +1,3 @@
-planb_0 47 frame 8295 took 1.2, 0.9 s each, 241 done
-planb_0 57 frame 8305 took 1.6, 0.9 s each, 251 done
-planb_0 67 frame 8315 took 1.4, 0.9 s each, 261 done
-planb_0 77 frame 8325 took 1.5, 1.0 s each, 271 done
-planb_0 87 frame 8335 took 2.0, 1.0 s each, 281 done
-planb_0 97 frame 8345 took 1.6, 1.0 s each, 291 done
-planb_0 107 frame 8355 took 1.4, 1.1 s each, 301 done
 FINISHED 301
 built sats 0.0
 swept 1844 of 14000
@@ -23,3 +16,10 @@ sats_0 110 frame 6174 took 0.7, 0.6 s each, 111 done
 sats_0 120 frame 6184 took 0.9, 0.6 s each, 121 done
 sats_0 130 frame 6194 took 0.8, 0.6 s each, 131 done
 sats_0 140 frame 6204 took 0.7, 0.7 s each, 141 done
+sats_0 150 frame 6214 took 0.8, 0.7 s each, 151 done
+sats_0 160 frame 6224 took 0.6, 0.7 s each, 161 done
+weather_0 7 frame 6234 took 0.4, 0.7 s each, 171 done
+weather_0 17 frame 6244 took 0.5, 0.7 s each, 181 done
+weather_0 27 frame 6254 took 0.6, 0.7 s each, 191 done
+weather_0 37 frame 6264 took 0.6, 0.6 s each, 201 done
+weather_0 47 frame 6274 took 0.6, 0.6 s each, 211 done
