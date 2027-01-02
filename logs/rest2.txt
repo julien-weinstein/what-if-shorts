@@ -1,6 +1,3 @@
-bang_0 10 frame 3660 took 25.1, 18.7 s each, 71 done
-bang_0 20 frame 3670 took 25.4, 19.5 s each, 81 done
-bang_0 30 frame 3680 took 25.7, 20.2 s each, 91 done
 bang_0 40 frame 3690 took 26.0, 20.8 s each, 101 done
 FINISHED 105
 Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
@@ -23,3 +20,6 @@ sideways_0 58 frame 1512 took 12.5, 13.3 s each, 9 done
 sideways_0 59 frame 1513 took 12.2, 13.2 s each, 10 done
 sideways_0 60 frame 1514 took 12.2, 13.1 s each, 11 done
 sideways_0 61 frame 1515 took 12.3, 13.1 s each, 12 done
+sideways_0 62 frame 1516 took 12.4, 13.0 s each, 13 done
+sideways_0 63 frame 1517 took 12.4, 13.0 s each, 14 done
+sideways_0 64 frame 1518 took 12.5, 13.0 s each, 15 done
