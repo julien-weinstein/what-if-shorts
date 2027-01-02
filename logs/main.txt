@@ -7,3 +7,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 built knight 1.7
 knight_0 0 frame 292 took 17.8, 17.8 s each, 1 done
+knight_0 10 frame 302 took 11.8, 12.4 s each, 11 done
