@@ -1,8 +1,3 @@
-sideways_0 51 frame 1505 took 12.4, 16.6 s each, 2 done
-sideways_0 52 frame 1506 took 12.2, 15.1 s each, 3 done
-sideways_0 53 frame 1507 took 12.4, 14.4 s each, 4 done
-sideways_0 54 frame 1508 took 12.3, 14.0 s each, 5 done
-sideways_0 55 frame 1509 took 12.4, 13.8 s each, 6 done
 sideways_0 56 frame 1510 took 12.2, 13.6 s each, 7 done
 sideways_0 57 frame 1511 took 12.3, 13.4 s each, 8 done
 sideways_0 58 frame 1512 took 12.5, 13.3 s each, 9 done
@@ -23,3 +18,8 @@ sideways_0 72 frame 1526 took 12.9, 12.8 s each, 23 done
 sideways_0 73 frame 1527 took 12.2, 12.8 s each, 24 done
 sideways_0 74 frame 1528 took 12.1, 12.8 s each, 25 done
 sideways_0 75 frame 1529 took 12.1, 12.8 s each, 26 done
+sideways_0 76 frame 1530 took 12.3, 12.8 s each, 27 done
+sideways_0 77 frame 1531 took 12.6, 12.8 s each, 28 done
+sideways_0 78 frame 1532 took 12.5, 12.7 s each, 29 done
+FINISHED 29
+FINISHED all
