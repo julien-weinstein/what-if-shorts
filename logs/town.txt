@@ -20,3 +20,4 @@ touch_0 22 frame 2359 took 35.0, 24.6 s each, 91 done
 touch_0 32 frame 2369 took 33.1, 25.4 s each, 101 done
 touch_0 42 frame 2379 took 34.1, 26.5 s each, 111 done
 touch_0 52 frame 2389 took 37.5, 27.5 s each, 121 done
+touch_0 62 frame 2399 took 34.9, 28.3 s each, 131 done
