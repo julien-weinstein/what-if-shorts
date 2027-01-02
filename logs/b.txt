@@ -1,4 +1,3 @@
-     "cpu"      : "x86_64"
    Kernel cache:
      /root/.cache/warp/1.20.1
 built slam 0.7
@@ -23,3 +22,4 @@ gap_1 66 frame 3588 took 5.9, 5.9 s each, 171 done
 gap_1 76 frame 3598 took 5.7, 5.9 s each, 181 done
 gap_1 86 frame 3608 took 5.6, 5.9 s each, 191 done
 gap_1 96 frame 3618 took 5.4, 5.9 s each, 201 done
+gap_1 106 frame 3628 took 5.4, 5.9 s each, 211 done
