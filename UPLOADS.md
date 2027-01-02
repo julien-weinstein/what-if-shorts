@@ -4412,3 +4412,34 @@ Hypothetical. Please wear earplugs.
 ```
 
 **Pinned comment:** Which band would you trust with a knob that goes to 330? 🎸👇
+
+## Long-form #19. The hammer that keeps getting heavier
+
+**File:** `videos/long-19-hammer.mp4` · **Thumbnail:** `out/thumbs/long-19-hammer.jpg` (the hammer in front of two houses torn towards it, "100 BILLION TONS")
+
+**Title:** What If Thor's Hammer Kept Getting HEAVIER?
+
+**Description:**
+
+```
+Same hammer. Same size. But every time it falls, it's heavier.
+
+300 kg: solid steel. So much for the picnic.
+40 tons: a fully loaded truck, squeezed into a hammer
+400 tons: a jumbo jet
+10,000 tons: the Eiffel Tower, dropped through a skyscraper
+100 billion tons: roughly Mount Everest. Now it has gravity of its own.
+16 trillion tons: a hammer made of a dead star. From 300 meters away it pulls harder than the entire Earth.
+
+Drop that last one and nothing can stop it. It falls through the whole planet, comes up in the Indian Ocean 38 minutes later, falls back in, and returns 38 minutes after that. By then the Earth has turned, so it comes up in Iowa.
+
+Then there's the last problem: star matter only stays that dense while a star is crushing it.
+
+How it was made: the crashes, the bridge, the skyscraper and the houses are computer simulations. Manhattan is based on real map data. The path through the Earth and the energy at the end are worked out with real physics, with rounded numbers. Some shots are slowed down or sped up. The hammer is our own design, based on the Thor of the old Norse stories. Not affiliated with or endorsed by any film or comic.
+
+Hypothetical. Nobody was worthy.
+
+#whatif #thor #physics
+```
+
+**Pinned comment:** Which one would you try to lift: the truck, the jumbo jet or Mount Everest? 🔨👇
