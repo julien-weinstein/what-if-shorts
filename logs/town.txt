@@ -1,4 +1,3 @@
-drop_1 165 frame 2786 took 34.6, 31.8 s each, 67 done
 drop_1 166 frame 2787 took 34.7, 31.8 s each, 68 done
 drop_1 167 frame 2788 took 42.0, 32.0 s each, 69 done
 drop_1 168 frame 2789 took 36.0, 32.0 s each, 70 done
@@ -23,3 +22,4 @@ iowa_0 60 frame 3278 took 14.6, 15.7 s each, 61 done
 iowa_0 70 frame 3288 took 16.4, 15.8 s each, 71 done
 iowa_0 80 frame 3298 took 14.8, 15.7 s each, 81 done
 iowa_0 90 frame 3308 took 14.8, 15.7 s each, 91 done
+iowa_0 100 frame 3318 took 16.9, 15.8 s each, 101 done
