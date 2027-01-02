@@ -7,3 +7,5 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 puffs 71440
 built fuji 79.3
+lid_0 39 frame 2266 took 101.9, 101.9 s each, 1 done
+lid_0 40 frame 2267 took 14.2, 58.0 s each, 2 done
