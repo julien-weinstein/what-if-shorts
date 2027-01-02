@@ -14,3 +14,12 @@ weight_1 96 frame 2075 took 27.8, 30.1 s each, 31 done
 midtown_0 5 frame 2085 took 29.4, 29.8 s each, 41 done
 midtown_0 15 frame 2095 took 25.9, 29.4 s each, 51 done
 midtown_0 25 frame 2105 took 25.1, 29.2 s each, 61 done
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+pit 0.3 trees 57440 0.3
+built star 13.4
