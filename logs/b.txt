@@ -1,4 +1,3 @@
-car_1 79 frame 876 took 4.5, 4.9 s each, 91 done
 car_1 89 frame 886 took 4.7, 4.9 s each, 101 done
 car_1 99 frame 896 took 4.7, 4.9 s each, 111 done
 car_1 109 frame 906 took 4.6, 4.9 s each, 121 done
@@ -23,3 +22,4 @@ fruit_0 40 frame 152 took 4.5, 4.4 s each, 41 done
 fruit_0 50 frame 162 took 4.6, 4.5 s each, 51 done
 fruit_0 60 frame 172 took 4.6, 4.5 s each, 61 done
 fruit_0 70 frame 182 took 4.5, 4.5 s each, 71 done
+fruit_0 80 frame 192 took 4.5, 4.5 s each, 81 done
