@@ -30,4 +30,5 @@ def make():
     t = B('squeeze'); ev('th_crack', t + .8, -13, 6., fi=.8, fo=.3); ev('fc_stone', t + 3., -15, 3.5, rate=.7, fi=.5); bed('ox_roar', t + 2.5, B('bang') + 1.45, -17, fi=3., fo=.05); ev('th_crack', B('bang'), -9, 1.45, at=1., fo=.05)
     t = BY['bang_1']['t']; ev('th_bang', t, -5, 9.8, fo=2.); ev('kf_huge', t + .03, -8, 6., fo=2.); ev('nb_bomb', t, -8, 4., rate=.7, fo=2.); bed('ox_roar', t + .4, E_('world') + .3, -14, rate=.7, fi=.8); bed('tr_planet', t + .5, E_('world') + .4, -16, hp=120, fi=.6); ev('nb_front', B('world') + .2, -11, 4., rate=.7, fo=1.5)
     bed('th_lava', B('world'), E_('last'), -15, hp=60, fi=1.2, fo=1.6); bed('ox_roar', E_('world') - .2, E_('last'), -24, rate=.6, hp=150, fo=1.6)
+    bed('tr_wind', B('normal') - .2, E_('drop'), -29, hp=450, fi=.1); bed('co_birds', B('normal'), B('rule') + .5, -27, hp=450); bed('ox_roar', E_('drop') - .1, E_('turned') + .2, -27, hp=450, rate=.8); bed('tr_wind', B('iowa') - .1, B('bang') + 1.4, -29, hp=450, fi=.1); bed('ox_roar', B('last') - 1, TT, -29, hp=450, rate=.9, fo=1.)      # the place is always there, also on a phone
     mix(C, TT, 'out/th/mix.wav')
