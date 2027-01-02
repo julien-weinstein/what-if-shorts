@@ -13,3 +13,4 @@ hk_0 59 frame 1581 took 16.6, 14.8 s each, 21 done
 hk_0 69 frame 1591 took 13.9, 14.6 s each, 31 done
 hk_0 79 frame 1601 took 14.6, 14.7 s each, 41 done
 hk_0 89 frame 1611 took 14.6, 14.9 s each, 51 done
+hk_0 99 frame 1621 took 14.4, 14.9 s each, 61 done
