@@ -52,18 +52,11 @@ def moved(K, i0, j0, yaw, at):      # everything added since (i0, j0): turned an
         K.J[j] = tuple(q)
 def tilt(az, deg, toward):      # normal of a plane that falls `deg` degrees towards compass-free direction `toward` (radians)
     a = math.radians(deg); return np.array([math.sin(a) * math.cos(toward), math.sin(a) * math.sin(toward), math.cos(a)])
-def house(K):      # 16 m: the brick house of gpu/fast.py (x = depth, y = width), cut from front left low to back right high; the top slides towards the street
-    import fast; fast.brick(K); n = tilt(0, 24, math.radians(-62)); C = np.array([0, 0, 4.0])
-    return dict(pl=[Plane(C + unit(np.cross(n, (0, 0, 1.))) * 0 + unit(np.array([-1, 0, 0]) - n * (-n[0])) * 11., -unit(np.array([-1, 0, 0]) - n * (-n[0])), n, -75, .25, .55, .07, 16.)], tough=8, fix=lambda X: X[:, 2] < .1, r=.08, reach=.05, dt=1e-4, tame=14., vm=18., slow=1.5)
 def tower(K):      # 512 m: an office tower; FLOORS, AT (share of the height), TILT, TO (degrees)
     import wsim; E = os.environ.get; nf = int(E('FLOORS', 40)); wd = float(E('WIDE', 30)); wsim.tower(K, (0., 0.), wd, wd, nf, 3.6, 4, 1, 2); H = 3.6 * nf; to = math.radians(float(E('TO', -90))); n = tilt(0, float(E('TILT', 30)), to); C = np.array([0, 0, H * float(E('AT', .58))]); e = unit(np.cross(n, (0, 0, 1.))); return dict(pl=[Plane(C + e * 150., -e, n, float(E('ARC', 50)), float(E('T0', .3)), .6, .7, 512.)], fix=lambda X: X[:, 2] < 2.2, r=.4, reach=.9, jf=wsim.jt, flex=(.05, .02), hollow=.3, dt=2e-4, tame=40., vm=70., slow=1.)
-def bridge(K):      # 64 m: steel truss bridge over a gorge, chopped through at a third of its length
-    import thsim; o = thsim.bridge(K); n = unit((1., .25, .12)); C = np.array([-14., 0, 38.]); return dict(o, cars=list(thsim.CARS), pl=[Plane(C + np.array([0., -34., 9.]) , (0., 34., -6.), n, 70, .25, .45, .24, 64.)], slow=1., low=0)
-def eiffel(K):      # 256 m: every bar of the tower
-    import nbsim; o = nbsim.eiffel(K); n = tilt(0, 27, math.radians(-90)); C = np.array([0, 0, 128.]); e = unit(np.cross(n, (0, 0, 1.))); return dict(o, pl=[Plane(C + e * 130, -e, n, 46, .3, .6, .48, 256.)], tame=40., vm=75., slow=1., flex=(.05, .02))
-def burj(K):      # 1 km: 828 m split from the tip down
-    import nbsim; o = nbsim.burj(K); n = unit((1., .12, 0)); return dict(o, pl=[Plane((-4., -330., 1.), (0, 330., 330.), n, -95, .2, 1.1, .96, 1024.)], tame=45., vm=110., slow=1., low=0, flex=(.05, .02))
-SC = dict(house=house, tower=tower, bridge=bridge, eiffel=eiffel, burj=burj)
+def ship(K):      # 256 m: a cruise ship in dry dock, chopped from bow to stern
+    import sbship as H; H.ship(K); return dict(pl=[Plane((-136., .07, 1.7), (math.cos(.62), 0, math.sin(.62)), (0, 1., 0), 72, .3, .8, .48, 256.)], fix=lambda X: X[:, 2] < 1.2, r=.55, reach=.6, jf=H.jship, flex=(.05, .02), hollow=.35, dt=2e-4, tame=40., vm=60., slow=1., low=0, tough=1.)
+SC = dict(tower=tower, ship=ship)
 # ---- the world with a molten cut
 @wp.kernel
 def touch2(grid: wp.uint64, y: B.V3, y0: B.V3, so: B.I1, rad: B.F1, rm: wp.float32, x: B.V3, v: B.V3, w: B.V3, m: B.F1, ns: B.F1, ck: wp.float32, dt: wp.float32, mu: wp.float32, floor: wp.float32, f: B.V3, tq: B.V3, gmu: wp.float32, side: B.I1, pn: wp.vec3, pd: wp.float32, th: wp.float32):      # build.touch, but parts above the cut don't feel the lumps of those below it
@@ -108,7 +101,7 @@ def main(sc, n):
     for nm, (a, b_, e) in o.get('tj', {}).items(): q = (A['mat'][A['ja']] == B.NAMES.index(nm)) & (A['mat'][A['jb']] == B.NAMES.index(nm)); J_ = A['js']; J_[q, 0] = np.minimum(J_[q, 0], a * K.r.lognormal(0, .12, q.sum())); J_[q, 1] = np.minimum(J_[q, 1], b_ * K.r.lognormal(0, .12, q.sum())); J_[q, 2] = np.minimum(J_[q, 2], e)
     if len(cs): ok = ~(np.isin(A['ja'], cs) | np.isin(A['jb'], cs)); [A.__setitem__(k, A[k][ok]) for k in ('ja', 'jb', 'jp', 'js')]; A['M'][cs] = 1500.; A['I'][cs] = np.array([1.7 ** 2 + 1.3 ** 2, 4.4 ** 2 + 1.3 ** 2, 4.4 ** 2 + 1.7 ** 2]) * 1500 / 12
     A['js'][:, :2] *= float(E('TOUGH', o.get('tough', 1)))
-    A['fix'] = o['fix'](A['X']) if sc != 'bridge' else A['mat'] == B.NAMES.index('brick'); nj = len(A['ja']); wa, wb, wp_ = np.array([w[0] for w in weld]), np.array([w[1] for w in weld]), np.array([w[2] for w in weld]); A['ja'], A['jb'], A['jp'] = np.r_[A['ja'], wa], np.r_[A['jb'], wb], np.r_[A['jp'], wp_]; A['js'] = np.r_[A['js'], np.tile([1e12, 1e12, 9.], (len(wa), 1))]
+    A['fix'] = o['fix'](A['X']); nj = len(A['ja']); wa, wb, wp_ = np.array([w[0] for w in weld]), np.array([w[1] for w in weld]), np.array([w[2] for w in weld]); A['ja'], A['jb'], A['jp'] = np.r_[A['ja'], wa], np.r_[A['jb'], wb], np.r_[A['jp'], wp_]; A['js'] = np.r_[A['js'], np.tile([1e12, 1e12, 9.], (len(wa), 1))]
     st = A['mat'] == B.NAMES.index('steel'); A['M'][st] *= o.get('hollow', 1.); A['I'][st] *= o.get('hollow', 1.); 'flex' in o and A.__setitem__('flex', o['flex']); cross = side[A['ja']] != side[A['jb']]; tc = np.where(cross, pl.when(A['jp']), 1e9)
     # the cut faces: points on the upper ones, a raster of the lower ones
     up, lowc = [], []; cell = o.get('cell', max(.1, .6 * o['r'])); ho = np.zeros(len(A['poly']), bool)

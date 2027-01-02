@@ -39,16 +39,11 @@ def tube(U, r, L, e=60.):      # the light the blade throws; the camera does not
     m, t, b = mat('tube', (0, 0, 0), .5, emit=1.); b.inputs['Emission Color'].default_value = (*SB.COL, 1); b.inputs['Emission Strength'].default_value = e; o = lathe('tube', [(0, 0), (r * U, 0), (r * U, L * U), (0, L * U)], m, 12); o.visible_camera = False; o.visible_shadow = False; o.rotation_mode = 'QUATERNION'; return o, b.inputs['Emission Strength']
 def point(o, U, p, u): o.location = tuple(np.asarray(p) * U); o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(u))
 # ---- sets made of metres
-def m_house():
-    k = FV.SETS['house'](); return dict(pal=k['pal'], haze=900.)
-def m_bridge():
-    import thview as TV; return TV.s_bridge()
-def m_tower():
-    FV.OPEN[0] = 60; return FV.SETS['tower']()
+import sbsets
 class Small:
     U = 1.
     def __init__(S, name, pct, spp, runs=None):
-        import thview as TV; S.sc, S.co = TV.begin(pct, spp); K = S.K = globals()['m_' + name](); K.get('haze') and haze(K['haze']); S.C = [Cut(r, K['pal'], 1., *a) for r, *a in (runs or K.get('runs') or [(name,)])]; c = S.C[0]; S.tb, S.te = tube(1., max(c.th, .05) * 1.5, c.L if c.L < 500 else 500, K.get('light', 40.)); S.cars = TV.carcopies(len(c.cars)) if len(c.cars) else []; S.sc.render.motion_blur_shutter = .5
+        import thview as TV; S.sc, S.co = TV.begin(pct, spp); K = S.K = sbsets.SETS[name](); K.get('haze') and haze(K['haze']); S.C = [Cut(r, K['pal'], 1., *a) for r, *a in (runs or K.get('runs') or [(name,)])]; c = S.C[0]; S.tb, S.te = tube(1., max(c.th, .05) * 1.5, c.L if c.L < 500 else 500, K.get('light', 40.)); S.cars = TV.carcopies(len(c.cars)) if len(c.cars) else []; S.sc.render.motion_blur_shutter = .5
     def draw(S, t, dt, e, g, fov, out, on=1., **o):
         for c in S.C: c.pose(t, dt)
         c = S.C[0]
