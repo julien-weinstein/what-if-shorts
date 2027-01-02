@@ -17,3 +17,6 @@ car_0 70 frame 774 took 8.3, 8.6 s each, 71 done
 car_0 80 frame 784 took 8.5, 8.7 s each, 81 done
 car_0 90 frame 794 took 7.9, 8.6 s each, 91 done
 car_1 7 frame 804 took 8.3, 8.6 s each, 101 done
+car_1 17 frame 814 took 9.0, 8.6 s each, 111 done
+FINISHED early: job withdrawn 113
+FINISHED 113
