@@ -1,6 +1,3 @@
-     /root/.cache/warp/1.20.1
-built wood 3.1
-wood_1 83 frame 1127 took 20.1, 20.1 s each, 1 done
 wood_1 84 frame 1128 took 15.7, 17.9 s each, 2 done
 wood_1 85 frame 1129 took 16.2, 17.3 s each, 3 done
 wood_1 86 frame 1130 took 15.6, 16.9 s each, 4 done
@@ -23,3 +20,6 @@ wood_1 102 frame 1146 took 15.4, 15.8 s each, 20 done
 wood_1 103 frame 1147 took 15.3, 15.7 s each, 21 done
 wood_1 104 frame 1148 took 15.0, 15.7 s each, 22 done
 wood_1 105 frame 1149 took 15.1, 15.7 s each, 23 done
+wood_1 106 frame 1150 took 14.6, 15.7 s each, 24 done
+wood_1 107 frame 1151 took 14.6, 15.6 s each, 25 done
+wood_1 108 frame 1152 took 15.2, 15.6 s each, 26 done
