@@ -1,0 +1,11 @@
+built italy 0.0
+italy_0 31 frame 2487 took 9.4, 9.4 s each, 1 done
+italy_0 41 frame 2497 took 0.2, 1.0 s each, 11 done
+italy_0 51 frame 2507 took 0.2, 0.6 s each, 21 done
+italy_0 61 frame 2517 took 0.2, 0.5 s each, 31 done
+italy_0 71 frame 2527 took 0.2, 0.5 s each, 41 done
+italy_0 81 frame 2537 took 0.3, 0.4 s each, 51 done
+italy_0 91 frame 2547 took 0.3, 0.4 s each, 61 done
+italy_0 101 frame 2557 took 0.3, 0.4 s each, 71 done
+italy_0 111 frame 2567 took 0.3, 0.4 s each, 81 done
+italy_0 121 frame 2577 took 0.3, 0.4 s each, 91 done
