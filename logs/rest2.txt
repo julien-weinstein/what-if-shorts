@@ -18,3 +18,5 @@ touch_1 96 frame 2523 took 33.4, 35.3 s each, 71 done
 touch_1 115 frame 2542 took 34.3, 35.2 s each, 81 done
 touch_1 125 frame 2552 took 31.9, 34.9 s each, 91 done
 touch_1 135 frame 2562 took 33.4, 34.8 s each, 101 done
+touch_1 145 frame 2572 took 33.0, 34.7 s each, 111 done
+FINISHED 111
