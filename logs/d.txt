@@ -8,3 +8,6 @@ Warp 1.20.1 initialized:
 built slam 4.7
 slam_0 120 frame 3763 took 25.8, 25.8 s each, 1 done
 slam_0 121 frame 3764 took 11.3, 18.5 s each, 2 done
+slam_0 122 frame 3765 took 11.3, 16.1 s each, 3 done
+slam_0 123 frame 3766 took 11.1, 14.9 s each, 4 done
+slam_0 124 frame 3767 took 11.7, 14.2 s each, 5 done
