@@ -17,3 +17,4 @@ hk_0 147 frame 1669 took 14.6, 15.5 s each, 61 done
 hk_0 157 frame 1679 took 14.8, 15.4 s each, 71 done
 fall_0 2 frame 1689 took 17.1, 15.3 s each, 81 done
 fall_0 12 frame 1699 took 15.3, 15.4 s each, 91 done
+fall_0 22 frame 1709 took 15.4, 15.4 s each, 101 done
