@@ -7,6 +7,7 @@ draw streetd 2 everest_0,everest_1,sideways_0,sideways_1 60 6 street
 draw earth 2 through_0,through_1,turned_0,bang_1,world_0,last_0 60 6 -
 draw earth2 2 through_0,turned_0 60 6 -
 draw throw2 2 throw_0 60 6 throw,iamap
+draw bang 3 bang_1,world_0,last_0 60 6 lake
 draw things1 1 normal_0,normal_1,bridge_0 60 6 table,bridge
 draw things3 3 bridge_1,bridge_2 60 6 bridge
 draw cars 3 rule_0,car_0 60 6 car

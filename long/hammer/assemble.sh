@@ -1,8 +1,8 @@
 #!/bin/bash
 # All finished frames into out/th/g, newer versions of a shot on top.   bash long/hammer/assemble.sh
-cd /home/user/what-if-shorts; T=out/th/all; mkdir -p $T out/th/g; for j in town earth earth2 throw2 streetd things1 things3 cars; do bash long/hammer/gather.sh $j $T/$j 1 2 3 4 5 6 7 8 9 2>/dev/null | tail -1; done
+cd /home/user/what-if-shorts; T=out/th/all; mkdir -p $T out/th/g; for j in town earth bang earth2 throw2 streetd things1 things3 cars; do bash long/hammer/gather.sh $j $T/$j 1 2 3 4 5 6 7 8 9 2>/dev/null | tail -1; done
 python3 - <<'P'
-import sys, os; sys.path.insert(0, 'gpu'); import thfilm as F; J = dict(star='town', throw='town', drop='town', iowa='town', table='things1', car='cars', street='streetd', cut='earth', bang='earth', bridge='things3'); m = {}
+import sys, os; sys.path.insert(0, 'gpu'); import thfilm as F; J = dict(star='town', throw='town', drop='town', iowa='town', table='things1', car='cars', street='streetd', cut='earth', bang='bang', bridge='things3'); m = {}
 os.system('rm -f out/th/g/*.jpg')
 for s in F.shots():
     j = {'bridge_0': 'things1', 'through_0': 'earth2', 'turned_0': 'earth2', 'throw_0': 'throw2'}.get(s['id'], J.get(s['set']))
