@@ -1,4 +1,3 @@
-rule_0 72 frame 357 took 8.7, 10.4 s each, 73 done
 rule_0 73 frame 358 took 8.6, 10.4 s each, 74 done
 rule_0 74 frame 359 took 7.6, 10.4 s each, 75 done
 rule_0 75 frame 360 took 10.3, 10.4 s each, 76 done
@@ -23,3 +22,4 @@ sideways_1 17 frame 1573 took 10.5, 10.8 s each, 41 done
 sideways_1 27 frame 1583 took 9.9, 10.6 s each, 51 done
 sideways_1 37 frame 1593 took 10.4, 10.6 s each, 61 done
 sideways_1 47 frame 1603 took 10.4, 10.5 s each, 71 done
+sideways_1 57 frame 1613 took 9.7, 10.4 s each, 81 done
