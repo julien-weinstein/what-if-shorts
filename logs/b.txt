@@ -15,3 +15,4 @@ lid_0 115 frame 2342 took 11.5, 13.5 s each, 41 done
 lid_0 125 frame 2352 took 11.6, 13.1 s each, 51 done
 lid_0 135 frame 2362 took 11.7, 12.9 s each, 61 done
 lid_0 145 frame 2372 took 11.6, 12.7 s each, 71 done
+lid_0 155 frame 2382 took 11.6, 12.6 s each, 81 done
