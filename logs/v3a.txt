@@ -1,5 +1,3 @@
-mars_0 10 frame 8065 took 0.6, 0.9 s each, 11 done
-mars_0 20 frame 8075 took 0.8, 0.8 s each, 21 done
 mars_0 30 frame 8085 took 0.7, 0.8 s each, 31 done
 mars_0 40 frame 8095 took 0.6, 0.8 s each, 41 done
 mars_0 50 frame 8105 took 0.8, 0.8 s each, 51 done
@@ -23,3 +21,5 @@ planb_0 27 frame 8275 took 1.1, 0.9 s each, 221 done
 planb_0 37 frame 8285 took 1.2, 0.9 s each, 231 done
 planb_0 47 frame 8295 took 1.2, 0.9 s each, 241 done
 planb_0 57 frame 8305 took 1.6, 0.9 s each, 251 done
+planb_0 67 frame 8315 took 1.4, 0.9 s each, 261 done
+planb_0 77 frame 8325 took 1.5, 1.0 s each, 271 done
