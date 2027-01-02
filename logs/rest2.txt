@@ -16,3 +16,7 @@ bang_1 130 frame 3825 took 3.7, 2.6 s each, 131 done
 bang_1 140 frame 3835 took 4.1, 2.7 s each, 141 done
 bang_1 150 frame 3845 took 3.8, 2.8 s each, 151 done
 bang_1 160 frame 3855 took 4.3, 2.9 s each, 161 done
+world_0 7 frame 3865 took 0.9, 2.8 s each, 171 done
+world_0 17 frame 3875 took 0.7, 2.7 s each, 181 done
+world_0 27 frame 3885 took 0.7, 2.6 s each, 191 done
+world_0 37 frame 3895 took 0.7, 2.5 s each, 201 done
