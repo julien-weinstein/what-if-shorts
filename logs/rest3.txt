@@ -9,3 +9,4 @@ built table 10.3
 normal_0 0 frame 78 took 18.4, 18.4 s each, 1 done
 normal_0 10 frame 88 took 9.3, 9.3 s each, 11 done
 normal_0 20 frame 98 took 7.9, 8.9 s each, 21 done
+normal_0 30 frame 108 took 8.3, 8.9 s each, 31 done
