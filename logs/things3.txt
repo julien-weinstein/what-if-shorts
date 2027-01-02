@@ -9,3 +9,4 @@ built bridge 5.9
 bridge_1 0 frame 671 took 17.3, 17.3 s each, 1 done
 bridge_1 10 frame 681 took 10.8, 11.0 s each, 11 done
 bridge_1 20 frame 691 took 8.8, 10.7 s each, 21 done
+bridge_1 30 frame 701 took 10.0, 10.4 s each, 31 done
