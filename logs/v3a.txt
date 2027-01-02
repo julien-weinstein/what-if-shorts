@@ -8,3 +8,4 @@ Warp 1.20.1 initialized:
 built power 2.0
 power_0 0 frame 2606 took 16.0, 16.0 s each, 1 done
 power_0 10 frame 2616 took 10.4, 10.6 s each, 11 done
+power_0 20 frame 2626 took 10.5, 10.6 s each, 21 done
