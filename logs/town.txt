@@ -19,3 +19,4 @@ weight_0 66 frame 1943 took 24.2, 20.8 s each, 81 done
 weight_0 76 frame 1953 took 25.9, 21.3 s each, 91 done
 weight_0 86 frame 1963 took 27.1, 21.7 s each, 101 done
 weight_0 96 frame 1973 took 27.7, 22.3 s each, 111 done
+weight_1 4 frame 1983 took 25.0, 22.6 s each, 121 done
