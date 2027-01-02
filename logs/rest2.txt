@@ -1,4 +1,3 @@
-built iowa 10.1
 iowa_1 5 frame 3349 took 31.0, 31.0 s each, 1 done
 iowa_1 6 frame 3350 took 13.5, 22.3 s each, 2 done
 iowa_1 7 frame 3351 took 13.5, 19.3 s each, 3 done
@@ -23,3 +22,4 @@ Warp 1.20.1 initialized:
      /root/.cache/warp/1.20.1
 pit 0.4 trees 57440 0.3
 built star 13.8
+midtown_0 84 frame 2164 took 48.8, 48.8 s each, 1 done
