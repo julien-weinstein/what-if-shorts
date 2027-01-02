@@ -1,7 +1,3 @@
-room_1 56 frame 646 took 10.1, 11.5 s each, 4 done
-room_1 57 frame 647 took 10.1, 11.2 s each, 5 done
-room_1 58 frame 648 took 10.2, 11.2 s each, 6 done
-room_1 59 frame 649 took 10.4, 11.0 s each, 7 done
 room_1 60 frame 650 took 10.3, 10.9 s each, 8 done
 room_1 61 frame 651 took 10.0, 10.8 s each, 9 done
 room_1 62 frame 652 took 10.1, 10.8 s each, 10 done
@@ -23,3 +19,7 @@ room_1 77 frame 667 took 9.9, 10.4 s each, 25 done
 room_1 78 frame 668 took 10.1, 10.4 s each, 26 done
 room_1 79 frame 669 took 10.0, 10.4 s each, 27 done
 room_1 80 frame 670 took 10.1, 10.4 s each, 28 done
+room_1 81 frame 671 took 10.1, 10.4 s each, 29 done
+room_1 82 frame 672 took 9.9, 10.4 s each, 30 done
+room_1 83 frame 673 took 10.0, 10.4 s each, 31 done
+room_1 84 frame 674 took 10.0, 10.4 s each, 32 done
