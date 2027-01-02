@@ -1,10 +1,3 @@
-   Devices:
-     "cpu"      : "x86_64"
-   Kernel cache:
-     /root/.cache/warp/1.20.1
-built room 0.7
-room_0 41 frame 553 took 8.8, 8.8 s each, 1 done
-room_0 42 frame 554 took 5.9, 7.3 s each, 2 done
 room_0 43 frame 555 took 5.8, 6.8 s each, 3 done
 room_0 44 frame 556 took 5.9, 6.6 s each, 4 done
 room_0 45 frame 557 took 5.7, 6.4 s each, 5 done
@@ -23,3 +16,10 @@ room_0 57 frame 569 took 5.8, 6.0 s each, 17 done
 room_0 58 frame 570 took 5.7, 6.0 s each, 18 done
 room_0 59 frame 571 took 5.8, 6.0 s each, 19 done
 room_0 60 frame 572 took 5.6, 6.0 s each, 20 done
+room_0 61 frame 573 took 5.8, 6.0 s each, 21 done
+room_0 62 frame 574 took 5.8, 6.0 s each, 22 done
+room_0 63 frame 575 took 5.8, 6.0 s each, 23 done
+room_0 64 frame 576 took 5.9, 6.0 s each, 24 done
+room_0 65 frame 577 took 5.9, 6.0 s each, 25 done
+room_0 66 frame 578 took 5.8, 6.0 s each, 26 done
+room_0 67 frame 579 took 5.8, 6.0 s each, 27 done
