@@ -1,4 +1,3 @@
-bend_1 214 frame 4419 took 4.1, 4.3 s each, 111 done
 bend_1 224 frame 4429 took 4.1, 4.3 s each, 121 done
 bend_1 234 frame 4439 took 4.0, 4.3 s each, 131 done
 moon_0 9 frame 4449 took 0.6, 4.0 s each, 141 done
@@ -23,3 +22,4 @@ moon_1 138 frame 4629 took 1.4, 2.3 s each, 321 done
 moon_1 148 frame 4639 took 1.5, 2.3 s each, 331 done
 moon_1 158 frame 4649 took 1.5, 2.3 s each, 341 done
 off_0 8 frame 4659 took 4.3, 2.3 s each, 351 done
+off_0 18 frame 4669 took 4.3, 2.4 s each, 361 done
