@@ -34,7 +34,8 @@ def letter(im, n, P):
     def T(x, y, q, z, c=WT, a=1., an='mm', st=.07): d.text((x, y), q, font=FT(round(z)), fill=(*c, int(255 * a)), anchor=an, stroke_width=max(1, int(z * st)), stroke_fill=(*INK, int(235 * a)))
     if sc == 'title': T(W / 2, 92, 'WHAT IF EVERY SWING MADE', 82); T(W / 2, 196, 'YOUR LIGHTSABER TWICE AS LONG?', 98, GR)
     elif 'n' in s['o']:      # the counter climbs through the swings that are skipped
-        m = s['o']['n']; L = [x for x in S if 'n' in x['o']]; i0 = next(x['i0'] for x in L if x['o']['n'] == m); p = max([x['o']['n'] for x in L if x['o']['n'] < m], default=m - 1); st = m - p; d_ = min(1., .16 * st); u = (n - i0) / 30; q = min(m, p + 1 + int(u / d_ * st)) if u < d_ else m; w = u - d_ if u > d_ else (u % (d_ / st)); z = 1 + .16 * math.exp(-max(0, w) / .10); T(64, 44, f'SWING {q + 1}', 50, WT, 1, 'lt'); T(62, 102, size(q), 104 * z, GR if m < 20 else YL if m < 24 else RD, 1, 'lt')
+        m = s['o']['n']; L = [x for x in S if 'n' in x['o']]; i0 = next(x['i0'] for x in L if x['o']['n'] == m); p = max([x['o']['n'] for x in L if x['o']['n'] < m], default=m - 1); st = m - p; u = (n - i0) / 30; sk = st > 1; d_ = min(1.9, .42 * (st + 1)) if sk else .16; q = min(m, p + int(u / d_ * (st + 1))) if sk and u < d_ else m; w = u - d_ if u > d_ else (u % (d_ / (st + 1))); z = 1 + .16 * math.exp(-max(0, w) / .10); T(64, 44, f'SWING {q + 1}', 50, WT, 1, 'lt'); T(62, 102, size(q), 104 * z, GR if m < 20 else YL if m < 24 else RD, 1, 'lt')
+        if sk and u < 2.3: T(64, 232, f'{st} SWINGS LATER', 66, WT, min(1, u / .12 + .3, (2.3 - u) / .25), 'lt')
     sl = s['o'].get('lab')
     if sl: T(W - 60, 60, sl, 38, WT, .85, 'rt')
     if sc != 'title':

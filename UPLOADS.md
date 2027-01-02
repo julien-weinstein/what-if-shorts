@@ -4454,6 +4454,7 @@ Hypothetical. Nobody was worthy.
 
 ```
 Swing one: 1 meter. A normal lightsaber. Every swing after that, it doubles.
+(We skip a few swings along the way, or we'd be here all day.)
 
 Swing 2: a knight tries to block it. With steel.
 Swing 4: 8 meters. A moving car, the long way.
