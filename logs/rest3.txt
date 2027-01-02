@@ -1,5 +1,3 @@
-touch_1 19 frame 2446 took 35.2, 39.5 s each, 9 done
-touch_1 20 frame 2447 took 36.4, 39.2 s each, 10 done
 touch_1 21 frame 2448 took 35.1, 38.8 s each, 11 done
 touch_1 22 frame 2449 took 34.3, 38.5 s each, 12 done
 touch_1 23 frame 2450 took 35.1, 38.2 s each, 13 done
@@ -23,3 +21,5 @@ touch_1 137 frame 2564 took 35.5, 36.2 s each, 30 done
 touch_1 138 frame 2565 took 34.6, 36.1 s each, 31 done
 touch_1 139 frame 2566 took 36.8, 36.1 s each, 32 done
 touch_1 140 frame 2567 took 34.0, 36.1 s each, 33 done
+touch_1 141 frame 2568 took 33.2, 36.0 s each, 34 done
+touch_1 142 frame 2569 took 32.6, 35.9 s each, 35 done
