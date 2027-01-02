@@ -14,3 +14,7 @@ rule_0 3 frame 288 took 9.3, 32.5 s each, 4 done
 rule_0 4 frame 289 took 9.9, 28.0 s each, 5 done
 rule_0 5 frame 290 took 8.8, 24.9 s each, 6 done
 rule_0 6 frame 291 took 9.1, 22.6 s each, 7 done
+rule_0 7 frame 292 took 9.4, 21.0 s each, 8 done
+rule_0 8 frame 293 took 9.9, 19.7 s each, 9 done
+rule_0 9 frame 294 took 9.6, 18.7 s each, 10 done
+rule_0 10 frame 295 took 9.4, 17.9 s each, 11 done
