@@ -1,7 +1,3 @@
-fall_1 83 frame 1866 took 10.1, 11.0 s each, 19 done
-fall_1 84 frame 1867 took 10.1, 11.0 s each, 20 done
-fall_1 85 frame 1868 took 10.2, 10.9 s each, 21 done
-fall_1 86 frame 1869 took 10.4, 10.9 s each, 22 done
 fall_1 87 frame 1870 took 10.3, 10.9 s each, 23 done
 fall_1 88 frame 1871 took 10.4, 10.9 s each, 24 done
 fall_1 89 frame 1872 took 10.6, 10.9 s each, 25 done
@@ -23,3 +19,7 @@ fall_1 104 frame 1887 took 10.2, 10.7 s each, 40 done
 fall_1 105 frame 1888 took 10.0, 10.7 s each, 41 done
 fall_1 106 frame 1889 took 10.4, 10.7 s each, 42 done
 fall_1 107 frame 1890 took 10.0, 10.7 s each, 43 done
+fall_1 108 frame 1891 took 10.0, 10.7 s each, 44 done
+fall_1 109 frame 1892 took 10.0, 10.7 s each, 45 done
+fall_1 110 frame 1893 took 10.2, 10.6 s each, 46 done
+fall_1 111 frame 1894 took 10.4, 10.6 s each, 47 done
