@@ -111,7 +111,7 @@ def main(sc, n):
     on0 = W.on.numpy() != 0
     f0 = 0
     if os.environ.get('RESUME'):      # FOLDER:FRAME of an earlier run with the same parts
-        import shutil; d_, f0 = os.environ['RESUME'].split(':'); f0 = int(f0); z0, z1 = [np.load(f'out/th/{d_}/{f0 + k:04d}.npz') for k in (-1, 0)]; h_ = float(z1['t'] - z0['t']); A_q0 = W.q.numpy().copy(); W.x.assign(z1['x']); W.q.assign(z1['q']); W.v.assign(((z1['x'] - z0['x']) / h_).astype('f4')); W.w.assign(W.w.numpy() * 0); W.on.assign(np.unpackbits(z1['on'])[:len(A['ja'])].astype(W.on.numpy().dtype)); W.t = float(z1['t'])
+        import shutil; d_, f0 = os.environ['RESUME'].split(':'); f0 = int(f0); z0, z1 = [np.load(f'out/th/{d_}/{f0 + k:04d}.npz') for k in (-1, 0)]; h_ = float(z1['t'] - z0['t']); A_q0 = W.q.numpy().copy(); W.x.assign(z1['x']); W.q.assign(z1['q']); W.v.assign(((z1['x'] - z0['x']) / h_).astype('f4')); a_, b_q = z0['q'].astype(float), z1['q'].astype(float); b_q = b_q * np.where((a_ * b_q).sum(1, keepdims=True) < 0, -1, 1); W.w.assign((2 * (a_[:, 3:] * b_q[:, :3] - b_q[:, 3:] * a_[:, :3] - np.cross(b_q[:, :3], a_[:, :3])) / h_).astype('f4')); W.on.assign(np.unpackbits(z1['on'])[:len(A['ja'])].astype(W.on.numpy().dtype)); W.t = float(z1['t'])
         if bk: bk.q0 = A_q0; on_ = W.on.numpy(); alive = np.bincount(np.r_[A['ja'], A['jb']], np.r_[on_, on_] != 0, minlength=W.n) > 0; L_ = np.zeros(W.n, bool); L_[np.concatenate(bk.L)] = True; bk.gone |= L_ & ~alive; rd = W.rad.numpy(); rd[bk.gone[A['so']]] = -A['r']; W.rad.assign(rd)
         [shutil.copy(f'out/th/{d_}/{k:04d}.npz', out) for k in range(f0) if d_ != os.path.basename(out)]; print('goes on from', f0, 'gone', int(bk.gone.sum()) if bk else 0, flush=True)
     for f in range(f0, n):

@@ -45,7 +45,7 @@ def one(n):
     if a is None and os.environ.get('NEAR'): s, k = FR[n]; i = next((n + e for e in sorted(range(-30, 31), key=abs) if os.path.exists(f'{IN}/{n + e:05d}.jpg') and s['i0'] <= n + e < s['i0'] + s['n']), None); a = cv2.imread(f'{IN}/{i:05d}.jpg') if i is not None else np.zeros((540, 960, 3), 'u1')
     if a is None: raise SystemExit(f'frame {n} is missing')
     return a
-LONG = dict(title_0=3, throw_0=3, drop_0=3)      # shots with debris right past the lens: average of so many frames, never across a cut, or they flicker
+LONG = dict(title_0=3, throw_0=5, bridge_0=3, drop_0=3)      # shots with debris right past the lens: average of so many frames, never across a cut, or they flicker
 def soft(n):
     s, k = FR[n]; m = LONG.get(s['id'], 1) // 2
     if not m: return one(n)
