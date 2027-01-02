@@ -1,0 +1,2 @@
+built earth 0.0
+bend_0 72 frame 4151 took 18.5, 18.5 s each, 1 done
