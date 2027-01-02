@@ -1,7 +1,3 @@
-     /root/.cache/warp/1.20.1
-built room 0.9
-room_1 45 frame 635 took 14.3, 14.3 s each, 1 done
-room_1 46 frame 636 took 11.3, 12.8 s each, 2 done
 room_1 47 frame 637 took 10.8, 12.1 s each, 3 done
 room_1 48 frame 638 took 9.7, 11.5 s each, 4 done
 room_1 49 frame 639 took 10.5, 11.3 s each, 5 done
@@ -23,3 +19,7 @@ slam_0 173 frame 3816 took 10.6, 13.6 s each, 3 done
 slam_0 174 frame 3817 took 10.8, 12.9 s each, 4 done
 slam_0 175 frame 3818 took 11.0, 12.5 s each, 5 done
 slam_0 176 frame 3819 took 10.7, 12.3 s each, 6 done
+slam_0 177 frame 3820 took 10.7, 12.1 s each, 7 done
+slam_0 178 frame 3821 took 11.1, 12.0 s each, 8 done
+slam_0 179 frame 3822 took 10.8, 11.8 s each, 9 done
+slam_0 180 frame 3823 took 11.5, 11.8 s each, 10 done
